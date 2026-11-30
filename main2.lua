@@ -49,7 +49,10 @@ end
 local WhitelistedUsers = {
     ["@gims_93bandit"] = true,
     ["gims_93bandit"] = true,
-
+    ["@myhackv2"] = true,
+    ["myhackv2"] = true,
+	["@cdroom193"] = true,
+    ["cdroom193"] = true,
 }
 _G.PearlWhitelistedUsers = WhitelistedUsers
 
@@ -1314,13 +1317,15 @@ local parent = getSafeGuiParent()
 
 if getgenv().BloxFruitsUILoaded then
     for _, child in ipairs(parent:GetChildren()) do
-        if child.Name == "BloxFruitsUI" or child.Name == "PearlUpdateUI" or child.Name == "PearlFreecamMenu" or child.Name == "PearlFreecamCrosshair" or child.Name == "PearlTacticalRadar" or child.Name == "PearlDangerWarning" or child.Name == "PearlConfigInspector" then
+        if child.Name == "BloxFruitsUI" or child.Name == "PearlUpdateUI" or child.Name == "PearlFreecamMenu" or child.Name == "PearlFreecamCrosshair" or child.Name == "PearlTacticalRadar" or child.Name == "PearlDangerWarning" or child.Name == "PearlConfigInspector" or child.Name == "PearlWebDexModal" then
             child:Destroy()
         end
     end
     if _G.cleanupCloneInvis then pcall(_G.cleanupCloneInvis) end
     if _G.cleanupGhostDesync then pcall(_G.cleanupGhostDesync) end
     if _G.cleanupPearlSkyDome then pcall(_G.cleanupPearlSkyDome) end
+    if _G.cleanupPearlWebDex then pcall(_G.cleanupPearlWebDex) end
+    if V then V.WebDexCancel = true end
     if V then
         if C and C.All then
             for _, conn in ipairs(C.All) do
@@ -1372,23 +1377,93 @@ end
 getgenv().BloxFruitsUILoaded = true
 
 theme = setmetatable({
-    text = Color3.fromRGB(235, 235, 242),
-    sub = Color3.fromRGB(130, 134, 152),
-    textDim = Color3.fromRGB(130, 134, 152),
-    panel = Color3.fromRGB(14, 15, 22),
-    panel2 = Color3.fromRGB(18, 19, 28),
-    card = Color3.fromRGB(23, 24, 35),
-    cardHover = Color3.fromRGB(31, 33, 47),
-    border = Color3.fromRGB(44, 46, 62),
-    accent = Color3.fromRGB(145, 120, 255),
-    accent2 = Color3.fromRGB(90, 160, 255),
-    danger = Color3.fromRGB(220, 60, 60),
+    text = Color3.fromRGB(248, 245, 246),
+    sub = Color3.fromRGB(172, 160, 166),
+    textDim = Color3.fromRGB(172, 160, 166),
+    panel = Color3.fromRGB(16, 12, 14),
+    panel2 = Color3.fromRGB(22, 16, 19),
+    card = Color3.fromRGB(26, 19, 22),
+    cardHover = Color3.fromRGB(36, 26, 30),
+    border = Color3.fromRGB(82, 34, 42),
+    accent = Color3.fromRGB(224, 48, 58),
+    accent2 = Color3.fromRGB(46, 185, 95),
+    danger = Color3.fromRGB(240, 60, 65),
 }, {
     __index = function(tbl, key)
-        if key == "textDim" then return Color3.fromRGB(130, 134, 152) end
-        return Color3.fromRGB(200, 200, 200)
+        if key == "textDim" then return Color3.fromRGB(172, 160, 166) end
+        return Color3.fromRGB(240, 235, 238)
     end
 })
+
+-- Assets Noel heberges sur ImgBB (chargement single-flight sans lag au demarrage)
+PearlXmas = {
+    TreeUrl = "https://i.ibb.co/XZGckKtc/uploaded-media-0-1796061398328.png",
+    GarlandUrl = "https://i.ibb.co/DD4xnZxS/uploaded-media-1-1796061398328.png",
+    FlakeUrl = "https://i.ibb.co/MD2NhzL4/uploaded-media-2-1796061398328.png",
+    SantaUrl = "https://i.ibb.co/ymM8RtD3/santa-wave.png",
+    GlowUrl = "rbxassetid://5028857472",
+    ShadowUrl = "rbxassetid://6014261993",
+    Cache = {},
+    Pending = {},
+    Waiting = {},
+    Twinkles = {},
+    Santa = nil,
+}
+function applyImgbbAsset(imgLabel, fileName, url)
+    if not imgLabel then return end
+    if PearlXmas.Cache[fileName] then
+        imgLabel.Image = PearlXmas.Cache[fileName]
+        return
+    end
+    local fastResolved = nil
+    pcall(function()
+        if getcustomasset and isfile and isfile(fileName) then
+            fastResolved = getcustomasset(fileName)
+        end
+    end)
+    if fastResolved and fastResolved ~= "" then
+        PearlXmas.Cache[fileName] = fastResolved
+        imgLabel.Image = fastResolved
+        return
+    end
+
+    imgLabel.Image = url
+    PearlXmas.Waiting[fileName] = PearlXmas.Waiting[fileName] or {}
+    table.insert(PearlXmas.Waiting[fileName], imgLabel)
+    if PearlXmas.Pending[fileName] then
+        return
+    end
+    PearlXmas.Pending[fileName] = true
+
+    task.spawn(function()
+        local resolved = nil
+        pcall(function()
+            local req = (syn and syn.request) or (http and http.request) or http_request or request
+            if req and writefile and getcustomasset then
+                local res = req({ Url = url, Method = "GET" })
+                if res and res.Body and #res.Body > 0 then
+                    writefile(fileName, res.Body)
+                    if isfile and isfile(fileName) then
+                        resolved = getcustomasset(fileName)
+                    end
+                end
+            end
+        end)
+        PearlXmas.Pending[fileName] = nil
+        if resolved and resolved ~= "" then
+            PearlXmas.Cache[fileName] = resolved
+            local list = PearlXmas.Waiting[fileName]
+            if list then
+                for _, lbl in ipairs(list) do
+                    if lbl and lbl.Parent then
+                        lbl.Image = resolved
+                    end
+                end
+            end
+        end
+        PearlXmas.Waiting[fileName] = nil
+    end)
+end
 
 ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "PearlUpdateUI"
@@ -1431,7 +1506,7 @@ BackgroundDimmer = Instance.new("Frame")
 BackgroundDimmer.Name = "BackgroundDimmer"
 BackgroundDimmer.Size = UDim2.new(1, 0, 1, 0)
 BackgroundDimmer.Position = UDim2.new(0, 0, 0, 0)
-BackgroundDimmer.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+BackgroundDimmer.BackgroundColor3 = Color3.fromRGB(10, 6, 8)
 BackgroundDimmer.BackgroundTransparency = 1
 BackgroundDimmer.BorderSizePixel = 0
 BackgroundDimmer.ZIndex = 1
@@ -1451,43 +1526,52 @@ BubblesContainer.Active = false
 BubblesContainer.Parent = ScreenGui
 
 bubbles = {}
-numBubbles = 60
+numBubbles = 40
 
-for i = 1, numBubbles do
-    local b = Instance.new("Frame")
-    local size = math.random(7, 30)
-    b.Size = UDim2.new(0, size, 0, size)
-    local randCol = math.random()
-    if randCol > 0.65 then
-        b.BackgroundColor3 = theme.accent
-    elseif randCol > 0.35 then
-        b.BackgroundColor3 = Color3.fromRGB(175, 145, 255)
-    else
-        b.BackgroundColor3 = Color3.fromRGB(125, 95, 245)
-    end
-    b.BackgroundTransparency = math.random(55, 80) / 100
-    b.BorderSizePixel = 0
-    b.ZIndex = 2
-    b.Parent = BubblesContainer
-    makeCorner(b, 50)
-
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = Color3.fromRGB(255, 255, 255)
-    stroke.Transparency = math.random(70, 90) / 100
-    stroke.Thickness = 1
-    stroke.Parent = b
-
-    local bubbleData = {
-        frame = b,
-        x = math.random(),
-        y = math.random(),
-        speed = math.random(30, 95) / 1000,
-        swaySpeed = math.random(10, 28) / 10,
-        swayAmp = math.random(6, 22) / 1000,
-        offset = math.random() * math.pi * 2
+do
+    local depthSpecs = {
+        { z = 1, minSz = 9,  maxSz = 14, minSpd = 0.020, maxSpd = 0.036, minTr = 0.56, maxTr = 0.72, sway = 0.008 }, -- Loin
+        { z = 2, minSz = 16, maxSz = 24, minSpd = 0.042, maxSpd = 0.068, minTr = 0.28, maxTr = 0.45, sway = 0.015 }, -- Milieu
+        { z = 3, minSz = 26, maxSz = 36, minSpd = 0.072, maxSpd = 0.100, minTr = 0.10, maxTr = 0.24, sway = 0.022 }, -- Proche
     }
-    b.Position = UDim2.new(bubbleData.x, 0, bubbleData.y, 0)
-    table.insert(bubbles, bubbleData)
+    for i = 1, numBubbles do
+        local tier = (i <= 16) and depthSpecs[1] or ((i <= 32) and depthSpecs[2] or depthSpecs[3])
+        local flake = Instance.new("ImageLabel")
+        local size = math.random(tier.minSz, tier.maxSz)
+        flake.Size = UDim2.new(0, size, 0, size)
+        flake.AnchorPoint = Vector2.new(0.5, 0.5)
+        flake.BackgroundTransparency = 1
+        flake.BorderSizePixel = 0
+        flake.ScaleType = Enum.ScaleType.Fit
+        local randCol = math.random()
+        if randCol > 0.35 then
+            flake.ImageColor3 = Color3.fromRGB(255, 255, 255)
+        elseif randCol > 0.15 then
+            flake.ImageColor3 = Color3.fromRGB(210, 242, 255)
+        elseif randCol > 0.07 then
+            flake.ImageColor3 = Color3.fromRGB(255, 212, 220)
+        else
+            flake.ImageColor3 = Color3.fromRGB(212, 255, 224)
+        end
+        flake.ImageTransparency = tier.minTr + math.random() * (tier.maxTr - tier.minTr)
+        flake.Rotation = math.random(0, 359)
+        flake.ZIndex = tier.z
+        flake.Parent = BubblesContainer
+        applyImgbbAsset(flake, "pearl_xmas_flake.png", PearlXmas.FlakeUrl)
+
+        local flakeData = {
+            frame = flake,
+            x = math.random(),
+            y = math.random(),
+            speed = tier.minSpd + math.random() * (tier.maxSpd - tier.minSpd),
+            swaySpeed = math.random(10, 24) / 10,
+            swayAmp = tier.sway * (0.7 + math.random() * 0.6),
+            rotSpeed = math.random(-42, 42),
+            offset = math.random() * math.pi * 2
+        }
+        flake.Position = UDim2.new(flakeData.x, 0, flakeData.y, 0)
+        table.insert(bubbles, flakeData)
+    end
 end
 
 menuSound = nil
@@ -1496,9 +1580,9 @@ function playClick()
     pcall(function()
         if not menuSound or not menuSound.Parent then
             menuSound = Instance.new("Sound")
-            menuSound.SoundId = "rbxassetid://12222010"
+            menuSound.SoundId = "rbxassetid://6895079853"
             menuSound.Volume = 0.18
-            menuSound.PlaybackSpeed = 0.9
+            menuSound.PlaybackSpeed = 1.15
             menuSound.Parent = game:GetService("SoundService")
         end
         menuSound:Play()
@@ -1507,21 +1591,21 @@ end
 
 
 local Colors = {
-	Background = Color3.fromRGB(15, 15, 18),
-	Card = Color3.fromRGB(20, 20, 24),
-	CardSub = Color3.fromRGB(26, 26, 32),
-	Border = Color3.fromRGB(34, 34, 40),
-	BorderActive = Color3.fromRGB(65, 65, 78),
-	Accent = Color3.fromRGB(146, 112, 255),
-	AccentDark = Color3.fromRGB(44, 34, 76),
-	AccentLight = Color3.fromRGB(175, 145, 255),
-	Text = Color3.fromRGB(242, 242, 246),
-	TextDim = Color3.fromRGB(142, 142, 155),
-	TextMuted = Color3.fromRGB(86, 86, 98),
-	Success = Color3.fromRGB(115, 235, 145),
-	Warning = Color3.fromRGB(245, 185, 85),
-	Error = Color3.fromRGB(245, 95, 95),
-	Info = Color3.fromRGB(110, 185, 255)
+	Background = Color3.fromRGB(17, 12, 14),
+	Card = Color3.fromRGB(25, 18, 21),
+	CardSub = Color3.fromRGB(35, 24, 28),
+	Border = Color3.fromRGB(82, 34, 42),
+	BorderActive = Color3.fromRGB(46, 185, 95),
+	Accent = Color3.fromRGB(224, 48, 58),
+	AccentDark = Color3.fromRGB(20, 56, 32),
+	AccentLight = Color3.fromRGB(64, 215, 112),
+	Text = Color3.fromRGB(248, 245, 246),
+	TextDim = Color3.fromRGB(172, 160, 166),
+	TextMuted = Color3.fromRGB(122, 108, 115),
+	Success = Color3.fromRGB(58, 210, 105),
+	Warning = Color3.fromRGB(245, 195, 85),
+	Error = Color3.fromRGB(245, 75, 80),
+	Info = Color3.fromRGB(224, 48, 58)
 }
 
 local CategoryIcons = {
@@ -1564,28 +1648,30 @@ Watermark.Active = true
 Watermark.ZIndex = 100
 Watermark.Parent = ScreenGui
 
-local WmCorner = Instance.new("UICorner")
-WmCorner.CornerRadius = UDim.new(0, 6)
-WmCorner.Parent = Watermark
+do
+    local WmCorner = Instance.new("UICorner")
+    WmCorner.CornerRadius = UDim.new(0, 6)
+    WmCorner.Parent = Watermark
 
-local WmStroke = Instance.new("UIStroke")
-WmStroke.Color = Colors.Border
-WmStroke.Thickness = 1
-WmStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-WmStroke.Parent = Watermark
+    local WmStroke = Instance.new("UIStroke")
+    WmStroke.Color = Colors.Border
+    WmStroke.Thickness = 1
+    WmStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    WmStroke.Parent = Watermark
 
-local wmBar = Instance.new("Frame")
-wmBar.Name = "AccentBar"
-wmBar.Size = UDim2.new(0, 3, 0, 16)
-wmBar.Position = UDim2.new(0, 4, 0.5, -8)
-wmBar.BackgroundColor3 = Colors.Accent
-wmBar.BorderSizePixel = 0
-wmBar.ZIndex = 101
-wmBar.Parent = Watermark
+    local wmBar = Instance.new("Frame")
+    wmBar.Name = "AccentBar"
+    wmBar.Size = UDim2.new(0, 3, 0, 16)
+    wmBar.Position = UDim2.new(0, 4, 0.5, -8)
+    wmBar.BackgroundColor3 = Colors.Accent
+    wmBar.BorderSizePixel = 0
+    wmBar.ZIndex = 101
+    wmBar.Parent = Watermark
 
-local WmBarCorner = Instance.new("UICorner")
-WmBarCorner.CornerRadius = UDim.new(0, 2)
-WmBarCorner.Parent = wmBar
+    local WmBarCorner = Instance.new("UICorner")
+    WmBarCorner.CornerRadius = UDim.new(0, 2)
+    WmBarCorner.Parent = wmBar
+end
 
 local WatermarkText = Instance.new("TextLabel")
 WatermarkText.Name = "WatermarkText"
@@ -1593,7 +1679,7 @@ WatermarkText.Size = UDim2.new(0, 0, 1, 0)
 WatermarkText.Position = UDim2.new(0, 13, 0, 0)
 WatermarkText.BackgroundTransparency = 1
 WatermarkText.AutomaticSize = Enum.AutomaticSize.X
-WatermarkText.Text = "Pearl HUB | " .. (LocalPlayer and LocalPlayer.Name or "user") .. " | 60 FPS"
+WatermarkText.Text = "🎄 Pearl HUB | " .. (LocalPlayer and LocalPlayer.Name or "user") .. " | 60 FPS"
 WatermarkText.TextColor3 = Colors.Text
 WatermarkText.TextSize = 12
 WatermarkText.Font = Enum.Font.GothamMedium
@@ -1619,38 +1705,40 @@ WatermarkPlayerCard.AutomaticSize = Enum.AutomaticSize.X
 WatermarkPlayerCard.ZIndex = 100
 WatermarkPlayerCard.Parent = Watermark
 
-local WmPlayerCorner = Instance.new("UICorner")
-WmPlayerCorner.CornerRadius = UDim.new(0, 6)
-WmPlayerCorner.Parent = WatermarkPlayerCard
+do
+    local WmPlayerCorner = Instance.new("UICorner")
+    WmPlayerCorner.CornerRadius = UDim.new(0, 6)
+    WmPlayerCorner.Parent = WatermarkPlayerCard
 
-local WmPlayerStroke = Instance.new("UIStroke")
-WmPlayerStroke.Color = Colors.Border
-WmPlayerStroke.Thickness = 1
-WmPlayerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-WmPlayerStroke.Parent = WatermarkPlayerCard
+    local WmPlayerStroke = Instance.new("UIStroke")
+    WmPlayerStroke.Color = Colors.BorderActive
+    WmPlayerStroke.Thickness = 1
+    WmPlayerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    WmPlayerStroke.Parent = WatermarkPlayerCard
 
-local WmPlayerBar = Instance.new("Frame")
-WmPlayerBar.Name = "AccentBar"
-WmPlayerBar.Size = UDim2.new(0, 3, 0, 14)
-WmPlayerBar.Position = UDim2.new(0, 4, 0.5, -7)
-WmPlayerBar.BackgroundColor3 = Colors.Accent
-WmPlayerBar.BorderSizePixel = 0
-WmPlayerBar.ZIndex = 101
-WmPlayerBar.Parent = WatermarkPlayerCard
+    local WmPlayerBar = Instance.new("Frame")
+    WmPlayerBar.Name = "AccentBar"
+    WmPlayerBar.Size = UDim2.new(0, 3, 0, 14)
+    WmPlayerBar.Position = UDim2.new(0, 4, 0.5, -7)
+    WmPlayerBar.BackgroundColor3 = Colors.AccentLight
+    WmPlayerBar.BorderSizePixel = 0
+    WmPlayerBar.ZIndex = 101
+    WmPlayerBar.Parent = WatermarkPlayerCard
 
-local WmPlayerBarCorner = Instance.new("UICorner")
-WmPlayerBarCorner.CornerRadius = UDim.new(0, 2)
-WmPlayerBarCorner.Parent = WmPlayerBar
+    local WmPlayerBarCorner = Instance.new("UICorner")
+    WmPlayerBarCorner.CornerRadius = UDim.new(0, 2)
+    WmPlayerBarCorner.Parent = WmPlayerBar
 
-local PlayerIcon = Instance.new("ImageLabel")
-PlayerIcon.Name = "PlayerIcon"
-PlayerIcon.Size = UDim2.new(0, 13, 0, 13)
-PlayerIcon.Position = UDim2.new(0, 12, 0.5, -6.5)
-PlayerIcon.BackgroundTransparency = 1
-PlayerIcon.Image = "rbxassetid://7743876054"
-PlayerIcon.ImageColor3 = Colors.Accent
-PlayerIcon.ZIndex = 101
-PlayerIcon.Parent = WatermarkPlayerCard
+    local PlayerIcon = Instance.new("ImageLabel")
+    PlayerIcon.Name = "PlayerIcon"
+    PlayerIcon.Size = UDim2.new(0, 13, 0, 13)
+    PlayerIcon.Position = UDim2.new(0, 12, 0.5, -6.5)
+    PlayerIcon.BackgroundTransparency = 1
+    PlayerIcon.Image = "rbxassetid://7743876054"
+    PlayerIcon.ImageColor3 = Colors.AccentLight
+    PlayerIcon.ZIndex = 101
+    PlayerIcon.Parent = WatermarkPlayerCard
+end
 
 local PlayerCountText = Instance.new("TextLabel")
 PlayerCountText.Name = "PlayerCountText"
@@ -1735,7 +1823,7 @@ RunService.RenderStepped:Connect(function()
 	local now = tick()
 	if now - lastFpsTime >= 0.25 then
 		local curFps = math.floor(fpsFrames / (now - lastFpsTime))
-		WatermarkText.Text = "Pearl HUB | " .. (LocalPlayer and LocalPlayer.Name or "user") .. " | " .. curFps .. " FPS"
+		WatermarkText.Text = "🎄 Pearl HUB | " .. (LocalPlayer and LocalPlayer.Name or "user") .. " | " .. curFps .. " FPS"
 		if updateWatermarkPlayerCount then updateWatermarkPlayerCount() end
 		fpsFrames = 0
 		lastFpsTime = now
@@ -1792,7 +1880,7 @@ function notify(title, text, color)
 	Card.Name = "PearlNotifCard"
 	Card.Size = UDim2.new(1, 0, 0, cardHeight)
 	Card.Position = UDim2.new(0, 120, 0, 0)
-	Card.BackgroundColor3 = Color3.fromRGB(17, 18, 26)
+	Card.BackgroundColor3 = Color3.fromRGB(22, 14, 17)
 	Card.BorderSizePixel = 0
 	Card.ClipsDescendants = true
 	Card.BackgroundTransparency = 1
@@ -1815,8 +1903,8 @@ function notify(title, text, color)
 
 	local CardGrad = Instance.new("UIGradient")
 	CardGrad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 27, 40)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 15, 22))
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(38, 16, 22)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 28, 19))
 	})
 	CardGrad.Rotation = 45
 	CardGrad.Parent = Card
@@ -1981,7 +2069,7 @@ function notify(title, text, color)
 	local BarGrad = Instance.new("UIGradient")
 	BarGrad.Color = ColorSequence.new({
 		ColorSequenceKeypoint.new(0, notifColor),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(90, 160, 255))
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(46, 185, 95))
 	})
 	BarGrad.Parent = ProgressBar
 
@@ -2118,72 +2206,108 @@ Sidebar = Instance.new("Frame")
 Sidebar.Name = "Sidebar"
 Sidebar.Size = UDim2.new(0, 68, 1, 0)
 Sidebar.Position = UDim2.new(0, 0, 0, 0)
-Sidebar.BackgroundColor3 = Colors.Background
+Sidebar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 Sidebar.BorderSizePixel = 0
+Sidebar.ClipsDescendants = true
 Sidebar.ZIndex = 6
 Sidebar.Parent = Panel
 
-local SidebarCorner = Instance.new("UICorner")
-SidebarCorner.CornerRadius = UDim.new(0, 14)
-SidebarCorner.Parent = Sidebar
+do
+    local SidebarShadow = Instance.new("ImageLabel")
+    SidebarShadow.Name = "SidebarShadow"
+    SidebarShadow.Position = UDim2.new(0, -22, 0, -18)
+    SidebarShadow.Size = UDim2.new(0, 112, 1, 44)
+    SidebarShadow.BackgroundTransparency = 1
+    SidebarShadow.Image = PearlXmas.ShadowUrl
+    SidebarShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+    SidebarShadow.ImageTransparency = 0.35
+    SidebarShadow.ScaleType = Enum.ScaleType.Slice
+    SidebarShadow.SliceCenter = Rect.new(49, 49, 450, 450)
+    SidebarShadow.ZIndex = 4
+    SidebarShadow.Parent = Panel
 
-local SidebarStroke = Instance.new("UIStroke")
-SidebarStroke.Color = Colors.Border
-SidebarStroke.Thickness = 1
-SidebarStroke.Parent = Sidebar
+    local SidebarGrad = Instance.new("UIGradient")
+    SidebarGrad.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(42, 15, 21)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(18, 12, 16)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 34, 21))
+    })
+    SidebarGrad.Rotation = 90
+    SidebarGrad.Parent = Sidebar
 
-local LogoContainer = Instance.new("Frame")
-LogoContainer.Name = "LogoContainer"
-LogoContainer.Size = UDim2.new(0, 44, 0, 44)
-LogoContainer.Position = UDim2.new(0.5, -22, 0, 14)
-LogoContainer.BackgroundColor3 = Colors.Card
-LogoContainer.BorderSizePixel = 0
-LogoContainer.ZIndex = 7
-LogoContainer.Parent = Sidebar
+    local SidebarCorner = Instance.new("UICorner")
+    SidebarCorner.CornerRadius = UDim.new(0, 14)
+    SidebarCorner.Parent = Sidebar
 
-local LogoCorner = Instance.new("UICorner")
-LogoCorner.CornerRadius = UDim.new(0, 10)
-LogoCorner.Parent = LogoContainer
+    local SidebarStroke = Instance.new("UIStroke")
+    SidebarStroke.Color = Colors.Border
+    SidebarStroke.Thickness = 1.2
+    SidebarStroke.Parent = Sidebar
 
-local LogoStroke = Instance.new("UIStroke")
-LogoStroke.Color = Colors.Border
-LogoStroke.Thickness = 1
-LogoStroke.Parent = LogoContainer
+    local SidebarTopSheen = Instance.new("Frame")
+    SidebarTopSheen.Size = UDim2.new(1, -18, 0, 1)
+    SidebarTopSheen.Position = UDim2.new(0, 9, 0, 1)
+    SidebarTopSheen.BackgroundColor3 = Color3.fromRGB(255, 235, 235)
+    SidebarTopSheen.BackgroundTransparency = 0.78
+    SidebarTopSheen.BorderSizePixel = 0
+    SidebarTopSheen.ZIndex = 7
+    SidebarTopSheen.Parent = Sidebar
+end
 
-local LogoImg = Instance.new("ImageLabel")
-LogoImg.Name = "LogoImage"
-LogoImg.Size = UDim2.new(1, -6, 1, -6)
-LogoImg.Position = UDim2.new(0.5, 0, 0.5, 0)
-LogoImg.AnchorPoint = Vector2.new(0.5, 0.5)
-LogoImg.BackgroundTransparency = 1
-LogoImg.ScaleType = Enum.ScaleType.Fit
-LogoImg.ZIndex = 8
-LogoImg.Parent = LogoContainer
+do
+    local LogoContainer = Instance.new("Frame")
+    LogoContainer.Name = "LogoContainer"
+    LogoContainer.Size = UDim2.new(0, 44, 0, 44)
+    LogoContainer.Position = UDim2.new(0.5, -22, 0, 14)
+    LogoContainer.BackgroundColor3 = Colors.Card
+    LogoContainer.BorderSizePixel = 0
+    LogoContainer.ZIndex = 7
+    LogoContainer.Parent = Sidebar
 
-local LogoUrl = "https://i.ibb.co/9HT9Yt3X/logo.png"
+    local LogoCorner = Instance.new("UICorner")
+    LogoCorner.CornerRadius = UDim.new(0, 10)
+    LogoCorner.Parent = LogoContainer
 
-task.spawn(function()
-	local loaded = false
-	pcall(function()
-		local req = (syn and syn.request) or (http and http.request) or http_request or request
-		if req and writefile and getcustomasset then
-			local fileName = "pearl_logo.png"
-			if not (isfile and isfile(fileName)) then
-				local res = req({Url = LogoUrl, Method = "GET"})
-				if res and res.Body then
-					writefile(fileName, res.Body)
-				end
-			end
-			if isfile and isfile(fileName) then
-				LogoImg.Image = getcustomasset(fileName)
-				loaded = true
-			end
-		end
-	end)
-	if not loaded then
-		LogoImg.Image = LogoUrl
-	end
-end)
+    local LogoStroke = Instance.new("UIStroke")
+    LogoStroke.Color = Colors.Border
+    LogoStroke.Thickness = 1
+    LogoStroke.Parent = LogoContainer
+
+    local LogoImg = Instance.new("ImageLabel")
+    LogoImg.Name = "LogoImage"
+    LogoImg.Size = UDim2.new(1, -6, 1, -6)
+    LogoImg.Position = UDim2.new(0.5, 0, 0.5, 0)
+    LogoImg.AnchorPoint = Vector2.new(0.5, 0.5)
+    LogoImg.BackgroundTransparency = 1
+    LogoImg.ScaleType = Enum.ScaleType.Fit
+    LogoImg.ZIndex = 8
+    LogoImg.Parent = LogoContainer
+
+    local LogoUrl = "https://i.ibb.co/9HT9Yt3X/logo.png"
+
+    task.spawn(function()
+    	local loaded = false
+    	pcall(function()
+    		local req = (syn and syn.request) or (http and http.request) or http_request or request
+    		if req and writefile and getcustomasset then
+    			local fileName = "pearl_logo.png"
+    			if not (isfile and isfile(fileName)) then
+    				local res = req({Url = LogoUrl, Method = "GET"})
+    				if res and res.Body then
+    					writefile(fileName, res.Body)
+    				end
+    			end
+    			if isfile and isfile(fileName) then
+    				LogoImg.Image = getcustomasset(fileName)
+    				loaded = true
+    			end
+    		end
+    	end)
+    	if not loaded then
+    		LogoImg.Image = LogoUrl
+    	end
+    end)
+end
 
 local NavScroll = Instance.new("ScrollingFrame")
 NavScroll.Name = "NavScroll"
@@ -2217,19 +2341,53 @@ TopBar = Instance.new("Frame")
 TopBar.Name = "TopBar"
 TopBar.Size = UDim2.new(1, 0, 0, 52)
 TopBar.Position = UDim2.new(0, 0, 0, 0)
-TopBar.BackgroundColor3 = Colors.Background
+TopBar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 TopBar.BorderSizePixel = 0
 TopBar.ZIndex = 7
 TopBar.Parent = ContentPanel
 
-local TopBarCorner = Instance.new("UICorner")
-TopBarCorner.CornerRadius = UDim.new(0, 14)
-TopBarCorner.Parent = TopBar
+do
+    local TopBarShadow = Instance.new("ImageLabel")
+    TopBarShadow.Name = "TopBarShadow"
+    TopBarShadow.AnchorPoint = Vector2.new(0.5, 0.5)
+    TopBarShadow.Position = UDim2.new(0.5, 0, 0.5, 4)
+    TopBarShadow.Size = UDim2.new(1, 38, 1, 36)
+    TopBarShadow.BackgroundTransparency = 1
+    TopBarShadow.Image = PearlXmas.ShadowUrl
+    TopBarShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+    TopBarShadow.ImageTransparency = 0.38
+    TopBarShadow.ScaleType = Enum.ScaleType.Slice
+    TopBarShadow.SliceCenter = Rect.new(49, 49, 450, 450)
+    TopBarShadow.ZIndex = 5
+    TopBarShadow.Parent = TopBar
 
-local TopBarStroke = Instance.new("UIStroke")
-TopBarStroke.Color = Colors.Border
-TopBarStroke.Thickness = 1
-TopBarStroke.Parent = TopBar
+    local TopBarGrad = Instance.new("UIGradient")
+    TopBarGrad.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(46, 15, 22)),
+        ColorSequenceKeypoint.new(0.52, Color3.fromRGB(20, 13, 17)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 38, 24))
+    })
+    TopBarGrad.Rotation = 0
+    TopBarGrad.Parent = TopBar
+
+    local TopBarCorner = Instance.new("UICorner")
+    TopBarCorner.CornerRadius = UDim.new(0, 14)
+    TopBarCorner.Parent = TopBar
+
+    local TopBarStroke = Instance.new("UIStroke")
+    TopBarStroke.Color = Colors.Border
+    TopBarStroke.Thickness = 1.2
+    TopBarStroke.Parent = TopBar
+
+    local TopBarSheen = Instance.new("Frame")
+    TopBarSheen.Size = UDim2.new(1, -28, 0, 1)
+    TopBarSheen.Position = UDim2.new(0, 14, 0, 1)
+    TopBarSheen.BackgroundColor3 = Color3.fromRGB(255, 240, 240)
+    TopBarSheen.BackgroundTransparency = 0.78
+    TopBarSheen.BorderSizePixel = 0
+    TopBarSheen.ZIndex = 8
+    TopBarSheen.Parent = TopBar
+end
 
 PanelHeader = TopBar
 
@@ -2532,20 +2690,229 @@ ContentArea = Instance.new("Frame")
 ContentArea.Name = "ContentArea"
 ContentArea.Size = UDim2.new(1, 0, 1, -64)
 ContentArea.Position = UDim2.new(0, 0, 0, 64)
-ContentArea.BackgroundColor3 = Colors.Background
+ContentArea.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 ContentArea.BorderSizePixel = 0
 ContentArea.ClipsDescendants = true
 ContentArea.ZIndex = 6
 ContentArea.Parent = ContentPanel
 
-local ContentAreaCorner = Instance.new("UICorner")
-ContentAreaCorner.CornerRadius = UDim.new(0, 14)
-ContentAreaCorner.Parent = ContentArea
+do
+    local ContentShadow = Instance.new("ImageLabel")
+    ContentShadow.Name = "ContentShadow"
+    ContentShadow.Position = UDim2.new(0, -24, 0, 44)
+    ContentShadow.Size = UDim2.new(1, 48, 1, -18)
+    ContentShadow.BackgroundTransparency = 1
+    ContentShadow.Image = PearlXmas.ShadowUrl
+    ContentShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+    ContentShadow.ImageTransparency = 0.34
+    ContentShadow.ScaleType = Enum.ScaleType.Slice
+    ContentShadow.SliceCenter = Rect.new(49, 49, 450, 450)
+    ContentShadow.ZIndex = 4
+    ContentShadow.Parent = ContentPanel
 
-local ContentAreaStroke = Instance.new("UIStroke")
-ContentAreaStroke.Color = Colors.Border
-ContentAreaStroke.Thickness = 1
-ContentAreaStroke.Parent = ContentArea
+    local ContentAreaGrad = Instance.new("UIGradient")
+    ContentAreaGrad.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(36, 12, 18)),
+        ColorSequenceKeypoint.new(0.48, Color3.fromRGB(16, 12, 16)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(11, 32, 20))
+    })
+    ContentAreaGrad.Rotation = 135
+    ContentAreaGrad.Parent = ContentArea
+
+    local ContentAreaCorner = Instance.new("UICorner")
+    ContentAreaCorner.CornerRadius = UDim.new(0, 14)
+    ContentAreaCorner.Parent = ContentArea
+
+    local ContentAreaStroke = Instance.new("UIStroke")
+    ContentAreaStroke.Color = Colors.Border
+    ContentAreaStroke.Thickness = 1.2
+    ContentAreaStroke.Parent = ContentArea
+
+    -- Reflet vitre neigeux en haut du panneau
+    local TopFrostLine = Instance.new("Frame")
+    TopFrostLine.Size = UDim2.new(1, -28, 0, 1)
+    TopFrostLine.Position = UDim2.new(0, 14, 0, 1)
+    TopFrostLine.BackgroundColor3 = Color3.fromRGB(255, 240, 240)
+    TopFrostLine.BackgroundTransparency = 0.78
+    TopFrostLine.BorderSizePixel = 0
+    TopFrostLine.ZIndex = 7
+    TopFrostLine.Parent = ContentArea
+
+    -- Plan lointain : silhouettes de sapins embrumes (profondeur)
+    local FarTree1 = Instance.new("ImageLabel")
+    FarTree1.Size = UDim2.new(0, 110, 0, 150)
+    FarTree1.Position = UDim2.new(0.28, -55, 1, -155)
+    FarTree1.BackgroundTransparency = 1
+    FarTree1.ScaleType = Enum.ScaleType.Fit
+    FarTree1.ImageColor3 = Color3.fromRGB(55, 120, 82)
+    FarTree1.ImageTransparency = 0.68
+    FarTree1.ZIndex = 6
+    FarTree1.Parent = ContentArea
+    applyImgbbAsset(FarTree1, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
+
+    local FarTree2 = Instance.new("ImageLabel")
+    FarTree2.Size = UDim2.new(0, 125, 0, 170)
+    FarTree2.Position = UDim2.new(0.68, -62, 1, -172)
+    FarTree2.BackgroundTransparency = 1
+    FarTree2.ScaleType = Enum.ScaleType.Fit
+    FarTree2.ImageColor3 = Color3.fromRGB(55, 120, 82)
+    FarTree2.ImageTransparency = 0.64
+    FarTree2.ZIndex = 6
+    FarTree2.Parent = ContentArea
+    applyImgbbAsset(FarTree2, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
+
+    -- Plan intermediaire : Sapins principaux asymetriques
+    local XmasTreeLeft = Instance.new("ImageLabel")
+    XmasTreeLeft.Name = "XmasTreeLeft"
+    XmasTreeLeft.Size = UDim2.new(0, 134, 0, 182)
+    XmasTreeLeft.Position = UDim2.new(0, 16, 1, -186)
+    XmasTreeLeft.BackgroundTransparency = 1
+    XmasTreeLeft.ScaleType = Enum.ScaleType.Fit
+    XmasTreeLeft.ImageTransparency = 0.28
+    XmasTreeLeft.ZIndex = 6
+    XmasTreeLeft.Parent = ContentArea
+    applyImgbbAsset(XmasTreeLeft, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
+
+    local XmasTreeCenter = Instance.new("ImageLabel")
+    XmasTreeCenter.Name = "XmasTreeCenter"
+    XmasTreeCenter.Size = UDim2.new(0, 160, 0, 218)
+    XmasTreeCenter.Position = UDim2.new(0.47, -80, 1, -214)
+    XmasTreeCenter.BackgroundTransparency = 1
+    XmasTreeCenter.ScaleType = Enum.ScaleType.Fit
+    XmasTreeCenter.ImageTransparency = 0.48
+    XmasTreeCenter.ZIndex = 6
+    XmasTreeCenter.Parent = ContentArea
+    applyImgbbAsset(XmasTreeCenter, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
+
+    local XmasTreeRight = Instance.new("ImageLabel")
+    XmasTreeRight.Name = "XmasTreeRight"
+    XmasTreeRight.Size = UDim2.new(0, 180, 0, 246)
+    XmasTreeRight.Position = UDim2.new(1, -186, 1, -242)
+    XmasTreeRight.BackgroundTransparency = 1
+    XmasTreeRight.ScaleType = Enum.ScaleType.Fit
+    XmasTreeRight.ImageTransparency = 0.16
+    XmasTreeRight.ZIndex = 6
+    XmasTreeRight.Parent = ContentArea
+    applyImgbbAsset(XmasTreeRight, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
+
+    -- Brume neigeuse douce en bas du menu (degrade fluide sans bord dur)
+    local BottomFrostMist = Instance.new("Frame")
+    BottomFrostMist.Size = UDim2.new(1, 0, 0, 54)
+    BottomFrostMist.Position = UDim2.new(0, 0, 1, -54)
+    BottomFrostMist.BackgroundColor3 = Color3.fromRGB(220, 240, 255)
+    BottomFrostMist.BorderSizePixel = 0
+    BottomFrostMist.ZIndex = 6
+    BottomFrostMist.Parent = ContentArea
+    local mistGrad = Instance.new("UIGradient")
+    mistGrad.Rotation = 90
+    mistGrad.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 1),
+        NumberSequenceKeypoint.new(0.65, 0.93),
+        NumberSequenceKeypoint.new(1, 0.80),
+    })
+    mistGrad.Parent = BottomFrostMist
+
+    -- Guirlandes 3D raccordees noeud-a-noeud : passent DERRIERE (ZIndex 4) et reviennent DEVANT sur les 4 coins (ZIndex 15)
+    local function addWrapGarland(parentObj, pos, size, rot, zIdx, trans, anchor)
+        local g = Instance.new("ImageLabel")
+        if anchor then g.AnchorPoint = anchor end
+        g.Size = size
+        g.Position = pos
+        g.Rotation = rot or 0
+        g.BackgroundTransparency = 1
+        g.ScaleType = Enum.ScaleType.Fit
+        g.ImageTransparency = trans or 0.05
+        g.ZIndex = zIdx
+        g.Active = false
+        g.Parent = parentObj
+        applyImgbbAsset(g, "pearl_xmas_garland.png", PearlXmas.GarlandUrl)
+        return g
+    end
+
+    -- 1) Ligne du haut derriere TopBar (ZIndex = 4) + coins qui reviennent DEVANT (ZIndex = 15), taille 179x25, raccord exact sans depassement
+    addWrapGarland(Panel, UDim2.new(0, 154, 0, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
+    addWrapGarland(Panel, UDim2.new(0, 319, 0, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
+    addWrapGarland(Panel, UDim2.new(0, 484, 0, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
+
+    addWrapGarland(Panel, UDim2.new(0, 154, 0, -2), UDim2.new(0, 179, 0, 25), -6, 15, 0.02, Vector2.new(0.96, 0.28))
+    addWrapGarland(Panel, UDim2.new(0, 649, 0, -2), UDim2.new(0, 179, 0, 25), 6, 15, 0.02, Vector2.new(0.04, 0.28))
+
+    -- 2) Ligne du bas derriere ContentArea (ZIndex = 4) + coins qui reviennent DEVANT (ZIndex = 15), taille 179x25, raccord exact sans depassement
+    addWrapGarland(Panel, UDim2.new(0, 154, 1, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
+    addWrapGarland(Panel, UDim2.new(0, 319, 1, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
+    addWrapGarland(Panel, UDim2.new(0, 484, 1, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
+
+    addWrapGarland(Panel, UDim2.new(0, 154, 1, -2), UDim2.new(0, 179, 0, 25), 6, 15, 0.02, Vector2.new(0.96, 0.28))
+    addWrapGarland(Panel, UDim2.new(0, 649, 1, -2), UDim2.new(0, 179, 0, 25), -6, 15, 0.02, Vector2.new(0.04, 0.28))
+
+    -- Pere Noel qui sort du cote droit du menu et salue joyeusement
+    local SantaImg = Instance.new("ImageLabel")
+    SantaImg.Name = "PearlXmasSanta"
+    SantaImg.AnchorPoint = Vector2.new(0, 1)
+    SantaImg.Size = UDim2.new(0, 168, 0, 188)
+    SantaImg.Position = UDim2.new(1, -24, 1, -46)
+    SantaImg.BackgroundTransparency = 1
+    SantaImg.ScaleType = Enum.ScaleType.Fit
+    SantaImg.ImageTransparency = 0
+    SantaImg.ZIndex = 4
+    SantaImg.Active = false
+    SantaImg.Parent = Panel
+    applyImgbbAsset(SantaImg, "pearl_xmas_santa.png", PearlXmas.SantaUrl)
+    PearlXmas.Santa = SantaImg
+
+    -- Lumieres scintillantes circulaires (cercles UICorner propres, ZERO carre)
+    local twinklePalette = {
+        Color3.fromRGB(255, 70, 82),
+        Color3.fromRGB(255, 220, 95),
+        Color3.fromRGB(70, 235, 130),
+        Color3.fromRGB(255, 195, 85),
+    }
+    local twinkleSpecs = {
+        { parent = ContentArea, x = UDim.new(0.08, 0), y = UDim.new(0.72, 0), z = 6 },
+        { parent = ContentArea, x = UDim.new(0.13, 0), y = UDim.new(0.83, 0), z = 6 },
+        { parent = ContentArea, x = UDim.new(0.47, 0), y = UDim.new(0.69, 0), z = 6 },
+        { parent = ContentArea, x = UDim.new(0.44, 0), y = UDim.new(0.81, 0), z = 6 },
+        { parent = ContentArea, x = UDim.new(0.86, 0), y = UDim.new(0.64, 0), z = 6 },
+        { parent = ContentArea, x = UDim.new(0.91, 0), y = UDim.new(0.77, 0), z = 6 },
+        { parent = ContentArea, x = UDim.new(0.82, 0), y = UDim.new(0.86, 0), z = 6 },
+        { parent = Panel,       x = UDim.new(0, 154),  y = UDim.new(0, -2),   z = 16 },
+        { parent = Panel,       x = UDim.new(0, 649),  y = UDim.new(0, -2),   z = 16 },
+        { parent = Panel,       x = UDim.new(0, 154),  y = UDim.new(1, -2),   z = 16 },
+        { parent = Panel,       x = UDim.new(0, 649),  y = UDim.new(1, -2),   z = 16 },
+    }
+    PearlXmas.Twinkles = {}
+    for idx, pt in ipairs(twinkleSpecs) do
+        local col = twinklePalette[((idx - 1) % #twinklePalette) + 1]
+        local halo = Instance.new("Frame")
+        halo.AnchorPoint = Vector2.new(0.5, 0.5)
+        halo.Position = UDim2.new(pt.x, pt.y)
+        halo.Size = UDim2.new(0, 14, 0, 14)
+        halo.BackgroundColor3 = col
+        halo.BackgroundTransparency = 0.68
+        halo.BorderSizePixel = 0
+        halo.ZIndex = pt.z
+        halo.Parent = pt.parent
+        makeCorner(halo, 20)
+
+        local dot = Instance.new("Frame")
+        dot.AnchorPoint = Vector2.new(0.5, 0.5)
+        dot.Position = UDim2.fromScale(0.5, 0.5)
+        dot.Size = UDim2.new(0, 4, 0, 4)
+        dot.BackgroundColor3 = Color3.fromRGB(255, 250, 240)
+        dot.BackgroundTransparency = 0.15
+        dot.BorderSizePixel = 0
+        dot.ZIndex = pt.z
+        dot.Parent = halo
+        makeCorner(dot, 10)
+
+        table.insert(PearlXmas.Twinkles, {
+            halo = halo,
+            dot = dot,
+            speed = 1.6 + (idx % 4) * 0.55,
+            phase = idx * 0.85,
+        })
+    end
+end
 
 panels = {}
 local panelItemCounters = {}
@@ -2600,7 +2967,7 @@ function createPanel(name)
 	layout.Parent = panel
 
 	local pad = Instance.new("UIPadding")
-	pad.PaddingTop = UDim.new(0, 6)
+	pad.PaddingTop = UDim.new(0, 10)
 	pad.PaddingLeft = UDim.new(0, 6)
 	pad.PaddingRight = UDim.new(0, 8)
 	pad.PaddingBottom = UDim.new(0, 24)
@@ -2727,6 +3094,7 @@ function createCard(parent, order, height)
 	local card = Instance.new("Frame")
 	card.Size = UDim2.new(1, 0, 0, height or 46)
 	card.BackgroundColor3 = Colors.Card
+	card.BackgroundTransparency = 0.24
 	card.BorderSizePixel = 0
 	local assignedOrder = (order and order > 0) and order or getNextLayoutOrder(parent)
 	card.LayoutOrder = assignedOrder
@@ -2738,17 +3106,25 @@ function createCard(parent, order, height)
 	cardCorner.CornerRadius = UDim.new(0, 10)
 	cardCorner.Parent = card
 
+	local cardGrad = Instance.new("UIGradient")
+	cardGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 248, 248)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(210, 225, 215))
+	})
+	cardGrad.Rotation = 90
+	cardGrad.Parent = card
+
 	local cardStroke = Instance.new("UIStroke")
 	cardStroke.Color = Colors.Border
 	cardStroke.Thickness = 1
 	cardStroke.Parent = card
 
 	card.MouseEnter:Connect(function()
-		CreateTween(card, {BackgroundColor3 = Colors.CardSub}, 0.15)
+		CreateTween(card, {BackgroundColor3 = Colors.CardSub, BackgroundTransparency = 0.10}, 0.15)
 		CreateTween(cardStroke, {Color = Colors.BorderActive}, 0.15)
 	end)
 	card.MouseLeave:Connect(function()
-		CreateTween(card, {BackgroundColor3 = Colors.Card}, 0.15)
+		CreateTween(card, {BackgroundColor3 = Colors.Card, BackgroundTransparency = 0.24}, 0.15)
 		CreateTween(cardStroke, {Color = Colors.Border}, 0.15)
 	end)
 
@@ -2807,11 +3183,11 @@ function setToggleBtn(btn, value)
 	local stroke = btn:FindFirstChildOfClass("UIStroke")
 	if isEnabled then
 		btn.Text = "ON"
-		CreateTween(btn, {BackgroundColor3 = Colors.Accent, TextColor3 = Color3.fromRGB(255, 255, 255)}, 0.15)
+		CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(42, 185, 92), TextColor3 = Color3.fromRGB(255, 255, 255)}, 0.15)
 		if stroke then CreateTween(stroke, {Color = Colors.AccentLight}, 0.15) end
 	else
 		btn.Text = "OFF"
-		CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(24, 24, 28), TextColor3 = Colors.TextDim}, 0.15)
+		CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(28, 19, 22), TextColor3 = Colors.TextDim}, 0.15)
 		if stroke then CreateTween(stroke, {Color = Colors.Border}, 0.15) end
 	end
 end
@@ -3693,6 +4069,9 @@ local function initVisualPreview()
 	setVisualPreviewVisible = function(visible)
 		if VP.active == visible then return end
 		VP.active = visible
+		if PearlXmas and PearlXmas.Santa then
+			PearlXmas.Santa.Visible = not visible
+		end
 		if visible then
 			setupPreviewCharacter()
 			VP.Window.Visible = true
@@ -4256,6 +4635,9 @@ function createToggle(name, default, callback, parent, configKey)
 	btn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
 	btn.BorderSizePixel = 0
 	btn.Text = ""
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 13
 	btn.AutoButtonColor = false
 	btn.ZIndex = 10
 	btn.Parent = card
@@ -4284,11 +4666,13 @@ function createToggle(name, default, callback, parent, configKey)
 
 	local function updateBoxVisual(val)
 		if val then
-			CreateTween(btn, {BackgroundColor3 = Colors.Accent}, 0.2)
+			btn.Text = "✓"
+			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(42, 185, 92)}, 0.2)
 			CreateTween(bStroke, {Color = Colors.AccentLight}, 0.2)
 			CreateTween(title, {TextColor3 = Colors.Text}, 0.2)
 		else
-			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(24, 24, 28)}, 0.2)
+			btn.Text = ""
+			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(28, 19, 22)}, 0.2)
 			CreateTween(bStroke, {Color = Colors.Border}, 0.2)
 			CreateTween(title, {TextColor3 = Colors.TextDim}, 0.2)
 		end
@@ -4698,16 +5082,29 @@ dragConn = UserInputService.InputChanged:Connect(function(input)
 end)
 
 bubbleRenderConn = RunService.RenderStepped:Connect(function(dt)
+	local t = tick()
 	if BubblesContainer and BubblesContainer.Visible then
-		local t = tick()
 		for _, b in ipairs(bubbles) do
 			b.y = b.y + b.speed * dt
-			if b.y > 1.05 then
-				b.y = -0.05
+			if b.y > 1.06 then
+				b.y = -0.06
 				b.x = math.random()
 			end
 			local curX = b.x + math.sin(t * b.swaySpeed + b.offset) * b.swayAmp
 			b.frame.Position = UDim2.new(curX, 0, b.y, 0)
+			b.frame.Rotation = (b.frame.Rotation + (b.rotSpeed or 20) * dt) % 360
+		end
+	end
+	if Panel and Panel.Visible and PearlXmas then
+		if PearlXmas.Twinkles then
+			for _, tw in ipairs(PearlXmas.Twinkles) do
+				local wave = 0.5 + 0.5 * math.sin(t * tw.speed + tw.phase)
+				tw.halo.BackgroundTransparency = 0.55 + (1 - wave) * 0.35
+				tw.dot.BackgroundTransparency = 0.05 + (1 - wave) * 0.65
+			end
+		end
+		if PearlXmas.Santa and PearlXmas.Santa.Visible then
+			PearlXmas.Santa.Rotation = math.sin(t * 2.4) * 3.5
 		end
 	end
 end)
@@ -4818,6 +5215,8 @@ V.KillAll = false
         if _G.cleanupCloneInvis then pcall(_G.cleanupCloneInvis) end
         if _G.cleanupGhostDesync then pcall(_G.cleanupGhostDesync) end
         if _G.cleanupPearlSkyDome then pcall(_G.cleanupPearlSkyDome) end
+        if _G.cleanupPearlWebDex then pcall(_G.cleanupPearlWebDex) end
+        if V then V.WebDexCancel = true end
         if V then V.GhostDesync = false end
         if V and V.NoAnimConn then V.NoAnimConn:Disconnect(); V.NoAnimConn = nil end
         if V and V.SpecConn then V.SpecConn:Disconnect(); V.SpecConn = nil end
@@ -5402,13 +5801,44 @@ function createKeySystemUI()
     Card.Name = "Card"
     Card.Size = UDim2.new(0, 460, 0, 410)
     Card.Position = UDim2.new(0.5, -230, 0.5, -205)
-    Card.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
+    Card.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     Card.BorderSizePixel = 0
     Card.Active = true
     Card.ClipsDescendants = true
     Card.Parent = KeyGui
     makeCorner(Card, 14)
-    makeStroke(Card, theme.border, 1.2, 0.2)
+    makeStroke(Card, Color3.fromRGB(224, 48, 58), 1.4, 0.15)
+    makeGradient(Card, Color3.fromRGB(28, 12, 16), Color3.fromRGB(13, 26, 18), 135)
+
+    local KeyGarlandLeft = Instance.new("ImageLabel")
+    KeyGarlandLeft.Size = UDim2.new(0.5, -8, 0, 32)
+    KeyGarlandLeft.Position = UDim2.new(0, 8, 0, 1)
+    KeyGarlandLeft.BackgroundTransparency = 1
+    KeyGarlandLeft.ScaleType = Enum.ScaleType.Fit
+    KeyGarlandLeft.ImageTransparency = 0.24
+    KeyGarlandLeft.ZIndex = 1
+    KeyGarlandLeft.Parent = Card
+    applyImgbbAsset(KeyGarlandLeft, "pearl_xmas_garland.png", PearlXmas.GarlandUrl)
+
+    local KeyGarlandRight = Instance.new("ImageLabel")
+    KeyGarlandRight.Size = UDim2.new(0.5, -8, 0, 32)
+    KeyGarlandRight.Position = UDim2.new(0.5, 0, 0, 1)
+    KeyGarlandRight.BackgroundTransparency = 1
+    KeyGarlandRight.ScaleType = Enum.ScaleType.Fit
+    KeyGarlandRight.ImageTransparency = 0.24
+    KeyGarlandRight.ZIndex = 1
+    KeyGarlandRight.Parent = Card
+    applyImgbbAsset(KeyGarlandRight, "pearl_xmas_garland.png", PearlXmas.GarlandUrl)
+
+    local KeyTree = Instance.new("ImageLabel")
+    KeyTree.Size = UDim2.new(0, 120, 0, 164)
+    KeyTree.Position = UDim2.new(1, -124, 1, -166)
+    KeyTree.BackgroundTransparency = 1
+    KeyTree.ScaleType = Enum.ScaleType.Fit
+    KeyTree.ImageTransparency = 0.55
+    KeyTree.ZIndex = 1
+    KeyTree.Parent = Card
+    applyImgbbAsset(KeyTree, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
 
     local CardScale = Instance.new("UIScale")
     CardScale.Scale = 0.85
@@ -5620,20 +6050,21 @@ function createKeySystemUI()
     local SubmitBtn = Instance.new("TextButton")
     SubmitBtn.Size = UDim2.new(1, -40, 0, 42)
     SubmitBtn.Position = UDim2.new(0, 20, 0, 256)
-    SubmitBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+    SubmitBtn.BackgroundColor3 = Color3.fromRGB(190, 38, 48)
     SubmitBtn.BorderSizePixel = 0
-    SubmitBtn.Text = "LOGIN (DEVERROUILLER)"
+    SubmitBtn.Text = "🎄 LOGIN (DEVERROUILLER)"
     SubmitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
     SubmitBtn.Font = Enum.Font.GothamBold
     SubmitBtn.TextSize = 12
     SubmitBtn.Parent = Card
     makeCorner(SubmitBtn, 8)
+    makeStroke(SubmitBtn, Color3.fromRGB(46, 185, 95), 1.1, 0.25)
 
     SubmitBtn.MouseEnter:Connect(function()
-        TweenService:Create(SubmitBtn, TweenInfo.new(0.2), { BackgroundColor3 = Color3.fromRGB(140, 60, 220) }):Play()
+        TweenService:Create(SubmitBtn, TweenInfo.new(0.2), { BackgroundColor3 = Color3.fromRGB(36, 155, 76) }):Play()
     end)
     SubmitBtn.MouseLeave:Connect(function()
-        TweenService:Create(SubmitBtn, TweenInfo.new(0.2), { BackgroundColor3 = Color3.fromRGB(45, 45, 55) }):Play()
+        TweenService:Create(SubmitBtn, TweenInfo.new(0.2), { BackgroundColor3 = Color3.fromRGB(190, 38, 48) }):Play()
     end)
 
     local ActionRow = Instance.new("Frame")
@@ -5953,8 +6384,8 @@ V.VehicleBoostMode = "Camera"
 V.VehicleBoosting = false
 V.KeybindHUD = false
 V.UITransparency = 3
-V.AccentColor = Color3.fromRGB(60, 160, 255)
-V.ESPColor = Color3.fromRGB(145, 120, 255)
+V.AccentColor = Color3.fromRGB(224, 48, 58)
+V.ESPColor = Color3.fromRGB(224, 48, 58)
 V.ESPObjects = {}
 V.OrigAnim = nil
 V.SelPlayer = nil
@@ -16438,6 +16869,2516 @@ createButton("Server Hop (Random)", function()
     end)
 end, ServerContent)
 
+createLabel("DEX UI & RESOURCE DUMPER", ServerContent)
+
+V.DexDecompile = true
+V.DexIncludeNil = true
+V.DexSkipEmptyParts = false
+
+createToggle("Dex: Decompiler les Scripts (Code Luau)", true, function(enabled)
+    V.DexDecompile = enabled
+end, ServerContent, "DexDecompile")
+
+createToggle("Dex: Inclure Nil Instances & Modules", true, function(enabled)
+    V.DexIncludeNil = enabled
+end, ServerContent, "DexIncludeNil")
+
+createToggle("Dex: Ignorer BaseParts vides (Ultra Rapide)", false, function(enabled)
+    V.DexSkipEmptyParts = enabled
+end, ServerContent, "DexSkipEmptyParts")
+
+do
+    local MarketplaceService = game:GetService("MarketplaceService")
+    local CollectionService = game:GetService("CollectionService")
+
+    local DEX_MAX_NODES = 65000
+    local DEX_MAX_DEPTH = 40
+    local DEX_BRIDGE_BASE = "http://127.0.0.1:4767"
+
+    local PEARL_SKIP_GUIS = {
+        PearlUpdateUI = true,
+        BloxFruitsUI = true,
+        PearlWebDexModal = true,
+        PearlConfigInspector = true,
+        PearlTacticalRadar = true,
+        PearlFreecamMenu = true,
+        PearlFreecamCrosshair = true,
+        PearlDangerWarning = true,
+    }
+
+    -- Priority order: code, storage, UI, modules & players BEFORE Workspace geometry
+    local PRIORITY_SERVICES = {
+        "ReplicatedStorage",
+        "ReplicatedFirst",
+        "StarterGui",
+        "StarterPack",
+        "StarterPlayer",
+        "Players",
+        "SoundService",
+        "Teams",
+        "Lighting",
+        "MaterialService",
+        "Chat",
+        "TextChatService",
+        "LocalizationService",
+    }
+
+    local function rgbTriplet(col, fallback)
+        local c = col or fallback
+        local r = math.clamp(math.floor(c.R * 255 + 0.5), 0, 255)
+        local g = math.clamp(math.floor(c.G * 255 + 0.5), 0, 255)
+        local b = math.clamp(math.floor(c.B * 255 + 0.5), 0, 255)
+        return r, g, b
+    end
+
+    local function colorToHex(col, fallback)
+        local r, g, b = rgbTriplet(col, fallback)
+        return string.format("#%02X%02X%02X", r, g, b), string.format("%d,%d,%d", r, g, b)
+    end
+
+    local function sanitizeText(str, maxLen)
+        if type(str) ~= "string" then
+            str = tostring(str or "")
+        end
+        if maxLen and #str > maxLen then
+            str = str:sub(1, maxLen) .. "\n-- [Truncated]"
+        end
+        -- Strip disallowed control characters except tab/LF/CR
+        str = str:gsub("[%z\1-\8\11\12\14-\31]", "")
+        if utf8 and utf8.len then
+            local ok, len = pcall(utf8.len, str)
+            if not ok or not len then
+                str = str:gsub("[\128-\255]", "?")
+            end
+        end
+        return str
+    end
+
+    local function roundNum(n)
+        return math.floor(n * 100 + 0.5) / 100
+    end
+
+    local function formatVal(val)
+        local t = typeof(val)
+        if t == "string" then
+            return sanitizeText(val, 512)
+        elseif t == "boolean" or t == "number" then
+            return val
+        elseif t == "Color3" then
+            local hex = colorToHex(val, Color3.new(1, 1, 1))
+            return hex
+        elseif t == "Vector3" then
+            return string.format("%.2f, %.2f, %.2f", val.X, val.Y, val.Z)
+        elseif t == "Vector2" then
+            return string.format("%.2f, %.2f", val.X, val.Y)
+        elseif t == "UDim2" then
+            return string.format("{%.2f, %d}, {%.2f, %d}", val.X.Scale, val.X.Offset, val.Y.Scale, val.Y.Offset)
+        elseif t == "Instance" then
+            local ok, full = pcall(function() return val:GetFullName() end)
+            return ok and sanitizeText(full, 256) or tostring(val)
+        elseif t == "EnumItem" then
+            return tostring(val.Name)
+        elseif t == "BrickColor" then
+            return tostring(val.Name)
+        end
+        return sanitizeText(tostring(val), 256)
+    end
+
+    local function getDecompilerFns()
+        local g = (getgenv and getgenv()) or _G
+        local fenv = getfenv and getfenv(0) or {}
+        local decomp = (typeof(decompile) == "function" and decompile)
+            or (g and typeof(g.decompile) == "function" and g.decompile)
+            or (syn and typeof(syn.decompile) == "function" and syn.decompile)
+            or (typeof(rawget(fenv, "decompile")) == "function" and rawget(fenv, "decompile"))
+            or nil
+        local getbc = (typeof(getscriptbytecode) == "function" and getscriptbytecode)
+            or (g and typeof(g.getscriptbytecode) == "function" and g.getscriptbytecode)
+            or (syn and typeof(syn.get_script_bytecode) == "function" and syn.get_script_bytecode)
+            or nil
+        return decomp, getbc
+    end
+
+    local function getRequestFn()
+        local g = (getgenv and getgenv()) or _G
+        return (syn and syn.request)
+            or (http and http.request)
+            or http_request
+            or request
+            or (g and (g.request or g.http_request))
+            or nil
+    end
+
+    local function getClipFn()
+        local g = (getgenv and getgenv()) or _G
+        return setclipboard
+            or toclipboard
+            or (syn and syn.write_clipboard)
+            or (Clipboard and Clipboard.set)
+            or (g and (g.setclipboard or g.toclipboard))
+            or nil
+    end
+
+    local function resolveLocalFileUrl(fileName)
+        if typeof(listfiles) ~= "function" then return nil end
+        local ok, items = pcall(listfiles, "")
+        if not ok or type(items) ~= "table" then return nil end
+        local lowerTarget = string.lower(fileName)
+        for _, entry in ipairs(items) do
+            if type(entry) == "string" and string.sub(string.lower(entry), -#lowerTarget) == lowerTarget then
+                local norm = entry:gsub("\\", "/")
+                if norm:match("^[A-Za-z]:/") then
+                    return "file:///" .. norm:gsub(" ", "%%20")
+                elseif norm:sub(1, 1) == "/" then
+                    return "file://" .. norm:gsub(" ", "%%20")
+                end
+            end
+        end
+        return nil
+    end
+
+    local function tryOpenInBrowser(html, fileName)
+        local req = getRequestFn()
+        local localUrl = resolveLocalFileUrl(fileName)
+
+        -- 1. Try local Pearl Web Bridge (127.0.0.1:4767) if running -> instant browser open
+        if req then
+            local okHealth, resHealth = pcall(req, {
+                Url = DEX_BRIDGE_BASE .. "/health",
+                Method = "GET",
+            })
+            if okHealth and resHealth and (resHealth.StatusCode == 200 or resHealth.Success) then
+                local okPost, resPost = pcall(req, {
+                    Url = DEX_BRIDGE_BASE .. "/open",
+                    Method = "POST",
+                    Headers = { ["Content-Type"] = "text/html; charset=utf-8" },
+                    Body = html,
+                })
+                if okPost and resPost and (resPost.StatusCode == 200 or resPost.Success) then
+                    return true, "bridge", DEX_BRIDGE_BASE .. "/"
+                end
+            end
+        end
+
+        -- 2. Try native executor file/URL openers if exposed
+        local g = (getgenv and getgenv()) or _G
+        local fenv = getfenv and getfenv(0) or {}
+        local shellFn = rawget(fenv, "ShellExecute") or (g and (g.ShellExecute or g.shell_execute)) or (syn and syn.shell_execute)
+        if typeof(shellFn) == "function" then
+            local okShell = pcall(shellFn, localUrl or fileName)
+            if okShell then
+                return true, "native", localUrl or fileName
+            end
+        end
+
+        local urlFn = rawget(fenv, "openurl")
+            or rawget(fenv, "OpenUrl")
+            or rawget(fenv, "browse")
+            or (g and (g.openurl or g.OpenUrl or g.open_url or g.browse))
+            or (syn and (syn.openurl or syn.open_url))
+        if typeof(urlFn) == "function" and localUrl then
+            local okUrl = pcall(urlFn, localUrl)
+            if okUrl then
+                return true, "native", localUrl
+            end
+        end
+
+        return false, "workspace", localUrl or fileName
+    end
+
+    local function destroyModal()
+        pcall(function()
+            local parentTarget = ScreenGui and ScreenGui.Parent
+            if parentTarget then
+                for _, ch in ipairs(parentTarget:GetChildren()) do
+                    if ch.Name == "PearlWebDexModal" then
+                        ch:Destroy()
+                    end
+                end
+            end
+        end)
+    end
+
+    _G.cleanupPearlWebDex = function()
+        V.WebDexCancel = true
+        V.WebDexRunning = false
+        destroyModal()
+    end
+
+    local function createOrUpdateDexModal()
+        destroyModal()
+        local parentTarget = (ScreenGui and ScreenGui.Parent) or CoreGui
+        local gui = Instance.new("ScreenGui")
+        gui.Name = "PearlWebDexModal"
+        gui.ResetOnSpawn = false
+        gui.IgnoreGuiInset = true
+        gui.DisplayOrder = 10050
+        gui.Parent = parentTarget
+
+        local backdrop = Instance.new("Frame")
+        backdrop.Size = UDim2.new(1, 0, 1, 0)
+        backdrop.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+        backdrop.BackgroundTransparency = 0.45
+        backdrop.BorderSizePixel = 0
+        backdrop.Parent = gui
+
+        local card = Instance.new("Frame")
+        card.Size = UDim2.new(0, 440, 0, 265)
+        card.Position = UDim2.new(0.5, -220, 0.5, -132)
+        card.BackgroundColor3 = theme.panel or Color3.fromRGB(14, 15, 22)
+        card.BorderSizePixel = 0
+        card.Parent = backdrop
+        makeCorner(card, 14)
+        makeStroke(card, theme.accent or Color3.fromRGB(145, 120, 255), 1.4)
+
+        local header = Instance.new("Frame")
+        header.Size = UDim2.new(1, 0, 0, 48)
+        header.BackgroundColor3 = theme.panel2 or Color3.fromRGB(18, 19, 28)
+        header.BorderSizePixel = 0
+        header.Parent = card
+        makeCorner(header, 14)
+
+        local logoImg = Instance.new("ImageLabel")
+        logoImg.Size = UDim2.new(0, 28, 0, 28)
+        logoImg.Position = UDim2.new(0, 14, 0.5, -14)
+        logoImg.BackgroundTransparency = 1
+        logoImg.ScaleType = Enum.ScaleType.Fit
+        logoImg.Image = (getPearlSingleLogoSkyUri and getPearlSingleLogoSkyUri()) or "https://i.ibb.co/9HT9Yt3X/logo.png"
+        logoImg.Parent = header
+
+        local titleLbl = Instance.new("TextLabel")
+        titleLbl.Size = UDim2.new(1, -100, 1, 0)
+        titleLbl.Position = UDim2.new(0, 50, 0, 0)
+        titleLbl.BackgroundTransparency = 1
+        titleLbl.Text = "PEARL WEB DEX & RESOURCE DUMPER"
+        titleLbl.TextColor3 = theme.text or Color3.fromRGB(235, 235, 242)
+        titleLbl.Font = Enum.Font.GothamBold
+        titleLbl.TextSize = 13
+        titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+        titleLbl.Parent = header
+
+        local closeBtn = Instance.new("TextButton")
+        closeBtn.Size = UDim2.new(0, 28, 0, 28)
+        closeBtn.Position = UDim2.new(1, -38, 0.5, -14)
+        closeBtn.BackgroundColor3 = theme.card or Color3.fromRGB(23, 24, 35)
+        closeBtn.Text = "X"
+        closeBtn.TextColor3 = theme.text or Color3.fromRGB(235, 235, 242)
+        closeBtn.Font = Enum.Font.GothamBold
+        closeBtn.TextSize = 12
+        closeBtn.BorderSizePixel = 0
+        closeBtn.Parent = header
+        makeCorner(closeBtn, 7)
+        makeStroke(closeBtn, theme.border or Color3.fromRGB(44, 46, 62), 1)
+
+        local statusLbl = Instance.new("TextLabel")
+        statusLbl.Size = UDim2.new(1, -28, 0, 24)
+        statusLbl.Position = UDim2.new(0, 14, 0, 62)
+        statusLbl.BackgroundTransparency = 1
+        statusLbl.Text = "Initialisation du scan..."
+        statusLbl.TextColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        statusLbl.Font = Enum.Font.GothamBold
+        statusLbl.TextSize = 12
+        statusLbl.TextXAlignment = Enum.TextXAlignment.Left
+        statusLbl.Parent = card
+
+        local progBg = Instance.new("Frame")
+        progBg.Size = UDim2.new(1, -28, 0, 10)
+        progBg.Position = UDim2.new(0, 14, 0, 90)
+        progBg.BackgroundColor3 = theme.card or Color3.fromRGB(23, 24, 35)
+        progBg.BorderSizePixel = 0
+        progBg.Parent = card
+        makeCorner(progBg, 5)
+        makeStroke(progBg, theme.border or Color3.fromRGB(44, 46, 62), 1)
+
+        local progFill = Instance.new("Frame")
+        progFill.Size = UDim2.new(0.05, 0, 1, 0)
+        progFill.BackgroundColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        progFill.BorderSizePixel = 0
+        progFill.Parent = progBg
+        makeCorner(progFill, 5)
+
+        local infoLbl = Instance.new("TextLabel")
+        infoLbl.Size = UDim2.new(1, -28, 0, 88)
+        infoLbl.Position = UDim2.new(0, 14, 0, 110)
+        infoLbl.BackgroundColor3 = theme.card or Color3.fromRGB(23, 24, 35)
+        infoLbl.BorderSizePixel = 0
+        infoLbl.Text = "Scan des services, dossiers, scripts et ressources en cours..."
+        infoLbl.TextColor3 = theme.sub or Color3.fromRGB(130, 134, 152)
+        infoLbl.Font = Enum.Font.Code
+        infoLbl.TextSize = 11
+        infoLbl.TextWrapped = true
+        infoLbl.TextXAlignment = Enum.TextXAlignment.Left
+        infoLbl.TextYAlignment = Enum.TextYAlignment.Top
+        infoLbl.Parent = card
+        makeCorner(infoLbl, 9)
+        makeStroke(infoLbl, theme.border or Color3.fromRGB(44, 46, 62), 1)
+        local pad = Instance.new("UIPadding", infoLbl)
+        pad.PaddingLeft = UDim.new(0, 10)
+        pad.PaddingRight = UDim.new(0, 10)
+        pad.PaddingTop = UDim.new(0, 8)
+        pad.PaddingBottom = UDim.new(0, 8)
+
+        local btnRow = Instance.new("Frame")
+        btnRow.Size = UDim2.new(1, -28, 0, 36)
+        btnRow.Position = UDim2.new(0, 14, 1, -48)
+        btnRow.BackgroundTransparency = 1
+        btnRow.Parent = card
+
+        local actionBtn = Instance.new("TextButton")
+        actionBtn.Size = UDim2.new(0.58, -4, 1, 0)
+        actionBtn.BackgroundColor3 = theme.card or Color3.fromRGB(23, 24, 35)
+        actionBtn.Text = "Annuler le Dump"
+        actionBtn.TextColor3 = theme.text or Color3.fromRGB(235, 235, 242)
+        actionBtn.Font = Enum.Font.GothamBold
+        actionBtn.TextSize = 11.5
+        actionBtn.BorderSizePixel = 0
+        actionBtn.Parent = btnRow
+        makeCorner(actionBtn, 8)
+        makeStroke(actionBtn, theme.border or Color3.fromRGB(44, 46, 62), 1)
+
+        local secondaryBtn = Instance.new("TextButton")
+        secondaryBtn.Size = UDim2.new(0.42, -4, 1, 0)
+        secondaryBtn.Position = UDim2.new(0.58, 4, 0, 0)
+        secondaryBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        secondaryBtn.Text = "Fermer"
+        secondaryBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        secondaryBtn.Font = Enum.Font.GothamBold
+        secondaryBtn.TextSize = 11.5
+        secondaryBtn.BorderSizePixel = 0
+        secondaryBtn.Parent = btnRow
+        makeCorner(secondaryBtn, 8)
+
+        closeBtn.MouseButton1Click:Connect(function()
+            playClick()
+            destroyModal()
+        end)
+        secondaryBtn.MouseButton1Click:Connect(function()
+            playClick()
+            destroyModal()
+        end)
+
+        return {
+            gui = gui,
+            statusLbl = statusLbl,
+            progFill = progFill,
+            infoLbl = infoLbl,
+            actionBtn = actionBtn,
+            secondaryBtn = secondaryBtn,
+        }
+    end
+
+    local HTML_CSS_PART = [===[
+<style>
+:root{
+  --bg:__BG__;
+  --bg2:__BG2__;
+  --card:__CARD__;
+  --card-hover:__CARD_HOVER__;
+  --border:__BORDER__;
+  --accent:__ACCENT__;
+  --accent-rgb:__ACCENT_RGB__;
+  --accent2:__ACCENT2__;
+  --accent2-rgb:__ACCENT2_RGB__;
+  --text:__TEXT__;
+  --sub:__SUB__;
+  --danger:__DANGER__;
+  --mono:"JetBrains Mono","Cascadia Code","Fira Code",Consolas,monospace;
+  --sans:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:rgba(var(--accent-rgb),.45) transparent;}
+::-webkit-scrollbar{width:7px;height:7px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(var(--accent-rgb),.35);border-radius:99px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(var(--accent-rgb),.6);}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;-webkit-font-smoothing:antialiased;}
+body{
+  background-image:
+    radial-gradient(900px 520px at 8% -5%, rgba(var(--accent-rgb),.15), transparent 60%),
+    radial-gradient(760px 460px at 95% 105%, rgba(var(--accent2-rgb),.11), transparent 60%);
+  display:flex;flex-direction:column;
+}
+button,input{font-family:inherit;color:inherit;}
+.app{display:flex;flex-direction:column;height:100vh;width:100vw;}
+.topbar{
+  display:flex;align-items:center;gap:14px;padding:10px 18px;
+  background:linear-gradient(180deg, rgba(255,255,255,.028), transparent), var(--bg2);
+  border-bottom:1px solid var(--border);flex-shrink:0;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer;user-select:none;}
+.logo-wrap{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:radial-gradient(circle at 30% 25%, rgba(var(--accent-rgb),.28), var(--card));
+  border:1px solid rgba(var(--accent-rgb),.55);
+  box-shadow:0 0 18px rgba(var(--accent-rgb),.26);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.brand:hover .logo-wrap{transform:scale(1.05);box-shadow:0 0 24px rgba(var(--accent-rgb),.45);}
+.logo-wrap img{width:30px;height:30px;object-fit:contain;display:block;}
+.brand-meta{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.brand-title-row{display:flex;align-items:center;gap:8px;}
+.brand-name{
+  font-weight:800;font-size:14.5px;letter-spacing:.6px;
+  background:linear-gradient(90deg, var(--text), var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.badge{
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;
+  background:rgba(var(--accent-rgb),.16);color:var(--accent);
+  border:1px solid rgba(var(--accent-rgb),.38);white-space:nowrap;
+}
+.brand-sub{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:290px;}
+.search-zone{flex:1;display:flex;align-items:center;gap:8px;max-width:620px;min-width:180px;}
+.search-box{
+  flex:1;display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:6px 11px;transition:border-color .15s, box-shadow .15s;
+}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.15);}
+.search-box svg{width:15px;height:15px;color:var(--sub);flex-shrink:0;}
+.search-box input{flex:1;background:transparent;border:none;outline:none;font-size:12.5px;color:var(--text);min-width:0;}
+.search-box input::placeholder{color:var(--sub);}
+.chip-btn{
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:6px 10px;font-size:11.5px;font-weight:600;color:var(--sub);
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  transition:all .15s ease;
+}
+.chip-btn:hover{background:var(--card-hover);color:var(--text);border-color:rgba(var(--accent-rgb),.45);}
+.chip-btn.active{background:rgba(var(--accent-rgb),.18);color:var(--text);border-color:var(--accent);}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;}
+.stat-pills{display:flex;align-items:center;gap:6px;}
+.stat-pill{font-size:11px;color:var(--sub);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px 9px;white-space:nowrap;}
+.stat-pill b{color:var(--text);font-weight:700;}
+.zip-all-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.4px;cursor:pointer;
+  box-shadow:0 4px 18px rgba(var(--accent-rgb),.38);
+  transition:transform .14s ease, box-shadow .14s ease, filter .14s ease;white-space:nowrap;
+}
+.zip-all-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(var(--accent-rgb),.55);filter:brightness(1.07);}
+.zip-all-btn:active{transform:translateY(0) scale(.98);}
+.zip-all-btn:disabled{opacity:.65;cursor:wait;}
+.zip-all-btn svg{width:16px;height:16px;}
+.subbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 18px;background:rgba(0,0,0,.16);border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.filter-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ftab{
+  border:1px solid transparent;background:transparent;color:var(--sub);
+  padding:5px 11px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:all .14s ease;
+}
+.ftab:hover{background:var(--card);color:var(--text);}
+.ftab.active{background:rgba(var(--accent-rgb),.18);border-color:rgba(var(--accent-rgb),.45);color:var(--text);}
+.ftab .cnt{font-size:10.5px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--sub);}
+.ftab.active .cnt{background:rgba(var(--accent-rgb),.3);color:#fff;}
+.workspace{flex:1;display:flex;min-height:0;position:relative;}
+.sidebar{width:320px;min-width:210px;max-width:600px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0;}
+.sidebar-head{padding:8px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--sub);text-transform:uppercase;}
+.mini-actions{display:flex;gap:4px;}
+.icon-btn{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px;color:var(--sub);cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .14s;}
+.icon-btn:hover{background:var(--card-hover);color:var(--text);border-color:rgba(var(--accent-rgb),.45);}
+.tree-scroll{flex:1;overflow:auto;padding:6px 4px 18px;}
+.resizer{width:5px;cursor:col-resize;background:transparent;transition:background .15s;flex-shrink:0;}
+.resizer:hover,.resizer.dragging{background:rgba(var(--accent-rgb),.5);}
+.trow{display:flex;align-items:center;gap:5px;height:26px;padding-right:8px;border-radius:7px;cursor:pointer;user-select:none;border-left:2px solid transparent;margin:1px 4px;transition:background .1s ease, border-color .1s ease;}
+.trow:hover{background:var(--card-hover);}
+.trow.selected{background:rgba(var(--accent-rgb),.18);border-left-color:var(--accent);}
+.twist{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;color:var(--sub);flex-shrink:0;border-radius:4px;transition:transform .14s ease, color .14s;}
+.twist:hover{color:var(--text);background:rgba(255,255,255,.06);}
+.twist.open{transform:rotate(90deg);color:var(--accent);}
+.twist.leaf{visibility:hidden;}
+.cicon{width:16px;height:16px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;}
+.cicon svg{width:15px;height:15px;display:block;}
+.tname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;}
+.tclass{font-size:10px;color:var(--sub);opacity:.82;white-space:nowrap;}
+.tcount{font-size:10px;padding:0 5px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--sub);flex-shrink:0;}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;}
+.crumb-bar{display:flex;align-items:center;gap:8px;padding:9px 16px;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;}
+.nav-arrows{display:flex;gap:4px;flex-shrink:0;}
+.crumbs{flex:1;display:flex;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+.crumbs::-webkit-scrollbar{display:none;}
+.crumb{padding:4px 8px;border-radius:6px;background:transparent;border:none;color:var(--sub);font-size:12px;font-weight:600;cursor:pointer;transition:all .12s;}
+.crumb:hover{background:var(--card);color:var(--text);}
+.crumb.current{background:rgba(var(--accent-rgb),.16);color:var(--accent);}
+.crumb-sep{color:var(--sub);opacity:.5;font-size:11px;}
+.node-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);background:rgba(0,0,0,.12);flex-shrink:0;}
+.node-title-group{display:flex;align-items:center;gap:12px;min-width:0;}
+.big-icon{width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.big-icon svg{width:22px;height:22px;}
+.node-h1{font-size:16px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.node-meta{font-size:11.5px;color:var(--sub);margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.view-tabs{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.vtab{padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--sub);font-size:12px;font-weight:600;cursor:pointer;transition:all .14s;}
+.vtab:hover{color:var(--text);background:var(--card-hover);}
+.vtab.active{background:rgba(var(--accent-rgb),.2);border-color:var(--accent);color:var(--text);}
+.main-scroll{flex:1;overflow:auto;padding:16px 18px;min-height:0;}
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin:8px 0 10px;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--sub);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(225px, 1fr));gap:10px;margin-bottom:18px;}
+.grid.list-mode{grid-template-columns:1fr;gap:5px;}
+.fcard{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:11px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:transform .12s ease, border-color .14s ease, background .14s ease, box-shadow .14s ease;min-width:0;}
+.grid.list-mode .fcard{padding:7px 12px;border-radius:8px;}
+.fcard:hover{background:var(--card-hover);border-color:rgba(var(--accent-rgb),.55);transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.22);}
+.fcard-icon{width:34px;height:34px;border-radius:9px;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.grid.list-mode .fcard-icon{width:24px;height:24px;border-radius:6px;}
+.fcard-icon svg{width:19px;height:19px;}
+.grid.list-mode .fcard-icon svg{width:15px;height:15px;}
+.fcard-body{flex:1;min-width:0;}
+.fcard-name{font-weight:650;font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fcard-sub{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.code-shell{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
+.code-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.code-info{font-size:11.5px;color:var(--sub);font-family:var(--mono);}
+.code-wrap{overflow:auto;max-height:calc(100vh - 275px);padding:12px 0;font-family:var(--mono);font-size:12.5px;line-height:1.58;}
+.code-lines{display:table;width:100%;}
+.code-line{display:table-row;}
+.code-line:hover{background:rgba(var(--accent-rgb),.08);}
+.ln{display:table-cell;user-select:none;text-align:right;padding:0 14px 0 12px;width:1%;color:rgba(255,255,255,.26);border-right:1px solid var(--border);white-space:nowrap;}
+.lc{display:table-cell;padding:0 16px;white-space:pre;}
+.code-wrap.wrap-on .lc{white-space:pre-wrap;word-break:break-word;}
+.tok-kw{color:#c792ea;font-weight:600;}
+.tok-bi{color:#82aaff;}
+.tok-str{color:#c3e88d;}
+.tok-num{color:#f78c6c;}
+.tok-com{color:#676e95;font-style:italic;}
+.tok-bool{color:#ff9cac;font-weight:600;}
+.props-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:11px;overflow:hidden;margin-bottom:16px;}
+.props-table th,.props-table td{padding:8px 13px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
+.props-table th{width:210px;color:var(--sub);font-weight:600;background:rgba(0,0,0,.15);font-size:12px;}
+.props-table td{font-family:var(--mono);font-size:12px;word-break:break-word;}
+.props-table tr:last-child th,.props-table tr:last-child td{border-bottom:none;}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.35);vertical-align:middle;margin-right:6px;}
+.overview-hero{display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px;margin-bottom:18px;}
+.kpi{background:linear-gradient(145deg, rgba(var(--accent-rgb),.11), var(--card));border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.kpi-val{font-size:22px;font-weight:800;color:var(--text);}
+.kpi-lbl{font-size:11.5px;color:var(--sub);margin-top:3px;}
+.toast{position:fixed;bottom:18px;right:20px;z-index:99;background:var(--card);border:1px solid var(--accent);color:var(--text);padding:10px 15px;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.45);font-size:12.5px;font-weight:600;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s ease, transform .18s ease;}
+.toast.show{opacity:1;transform:translateY(0);}
+.empty-state{padding:42px 20px;text-align:center;color:var(--sub);background:var(--card);border:1px dashed var(--border);border-radius:12px;}
+.badge.warn{background:rgba(245,185,85,.16);color:#f5b955;border-color:rgba(245,185,85,.45);}
+.code-line.hl{background:rgba(var(--accent-rgb),.24);outline:1px solid rgba(var(--accent-rgb),.45);}
+.dep-bar{display:flex;align-items:center;gap:6px;padding:7px 14px;background:rgba(0,0,0,.18);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.dep-lbl{font-size:10.5px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;margin-right:4px;}
+.dep-pill{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer;transition:all .12s;}
+.dep-pill:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.18);}
+.code-find-box{display:inline-flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:2px 6px;}
+.code-find-box input{background:transparent;border:none;outline:none;font-size:11.5px;width:140px;color:var(--text);}
+.snippet-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:12px 14px;margin-bottom:14px;}
+.snippet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.snippet-code{margin:0;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-family:var(--mono);font-size:12px;color:#c3e88d;overflow:auto;white-space:pre;}
+.asset-filters{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.gsearch-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden;}
+.gsearch-head{padding:8px 12px;background:rgba(0,0,0,.18);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:700;cursor:pointer;}
+.gsearch-hit{padding:5px 12px;font-family:var(--mono);font-size:12px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;white-space:pre;overflow:hidden;text-overflow:ellipsis;}
+.gsearch-hit:hover{background:rgba(var(--accent-rgb),.14);}
+.gsearch-ln{color:var(--accent);margin-right:10px;user-select:none;}
+.hl-hit{background:rgba(var(--accent-rgb),.38);color:#fff;border-radius:3px;padding:0 2px;}
+@media (max-width:860px){.stat-pills{display:none;}.sidebar{width:230px;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" id="homeBtn" title="Retour à la racine du jeu">
+      <div class="logo-wrap" id="brandLogo"></div>
+      <div class="brand-meta">
+        <div class="brand-title-row">
+          <span class="brand-name">PEARL DEX</span>
+          <span class="badge" id="placeBadge">Place</span>
+          <span class="badge warn" id="truncBadge" style="display:none;">Partiel</span>
+        </div>
+        <div class="brand-sub" id="gameSubtitle">Chargement...</div>
+      </div>
+    </div>
+    <div class="search-zone">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Rechercher dossier, script, remote, asset... (Ctrl+K)">
+        <button class="icon-btn" id="clearSearchBtn" style="display:none;padding:2px 6px;">X</button>
+      </div>
+      <button class="chip-btn" id="searchCodeBtn" title="Chercher aussi dans le code Luau des scripts">Code</button>
+    </div>
+    <div class="top-actions">
+      <div class="stat-pills">
+        <div class="stat-pill"><b id="stNodes">0</b> Objets</div>
+        <div class="stat-pill"><b id="stScripts">0</b> Scripts</div>
+        <div class="stat-pill"><b id="stRemotes">0</b> Remotes</div>
+      </div>
+      <button class="chip-btn" id="exportRbxlxBtn" title="Exporter place complète ouvrable dans Roblox Studio (.rbxlx)">.RBXLX</button>
+      <button class="chip-btn" id="exportJsonBtn" title="Télécharger l'arbre complet en JSON">JSON</button>
+      <button class="zip-all-btn" id="zipAllBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="zipAllText">ZIP ALL</span>
+      </button>
+    </div>
+  </header>
+  <div class="subbar">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="ftab active" data-filter="all">Tout Explorer <span class="cnt" id="cntAll">0</span></button>
+      <button class="ftab" data-filter="scripts">Scripts <span class="cnt" id="cntScripts">0</span></button>
+      <button class="ftab" data-filter="remotes">Remotes <span class="cnt" id="cntRemotes">0</span></button>
+      <button class="ftab" data-filter="ui">UI <span class="cnt" id="cntUi">0</span></button>
+      <button class="ftab" data-filter="assets">Assets <span class="cnt" id="cntAssets">0</span></button>
+    </div>
+    <div class="mini-actions">
+      <button class="icon-btn" id="toggleLayoutBtn" title="Basculer Grille / Liste">Grille / Liste</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <span>Explorer</span>
+        <div class="mini-actions">
+          <button class="icon-btn" id="expandRootBtn" title="Déplier Services">+Services</button>
+          <button class="icon-btn" id="collapseAllBtn" title="Tout réduire">-Tout</button>
+        </div>
+      </div>
+      <div class="tree-scroll" id="treeContainer"></div>
+    </aside>
+    <div class="resizer" id="resizer"></div>
+    <main class="main">
+      <div class="crumb-bar">
+        <div class="nav-arrows">
+          <button class="icon-btn" id="backBtn" title="Précédent">&#8592;</button>
+          <button class="icon-btn" id="upBtn" title="Dossier parent">&#8593;</button>
+        </div>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="mini-actions" id="nodeQuickActions"></div>
+      </div>
+      <div class="node-banner" id="nodeBanner"></div>
+      <div class="main-scroll" id="mainView"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script type="application/json" id="dex-data">]===]
+
+    local HTML_JS_PART1 = [===[
+(function(){
+  "use strict";
+  const payloadEl = document.getElementById("dex-data");
+  const DUMP = JSON.parse(payloadEl ? payloadEl.textContent : "{}");
+  const META = DUMP.meta || {};
+  const ROOT = DUMP.tree || { n: META.gameName || "Game", c: "DataModel", k: [] };
+
+  const ALL_NODES = [];
+  const NODE_BY_ID = new Map();
+  const SCRIPTS = [];
+  const REMOTES = [];
+  const UI_NODES = [];
+  const ASSET_ITEMS = [];
+  const ASSET_DEDUP = new Set();
+
+  const SCRIPT_CLASSES = new Set(["LocalScript", "ModuleScript", "Script"]);
+  const REMOTE_CLASSES = new Set(["RemoteEvent", "RemoteFunction", "UnreliableRemoteEvent", "BindableEvent", "BindableFunction"]);
+  const UI_CLASSES = new Set(["ScreenGui", "BillboardGui", "SurfaceGui", "Frame", "ScrollingFrame", "TextLabel", "TextButton", "TextBox", "ImageLabel", "ImageButton", "ViewportFrame"]);
+  const FOLDER_CLASSES = new Set(["Folder", "Configuration", "Model", "ScreenGui", "Tool", "StarterGui", "StarterPack", "StarterPlayer", "ReplicatedStorage", "ReplicatedFirst", "Workspace", "Lighting", "Players", "Teams", "SoundService"]);
+  const ASSET_KEYS = ["SoundId", "AnimationId", "MeshId", "TextureID", "TextureId", "Texture", "Image", "ShirtTemplate", "PantsTemplate", "Graphic", "SkyboxBk", "SkyboxFt", "SkyboxLf", "SkyboxRt", "SkyboxUp", "SkyboxDn"];
+
+  function indexTree(node, parent, depth, pathArr) {
+    const id = ALL_NODES.length;
+    node._id = id;
+    node._parent = parent;
+    node._depth = depth;
+    const myPath = depth === 0 ? [node.n || "Game"] : pathArr.concat(node.n || node.c || "Instance");
+    node._pathArr = myPath;
+    node._path = myPath.join("/");
+    node._isScript = SCRIPT_CLASSES.has(node.c) || typeof node.s === "string";
+    node._isRemote = REMOTE_CLASSES.has(node.c);
+    node._isUi = UI_CLASSES.has(node.c);
+    ALL_NODES.push(node);
+    NODE_BY_ID.set(id, node);
+    if (node._isScript) SCRIPTS.push(node);
+    if (node._isRemote) REMOTES.push(node);
+    if (node._isUi) UI_NODES.push(node);
+    if (node.p && typeof node.p === "object") {
+      for (const k of ASSET_KEYS) {
+        const val = node.p[k];
+        if (typeof val === "string" && val.length > 0 && !val.startsWith("0")) {
+          const sig = k + "|" + val + "|" + node._path;
+          if (!ASSET_DEDUP.has(sig)) { ASSET_DEDUP.add(sig); ASSET_ITEMS.push({ node, prop: k, value: val }); }
+        }
+      }
+    }
+    const kids = Array.isArray(node.k) ? node.k : [];
+    for (let i = 0; i < kids.length; i++) indexTree(kids[i], node, depth + 1, myPath);
+  }
+  indexTree(ROOT, null, 0, []);
+
+  const PEARL_SVG_FALLBACK = '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="26" stroke="var(--accent)" stroke-width="3" fill="rgba(var(--accent-rgb),0.15)"/><circle cx="32" cy="32" r="13" fill="url(#pg)"/><defs><radialGradient id="pg" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="var(--accent)"/><stop offset="100%" stop-color="#19162b"/></radialGradient></defs></svg>';
+  const brandLogoEl = document.getElementById("brandLogo");
+  if (typeof PEARL_LOGO_SRC === "string" && PEARL_LOGO_SRC.length > 10) {
+    const img = document.createElement("img");
+    img.src = PEARL_LOGO_SRC;
+    img.alt = "Pearl";
+    img.onerror = () => { brandLogoEl.innerHTML = PEARL_SVG_FALLBACK; };
+    brandLogoEl.appendChild(img);
+  } else {
+    brandLogoEl.innerHTML = PEARL_SVG_FALLBACK;
+  }
+
+  function svgWrap(color, inner) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  }
+
+  function getClassIcon(cls, name) {
+    if (cls === "DataModel") return (typeof PEARL_LOGO_SRC === "string" && PEARL_LOGO_SRC.length > 10) ? `<img src="${PEARL_LOGO_SRC}" style="width:16px;height:16px;border-radius:4px;object-fit:contain;">` : svgWrap("var(--accent)", '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="var(--accent)"/>');
+    if (cls === "Workspace") return svgWrap("#60a5fa", '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>');
+    if (cls === "Players" || cls === "Player") return svgWrap("#34d399", '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>');
+    if (cls === "ReplicatedStorage" || cls === "ReplicatedFirst") return svgWrap("#a78bfa", '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>');
+    if (cls === "StarterPlayer" || cls === "StarterPlayerScripts" || cls === "StarterCharacterScripts" || cls === "PlayerScripts") return svgWrap("#8b5cf6", '<circle cx="12" cy="8" r="4"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/><polyline points="17 11 19 13 22 10"/>');
+    if (cls === "LocalScript") return svgWrap("#38bdf8", '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="10 13 8 15 10 17"/><polyline points="14 13 16 15 14 17"/>');
+    if (cls === "ModuleScript") return svgWrap("#c084fc", '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>');
+    if (cls === "Script") return svgWrap("#4ade80", '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>');
+    if (cls === "RemoteEvent" || cls === "UnreliableRemoteEvent") return svgWrap("#fbbf24", '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>');
+    if (cls === "RemoteFunction" || cls === "BindableFunction") return svgWrap("#fb7185", '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>');
+    if (cls === "BindableEvent") return svgWrap("#f59e0b", '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/>');
+    if (cls === "Folder" || cls === "Configuration" || (name && name.startsWith("_"))) return svgWrap("#facc15", '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>');
+    if (cls === "StarterGui" || cls === "PlayerGui" || cls === "ScreenGui" || cls === "BillboardGui" || cls === "SurfaceGui") return svgWrap("#38bdf8", '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>');
+    if (UI_CLASSES.has(cls)) return svgWrap("#7dd3fc", '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/>');
+    if (cls === "Lighting" || cls === "Sky" || cls === "Atmosphere") return svgWrap("#fde047", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>');
+    if (cls === "ColorCorrectionEffect" || cls === "BloomEffect" || cls === "BlurEffect" || cls === "DepthOfFieldEffect" || cls === "SunRaysEffect") return svgWrap("#e879f9", '<polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/>');
+    if (cls === "MaterialService" || cls === "MaterialVariant") return svgWrap("#22d3ee", '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>');
+    if (cls === "SoundService" || cls === "Sound") return svgWrap("#f472b6", '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>');
+    if (cls === "Animation") return svgWrap("#fb923c", '<polygon points="5 3 19 12 5 21 5 3"/>');
+    if (cls === "Tool" || cls === "StarterPack" || cls === "Backpack") return svgWrap("#f87171", '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/>');
+    if (cls === "Model") return svgWrap("#2dd4bf", '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/>');
+    if (cls === "Part" || cls === "MeshPart" || cls === "WedgePart" || cls === "UnionOperation") return svgWrap("#94a3b8", '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>');
+    if (cls === "Camera") return svgWrap("#cbd5e1", '<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>');
+    if (cls === "Humanoid") return svgWrap("#34d399", '<circle cx="12" cy="5" r="3"/><path d="M12 8v8M8 12h8M9 22l3-6 3 6"/>');
+    if (cls === "PointLight" || cls === "SpotLight" || cls === "SurfaceLight") return svgWrap("#fef08a", '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/>');
+    if (cls === "ParticleEmitter" || cls === "Beam" || cls === "Trail" || cls === "Fire" || cls === "Smoke" || cls === "Sparkles") return svgWrap("#fb923c", '<path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8"/>');
+    if (cls === "ProximityPrompt" || cls === "ClickDetector") return svgWrap("#f472b6", '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>');
+    if (cls === "Teams" || cls === "Team") return svgWrap("#22c55e", '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>');
+    if (cls === "Chat" || cls === "TextChatService") return svgWrap("#60a5fa", '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>');
+    if (cls === "Attachment" || cls === "Weld" || cls === "WeldConstraint" || cls === "Motor6D") return svgWrap("#a3e635", '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>');
+    if (cls && cls.endsWith("Value")) return svgWrap("#818cf8", '<path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/>');
+    return svgWrap("var(--sub)", '<rect x="5" y="5" width="14" height="14" rx="4"/>');
+  }
+
+  class PearlZipBuilder {
+    constructor() {
+      this.entries = [];
+      this.usedPaths = new Set();
+      this.encoder = new TextEncoder();
+      this.crcTable = PearlZipBuilder.makeCrcTable();
+    }
+    static makeCrcTable() {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    }
+    crc32(bytes) {
+      let crc = 0xffffffff;
+      const t = this.crcTable;
+      for (let i = 0; i < bytes.length; i++) crc = t[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+    sanitizeSegment(name, fallback = "Instance") {
+      let s = String(name || fallback)
+        .replace(/[<>:"/\\|?*\x00-\x1f]/g, "_")
+        .replace(/^\.+/, "")
+        .replace(/[. ]+$/, "");
+      if (!s) s = fallback;
+      if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\..*)?$/i.test(s)) s = "_" + s;
+      if (s.length > 96) s = s.slice(0, 96);
+      return s;
+    }
+    uniquePath(rawPath) {
+      const clean = rawPath.replace(/\/+/g, "/").replace(/^\/+/, "");
+      if (!this.usedPaths.has(clean.toLowerCase())) {
+        this.usedPaths.add(clean.toLowerCase());
+        return clean;
+      }
+      const slash = clean.lastIndexOf("/");
+      const dir = slash >= 0 ? clean.slice(0, slash + 1) : "";
+      const file = slash >= 0 ? clean.slice(slash + 1) : clean;
+      const dot = file.lastIndexOf(".");
+      const base = dot > 0 ? file.slice(0, dot) : file;
+      const ext = dot > 0 ? file.slice(dot) : "";
+      let n = 2;
+      while (true) {
+        const candidate = `${dir}${base}_${n}${ext}`;
+        if (!this.usedPaths.has(candidate.toLowerCase())) {
+          this.usedPaths.add(candidate.toLowerCase());
+          return candidate;
+        }
+        n++;
+      }
+    }
+    addFile(path, content) {
+      if (this.entries.length >= 65000) return null;
+      const finalPath = this.uniquePath(path);
+      const data = content instanceof Uint8Array
+        ? content
+        : this.encoder.encode(String(content == null ? "" : content));
+      const nameBytes = this.encoder.encode(finalPath);
+      const crc = this.crc32(data);
+      this.entries.push({ finalPath, nameBytes, data, crc });
+      return finalPath;
+    }
+    buildParts() {
+      const now = new Date();
+      const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((now.getSeconds() >> 1) & 0x1f);
+      const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0xf) << 5) | (now.getDate() & 0x1f);
+      const chunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      for (const e of this.entries) {
+        const lfh = new ArrayBuffer(30);
+        const lv = new DataView(lfh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, dosTime, true);
+        lv.setUint16(12, dosDate, true);
+        lv.setUint32(14, e.crc, true);
+        lv.setUint32(18, e.data.length, true);
+        lv.setUint32(22, e.data.length, true);
+        lv.setUint16(26, e.nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        chunks.push(new Uint8Array(lfh), e.nameBytes, e.data);
+
+        const cdh = new ArrayBuffer(46);
+        const cv = new DataView(cdh);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true);
+        cv.setUint32(16, e.crc, true);
+        cv.setUint32(20, e.data.length, true);
+        cv.setUint32(24, e.data.length, true);
+        cv.setUint16(28, e.nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralChunks.push(new Uint8Array(cdh), e.nameBytes);
+        offset += 30 + e.nameBytes.length + e.data.length;
+      }
+
+      let cdSize = 0;
+      for (const c of centralChunks) cdSize += c.length;
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, this.entries.length, true);
+      ev.setUint16(10, this.entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+      return [...chunks, ...centralChunks, new Uint8Array(eocd)];
+    }
+  }
+]===]
+
+    local HTML_JS_PART2 = [===[
+  function stripRuntimeNode(node) {
+    const out = { n: node.n, c: node.c };
+    if (node.p) out.p = node.p;
+    if (typeof node.s === "string") out.s = node.s;
+    if (Array.isArray(node.k) && node.k.length) out.k = node.k.map(stripRuntimeNode);
+    return out;
+  }
+
+  // ROBLOX STUDIO XML (.RBXLX) GENERATOR
+  function xmlEsc(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function cdataSafe(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "")
+      .replace(/\]\]>/g, "]]]]><![CDATA[>");
+  }
+
+  function parseVec3(str, def = [0, 0, 0]) {
+    if (typeof str !== "string") return def;
+    const p = str.split(",").map(v => parseFloat(v.trim()));
+    return (p.length >= 3 && p.every(Number.isFinite)) ? p : def;
+  }
+
+  function parseUdim2(str) {
+    if (typeof str !== "string") return null;
+    const m = str.match(/\{\s*([-0-9.]+)\s*,\s*([-0-9.]+)\s*\}\s*,\s*\{\s*([-0-9.]+)\s*,\s*([-0-9.]+)\s*\}/);
+    if (!m) return null;
+    return [parseFloat(m[1]), Math.round(parseFloat(m[2])), parseFloat(m[3]), Math.round(parseFloat(m[4]))];
+  }
+
+  function eulerToMatrix(rxDeg, ryDeg, rzDeg) {
+    const d2r = Math.PI / 180;
+    const cx = Math.cos(rxDeg * d2r), sx = Math.sin(rxDeg * d2r);
+    const cy = Math.cos(ryDeg * d2r), sy = Math.sin(ryDeg * d2r);
+    const cz = Math.cos(rzDeg * d2r), sz = Math.sin(rzDeg * d2r);
+    return [
+      cy * cz, -cy * sz, sy,
+      cx * sz + sx * sy * cz, cx * cz - sx * sy * sz, -sx * cy,
+      sx * sz - cx * sy * cz, sx * cz + cx * sy * sz, cx * cy
+    ];
+  }
+
+  function hexToUint8Color(hex) {
+    if (typeof hex !== "string" || !/^#[0-9a-fA-F]{6}$/.test(hex)) return null;
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return (((0xff << 24) | (r << 16) | (g << 8) | b) >>> 0);
+  }
+
+  function buildRbxlx(rootNode) {
+    let refCounter = 1;
+    const out = [
+      '<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">',
+      '<External>null</External><External>nil</External>'
+    ];
+    const STUDIO_SERVICES = new Set(["Workspace","Players","Lighting","MaterialService","ReplicatedFirst","ReplicatedStorage","StarterGui","StarterPack","StarterPlayer","Teams","SoundService","Chat","TextChatService","LocalizationService"]);
+
+    function emitItem(node, depth) {
+      let cls = node.c || "Folder";
+      if (depth === 1 && !STUDIO_SERVICES.has(cls)) cls = "Folder";
+      else if (cls === "Player" || cls === "PlayerGui" || cls === "PlayerScripts" || cls === "Backpack") cls = "Folder";
+      else if (cls === "DataModel") cls = "Folder";
+
+      const p = node.p || {};
+      const refId = "RBX" + (refCounter++);
+      out.push(`<Item class="${xmlEsc(cls)}" referent="${refId}">`);
+      out.push('<Properties>');
+      out.push(`<string name="Name">${xmlEsc(node.n || cls)}</string>`);
+
+      if (typeof node.s === "string") {
+        out.push(`<ProtectedString name="Source"><![CDATA[${cdataSafe(node.s)}]]></ProtectedString>`);
+        if (p.Enabled === false && (cls === "LocalScript" || cls === "Script")) {
+          out.push('<bool name="Disabled">true</bool>');
+        }
+      }
+
+      if (cls.endsWith("Value") && p.Value !== undefined) {
+        if (cls === "StringValue") out.push(`<string name="Value">${xmlEsc(p.Value)}</string>`);
+        else if (cls === "IntValue") out.push(`<int64 name="Value">${Math.round(Number(p.Value) || 0)}</int64>`);
+        else if (cls === "NumberValue") out.push(`<double name="Value">${Number(p.Value) || 0}</double>`);
+        else if (cls === "BoolValue") out.push(`<bool name="Value">${p.Value ? "true" : "false"}</bool>`);
+        else if (cls === "Vector3Value") {
+          const v = parseVec3(String(p.Value));
+          out.push(`<Vector3 name="Value"><X>${v[0]}</X><Y>${v[1]}</Y><Z>${v[2]}</Z></Vector3>`);
+        }
+      }
+
+      if (cls === "Sound" && p.SoundId) {
+        out.push(`<Content name="SoundId"><url>${xmlEsc(p.SoundId)}</url></Content>`);
+        if (p.Volume !== undefined) out.push(`<float name="Volume">${Number(p.Volume) || 0.5}</float>`);
+        if (p.Looped !== undefined) out.push(`<bool name="Looped">${p.Looped ? "true" : "false"}</bool>`);
+      } else if (cls === "Animation" && p.AnimationId) {
+        out.push(`<Content name="AnimationId"><url>${xmlEsc(p.AnimationId)}</url></Content>`);
+      } else if ((cls === "Decal" || cls === "Texture" || cls === "ParticleEmitter") && p.Texture) {
+        out.push(`<Content name="Texture"><url>${xmlEsc(p.Texture)}</url></Content>`);
+      } else if (cls === "Sky") {
+        for (const sf of ["SkyboxBk","SkyboxDn","SkyboxFt","SkyboxLf","SkyboxRt","SkyboxUp"]) {
+          if (p[sf]) out.push(`<Content name="${sf}"><url>${xmlEsc(p[sf])}</url></Content>`);
+        }
+      } else if (cls === "Shirt" && p.ShirtTemplate) {
+        out.push(`<Content name="ShirtTemplate"><url>${xmlEsc(p.ShirtTemplate)}</url></Content>`);
+      } else if (cls === "Pants" && p.PantsTemplate) {
+        out.push(`<Content name="PantsTemplate"><url>${xmlEsc(p.PantsTemplate)}</url></Content>`);
+      }
+
+      if (p.Position && p.Size && (cls === "Part" || cls === "MeshPart" || cls === "WedgePart" || cls === "CornerWedgePart" || cls === "Seat" || cls === "VehicleSeat")) {
+        const pos = parseVec3(p.Position);
+        const sz = parseVec3(p.Size, [4, 1, 2]);
+        const rot = p.Rot ? parseVec3(p.Rot) : [0, 0, 0];
+        const m = eulerToMatrix(rot[0], rot[1], rot[2]);
+        out.push(`<CoordinateFrame name="CFrame"><X>${pos[0]}</X><Y>${pos[1]}</Y><Z>${pos[2]}</Z><R00>${m[0]}</R00><R01>${m[1]}</R01><R02>${m[2]}</R02><R10>${m[3]}</R10><R11>${m[4]}</R11><R12>${m[5]}</R12><R20>${m[6]}</R20><R21>${m[7]}</R21><R22>${m[8]}</R22></CoordinateFrame>`);
+        out.push(`<Vector3 name="size"><X>${sz[0]}</X><Y>${sz[1]}</Y><Z>${sz[2]}</Z></Vector3>`);
+        const col32 = hexToUint8Color(p.Color);
+        if (col32 !== null) out.push(`<Color3uint8 name="Color3uint8">${col32}</Color3uint8>`);
+        if (p.MatId !== undefined) out.push(`<token name="Material">${Number(p.MatId) || 256}</token>`);
+        if (p.Transparency !== undefined) out.push(`<float name="Transparency">${Number(p.Transparency) || 0}</float>`);
+        if (p.Anchored !== undefined) out.push(`<bool name="Anchored">${p.Anchored ? "true" : "false"}</bool>`);
+        if (p.CanCollide !== undefined) out.push(`<bool name="CanCollide">${p.CanCollide ? "true" : "false"}</bool>`);
+        if (cls === "MeshPart" && p.MeshId) {
+          out.push(`<Content name="MeshId"><url>${xmlEsc(p.MeshId)}</url></Content>`);
+          if (p.TextureID) out.push(`<Content name="TextureID"><url>${xmlEsc(p.TextureID)}</url></Content>`);
+        }
+      }
+
+      if (UI_CLASSES.has(cls)) {
+        if (p.Text !== undefined) out.push(`<string name="Text">${xmlEsc(p.Text)}</string>`);
+        if (p.Image) out.push(`<Content name="Image"><url>${xmlEsc(p.Image)}</url></Content>`);
+        if (p.Visible !== undefined) out.push(`<bool name="Visible">${p.Visible ? "true" : "false"}</bool>`);
+        if (p.Enabled !== undefined) out.push(`<bool name="Enabled">${p.Enabled ? "true" : "false"}</bool>`);
+        const uSz = parseUdim2(p.Size);
+        if (uSz) out.push(`<UDim2 name="Size"><XS>${uSz[0]}</XS><XO>${uSz[1]}</XO><YS>${uSz[2]}</YS><YO>${uSz[3]}</YO></UDim2>`);
+        const uPos = parseUdim2(p.Position);
+        if (uPos) out.push(`<UDim2 name="Position"><XS>${uPos[0]}</XS><XO>${uPos[1]}</XO><YS>${uPos[2]}</YS><YO>${uPos[3]}</YO></UDim2>`);
+      }
+
+      out.push('</Properties>');
+      const kids = Array.isArray(node.k) ? node.k : [];
+      for (let i = 0; i < kids.length; i++) emitItem(kids[i], depth + 1);
+      out.push('</Item>');
+    }
+
+    const roots = rootNode === ROOT ? (Array.isArray(ROOT.k) ? ROOT.k : []) : [rootNode];
+    for (let i = 0; i < roots.length; i++) emitItem(roots[i], 1);
+    out.push('</roblox>');
+    return out.join("\n");
+  }
+
+  function packNodeIntoZip(zip, rootNode, includeGlobalMeta) {
+    if (includeGlobalMeta) {
+      zip.addFile("_MANIFEST.json", JSON.stringify({
+        meta: META,
+        counts: { objects: ALL_NODES.length, scripts: SCRIPTS.length, remotes: REMOTES.length, ui: UI_NODES.length, assets: ASSET_ITEMS.length }
+      }, null, 2));
+      zip.addFile("_REMOTES.json", JSON.stringify(REMOTES.map(r => ({ name: r.n, class: r.c, path: r._path, props: r.p || {} })), null, 2));
+      zip.addFile("_ASSETS.json", JSON.stringify(ASSET_ITEMS.map(a => ({ path: a.node._path, class: a.node.c, property: a.prop, assetId: a.value })), null, 2));
+      zip.addFile("_FULL_TREE.json", JSON.stringify(stripRuntimeNode(rootNode), null, 2));
+      zip.addFile("_STUDIO_PROJECT.rbxlx", buildRbxlx(rootNode));
+    }
+
+    function walk(node, dirPrefix) {
+      const kids = Array.isArray(node.k) ? node.k : [];
+      const folderSeg = zip.sanitizeSegment(node.n || node.c, "Instance");
+      const currentDir = dirPrefix ? (dirPrefix + "/" + folderSeg) : folderSeg;
+      const nonScriptRecords = [];
+
+      if (node._isScript) {
+        const ext = node.c === "LocalScript" ? ".local.luau" : (node.c === "ModuleScript" ? ".module.luau" : ".luau");
+        zip.addFile((dirPrefix ? dirPrefix + "/" : "") + folderSeg + ext, node.s || "-- (Code vide)");
+      }
+
+      if (kids.length === 0) {
+        if (!node._isScript) {
+          if (FOLDER_CLASSES.has(node.c) || node._depth <= 1) {
+            zip.addFile(currentDir + "/_folder.json", JSON.stringify({ folder: node._path, class: node.c, props: node.p || {} }, null, 2));
+          } else if (node.p && Object.keys(node.p).length) {
+            zip.addFile((dirPrefix ? dirPrefix + "/" : "") + folderSeg + ".props.json", JSON.stringify({ name: node.n, class: node.c, path: node._path, props: node.p }, null, 2));
+          }
+        }
+        return;
+      }
+
+      for (let i = 0; i < kids.length; i++) {
+        const ch = kids[i];
+        const chHasKids = Array.isArray(ch.k) && ch.k.length > 0;
+        if (ch._isScript || chHasKids || FOLDER_CLASSES.has(ch.c)) walk(ch, currentDir);
+        else nonScriptRecords.push({ name: ch.n, class: ch.c, props: ch.p || {} });
+      }
+
+      if (nonScriptRecords.length > 0 || (node.p && Object.keys(node.p).length > 0)) {
+        zip.addFile(currentDir + "/_instances.json", JSON.stringify({
+          folder: node._path, class: node.c, folderProps: node.p || {}, leafInstances: nonScriptRecords
+        }, null, 2));
+      }
+    }
+
+    if (rootNode === ROOT) {
+      const services = Array.isArray(ROOT.k) ? ROOT.k : [];
+      for (const svc of services) walk(svc, "");
+    } else {
+      walk(rootNode, "");
+    }
+  }
+
+  const LUA_KW = new Set(["and","break","do","else","elseif","end","for","function","if","in","local","not","or","repeat","return","then","until","while","continue","export","type"]);
+  const LUA_BOOL = new Set(["true","false","nil"]);
+  const LUA_BI = new Set(["game","workspace","script","task","math","table","string","bit32","coroutine","os","debug","utf8","Instance","Vector3","Vector2","CFrame","Color3","UDim2","UDim","Enum","TweenInfo","NumberRange","ColorSequence","NumberSequence","RaycastParams","OverlapParams","Players","ReplicatedStorage","RunService","TweenService","UserInputService","HttpService","Workspace","Lighting","SoundService","pcall","xpcall","require","typeof","type","pairs","ipairs","next","select","tonumber","tostring","unpack","error","assert","spawn","wait","delay","tick","time","print","warn","getfenv","setfenv","setmetatable","getmetatable","rawget","rawset"]);
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function highlightLuauLines(code) {
+    const src = String(code || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    const lines = [""];
+    let li = 0;
+    const pushRaw = (cls, txt) => {
+      const parts = txt.split("\n");
+      for (let p = 0; p < parts.length; p++) {
+        if (p > 0) { li++; lines.push(""); }
+        if (parts[p].length) {
+          const safe = escHtml(parts[p]);
+          lines[li] += cls ? `<span class="${cls}">${safe}</span>` : safe;
+        }
+      }
+    };
+    const n = src.length;
+    let i = 0;
+    while (i < n) {
+      const ch = src[i];
+      if (ch === "\n") { li++; lines.push(""); i++; continue; }
+      if (ch === "-" && src[i + 1] === "-") {
+        if (src[i + 2] === "[") {
+          let eq = 0, j = i + 3;
+          while (j < n && src[j] === "=") { eq++; j++; }
+          if (src[j] === "[") {
+            const close = "]" + "=".repeat(eq) + "]";
+            const endIdx = src.indexOf(close, j + 1);
+            const stop = endIdx >= 0 ? endIdx + close.length : n;
+            pushRaw("tok-com", src.slice(i, stop));
+            i = stop;
+            continue;
+          }
+        }
+        const nl = src.indexOf("\n", i);
+        const stop = nl >= 0 ? nl : n;
+        pushRaw("tok-com", src.slice(i, stop));
+        i = stop;
+        continue;
+      }
+      if (ch === "[") {
+        let eq = 0, j = i + 1;
+        while (j < n && src[j] === "=") { eq++; j++; }
+        if (src[j] === "[") {
+          const close = "]" + "=".repeat(eq) + "]";
+          const endIdx = src.indexOf(close, j + 1);
+          const stop = endIdx >= 0 ? endIdx + close.length : n;
+          pushRaw("tok-str", src.slice(i, stop));
+          i = stop;
+          continue;
+        }
+      }
+      if (ch === '"' || ch === "'") {
+        let j = i + 1;
+        while (j < n && src[j] !== ch && src[j] !== "\n") {
+          if (src[j] === "\\") j += 2; else j++;
+        }
+        if (j < n && src[j] === ch) j++;
+        pushRaw("tok-str", src.slice(i, j));
+        i = j;
+        continue;
+      }
+      if ((ch >= "0" && ch <= "9") || (ch === "." && src[i + 1] >= "0" && src[i + 1] <= "9")) {
+        const m = src.slice(i).match(/^(?:0x[0-9a-fA-F_]+|0b[01_]+|\d[\d_]*(?:\.[\d_]+)?(?:[eE][+-]?\d+)?|\.\d[\d_]*)/);
+        if (m) { pushRaw("tok-num", m[0]); i += m[0].length; continue; }
+      }
+      if ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z") || ch === "_") {
+        let j = i + 1;
+        while (j < n) {
+          const c = src[j];
+          if ((c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || c === "_") j++;
+          else break;
+        }
+        const word = src.slice(i, j);
+        let cls = "";
+        if (LUA_KW.has(word)) cls = "tok-kw";
+        else if (LUA_BOOL.has(word)) cls = "tok-bool";
+        else if (LUA_BI.has(word)) cls = "tok-bi";
+        pushRaw(cls, word);
+        i = j;
+        continue;
+      }
+      pushRaw("", ch);
+      i++;
+    }
+    return lines;
+  }
+
+  let selectedId = ROOT._id;
+  let activeFilter = "all";
+  let activeTab = "auto";
+  let listMode = false;
+  let wrapLines = false;
+  let searchCode = false;
+  let targetLine = null;
+  let assetSubFilter = "all";
+  const expandedIds = new Set([ROOT._id]);
+  if (Array.isArray(ROOT.k)) {
+    for (let i = 0; i < Math.min(6, ROOT.k.length); i++) expandedIds.add(ROOT.k[i]._id);
+  }
+  const history = [];
+  let historyIdx = -1;
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  function copyTextSafe(text) {
+    const val = String(text == null ? "" : text);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        ta.style.cssText = "position:fixed;left:-9999px;top:-9999px;";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        ta.remove();
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = val;
+      ta.style.cssText = "position:fixed;left:-9999px;top:-9999px;";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+    }
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+
+  function selectNode(id, pushHist = true, lineNum = null) {
+    const node = NODE_BY_ID.get(id) || ROOT;
+    selectedId = node._id;
+    targetLine = lineNum;
+    let cur = node._parent;
+    while (cur) { expandedIds.add(cur._id); cur = cur._parent; }
+    if (pushHist && history[historyIdx] !== node._id) {
+      history.splice(historyIdx + 1);
+      history.push(node._id);
+      historyIdx = history.length - 1;
+    }
+    activeTab = "auto";
+    renderTree();
+    renderMain();
+  }
+
+  function getFilteredNodes() {
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    let base = ALL_NODES;
+    if (activeFilter === "scripts") base = SCRIPTS;
+    else if (activeFilter === "remotes") base = REMOTES;
+    else if (activeFilter === "ui") base = UI_NODES;
+    else if (activeFilter === "assets") return ASSET_ITEMS.filter(a => !q || a.value.toLowerCase().includes(q) || a.node._path.toLowerCase().includes(q));
+    if (!q) return activeFilter === "all" ? null : base;
+    return base.filter(n => {
+      if ((n.n && n.n.toLowerCase().includes(q)) || (n.c && n.c.toLowerCase().includes(q)) || (n._path && n._path.toLowerCase().includes(q))) return true;
+      if (searchCode && typeof n.s === "string" && n.s.toLowerCase().includes(q)) return true;
+      return false;
+    });
+  }
+
+  function renderTree() {
+    const container = document.getElementById("treeContainer");
+    const filtered = getFilteredNodes();
+    if (filtered !== null) {
+      const frag = document.createDocumentFragment();
+      const cap = Math.min(filtered.length, 450);
+      if (activeFilter === "assets") {
+        for (let i = 0; i < cap; i++) {
+          const item = filtered[i];
+          const row = document.createElement("div");
+          row.className = "trow" + (item.node._id === selectedId ? " selected" : "");
+          row.style.paddingLeft = "8px";
+          row.innerHTML = `<span class="cicon">${getClassIcon(item.node.c, item.node.n)}</span><span class="tname">${escHtml(item.node.n)}</span><span class="tclass">${escHtml(item.prop)}</span>`;
+          row.onclick = () => selectNode(item.node._id);
+          frag.appendChild(row);
+        }
+      } else {
+        for (let i = 0; i < cap; i++) {
+          const n = filtered[i];
+          const row = document.createElement("div");
+          row.className = "trow" + (n._id === selectedId ? " selected" : "");
+          row.style.paddingLeft = "8px";
+          row.title = n._path;
+          row.innerHTML = `<span class="cicon">${getClassIcon(n.c, n.n)}</span><span class="tname">${escHtml(n.n)}</span><span class="tclass">${escHtml(n.c)}</span>`;
+          row.onclick = () => selectNode(n._id);
+          frag.appendChild(row);
+        }
+      }
+      if (filtered.length > cap) {
+        const more = document.createElement("div");
+        more.style.cssText = "padding:8px 12px;color:var(--sub);font-size:11px;";
+        more.textContent = `+ ${filtered.length - cap} autres résultats`;
+        frag.appendChild(more);
+      }
+      container.innerHTML = "";
+      container.appendChild(frag);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    function appendBranch(node, depth) {
+      const kids = Array.isArray(node.k) ? node.k : [];
+      const isOpen = expandedIds.has(node._id);
+      const row = document.createElement("div");
+      row.className = "trow" + (node._id === selectedId ? " selected" : "");
+      row.style.paddingLeft = (6 + depth * 14) + "px";
+
+      const twist = document.createElement("span");
+      twist.className = "twist" + (kids.length === 0 ? " leaf" : (isOpen ? " open" : ""));
+      twist.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>';
+      twist.onclick = (e) => {
+        e.stopPropagation();
+        if (!kids.length) return;
+        if (expandedIds.has(node._id)) expandedIds.delete(node._id); else expandedIds.add(node._id);
+        renderTree();
+      };
+      const icon = document.createElement("span");
+      icon.className = "cicon";
+      icon.innerHTML = getClassIcon(node.c, node.n);
+      const label = document.createElement("span");
+      label.className = "tname";
+      label.textContent = node.n || node.c;
+      row.appendChild(twist);
+      row.appendChild(icon);
+      row.appendChild(label);
+
+      if (kids.length > 0) {
+        const cnt = document.createElement("span");
+        cnt.className = "tcount";
+        cnt.textContent = kids.length;
+        row.appendChild(cnt);
+      } else {
+        const cls = document.createElement("span");
+        cls.className = "tclass";
+        cls.textContent = node.c;
+        row.appendChild(cls);
+      }
+
+      row.onclick = () => { if (kids.length > 0) expandedIds.add(node._id); selectNode(node._id); };
+      row.ondblclick = (e) => {
+        e.stopPropagation();
+        if (kids.length > 0) { if (expandedIds.has(node._id)) expandedIds.delete(node._id); else expandedIds.add(node._id); renderTree(); }
+      };
+      frag.appendChild(row);
+      if (isOpen && kids.length > 0) {
+        const sorted = kids.slice().sort((a, b) => {
+          const af = ((a.k && a.k.length > 0) || a.c === "Folder") ? 0 : 1;
+          const bf = ((b.k && b.k.length > 0) || b.c === "Folder") ? 0 : 1;
+          return af !== bf ? (af - bf) : (a.n || "").localeCompare(b.n || "");
+        });
+        for (let i = 0; i < sorted.length; i++) appendBranch(sorted[i], depth + 1);
+      }
+    }
+    appendBranch(ROOT, 0);
+    container.innerHTML = "";
+    container.appendChild(frag);
+  }
+
+  function renderMain() {
+    const node = NODE_BY_ID.get(selectedId) || ROOT;
+    const kids = Array.isArray(node.k) ? node.k : [];
+    const crumbsEl = document.getElementById("crumbs");
+    crumbsEl.innerHTML = "";
+    const chain = [];
+    let c = node;
+    while (c) { chain.unshift(c); c = c._parent; }
+    chain.forEach((item, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement("span");
+        sep.className = "crumb-sep";
+        sep.textContent = "/";
+        crumbsEl.appendChild(sep);
+      }
+      const b = document.createElement("button");
+      b.className = "crumb" + (idx === chain.length - 1 ? " current" : "");
+      b.textContent = item.n || item.c;
+      b.onclick = () => selectNode(item._id);
+      crumbsEl.appendChild(b);
+    });
+
+    const qa = document.getElementById("nodeQuickActions");
+    qa.innerHTML = "";
+    const copyPathBtn = document.createElement("button");
+    copyPathBtn.className = "icon-btn";
+    copyPathBtn.textContent = "Copier Chemin";
+    copyPathBtn.onclick = () => { copyTextSafe(node._path); showToast("Chemin copié : " + node._path); };
+    qa.appendChild(copyPathBtn);
+
+    if (kids.length > 0 || node._isScript) {
+      const zipFolderBtn = document.createElement("button");
+      zipFolderBtn.className = "icon-btn";
+      zipFolderBtn.textContent = node === ROOT ? "ZIP Tout" : "ZIP Dossier";
+      zipFolderBtn.onclick = () => runZipExport(node);
+      qa.appendChild(zipFolderBtn);
+    }
+
+    const qGlobal = (document.getElementById("searchInput").value || "").trim();
+    const hasCode = typeof node.s === "string";
+    const resolvedTab = activeTab === "auto"
+      ? (hasCode ? "code" : (kids.length > 0 ? "browse" : "props"))
+      : activeTab;
+
+    const banner = document.getElementById("nodeBanner");
+    banner.innerHTML = `
+      <div class="node-title-group">
+        <div class="big-icon">${getClassIcon(node.c, node.n)}</div>
+        <div style="min-width:0;">
+          <h1 class="node-h1">${escHtml(node.n || node.c)}</h1>
+          <div class="node-meta">
+            <span class="badge">${escHtml(node.c)}</span>
+            <span>${kids.length} élément(s) direct(s)</span>
+            ${hasCode ? `<span>${node.s.split("\n").length} lignes</span>` : ""}
+          </div>
+        </div>
+      </div>
+      <div class="view-tabs">
+        ${searchCode && qGlobal.length >= 2 ? `<button class="vtab ${resolvedTab === "gsearch" ? "active" : ""}" data-tab="gsearch">Résultats Code</button>` : ""}
+        ${kids.length > 0 ? `<button class="vtab ${resolvedTab === "browse" ? "active" : ""}" data-tab="browse">Dossiers &amp; Fichiers (${kids.length})</button>` : ""}
+        ${hasCode ? `<button class="vtab ${resolvedTab === "code" ? "active" : ""}" data-tab="code">Code Luau</button>` : ""}
+        <button class="vtab ${resolvedTab === "props" ? "active" : ""}" data-tab="props">Propriétés</button>
+        ${node === ROOT ? `<button class="vtab ${resolvedTab === "assets" ? "active" : ""}" data-tab="assets">Assets (${ASSET_ITEMS.length})</button>` : ""}
+      </div>
+    `;
+    banner.querySelectorAll(".vtab").forEach(btn => { btn.onclick = () => { activeTab = btn.dataset.tab; renderMain(); }; });
+
+    const mainEl = document.getElementById("mainView");
+    mainEl.innerHTML = "";
+    if (resolvedTab === "gsearch") renderGlobalCodeSearch(mainEl, qGlobal);
+    else if (resolvedTab === "code" && hasCode) renderCodeViewer(mainEl, node);
+    else if (resolvedTab === "browse") renderFolderBrowser(mainEl, node);
+    else if (resolvedTab === "assets") renderAssetsOverview(mainEl);
+    else renderPropsView(mainEl, node);
+  }
+
+  function renderGlobalCodeSearch(target, query) {
+    const ql = query.toLowerCase();
+    const matches = [];
+    let totalHits = 0;
+    for (let i = 0; i < SCRIPTS.length; i++) {
+      const s = SCRIPTS[i];
+      if (!s.s || !s.s.toLowerCase().includes(ql)) continue;
+      const lines = s.s.split("\n");
+      const hits = [];
+      for (let ln = 0; ln < lines.length; ln++) {
+        if (lines[ln].toLowerCase().includes(ql)) {
+          hits.push({ line: ln + 1, text: lines[ln] });
+          totalHits++;
+          if (hits.length >= 25) break;
+        }
+      }
+      if (hits.length) matches.push({ node: s, hits });
+      if (matches.length >= 120) break;
+    }
+
+    const info = document.createElement("div");
+    info.className = "section-hdr";
+    info.innerHTML = `<span>Recherche globale dans le code : "${escHtml(query)}"</span><span>${matches.length} scripts (${totalHits} occurrences)</span>`;
+    target.appendChild(info);
+
+    if (!matches.length) {
+      target.innerHTML += '<div class="empty-state">Aucune occurrence trouvée dans le code décompilé.</div>';
+      return;
+    }
+
+    const re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    for (const m of matches) {
+      const card = document.createElement("div");
+      card.className = "gsearch-card";
+      const head = document.createElement("div");
+      head.className = "gsearch-head";
+      head.innerHTML = `<span>${escHtml(m.node._path)}</span><span class="badge">${m.node.c} · ${m.hits.length}</span>`;
+      head.onclick = () => selectNode(m.node._id, true, m.hits[0].line);
+      card.appendChild(head);
+      for (const h of m.hits) {
+        const lineDiv = document.createElement("div");
+        lineDiv.className = "gsearch-hit";
+        const safe = escHtml(h.text.trim().slice(0, 220)).replace(re, x => `<span class="hl-hit">${x}</span>`);
+        lineDiv.innerHTML = `<span class="gsearch-ln">:${h.line}</span>${safe}`;
+        lineDiv.onclick = () => selectNode(m.node._id, true, h.line);
+        card.appendChild(lineDiv);
+      }
+      target.appendChild(card);
+    }
+  }
+
+  function renderFolderBrowser(target, node) {
+    if (node === ROOT) {
+      const hero = document.createElement("div");
+      hero.className = "overview-hero";
+      hero.innerHTML = `
+        <div class="kpi"><div class="kpi-val">${ALL_NODES.length.toLocaleString()}</div><div class="kpi-lbl">Instances Total${META.truncated ? " (Limite atteinte)" : ""}</div></div>
+        <div class="kpi"><div class="kpi-val">${SCRIPTS.length.toLocaleString()}</div><div class="kpi-lbl">Scripts Décompilés</div></div>
+        <div class="kpi"><div class="kpi-val">${REMOTES.length.toLocaleString()}</div><div class="kpi-lbl">Remotes &amp; Bindables</div></div>
+        <div class="kpi"><div class="kpi-val">${ASSET_ITEMS.length.toLocaleString()}</div><div class="kpi-lbl">Assets Trouvés</div></div>
+      `;
+      target.appendChild(hero);
+    }
+    const kids = (node.k || []).slice();
+    const folders = [], scripts = [], remotes = [], others = [];
+    for (const ch of kids) {
+      if (ch._isScript) scripts.push(ch);
+      else if (ch._isRemote) remotes.push(ch);
+      else if ((ch.k && ch.k.length > 0) || ch.c === "Folder" || node === ROOT) folders.push(ch);
+      else others.push(ch);
+    }
+    const groups = [["Dossiers & Conteneurs", folders], ["Scripts", scripts], ["Remotes & Events", remotes], ["Objets & Ressources", others]];
+    let renderedAny = false;
+    for (const [title, list] of groups) {
+      if (!list.length) continue;
+      renderedAny = true;
+      list.sort((a, b) => (a.n || "").localeCompare(b.n || ""));
+      const hdr = document.createElement("div");
+      hdr.className = "section-hdr";
+      hdr.innerHTML = `<span>${title}</span><span>${list.length}</span>`;
+      target.appendChild(hdr);
+      const grid = document.createElement("div");
+      grid.className = "grid" + (listMode ? " list-mode" : "");
+      const cap = Math.min(list.length, 600);
+      for (let i = 0; i < cap; i++) {
+        const ch = list[i];
+        const card = document.createElement("div");
+        card.className = "fcard";
+        const subParts = [ch.c];
+        if (ch.k && ch.k.length) subParts.push(`${ch.k.length} items`);
+        if (typeof ch.s === "string") subParts.push(`${ch.s.split("\n").length}L`);
+        card.innerHTML = `<div class="fcard-icon">${getClassIcon(ch.c, ch.n)}</div><div class="fcard-body"><div class="fcard-name">${escHtml(ch.n || ch.c)}</div><div class="fcard-sub">${escHtml(subParts.join(" · "))}</div></div>`;
+        card.onclick = () => selectNode(ch._id);
+        grid.appendChild(card);
+      }
+      target.appendChild(grid);
+    }
+    if (node === ROOT && REMOTES.length > 0) {
+      const rh = document.createElement("div");
+      rh.className = "section-hdr";
+      rh.innerHTML = `<span>Accès Rapide · Remotes Détectés</span><span>${REMOTES.length}</span>`;
+      target.appendChild(rh);
+      const rGrid = document.createElement("div");
+      rGrid.className = "grid list-mode";
+      for (let i = 0; i < Math.min(18, REMOTES.length); i++) {
+        const rm = REMOTES[i];
+        const card = document.createElement("div");
+        card.className = "fcard";
+        card.innerHTML = `<div class="fcard-icon">${getClassIcon(rm.c, rm.n)}</div><div class="fcard-body"><div class="fcard-name">${escHtml(rm.n)}</div><div class="fcard-sub">${escHtml(rm._path)}</div></div>`;
+        card.onclick = () => selectNode(rm._id);
+        rGrid.appendChild(card);
+      }
+      target.appendChild(rGrid);
+    }
+    if (!renderedAny) target.innerHTML += '<div class="empty-state">Dossier vide.</div>';
+  }
+
+  function findScriptRefs(node) {
+    const src = node.s || "";
+    const deps = [];
+    const seenIds = new Set();
+    const byName = new Map();
+    for (let i = 0; i < SCRIPTS.length; i++) {
+      if (SCRIPTS[i]._id !== node._id) {
+        if (!byName.has(SCRIPTS[i].n)) byName.set(SCRIPTS[i].n, SCRIPTS[i]);
+      }
+    }
+    const reqRe = /require\s*\(\s*([^)\n]+)\s*\)/g;
+    let m;
+    while ((m = reqRe.exec(src)) !== null && deps.length < 12) {
+      const segs = m[1].trim().split(".");
+      const last = segs[segs.length - 1].replace(/[^A-Za-z0-9_]/g, "");
+      if (byName.has(last) && !seenIds.has(byName.get(last)._id)) {
+        seenIds.add(byName.get(last)._id);
+        deps.push({ kind: "Module", node: byName.get(last) });
+      }
+    }
+    for (let i = 0; i < REMOTES.length && deps.length < 20; i++) {
+      const r = REMOTES[i];
+      if (r.n && r.n.length > 2 && src.includes(r.n) && !seenIds.has(r._id)) {
+        seenIds.add(r._id);
+        deps.push({ kind: "Remote", node: r });
+      }
+    }
+    return deps;
+  }
+
+  function renderCodeViewer(target, node) {
+    const shell = document.createElement("div");
+    shell.className = "code-shell";
+    const lineCount = node.s ? node.s.split("\n").length : 0;
+    const bar = document.createElement("div");
+    bar.className = "code-bar";
+    bar.innerHTML = `
+      <span class="code-info">${escHtml(node._path)} (${lineCount} lignes · ${node.s.length} car.)</span>
+      <div class="mini-actions">
+        <div class="code-find-box">
+          <input id="inFileFind" type="text" placeholder="Chercher dans le code...">
+          <span id="inFileCnt" style="font-size:10.5px;color:var(--sub);"></span>
+          <button class="icon-btn" id="findPrevBtn" style="padding:2px 5px;">&#8593;</button>
+          <button class="icon-btn" id="findNextBtn" style="padding:2px 5px;">&#8595;</button>
+        </div>
+        <button class="icon-btn" id="wrapCodeBtn">${wrapLines ? "Sans retour" : "Wrap"}</button>
+        <button class="icon-btn" id="copyCodeBtn">Copier Code</button>
+        <button class="icon-btn" id="dlCodeBtn">Télécharger .luau</button>
+      </div>
+    `;
+    shell.appendChild(bar);
+
+    const refs = findScriptRefs(node);
+    if (refs.length > 0) {
+      const depBar = document.createElement("div");
+      depBar.className = "dep-bar";
+      depBar.innerHTML = '<span class="dep-lbl">Liens détectés :</span>';
+      for (const d of refs) {
+        const pill = document.createElement("button");
+        pill.className = "dep-pill";
+        pill.textContent = `${d.kind}: ${d.node.n}`;
+        pill.title = d.node._path;
+        pill.onclick = () => selectNode(d.node._id);
+        depBar.appendChild(pill);
+      }
+      shell.appendChild(depBar);
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "code-wrap" + (wrapLines ? " wrap-on" : "");
+    const linesBox = document.createElement("div");
+    linesBox.className = "code-lines";
+    const highlighted = highlightLuauLines(node.s);
+    const maxLines = Math.min(highlighted.length, 15000);
+    const chunks = [];
+    for (let i = 0; i < maxLines; i++) {
+      const isTarget = targetLine === (i + 1) ? " hl" : "";
+      chunks.push(`<div class="code-line${isTarget}" data-ln="${i + 1}"><span class="ln">${i + 1}</span><span class="lc">${highlighted[i]}</span></div>`);
+    }
+    if (highlighted.length > maxLines) chunks.push(`<div class="code-line"><span class="ln">...</span><span class="lc tok-com">-- Aperçu tronqué à ${maxLines} lignes. Utilise ZIP ALL pour le fichier complet.</span></div>`);
+    linesBox.innerHTML = chunks.join("");
+    wrap.appendChild(linesBox);
+    shell.appendChild(wrap);
+    target.appendChild(shell);
+
+    if (targetLine) {
+      const tRow = linesBox.querySelector(`.code-line[data-ln="${targetLine}"]`);
+      if (tRow) setTimeout(() => tRow.scrollIntoView({ block: "center" }), 20);
+    }
+
+    const rawLines = (node.s || "").split("\n");
+    const findInp = bar.querySelector("#inFileFind");
+    const findCnt = bar.querySelector("#inFileCnt");
+    let hitLines = [];
+    let hitPos = -1;
+    function jumpToHit(idx) {
+      if (!hitLines.length) return;
+      hitPos = ((idx % hitLines.length) + hitLines.length) % hitLines.length;
+      const ln = hitLines[hitPos];
+      linesBox.querySelectorAll(".code-line.hl").forEach(el => el.classList.remove("hl"));
+      const row = linesBox.querySelector(`.code-line[data-ln="${ln}"]`);
+      if (row) { row.classList.add("hl"); row.scrollIntoView({ block: "center" }); }
+      findCnt.textContent = `${hitPos + 1}/${hitLines.length}`;
+    }
+    findInp.addEventListener("input", () => {
+      const q = findInp.value.trim().toLowerCase();
+      hitLines = [];
+      hitPos = -1;
+      linesBox.querySelectorAll(".code-line.hl").forEach(el => el.classList.remove("hl"));
+      if (!q) { findCnt.textContent = ""; return; }
+      for (let i = 0; i < Math.min(rawLines.length, maxLines); i++) {
+        if (rawLines[i].toLowerCase().includes(q)) hitLines.push(i + 1);
+      }
+      if (hitLines.length) jumpToHit(0);
+      else findCnt.textContent = "0/0";
+    });
+    bar.querySelector("#findNextBtn").onclick = () => jumpToHit(hitPos + 1);
+    bar.querySelector("#findPrevBtn").onclick = () => jumpToHit(hitPos - 1);
+    findInp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); jumpToHit(e.shiftKey ? hitPos - 1 : hitPos + 1); }
+    });
+
+    bar.querySelector("#wrapCodeBtn").onclick = () => { wrapLines = !wrapLines; renderMain(); };
+    bar.querySelector("#copyCodeBtn").onclick = () => { copyTextSafe(node.s || ""); showToast("Code copié dans le presse-papier !"); };
+    bar.querySelector("#dlCodeBtn").onclick = () => {
+      const safeName = (node.n || "Script").replace(/[<>:"/\\|?*]/g, "_") + ".luau";
+      downloadBlob(new Blob([node.s || ""], { type: "text/plain;charset=utf-8" }), safeName);
+      showToast("Téléchargé : " + safeName);
+    };
+  }
+
+  function buildLuauPathExpr(node) {
+    const segs = node._pathArr || [];
+    if (segs.length < 2) return "game";
+    const svc = segs[1];
+    let expr = `game:GetService("${svc.replace(/"/g, '\\"')}")`;
+    for (let i = 2; i < segs.length; i++) {
+      expr += `:WaitForChild("${segs[i].replace(/"/g, '\\"')}")`;
+    }
+    return expr;
+  }
+
+  function renderPropsView(target, node) {
+    if (node._isRemote) {
+      const method = node.c.includes("Function") ? "InvokeServer" : "FireServer";
+      const snippet = `local targetRemote = ${buildLuauPathExpr(node)}\ntargetRemote:${method}()`;
+      const sCard = document.createElement("div");
+      sCard.className = "snippet-card";
+      sCard.innerHTML = `
+        <div class="snippet-head">
+          <strong style="font-size:12.5px;">Snippet Luau (${escHtml(node.c)})</strong>
+          <div class="mini-actions">
+            <button class="icon-btn" id="copyRemoteSnipBtn">Copier Snippet</button>
+            <button class="icon-btn" id="findRemoteUseBtn">Chercher Appels dans Scripts</button>
+          </div>
+        </div>
+        <pre class="snippet-code">${escHtml(snippet)}</pre>
+      `;
+      target.appendChild(sCard);
+      sCard.querySelector("#copyRemoteSnipBtn").onclick = () => { copyTextSafe(snippet); showToast("Snippet Luau copié !"); };
+      sCard.querySelector("#findRemoteUseBtn").onclick = () => {
+        searchCode = true;
+        document.getElementById("searchCodeBtn").classList.add("active");
+        const si = document.getElementById("searchInput");
+        si.value = node.n;
+        document.getElementById("clearSearchBtn").style.display = "inline-flex";
+        activeTab = "gsearch";
+        renderTree();
+        renderMain();
+      };
+    }
+
+    const props = node.p || {};
+    const keys = Object.keys(props);
+    if (!keys.length) {
+      if (!node._isRemote) target.innerHTML = '<div class="empty-state">Aucune propriété spéciale enregistrée pour cet objet.</div>';
+      return;
+    }
+    const tbl = document.createElement("table");
+    tbl.className = "props-table";
+    const tbody = document.createElement("tbody");
+    for (const k of keys) {
+      const tr = document.createElement("tr");
+      const val = props[k];
+      const strVal = typeof val === "object" ? JSON.stringify(val) : String(val);
+      let extra = "";
+      if (typeof val === "string" && /^#[0-9a-fA-F]{6}$/.test(val)) extra = `<span class="swatch" style="background:${val}"></span>`;
+      tr.innerHTML = `<th>${escHtml(k)}</th><td>${extra}${escHtml(strVal)}</td>`;
+      tbody.appendChild(tr);
+    }
+    tbl.appendChild(tbody);
+    target.appendChild(tbl);
+  }
+
+  function classifyAsset(prop) {
+    if (prop === "SoundId") return "audio";
+    if (prop === "AnimationId") return "anim";
+    if (prop === "MeshId") return "mesh";
+    if (prop === "Image" || prop === "Texture" || prop === "TextureID" || prop === "TextureId" || prop.startsWith("Skybox") || prop === "ShirtTemplate" || prop === "PantsTemplate" || prop === "Graphic") return "image";
+    return "other";
+  }
+
+  function renderAssetsOverview(target) {
+    if (!ASSET_ITEMS.length) { target.innerHTML = '<div class="empty-state">Aucun asset (rbxassetid / URL) détecté.</div>'; return; }
+    const fbar = document.createElement("div");
+    fbar.className = "asset-filters";
+    const cats = [["all","Tout"],["audio","Audio"],["image","Images & Textures"],["anim","Animations"],["mesh","Meshes"]];
+    for (const [k, label] of cats) {
+      const b = document.createElement("button");
+      b.className = "chip-btn" + (assetSubFilter === k ? " active" : "");
+      b.textContent = label;
+      b.onclick = () => { assetSubFilter = k; renderMain(); };
+      fbar.appendChild(b);
+    }
+    target.appendChild(fbar);
+
+    const list = assetSubFilter === "all" ? ASSET_ITEMS : ASSET_ITEMS.filter(a => classifyAsset(a.prop) === assetSubFilter);
+    const tbl = document.createElement("table");
+    tbl.className = "props-table";
+    const tbody = document.createElement("tbody");
+    const cap = Math.min(list.length, 1500);
+    for (let i = 0; i < cap; i++) {
+      const a = list[i];
+      const mId = String(a.value).match(/\d{5,}/);
+      const numId = mId ? mId[0] : "";
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<th style="cursor:pointer;">${escHtml(a.node.n)} <span style="opacity:.7;">(${escHtml(a.prop)})</span></th><td><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>${escHtml(a.value)}</span><span class="mini-actions"><button class="icon-btn cp-u">Copier</button>${numId ? `<a class="icon-btn" style="text-decoration:none;" href="https://create.roblox.com/store/asset/${numId}" target="_blank" rel="noopener">Roblox</a>` : ""}</span></div></td>`;
+      tr.querySelector("th").onclick = () => selectNode(a.node._id);
+      tr.querySelector(".cp-u").onclick = () => { copyTextSafe(a.value); showToast("Asset copié : " + a.value); };
+      tbody.appendChild(tr);
+    }
+    tbl.appendChild(tbody);
+    target.appendChild(tbl);
+  }
+
+  function runZipExport(targetNode) {
+    const btn = document.getElementById("zipAllBtn");
+    const lbl = document.getElementById("zipAllText");
+    btn.disabled = true;
+    lbl.textContent = "Création ZIP...";
+    setTimeout(() => {
+      try {
+        const zip = new PearlZipBuilder();
+        const isFull = targetNode === ROOT;
+        packNodeIntoZip(zip, targetNode, isFull);
+        const parts = zip.buildParts();
+        const safePlace = zip.sanitizeSegment(META.gameName || "RobloxGame", "RobloxGame");
+        const baseName = isFull ? `PearlDex_${safePlace}_${META.placeId || "0"}.zip` : `PearlDex_${zip.sanitizeSegment(targetNode.n || targetNode.c)}_${META.placeId || "0"}.zip`;
+        downloadBlob(new Blob(parts, { type: "application/zip" }), baseName);
+        showToast(`ZIP téléchargé : ${baseName} (${zip.entries.length} fichiers)`);
+      } catch (err) {
+        console.error(err);
+        showToast("Erreur ZIP : " + err.message);
+      } finally {
+        btn.disabled = false;
+        lbl.textContent = "ZIP ALL";
+      }
+    }, 30);
+  }
+
+  document.getElementById("placeBadge").textContent = "Place " + (META.placeId || "Local");
+  if (META.truncated) document.getElementById("truncBadge").style.display = "inline-block";
+  document.getElementById("gameSubtitle").textContent = `${META.gameName || "Roblox Experience"} · ${META.timestamp || ""}`;
+  document.getElementById("stNodes").textContent = ALL_NODES.length.toLocaleString();
+  document.getElementById("stScripts").textContent = SCRIPTS.length.toLocaleString();
+  document.getElementById("stRemotes").textContent = REMOTES.length.toLocaleString();
+  document.getElementById("cntAll").textContent = ALL_NODES.length.toLocaleString();
+  document.getElementById("cntScripts").textContent = SCRIPTS.length.toLocaleString();
+  document.getElementById("cntRemotes").textContent = REMOTES.length.toLocaleString();
+  document.getElementById("cntUi").textContent = UI_NODES.length.toLocaleString();
+  document.getElementById("cntAssets").textContent = ASSET_ITEMS.length.toLocaleString();
+
+  document.getElementById("homeBtn").onclick = () => selectNode(ROOT._id);
+  document.getElementById("zipAllBtn").onclick = () => runZipExport(ROOT);
+  document.getElementById("exportRbxlxBtn").onclick = () => {
+    const xml = buildRbxlx(ROOT);
+    const safePlace = (META.gameName || "Game").replace(/[<>:"/\\|?*]/g, "_").slice(0, 60);
+    const fname = `PearlStudio_${safePlace}_${META.placeId || "0"}.rbxlx`;
+    downloadBlob(new Blob([xml], { type: "application/xml;charset=utf-8" }), fname);
+    showToast("Fichier Studio .rbxlx téléchargé !");
+  };
+  document.getElementById("exportJsonBtn").onclick = () => {
+    const clean = stripRuntimeNode(ROOT);
+    const fname = `PearlDex_${META.placeId || "0"}.json`;
+    downloadBlob(new Blob([JSON.stringify({ meta: META, tree: clean }, null, 2)], { type: "application/json" }), fname);
+    showToast("JSON exporté : " + fname);
+  };
+
+  document.getElementById("filterTabs").querySelectorAll(".ftab").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".ftab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      renderTree();
+      if (activeFilter === "assets") { selectedId = ROOT._id; activeTab = "assets"; renderMain(); }
+    };
+  });
+
+  const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  searchInput.addEventListener("input", () => {
+    clearSearchBtn.style.display = searchInput.value ? "inline-flex" : "none";
+    renderTree();
+    if (searchCode && searchInput.value.trim().length >= 2) {
+      activeTab = "gsearch";
+      renderMain();
+    }
+  });
+  clearSearchBtn.onclick = () => { searchInput.value = ""; clearSearchBtn.style.display = "none"; renderTree(); if (activeTab === "gsearch") { activeTab = "auto"; renderMain(); } };
+  document.getElementById("searchCodeBtn").onclick = (e) => {
+    searchCode = !searchCode;
+    e.currentTarget.classList.toggle("active", searchCode);
+    renderTree();
+    if (searchCode && searchInput.value.trim().length >= 2) activeTab = "gsearch";
+    else if (!searchCode && activeTab === "gsearch") activeTab = "auto";
+    renderMain();
+  };
+  document.getElementById("toggleLayoutBtn").onclick = () => { listMode = !listMode; renderMain(); };
+  document.getElementById("expandRootBtn").onclick = () => { expandedIds.add(ROOT._id); if (Array.isArray(ROOT.k)) ROOT.k.forEach(s => expandedIds.add(s._id)); renderTree(); };
+  document.getElementById("collapseAllBtn").onclick = () => { expandedIds.clear(); expandedIds.add(ROOT._id); renderTree(); };
+  document.getElementById("backBtn").onclick = () => { if (historyIdx > 0) { historyIdx--; selectNode(history[historyIdx], false); } };
+  document.getElementById("upBtn").onclick = () => { const cur = NODE_BY_ID.get(selectedId); if (cur && cur._parent) selectNode(cur._parent._id); };
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+      const f = document.getElementById("inFileFind");
+      if (f) { e.preventDefault(); f.focus(); f.select(); }
+    }
+  });
+
+  const resizer = document.getElementById("resizer");
+  const sidebar = document.getElementById("sidebar");
+  let resizing = false;
+  resizer.addEventListener("mousedown", () => { resizing = true; resizer.classList.add("dragging"); });
+  window.addEventListener("mousemove", (e) => { if (!resizing) return; sidebar.style.width = Math.max(200, Math.min(620, e.clientX)) + "px"; });
+  window.addEventListener("mouseup", () => { resizing = false; resizer.classList.remove("dragging"); });
+
+  selectNode(ROOT._id, true);
+})();
+</script>
+</body>
+</html>
+]===]
+
+    local function extractProps(inst)
+        local p = {}
+        pcall(function()
+            local attrs = inst:GetAttributes()
+            if attrs and next(attrs) ~= nil then
+                local attrOut = {}
+                for k, v in pairs(attrs) do
+                    attrOut[sanitizeText(k, 80)] = formatVal(v)
+                end
+                p.Attributes = attrOut
+            end
+        end)
+        pcall(function()
+            local tags = CollectionService:GetTags(inst)
+            if tags and #tags > 0 then
+                p.Tags = table.concat(tags, ", ")
+            end
+        end)
+
+        pcall(function()
+            if inst:IsA("ValueBase") then
+                p.Value = formatVal(inst.Value)
+            elseif inst:IsA("LocalScript") or inst:IsA("Script") then
+                p.Enabled = inst.Enabled
+                p.RunContext = tostring(inst.RunContext.Name)
+            elseif inst:IsA("Sound") then
+                p.SoundId = sanitizeText(inst.SoundId, 200)
+                p.Volume = roundNum(inst.Volume)
+                p.PlaybackSpeed = roundNum(inst.PlaybackSpeed)
+                p.Looped = inst.Looped
+            elseif inst:IsA("Animation") then
+                p.AnimationId = sanitizeText(inst.AnimationId, 200)
+            elseif inst:IsA("MeshPart") then
+                p.MeshId = sanitizeText(inst.MeshId, 200)
+                if inst.TextureID ~= "" then p.TextureID = sanitizeText(inst.TextureID, 200) end
+                p.Size = formatVal(inst.Size)
+                p.Position = formatVal(inst.Position)
+                local rx, ry, rz = inst.CFrame:ToEulerAnglesXYZ()
+                if math.abs(rx) + math.abs(ry) + math.abs(rz) > 0.005 then
+                    p.Rot = string.format("%.2f, %.2f, %.2f", math.deg(rx), math.deg(ry), math.deg(rz))
+                end
+                p.Color = formatVal(inst.Color)
+                p.Material = tostring(inst.Material.Name)
+                p.MatId = inst.Material.Value
+                if inst.Transparency > 0 then p.Transparency = roundNum(inst.Transparency) end
+                p.Anchored = inst.Anchored
+                p.CanCollide = inst.CanCollide
+            elseif inst:IsA("SpecialMesh") or inst:IsA("FileMesh") then
+                p.MeshId = sanitizeText(inst.MeshId, 200)
+                if inst.TextureId ~= "" then p.TextureId = sanitizeText(inst.TextureId, 200) end
+                p.Scale = formatVal(inst.Scale)
+            elseif inst:IsA("Decal") or inst:IsA("Texture") then
+                p.Texture = sanitizeText(inst.Texture, 200)
+            elseif inst:IsA("ParticleEmitter") or inst:IsA("Beam") or inst:IsA("Trail") then
+                if inst.Texture ~= "" then p.Texture = sanitizeText(inst.Texture, 200) end
+                p.Enabled = inst.Enabled
+            elseif inst:IsA("ImageLabel") or inst:IsA("ImageButton") then
+                p.Image = sanitizeText(inst.Image, 200)
+                p.Visible = inst.Visible
+                p.Size = formatVal(inst.Size)
+                p.Position = formatVal(inst.Position)
+            elseif inst:IsA("TextLabel") or inst:IsA("TextButton") or inst:IsA("TextBox") then
+                if inst.Text ~= "" then p.Text = sanitizeText(inst.Text, 180) end
+                p.Visible = inst.Visible
+                p.Size = formatVal(inst.Size)
+                p.Position = formatVal(inst.Position)
+            elseif inst:IsA("GuiObject") then
+                p.Visible = inst.Visible
+                p.Size = formatVal(inst.Size)
+                p.Position = formatVal(inst.Position)
+                p.BgColor = formatVal(inst.BackgroundColor3)
+            elseif inst:IsA("ScreenGui") or inst:IsA("BillboardGui") or inst:IsA("SurfaceGui") then
+                p.Enabled = inst.Enabled
+            elseif inst:IsA("Lighting") then
+                p.ClockTime = roundNum(inst.ClockTime)
+                p.Brightness = roundNum(inst.Brightness)
+                p.Ambient = formatVal(inst.Ambient)
+            elseif inst:IsA("PostEffect") then
+                p.Enabled = inst.Enabled
+            elseif inst:IsA("Light") then
+                p.Enabled = inst.Enabled
+                p.Brightness = roundNum(inst.Brightness)
+                p.Range = roundNum(inst.Range)
+                p.Color = formatVal(inst.Color)
+            elseif inst:IsA("Sky") then
+                p.SkyboxBk = sanitizeText(inst.SkyboxBk, 200)
+                p.SkyboxFt = sanitizeText(inst.SkyboxFt, 200)
+                p.SkyboxUp = sanitizeText(inst.SkyboxUp, 200)
+                p.SkyboxDn = sanitizeText(inst.SkyboxDn, 200)
+                p.SkyboxLf = sanitizeText(inst.SkyboxLf, 200)
+                p.SkyboxRt = sanitizeText(inst.SkyboxRt, 200)
+            elseif inst:IsA("Shirt") then
+                p.ShirtTemplate = sanitizeText(inst.ShirtTemplate, 200)
+            elseif inst:IsA("Pants") then
+                p.PantsTemplate = sanitizeText(inst.PantsTemplate, 200)
+            elseif inst:IsA("Tool") then
+                if inst.ToolTip ~= "" then p.ToolTip = sanitizeText(inst.ToolTip, 120) end
+                p.RequiresHandle = inst.RequiresHandle
+            elseif inst:IsA("ProximityPrompt") then
+                p.ActionText = sanitizeText(inst.ActionText, 80)
+                p.ObjectText = sanitizeText(inst.ObjectText, 80)
+                p.HoldDuration = roundNum(inst.HoldDuration)
+            elseif inst:IsA("BasePart") then
+                p.Size = formatVal(inst.Size)
+                p.Position = formatVal(inst.Position)
+                local rx, ry, rz = inst.CFrame:ToEulerAnglesXYZ()
+                if math.abs(rx) + math.abs(ry) + math.abs(rz) > 0.005 then
+                    p.Rot = string.format("%.2f, %.2f, %.2f", math.deg(rx), math.deg(ry), math.deg(rz))
+                end
+                p.Color = formatVal(inst.Color)
+                p.Material = tostring(inst.Material.Name)
+                p.MatId = inst.Material.Value
+                if inst.Transparency > 0 then p.Transparency = roundNum(inst.Transparency) end
+                p.Anchored = inst.Anchored
+                p.CanCollide = inst.CanCollide
+            end
+        end)
+
+        if next(p) == nil then return nil end
+        return p
+    end
+
+    local function buildHtmlFromPayload(payload, gameName)
+        local bgHex = colorToHex(theme and theme.panel, Color3.fromRGB(14, 15, 22))
+        local bg2Hex = colorToHex(theme and theme.panel2, Color3.fromRGB(18, 19, 28))
+        local cardHex = colorToHex(theme and theme.card, Color3.fromRGB(23, 24, 35))
+        local cardHoverHex = colorToHex(theme and theme.cardHover, Color3.fromRGB(31, 33, 47))
+        local borderHex = colorToHex(theme and theme.border, Color3.fromRGB(44, 46, 62))
+        local accHex, accRgb = colorToHex(theme and theme.accent, Color3.fromRGB(145, 120, 255))
+        local acc2Hex, acc2Rgb = colorToHex(theme and theme.accent2, Color3.fromRGB(90, 160, 255))
+        local textHex = colorToHex(theme and theme.text, Color3.fromRGB(235, 235, 242))
+        local subHex = colorToHex(theme and theme.sub, Color3.fromRGB(130, 134, 152))
+        local dangerHex = colorToHex(theme and theme.danger, Color3.fromRGB(220, 60, 60))
+
+        local safeTitle = (sanitizeText(gameName, 60):gsub("[<>&\"]", "")) .. " - Pearl Dex & Resource Dumper"
+        local logoUri = ""
+        if type(PEARL_LOGO_SKY_B64) == "string" and #PEARL_LOGO_SKY_B64 > 100 then
+            logoUri = "data:image/png;base64," .. PEARL_LOGO_SKY_B64
+        end
+        local faviconTag = logoUri ~= "" and ('<link rel="icon" type="image/png" href="' .. logoUri .. '">') or ""
+
+        local cssStyled = HTML_CSS_PART
+            :gsub("__BG__", bgHex)
+            :gsub("__BG2__", bg2Hex)
+            :gsub("__CARD__", cardHex)
+            :gsub("__CARD_HOVER__", cardHoverHex)
+            :gsub("__BORDER__", borderHex)
+            :gsub("__ACCENT_RGB__", accRgb)
+            :gsub("__ACCENT2_RGB__", acc2Rgb)
+            :gsub("__ACCENT2__", acc2Hex)
+            :gsub("__ACCENT__", accHex)
+            :gsub("__TEXT__", textHex)
+            :gsub("__SUB__", subHex)
+            :gsub("__DANGER__", dangerHex)
+
+        local jsonStr = HttpService:JSONEncode(payload)
+        jsonStr = jsonStr:gsub("</", "<\\/"):gsub("<!%-%-", "<\\!--")
+        local logoJsLit = HttpService:JSONEncode(logoUri)
+
+        return table.concat({
+            '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>',
+            safeTitle,
+            '</title>',
+            faviconTag,
+            cssStyled,
+            jsonStr,
+            '</script><script>\nconst PEARL_LOGO_SRC = ',
+            logoJsLit,
+            ';\n',
+            HTML_JS_PART1,
+            HTML_JS_PART2,
+        })
+    end
+
+    local function runPearlWebDexDump()
+        if V.WebDexRunning then
+            notify("Dex Dumper", "Un dump est deja en cours !", Color3.fromRGB(255, 180, 70))
+            return
+        end
+        V.WebDexRunning = true
+        V.WebDexCancel = false
+
+        local ui = createOrUpdateDexModal()
+        ui.actionBtn.MouseButton1Click:Connect(function()
+            playClick()
+            if V.WebDexRunning then
+                V.WebDexCancel = true
+                ui.statusLbl.Text = "Annulation en cours..."
+            end
+        end)
+
+        task.spawn(function()
+            local okRun, errRun = pcall(function()
+                local decompFn, getBcFn = getDecompilerFns()
+                local bytecodeCache = {}
+                local visited = {}
+                local stats = { nodes = 0, scripts = 0, remotes = 0, decompOk = 0, truncated = false }
+                local startTick = tick()
+
+                local gameName = "Place_" .. tostring(game.PlaceId)
+                pcall(function()
+                    local info = MarketplaceService:GetProductInfo(game.PlaceId)
+                    if info and info.Name and info.Name ~= "" then
+                        gameName = info.Name
+                    end
+                end)
+
+                local function updateProgress(pct, msg)
+                    if not ui or not ui.gui or not ui.gui.Parent then return end
+                    ui.progFill.Size = UDim2.new(math.clamp(pct, 0.03, 1), 0, 1, 0)
+                    ui.statusLbl.Text = msg
+                    ui.infoLbl.Text = string.format(
+                        "Jeu : %s\nObjets : %d / %d  |  Scripts : %d (Decomp: %d)\nRemotes : %d  |  Temps : %.1fs",
+                        gameName, stats.nodes, DEX_MAX_NODES, stats.scripts, stats.decompOk, stats.remotes, tick() - startTick
+                    )
+                end
+
+                local function extractSource(inst)
+                    local fullPath = tostring(inst.Name)
+                    pcall(function() fullPath = inst:GetFullName() end)
+                    if not V.DexDecompile then
+                        return "-- [Pearl Dex] Decompilation desactivee\n-- Path: " .. sanitizeText(fullPath, 240)
+                    end
+                    local okSrc, directSrc = pcall(function() return inst.Source end)
+                    if okSrc and type(directSrc) == "string" and #directSrc > 0 then
+                        stats.decompOk = stats.decompOk + 1
+                        return sanitizeText(directSrc)
+                    end
+                    if inst.ClassName == "Script" then
+                        local rc = "Legacy"
+                        pcall(function() rc = tostring(inst.RunContext.Name) end)
+                        if rc ~= "Client" and rc ~= "Plugin" then
+                            local hasBc = false
+                            if getBcFn then
+                                local okB, bc = pcall(getBcFn, inst)
+                                hasBc = (okB and type(bc) == "string" and #bc > 0)
+                            end
+                            if not hasBc then
+                                return "-- [Pearl Dex] Server Script (RunContext: " .. rc .. ")\n-- Path: " .. sanitizeText(fullPath, 240) .. "\n-- Le bytecode serveur n'est pas replique cote client par Roblox."
+                            end
+                        end
+                    end
+                    local bcKey = nil
+                    if getBcFn then
+                        local okB, bc = pcall(getBcFn, inst)
+                        if okB and type(bc) == "string" and #bc > 0 then
+                            bcKey = bc
+                            if bytecodeCache[bcKey] then
+                                stats.decompOk = stats.decompOk + 1
+                                return bytecodeCache[bcKey]
+                            end
+                        end
+                    end
+                    if decompFn then
+                        if stats.scripts % 3 == 0 then task.wait() end
+                        local okD, resD = pcall(decompFn, inst)
+                        if okD and type(resD) == "string" and #resD > 0 then
+                            local clean = sanitizeText(resD)
+                            if bcKey then bytecodeCache[bcKey] = clean end
+                            stats.decompOk = stats.decompOk + 1
+                            return clean
+                        end
+                    end
+                    return "-- [Pearl Dex] Source indisponible ou executeur sans decompile()\n-- Class: " .. tostring(inst.ClassName) .. "\n-- Path: " .. sanitizeText(fullPath, 240)
+                end
+
+                local function scanInstance(inst, depth)
+                    if V.WebDexCancel or stats.nodes >= DEX_MAX_NODES then
+                        stats.truncated = true
+                        return nil
+                    end
+                    if not inst or visited[inst] or depth > DEX_MAX_DEPTH then return nil end
+
+                    local okC, cls = pcall(function() return inst.ClassName end)
+                    local okN, name = pcall(function() return inst.Name end)
+                    if not okC or not okN then return nil end
+                    if cls == "Terrain" then return nil end
+                    if PEARL_SKIP_GUIS[name] and cls == "ScreenGui" then return nil end
+
+                    local okKids, children = pcall(function() return inst:GetChildren() end)
+                    if not okKids or type(children) ~= "table" then children = {} end
+
+                    if V.DexSkipEmptyParts and #children == 0 then
+                        local isPlainPart = false
+                        pcall(function()
+                            isPlainPart = inst:IsA("BasePart") and not inst:IsA("MeshPart") and next(inst:GetAttributes()) == nil
+                        end)
+                        if isPlainPart then return nil end
+                    end
+
+                    visited[inst] = true
+                    stats.nodes = stats.nodes + 1
+                    if stats.nodes % 90 == 0 then
+                        updateProgress(math.min(0.84, 0.04 + (stats.nodes / DEX_MAX_NODES) * 0.8), "Scan Explorer : " .. tostring(name))
+                        task.wait()
+                    end
+
+                    local node = {
+                        n = sanitizeText(name, 140),
+                        c = tostring(cls),
+                    }
+                    local props = extractProps(inst)
+                    if props then node.p = props end
+
+                    if cls == "RemoteEvent" or cls == "RemoteFunction" or cls == "UnreliableRemoteEvent" or cls == "BindableEvent" or cls == "BindableFunction" then
+                        stats.remotes = stats.remotes + 1
+                    end
+                    if cls == "LocalScript" or cls == "ModuleScript" or cls == "Script" then
+                        stats.scripts = stats.scripts + 1
+                        node.s = extractSource(inst)
+                    end
+
+                    if #children > 0 and stats.nodes < DEX_MAX_NODES then
+                        local childNodes = {}
+                        -- On massive map folders (>1800 children), prioritize scripts/folders/models/remotes first and cap plain sibling Parts
+                        local largeContainer = (depth >= 2 and #children > 1800)
+                        local plainPartCount = 0
+                        if largeContainer then
+                            table.sort(children, function(a, b)
+                                local ac, bc = "", ""
+                                pcall(function() ac = a.ClassName end)
+                                pcall(function() bc = b.ClassName end)
+                                local ap = (ac == "Part" or ac == "WedgePart" or ac == "CornerWedgePart") and 1 or 0
+                                local bp = (bc == "Part" or bc == "WedgePart" or bc == "CornerWedgePart") and 1 or 0
+                                return ap < bp
+                            end)
+                        end
+                        for _, child in ipairs(children) do
+                            if V.WebDexCancel or stats.nodes >= DEX_MAX_NODES then
+                                stats.truncated = true
+                                break
+                            end
+                            if largeContainer then
+                                local cCls, cKidCount = "", 0
+                                pcall(function()
+                                    cCls = child.ClassName
+                                    cKidCount = #child:GetChildren()
+                                end)
+                                if (cCls == "Part" or cCls == "WedgePart") and cKidCount == 0 then
+                                    plainPartCount = plainPartCount + 1
+                                    if plainPartCount > 450 then
+                                        stats.truncated = true
+                                        continue
+                                    end
+                                end
+                            end
+                            local cn = scanInstance(child, depth + 1)
+                            if cn then
+                                childNodes[#childNodes + 1] = cn
+                            end
+                        end
+                        if #childNodes > 0 then
+                            node.k = childNodes
+                        end
+                    end
+                    return node
+                end
+
+                local rootChildren = {}
+                local scannedServices = {}
+                for _, svcName in ipairs(PRIORITY_SERVICES) do
+                    if V.WebDexCancel then break end
+                    local okS, svc = pcall(function() return game:GetService(svcName) end)
+                    if okS and svc and not scannedServices[svc] then
+                        scannedServices[svc] = true
+                        local sn = scanInstance(svc, 1)
+                        if sn then rootChildren[#rootChildren + 1] = sn end
+                    end
+                end
+
+                pcall(function()
+                    for _, svc in ipairs(game:GetChildren()) do
+                        if V.WebDexCancel or stats.nodes >= DEX_MAX_NODES then break end
+                        if not scannedServices[svc] then
+                            local okCls, cls = pcall(function() return svc.ClassName end)
+                            if okCls and cls ~= "Workspace" and cls ~= "CoreGui" and cls ~= "CorePackages" and cls ~= "RobloxReplicatedStorage" then
+                                local okTry = pcall(function() return svc:GetChildren() end)
+                                if okTry then
+                                    scannedServices[svc] = true
+                                    local sn = scanInstance(svc, 1)
+                                    if sn then rootChildren[#rootChildren + 1] = sn end
+                                end
+                            end
+                        end
+                    end
+                end)
+
+                if V.DexIncludeNil and not V.WebDexCancel and stats.nodes < DEX_MAX_NODES then
+                    updateProgress(0.65, "Scan _NilInstances & _LoadedModules...")
+                    local g = (getgenv and getgenv()) or _G
+                    local nilFn = getnilinstances or (g and g.getnilinstances)
+                    if typeof(nilFn) == "function" then
+                        local okNils, nilList = pcall(nilFn)
+                        if okNils and type(nilList) == "table" and #nilList > 0 then
+                            local nilKids = {}
+                            for _, obj in ipairs(nilList) do
+                                if V.WebDexCancel or stats.nodes >= DEX_MAX_NODES then break end
+                                if typeof(obj) == "Instance" and not visited[obj] then
+                                    local okDesc, inGame = pcall(function() return obj:IsDescendantOf(game) end)
+                                    if okDesc and not inGame then
+                                        local nn = scanInstance(obj, 2)
+                                        if nn then nilKids[#nilKids + 1] = nn end
+                                    end
+                                end
+                            end
+                            if #nilKids > 0 then
+                                rootChildren[#rootChildren + 1] = { n = "_NilInstances", c = "Folder", k = nilKids }
+                            end
+                        end
+                    end
+
+                    local modFn = getloadedmodules or (g and g.getloadedmodules)
+                    if typeof(modFn) == "function" then
+                        local okMods, modList = pcall(modFn)
+                        if okMods and type(modList) == "table" and #modList > 0 then
+                            local modKids = {}
+                            for _, obj in ipairs(modList) do
+                                if V.WebDexCancel or stats.nodes >= DEX_MAX_NODES then break end
+                                if typeof(obj) == "Instance" and not visited[obj] then
+                                    local mn = scanInstance(obj, 2)
+                                    if mn then modKids[#modKids + 1] = mn end
+                                end
+                            end
+                            if #modKids > 0 then
+                                rootChildren[#rootChildren + 1] = { n = "_LoadedModules", c = "Folder", k = modKids }
+                            end
+                        end
+                    end
+                end
+
+                -- Scan Workspace LAST so scripts, modules, remotes, and GUIs are always 100% preserved first
+                if not V.WebDexCancel and stats.nodes < DEX_MAX_NODES then
+                    local okWs, ws = pcall(function() return game:GetService("Workspace") end)
+                    if okWs and ws and not scannedServices[ws] then
+                        scannedServices[ws] = true
+                        updateProgress(0.72, "Scan Workspace (Map & Models)...")
+                        local wsn = scanInstance(ws, 1)
+                        if wsn then
+                            table.insert(rootChildren, 1, wsn)
+                        end
+                    end
+                end
+
+                if V.WebDexCancel then
+                    notify("Dex Dumper", "Scan annule.", Color3.fromRGB(255, 165, 0))
+                    destroyModal()
+                    return
+                end
+
+                updateProgress(0.88, "Encodage JSON & Generation page Web...")
+                task.wait()
+
+                local payload = {
+                    meta = {
+                        gameName = sanitizeText(gameName, 100),
+                        placeId = game.PlaceId,
+                        jobId = tostring(game.JobId),
+                        timestamp = os.date("%Y-%m-%d %H:%M:%S"),
+                        truncated = stats.truncated,
+                    },
+                    tree = {
+                        n = sanitizeText(gameName, 80),
+                        c = "DataModel",
+                        k = rootChildren,
+                    }
+                }
+
+                local html = buildHtmlFromPayload(payload, gameName)
+                local placeFile = "Pearl_Dex_" .. tostring(game.PlaceId) .. ".html"
+                local latestFile = "Pearl_Dex_Latest.html"
+                _G.PearlLastDexHtml = html
+                _G.PearlLastDexFile = latestFile
+
+                updateProgress(0.95, "Ecriture sur disque & ouverture navigateur...")
+                local wrote = false
+                if typeof(writefile) == "function" then
+                    local okW = pcall(writefile, placeFile, html)
+                    pcall(writefile, latestFile, html)
+                    wrote = okW
+                end
+
+                local opened, openMode, openTarget = tryOpenInBrowser(html, latestFile)
+                local clipFn = getClipFn()
+                if clipFn and openTarget then
+                    pcall(clipFn, openTarget)
+                end
+
+                if ui and ui.gui and ui.gui.Parent then
+                    ui.progFill.Size = UDim2.new(1, 0, 1, 0)
+                    local sizeKb = math.floor(#html / 102.4) / 10
+                    if opened then
+                        ui.statusLbl.Text = "PAGE WEB OUVERTE ! (" .. tostring(sizeKb) .. " KB)"
+                        ui.statusLbl.TextColor3 = Color3.fromRGB(80, 220, 130)
+                        ui.infoLbl.Text = string.format(
+                            "Ouvert via %s : %s\nFichier aussi sauve : workspace/%s\n%d objets | %d scripts | %d remotes.\nUtilise 'ZIP ALL' en haut de la page pour telecharger le ZIP !",
+                            openMode == "bridge" and "Bridge Local" or "Navigateur",
+                            tostring(openTarget),
+                            placeFile,
+                            stats.nodes, stats.scripts, stats.remotes
+                        )
+                    else
+                        ui.statusLbl.Text = wrote and ("FICHIER PRET DANS workspace/ (" .. tostring(sizeKb) .. " KB)") or "WRITEFILE INDISPONIBLE (BRIDGE REQUIS)"
+                        ui.statusLbl.TextColor3 = wrote and Color3.fromRGB(80, 220, 130) or Color3.fromRGB(255, 180, 70)
+                        ui.infoLbl.Text = string.format(
+                            "Fichier genere : workspace/%s (copie dans presse-papier)\nEt aussi : workspace/%s\n%d objets | %d scripts | %d remotes.\nDouble-clique le .html (ou lance pearl_web_bridge.py pour auto-open) puis clique 'ZIP ALL' !",
+                            latestFile, placeFile, stats.nodes, stats.scripts, stats.remotes
+                        )
+                    end
+                    ui.actionBtn.Text = "Copier Chemin / URL"
+                    ui.actionBtn.MouseButton1Click:Connect(function()
+                        playClick()
+                        if clipFn then
+                            pcall(clipFn, openTarget or latestFile)
+                            notify("Dex Dumper", "Copie : " .. tostring(openTarget or latestFile), Color3.fromRGB(80, 200, 120))
+                        end
+                    end)
+                end
+
+                notify("Dex Dumper", opened and "Page Web Dex ouverte !" or ("HTML sauve : " .. latestFile), Color3.fromRGB(80, 200, 120))
+            end)
+
+            V.WebDexRunning = false
+            if not okRun then
+                notify("Dex Dumper", "Erreur : " .. tostring(errRun):sub(1, 70), Color3.fromRGB(255, 80, 80))
+                if ui and ui.gui and ui.gui.Parent then
+                    ui.statusLbl.Text = "Erreur pendant le dump"
+                    ui.statusLbl.TextColor3 = Color3.fromRGB(255, 90, 90)
+                    ui.infoLbl.Text = tostring(errRun)
+                end
+            end
+        end)
+    end
+
+    _G.runPearlWebDexDump = runPearlWebDexDump
+    _G.reopenLastPearlWebDex = function()
+        if not _G.PearlLastDexHtml then
+            notify("Dex Dumper", "Aucun dump recent en memoire. Lance d'abord un dump !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        local fName = _G.PearlLastDexFile or "Pearl_Dex_Latest.html"
+        local opened, _, target = tryOpenInBrowser(_G.PearlLastDexHtml, fName)
+        local clipFn = getClipFn()
+        if clipFn and target then pcall(clipFn, target) end
+        notify("Dex Dumper", opened and "Re-ouvert dans ton navigateur !" or ("Chemin copie : " .. tostring(target)), Color3.fromRGB(80, 200, 120))
+    end
+end
+
+createButton("Open Web Dex UI & Resource Dumper", function()
+    if _G.runPearlWebDexDump then
+        _G.runPearlWebDexDump()
+    end
+end, ServerContent, "Ouvrir")
+
+createButton("Re-ouvrir Dernier Web Dex (Copier Chemin)", function()
+    if _G.reopenLastPearlWebDex then
+        _G.reopenLastPearlWebDex()
+    end
+end, ServerContent, "Re-ouvrir")
+
 
 
 createLabel("TIME & VISUALS", ServerContent)
@@ -18450,7 +21391,7 @@ end
 
 createLabel("PERSONNALISATION DU MENU", SettingsContent)
 
-createToggle("Bulles Animées (Background)", true, function(enabled)
+createToggle("Flocons de Noël Animés (Background)", true, function(enabled)
     V.BubblesEnabled = enabled
     if BubblesContainer then
         BubblesContainer.Visible = enabled
