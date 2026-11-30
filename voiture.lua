@@ -12350,7 +12350,7 @@ _G.stopAttachBloxFruit = function()
             myHum.PlatformStand = false
         end
     end)
-    notify("Player", "Détaché (BloxFruit)", Color3.fromRGB(255, 90, 90))
+    notify("Player", "Détaché (TP Glide)", Color3.fromRGB(255, 90, 90))
 end
 local stopAttachBloxFruit = _G.stopAttachBloxFruit
 
@@ -13297,7 +13297,7 @@ end, function(btn)
 end)
 
 
-createActionButton('attach player (<font color="rgb(175,110,255)">bloxfruit</font>)', function(btn)
+createActionButton('TP Glide (<font color="rgb(175,110,255)">Attach</font>)', function(btn)
     if selectedPlayer == LocalPlayer then
         notify("Attach", "Impossible de s'attacher à soi-même !", Color3.fromRGB(255, 165, 0))
         return
@@ -13309,7 +13309,7 @@ createActionButton('attach player (<font color="rgb(175,110,255)">bloxfruit</fon
     end
 end, function(btn)
     local active = (V.AttachedBloxFruit == selectedPlayer)
-    btn.Text = active and 'Stop attach (<font color="rgb(175,110,255)">bloxfruit</font>)' or 'attach player (<font color="rgb(175,110,255)">bloxfruit</font>)'
+    btn.Text = active and 'Stop TP Glide (<font color="rgb(175,110,255)">Attach</font>)' or 'TP Glide (<font color="rgb(175,110,255)">Attach</font>)'
     return active
 end)
 
