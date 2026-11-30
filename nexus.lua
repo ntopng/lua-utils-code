@@ -1,1 +1,15691 @@
---[[ v1.0.0 https://wearedevs.net/obfuscator ]] return(function(...)local O={"CZ=uq@b93$R","CkGR*PXmT!6N^tO43`X","Cg(icp\'kBtsuc*#+XNI)AqI6$3j.R";"Cno.r9,Apg%3U$-83DR(X:b<\'59]j";"CG_p^RqE$l";"CV]hp","Cq4C`";"CB786";"CuJPV+;2b$";"CI;t:kpg<+P","CO4/Z6gsXQ\"i*Uo7<=\\@JGO8>E$gr","C`SHK","C/6HCj#E","C@OQ@igMYc.H)@eh7MnJ8","C4d\'\'9!=Upjoe=";"Ce6lDmf!T";"Ch?YBhE*H+,#au";"CX$X1$;QXhFi,^4ku4";"CmaK[","C[a=k","CeU$)Vp2MP","C#^0]Qi0R";"CXs)[31Zk?TKA`XfE/S^`F$","CJ2[lo","C7uA`de;Ah3BgY,@u4";"C]s?SgC]i";"CXkYebGROheo7","CHT*>ENs;\'n2.@0\'pkKJ";"CX7=5N*amML#%iB%gt2eBMAnB\'l]Q";"Cn>=T4F&B&B","C>I+)9isU`","Col%M";"Ci:u#%u4","C$o\\s8GRlZV?&$";"CG_meW!J";"C]LJ4J^/(Cc3q`a.)4`nTn4f:e?6[","C$6lhm\'C1k/b<Hk>Q5R","C]$;Q","C`A>SNs_[Q$QVd(7_=bk?";"CiQ7r^=Ac";"CJc=4";"C;/.!\"VF6m?3.H,LR%_($q5\';qg45";"CQSNL";"CA\"-Mk","C-%KttfGft7)=;hk]X*I-","C)RD:t97Ol";"CYdD?bi\'","C\\#S16?V^Y05mo";"CY:7]\"DN%#`%u?,","C&\'.[","CG;+3";"CC>#Nr","C]>&3WRoR_h`%^>,.3+";"CFmig$R>2NWLd?","CYA41=u[&(f=Ap";"CG-Oek:9<TNpbT>u@_\\";"Cf:hK2r5Df";"CV7[)g";"CC-S_";"Cus4%","C-8NZanAL";"C;9uo;AV;XT.nEa";"C1Q+J;SQW","C*$:\\&Fk","Cai-\',srs$";"CEI]^fTfl69>1B+7-#9";"C,CFjGC=>\'Y.hBQI)oq*<","CNiirQ";"CH^&!K)\\j6QRR$g","CYT,h","Cut[M";"CE_H6EX[`^h4f\\U7*f#n\\kc0[He8l";"Cn&!%$";"Ca=YHilkj*sU&hXY*\\H","CmtAU(*O+r+L\'g)k[q<]EXfqYN&O`=;DcAuIMg";"Cr)mr+C&_ZT`D=";"CB)c]/2Fo$PMDlojh]U7";"C$7PK*eQ_Uru=iM+$3$\\dbl`YH>6&(6!k2F@)]Lo?o1%On.\'A:>EO4";"Ctb=:t";"C\'CrPf:`V?`\\,^7Q","Cn]KABEt%1Z:d\"2!+\'C","C_4DW$YSIW1kE+SP";"CYD;G";"CXHOQ)lJ*e*VQk^=&iZ";"C?Y;;:","CoP@\\1","Cd;0frs7MII/0g/XMQGMr";"Cml>TWj%>,";"C@.\\:>$5J";"C400*","CLE+&@aIY%+^&#qspX","CInN6CVn\\!4";"C,$_WV1r","Cl:Hlb$NEF$_\'o0Z";"CE[0\'","C7MVQ6;lo";"CMA$`","CkN#n?Apr6%";"C,o\'nJ*<AU";"CO];bjo9g<8:j";"CKa^8?46h";"C*^:-;N7Af","CM&42^\"tr@)R&","CoZ&6989:p\\","Cd--N";"C;5pW","CHARp^QU(","C0ja7MQu]V","CoasE)Z*I","C`Of#bn!V","C!-]F9NqHcL";"C4mA0dL>jS==XntE","CAG!I";"C`Z^=EGbdOs4C4CJ=]Eq1","ClameM:^d;qHuG]=","C#YfG";"C=Z6.^";"Ca`<MB","Cp?DC9kALO\"KaE)+*Rp";"C8R+`U^+o","CoVVIgY+^7^ib-WQY)3";"CCT\\K","CTL9p/@/5l*-!M","CfP^qZ_V!";"CokW2lg38Fj";"Cj`Q^rp-Ma:obC";"C4^82afO@OU";"CE>-\\e","C6[?T","Cb_2;GWj-kl","CQop#I";"C16,*gb3j+_";"C*T8l";"Cpt=\'","C-Z>6XgZr!ZO*$-26[WKS3heQ;(MEVA!aJE[D1*;O7,CUYDTq","CmZ`StuYjc","Ci&DNp&fY.(";"Ct$fHBj6\'W=","CS6gVcA?8","CX$X1$;b1","CMICap@;7Cs","C]]%=T","CEpANWaq0XS";"CC^1\\d";"CDJaqnVI,5R$K-HHfjoc]","C<AVV`8e+Q";"CVEqc";"ChNW$a<c%pJj_`]`";"Ct6T7A3_1","CtRi11:.gsMu>","C=&asA.Di(L9$h","CZUkWhXq`=#bKIa;4V";"C_Jg<","CN%Vpg)/+O5uRB!!";"C%Hi\\";"C9fO7N+k","CYApU:X+Vr]4k<[J","C$aVu*","C+TB;\")I5";"C70VQg:]*F:Gb^R6","CCb,d","CdmW8S","CgM[[H";"C\"WDh";"Cq&:,F)4nSh";"C1Z#AmQ-&X";"CWR<$","C0\\pD!,F0";"CY7W8","Cu[&GJ;#","CDStihlGCnaDJu";"C_N#G";"CSX0dZ)YA3C";"CX$X/su\"99","CgkcmnGCmU%m=E","C]5;/M;V\"Pb";"CV:5A),0e<9","CH2*>","C\'nk\\Ti?M-FD3>k\'";"C3,b\\J!sn","ChEg,<EV`E=XT2,R%C)n","CuA9]t","Ct=-oV\'GNF,Bu";"ChtU\"&9[0l<\'ME;$/Dc";"CC0*?6AqAjm";"CN4)g","CEGJeAi<e&";"C^.H#p","C1&k-";"C,[;ath??prOP_Zh","Cg<.A(A$";"CQa,t;_R";"Cu9UN,";"CT+!o";"C0dUcoLHoV?=!l;rNPe$";"CG1RJ";"CJpVXf";"C-/_bG<*enrVj(6,%b2p";"CGlYnI2si%&.QZ^OOij:","C.Zn\\LBBad,";"C1Wd(`pG`):q1<","C9@^p-E%HS?6I2.].qIV\'";"Cf+A+S","CO*I^Q&f_^+5#`&)N?6o";"CJ\\@#+q4";"COjX8V)n!";"CqD42\'Vk";"Cg-NXQ";"CoOim";"C\\SJAH#Fi7";"C5!([pbm;#)","C,Lq=5","ChUFZ";"CS&eTIl3?^gBtS";"CHec^uSI:E";"CE*1qFo7l";"CI)sK","CY\'1EXoSQS$HuO7";"C\"5N\\:$GSC","CX6";"Cf<G;","C2]l$7/R";"CODW6";"C[!Rg20.f","Ct\"]3","CW#mk>CMTH@";"C+\'is<d7HV!#l;9`.DrW\'\\`$hnA!6";"Cu]/t^pMOZmW0\\$n";"CC>BJN8)";"C2cplS";"ClOZIIRR81iEI$8_hY0-#rT$^*Wf^";"C9EbP4$P1;O7rBrO","CpV1S1bnG>>aR/:\'6,ShO","Cd6rnl";"Cqa`ld=uEgF+T63o","Cp0>JN?q(g","Cl5<39uqMlIV@ftSJUQ";"CZA-8nb>";"C?S2Q","CZ/P3=";"Cu9b+","C%IQ\"","C+5u*B@kNq+@r!";"C\'Vp;&oheFMXkAXFXC","Cm3@,8","CYUtB";"CnlHW","CQ)\\7c","CnQB2","CRN0W","C2&\\:","ClXO)C";"C^`W#Cg<1","C5K(]S";"Chsk(s";"Cg&A$3Hm`#","Chqrt";"ChO+;Yj7","CNjs2\\aHDBO#-r","CRLd>J","Ci5^$misoV0<N&n","CD<WJ>*b<";"CJc7n\\\\L^N<O_IX^65<u","C@^<P";"CObC5";"CbGq7<","C@,@[dd8CQ";"C,kH%iIh!@","CkaI[1m5A^cf[W[","C6FY<a";"C%<XhUr;<B";"CO`0D";"C6;,E`:@SP";"C/lhn";"C7aSe#fSZV[decakp^P%Mo]4`]7<@","Cg,Qo","CCm:\"k\\#84*G]HZ8p4R8s","C=Ss0W","C/4m5S&0apOa47N`iP?","C;+3\\d2#";"C;TL/ALQ$";"C?OBs\'^#c","CdpeJ9Q.a$\\pM5\\P\"T!t/","CuXLt";"C<h_fLosP8qkIn5\\i:bYEC*G3FD]K`/b9dW7/4O\"V&je6[*$3u>3Y\'3s90-f9UcE<%aN%$0TA`tal5_b`<2R+L2Qc@OrQ[BEUNgn=r:BB@J_Sk_\'H=4f.Y.^`%kUc\'+tEn","C=-d&6R!,i<","CK,;$)";"CdCEXI","CdTqLUj1[c","CL93","C&Gg\"0;0-/EuaT/QS=@%","Clo(OGLK-._>.]jG4.b";"C-\"Y/Ek*MSOEjrH\'";"CA)j\"OB*$)UoQ";"C_=+F","CoK(hbra","C\\aS]t&i],Z&$","Cd5R[fS)EhO\"IPDO_]C@loqj^jBdFWAX5TG;K,JII<sT]h;ui!;0_56iY\';t-GoY";"C;E-Iub^";"CBK<A[_-1";"C>QaeXDV";"C#WnO).;]";"Ch5[h-","C\"tNN";"CS9gR))PYY","CWChP","C,U/g-KKN(_";"C&;?`^Vm","Ck#6IfY<Eh";"CXP%d-&9J4T=EA","C74$&;3Nq6&i[";"C\'[N[e=lj\"1","CV,5>,mPJ+B&dN/&YJ";"C#OS1:UY:fu","C8-:=Nd&Tq!lc";"C8jf)","C0<#Y\\sI","C/Bc9#:$*IuO58^p^X";"C>+%<","C=XL5","CfQ7#ok]N*53g","C%Wpg!Wp5*:5<RCnMV+KZ0>","CM\'Ak\'+[\'m","CJCQI8uq-/Gl7C-Pu>";"C+s7p","C(.-","C_fG6`","CoXr67";"CW`(\"","CKLq\\G>>NA5ukj","CA$U^VmhD^","C<!8hXZ)2";"Cb>@s";"Ch`1+p\"GV\'M1%)A<VFT*di;&uq\\L2","CGN";"C*+\\-";"Cg\"nVK\"[2E;VP9D/A#=";"Ci/X>V[(\\kcEbc3V10rY";"CnURd\"";"C[j:/eEl";"CSf$s2q65d";"CF9\"!?ib5?VrYb";"C@TRWGd((\'4OcAQT072G";"CeZ@<8q.=?ASsN-R?[s","CpnH;5J@u;7JF/IH:UP";"C\\kjI$%_m\"79ZESp";"CX$X1$;QXhFi,^4ku-X[s;^[4fi\'","CJQ=N/";"C;5QOE&9k";"CR<uFM","C<a&@Jr0ltJ","COl";"C8[MV<D\\=5*g\'OHT";"C[Xqdn","CO`BER^/8h";"CfBp!>","C:1+.D-Jsu","Cm\',n","C9?sE+MIs@3";"Cui-efg&(![]\"=i";"CLV*Lo","C3+hh*\'#6";"C$k#Q2NI\\W5Op+","CaI59jVF_LT\\k)";"C&5Kb]Xc)lf&UOD(W18","CB\\6j","C:t8","CK.\\da","C(YIhl";"Cl.Bc","CM^Lf";"C0AH\"=A(Tg","C;&Of(\"9";"C4&cqY6E";"Cf=Wi=+$";"CmZ`8ji:ogM=+9[","C\\#cCj:@4J/","C/%S7B";"C3QO;H#**qtN\"2&$";"C7:Tjf%OC+t5*\\kS:sTH+e>9M35`#","C\\8&e3`F*-)","Cd^\"A)H9ulU";"Ck$;\\@n\'\"00I*K/.hD2^^IH1e,E@DLk0.TW<9]\\9.V1+it\'e([,KbDZIYbj","C\\::-\\LN";"CBTYn3#?m$.mO","C[Yu%Sd(f0U";"C?Cg5lrke;[^U0$)","C\\`TlOX)0r","C\\&f)nV:U","CmZ`<B";"C5Pp!";"C-V;KPRj=_\'","CBfpH";"C=-Hr","C-[Yu:.200","C\':U3\\GD\\:Y","C$Y<<#";"Cp8CpJ";"CFnS.J\\`kg,M[","C1s5)hpWiL__Me,","CGETTkkH\",";"C&ffhM";"C^0p]7";"CEsbu3da!@._I(>S/B=!";"C\'`MA";"C:BPbK]Jq","CIBXE";"C1B7q";"C]H@&2";"Crj.!3";"C<oSG","C_LC(r(3_@","C6#";"C)r6JR[\"^!+","Cj/js";"Ce-tb";"CeVW;WN!nF7;co#><57,0","CronfK\\<B%h!Gk\'ch7`Zg5tIrQA9+","C*p3jt[1Y$g_Iu&r","C^9Sp","C5<$ahoi\'FX,G[5;(NEQPAs=*-?-UC";"C=F4Q","CVdMsb/lZupWs2(?I#MP]";"C8Va^";"CMNJNmhEL+9E\\EWEttdr-9a?\"iJhh","C7-(3F";"CukGjj5fcW\\Kk@q6T1!";"C;Vk^","C`bZ^S@QDo<";"Cgc2d5E?0HN0]D2o","C?\\","C&\'BS*";"CufP@","CF(@#[*Iu";"C\\*TN&","CU/]n>=`o)Gee?\\OZ2Ps";"Ca+[\"C^\'`3<R]\\`l>FjtK/nc5=*`-";"C:.rf1]?ion","CXsTG5X#\"c;L@8m0\\E";"CiTI4Lu[+=N=Wi!5";"C9j?ua$V","C^H,b#LtN";"C[C+*b/RVE+";"C,pnjB3$d<TC,T7+Opr,iq-+oJG3O(n#E";"C=E4X%=\\l","C4Cc(g";"C,>KT&0=<U+";"C?/f]Xu-#R$%ej9=K3U","C5c\"u9QPA;*";"Cts*+?";"CuGO?=rU0([Qg^<4";"CT?RH<L`@%";"CTj.(";"CH5;-=Lf5>qVGurL\\#","CN[=QhF=9";"C]%6<","CC9?6","C>>!@87V:mhVc";"Cm*/NYeLd3","C)tCt7\\Wb;>";"CD]q)";"CJ+8Z-rOu5;TTKV`L>.b),]KE+GiO";"C51VdYreF?W!$i*QMlL","C$>!Tmso8V1r/sZXl5=e";"C_t#b","C?S$c$";"CYQ+$*C*A","C;Q?t","CQ/Sm?.6p";"CW06*$;4n)0:L[])g@r","C\\_J#,u[u]ju[+I]i:Uc_","C&*DOhaO";"CuQAk";"C$^6K";"Ch8bE";"CoVLgc4MSNL;N&[7YRg";"C_o(HG";"Cp?3SruEg%J\\jL?","CW:c!&+(b`uIf]./$:%/-b[IL[>l3","CoqI+BE,;","CUrD$s[,N","CCI8?4C2$T2sM/W#Jntf";"CAjD^_8`\'UW\"hGVEk38d%@HPc;WmJe","CVAt)t\'^O<","C8PF.1M?H","C.\'GuWSbX+!kF+PlEltXb","CbXak/&g5@","C[WV/k>\\b2","CR9@P";"CZpiQ.";"CZe[?a","Ck`0pf7U92","Cabfs4iDPJ\"=b<_8u*Ou=YE6?m80\\G$t)";"C9Q^]ErNY@>:5q@a","CJX!i";"CQ/>g!%u:)H","CVHU\'@\"-0M=";"C=D!KE\'V(M^lr]W)VIj","CRQP8ESm","CXfn`H";"C7\\mF";"C0n(ab,tU96N0,%H0\"r","CjA/[F9D8sBWT!";"Cpi\\l","C!d&#p%9Lk","CG3>^@","CoTh1","CF4?ajs(Y";"C@!\"Wsh%+";"Ci:oX_";"CBQj(fitU%-X,3","C!9";"C+<11","C&QO3";"CFSj5?B719g=@B_!;E";"CT:i^O","CU\'/#s";"C;ILk","C[tK+7e;lcr";"C4,dl@/MR;.","C:5JF","C3_aEt46nl";"Cusn_","C0oD3";"Cu--P;#5OaiouEHehDm","Ctj0i","Ct0V.%";"C\"[idd1l7\\ufYh^U0@pi";"CAb!ctdHetL";"CRJP]","Cj&>t-8Ii!>kX";"Ca^\'=f","C3fd.f$:_G9>E[BW";"CJjrTgYdRfiCh0R","CZkhoA$e&X";"CFNYejk_d(/";"CH[\'X;0rZY=U>";"C[^#&C&!@-$JaBk","C4\'E&";"Ci&e$?oD`hM=\\^D","CsYl^";"CN4";"CgIcF:jKXrBsjg","CWO.*>";"Ck&dA";"C\";$C@+O47DSq9>;Z=#","CY_p3&bjrh","C7=o@","C-]E#s","C:@)l25/?hBs0@K@4A:u*FVW6!-t&%PnY0\'cF(rF^";"C7cYGZ#`lO&Cl","C0-r^\\FdU";"C?QEVL?I>(FrS\"","ClhYCG";"CWbmf";"CQ?B+FW3,HWFf[_;%MDoQX1i:JW9!";"C9r(p+EU??","CM#5h\"di^Y5","Ch3+o!uq41p?<)","C;iH]","C38ZC7?`btt_,8;N$\'A";"COrAf","C>%##","C6oVlf;bRB5&J.lOY2N","C@`c%";"C9KRM-","Csku_hGEE\").T)","C]Tf8aAi5J<nC","C\",0O78jTn%Amm","C:6b8";"Cug6T";"C\';F\"tWP(.m[dJF)GL<fDWZDg9S%7";"CB$1XJjU-XiQt\"l9H+D\\t";"C?fT4";"CubQX_EE";"CmT`Qk.3g_CZqICAh6c6lI\"OBgsrg","C;`U\\l";"Ck8>3!K9=?p[U)5aFCAPQ","C:Fe]qLGVe-ibp7k=r";"C^RqGPQI*(N!rnulQ<EO%Gj","CFmX4CnCd";"C\"Cg<bD:JJ2L@fc+Vncb9IdR","CD$;;8k0p%05[";"C*s8\'","CMY?DT_!$","C]1BMg:N";"C=BsVth8N$";"CKd*56b$#=","C[P19","CrN#P","C;:PW0&r2Dei&iDti,A","CS+,3]fbK";"C9`njNupf:E0nC=&k&tlkm3Q\\.HC4_=7k";"C7`.eT";"C_Y0t3/oS","C?0Eb","CR8t$X<:2SWJ_]","C;le5","Cf4e\"m50!_KV!6%\'Hg","CjM:\"8G_G=cu4","C\']Sj%VtUn1X$\"XGJGD","CAn-8\"4UTK","CYjb$","CsIZ^`";"C:tt";"C3cLq<Fc","CK4hFmA)/","C=AjWe";"CHkp)Y;?aB\"gFR\"c&c","C;;jqaZe(";"C%Pm,";"C>m^>","C[naT?";"C<f$;?FaH%+2$K%=]N8";"CUVl3`1lCa.ecUPGV\'bTT";"C&jhFSWZD9";"C_(YB\"D9%6OjCUE)D.`_f!n9soetk2eCEV\"C(r7GR\']P=","ClQSZr^PY";"CuR7:T;#","Cn;n\'","CrZEt)q(SA","C9E`dYb8VS5pG?";"ChD0&i","C!&dRnOE";"C$H2\'","CN6O(#N#G18","CU8,>adSrn6","C`a`@d_STNQ/`D","C$Fa/VX7qr^X$E1<u@$2jDK!u[.*9g";"CXVEqGY_PK;Wod";"C\'\"0rr5+h";"C/GYtqET`";"CXKM)";"CT;ipK","C4c?gTuAN[+","Cs#<tP8R;,M[67(h,ObHZC<pUp335","CG?/;";"C*SW2sr1c(mrm`\'S","C9$%TBKd?1Pp]@Q";"C[j4\"";"CYUfki@-tu&\"\\%o5,p","CfdlF";"C?jE2=","C[a>^i","ClDDB3A*NDu5@,DY1R8iN";"C4KM?(B-rj8","CoiHf*FK5^RWZ!qXoSBV";"C&\\TLm,`ZM)";"C/K/sSMZl*[Ua\\,aQJ=e";"CID+7","Cjd\\lV))2++&%8[dF;+Mn","CW=Y%4","C#d61:fhO7ZXC";"CoP$e";"CM?Ju","ChoKnA-\"qog)I/";"CY6^<";"C+Bb!7","CpOj*8h=j","CS/jJm";"CpRHK+";"C9YMMC","C*m4kdETX","CDMdWVSX?AeI[aKs@0NI","CoK?Tn\\$gb\'","C\'hj4","Cba6k<>Xg%AaD8Hbn9OqN[*,#_84Q.";"C+PM;ch@bfW>56";"CrIba";"C?.SAFJ#e>","Cs#r*i);H&Yr<+\']V)%";"C<;Y:I";"Cjt,`?E!Df","CM.Fu","Ckkb1$";"C_=jm";"C/.A=kL^PYQ","C$O+!Ul73W&";"CAP[B5:&(k";"CF)bUc","CC*u\'`";"C^0+GP3us@WO\"ucU+5][","CO>\"8Z&k","C\'`(^K@%csZ";"CtgjuoM[]1]0(`N";"CuDd2+hFd";"C1JUU","CN@A5c";"C.-X0=)m\"r:2#";"C0[;9:._kjp;o?B(fu:e";"C.JO-(VR,!Q","C\'VH(-;T(A8Y)=<.L^[";"CY+*5CY+*K5i=J,B:F?";"CF]$k78)","C)o&h)";"C_r!ma4p3OU1H7";"CG)HT5\"k.L\\%XK,7";"C>MT=bsr","Crs%2";"C+=H*G%hE";"CrLtEl\"mbhV&OM";"C?ZQR\"+c","C;tJ?_<!:";"Ck[8l`\"GEX^","CV<bfNug#JMXP[!S\\,C";"C$#lDF-KKajd0e";"C_IPr>!Wo";"C:L,X,Yl-Y<H$0cuJ;";"C1lttoa<9";"Ch!9GRa%Y";"C.W3flSS,","C``Il6";"CokW0Ai:)";"C`!s,";"C+Qc+7ZA5e","C!-N\\g\'pC-s";"C?O&@","CfL]*,=l`8i\'6N3X^14<","Cjt1@n8K;]U","C^p1T","CR\'Gr9S*mPu8PF;V$jR#6","CZ90BPk&#";"ChjY<DdCJ";"Cj:Pd<";"CdIc$","Ch-VgV<HSK^";"Co)b1";"CBHqSY#6*","CC*L%\"%:!c","Cu[6R[e&6H","C=d^3N19tQZk_\\2\"#,Xt";"CBL7Wsn-OsH\\)r";"Cor:VQdd%";"CQ5YErG%`";"CqM&uT","CEVfdmZ9guOZ\'";"C\'tJVo","Cu5DQT\"\\GcU$Up","C8-=\'","CH85gADV";"C79`a.DN*]\"E+*";"CbZe<&K7Sa","CFBL;","C-kSgVbKgM+rU=&s\'G(";"CZHG3lBuigfq>","ClEi$n3dR-FUd(","C:CH+(&<C$2=R\"N^","C>,>1db9s9EQ@RU_","CAuORT";"Cs9NuC5TDd";"C-ZVBH","Cn0Mp8C%G@E";"C7U/\\","C`r\'<Q","C]=d&V0Zm";"CHOS9";"C+EULjV\'j";"Cj\'70-&$","C^ts4PfEr,";"CY+(c0a6";"C!9]#(5;ddP";"CHT^9tY#6\\Yo-&g]";"CYUqk";"C_r,Ek=I";"Ch\\[ct+9qKY]Zi]1K0","CEp7iS";"CpW2s93QEq,Qi=Ec","Cpn[d=","C\'`B>te%lc";"C)P/cp-EQSdYWcZ-";"CXP@ij;>X3","Ca^EOt";"C2nB(-+@Y)%KBc","Cnd\"\"";"CpRrLW@+TG6#iJVS\\6EFI","CS49[","Co[\\gA^XU","C:!%6","Ci&D)o;t[;T","C9_>SRFuAKIt*";"CdMn:>RfT:B.WH#H","CG(%fA&lQ2dI`#)";"CQ[4iA[U)B";"CHeh21:pu`","C\\.^f";"CB9N?";"CDc59TG9O1fGT/","C6s>Wtfh1:","CA>1(Ej#,","C;G$";"C)cM2q","C#1FXi","C52R#/^IE_&G;BK68$0Ho","Chu=]jAr4";"C,sOaTp=6*B";"CRgRd","CLXE4Br4";"Cp`$!(","CutD4";"CAc;?ZM)L#,";"CQpn.hJDm","C;cO_b0po9=","COhunL\"[Y4WRWSai","C;_\\\\K:j","C)X(Z";"CNiP0","CYl1Xt","Caj]c";"C\\::-\\";"CEf,0l$*e(,";"CR_gBBf:Ce\\kD";"C;7%GcoU,lZVrnEl\'^";"CeMtDPhO@Y8de:j2\'4";"C%T1\\[=#,#>I7";"C41.TZ\'<CLS","CDkYs","C<O<lI-2N";"Cl7A4c=qrh)XPr>2&c","C*I[e";"C=qb,kg3OJ[p!IdL=r";"C*Pj>r3Ojq","Cdqi7<","C%@cks";"CX=.AQ6-k";"C&gMO;.q<2";"Cf:Eh";"C<b.#]lInUXH;X?fW9`","CYI>^>JY_Ld?J@";"C>AI$\'","CJBckm_g";"C*4\"4Q\"dtX","C9nV]h`?V","CVP##oS4i$\"4BY","CHeneS";"CRg+ZN,@HfW^/p";"Cdu7Z";"CmCOT","Ci?7<W&0N","Cal[5rIk/!_";"CbIjR9dqacWps&s%3R-";"Co%?[";"Cl\"6g0/-etC";"CK909)>Mu9J2&G#F]jT";"C8kemQ";"CEmZV:a<fiH$3Z<","CIs_<-`g$_","Cqik,","C.2`$";"C&-oTBUp`+`","Cl[!ApFB\\sZ9,AeI-fYNB4aQ5S``M%#l\\!L3eDXN8@kjM.+2;`*:BNYrW$M(KHR","C`\"Ps";"CQJ0dr\"gft8\\s$^";"C3sl!","COiPoAn@%Tmj4[E_d/k","CXfBe","C]Yhn","C:di]j8h7","CnLE[.","C<V!8G<hI0";"CQ\'Oj","Co3)ZG","Cki+M@=r","CX$*54i:t";"C,lMu+%g;DJ","C%A]j(HH/";"CtU+WqQ-um?","CZ_->M08C]N@j";"C,dmbrD]rg3";"C5\\f:j!-0-44(qf_d-9?lAk","C%+B#$*\\8la7(-R#";"C/&>3";"C$aKT","Co0Qf@e:uPNr>","C7s)g5nO","CX(?Xa&U#o#l0!].:N";"CTT=[U","C<jUY\"o0,ql\\a&NT","CX,%XO=YGP";"C>okr&3<)r`","Cuj5KK1HP(s";"C\"\\PKS%AK";"COs55AFc";"Co3$Jci,@","C98QB";"C>BHBf!b\"F]/2O@8Rr4","Cq4qW:","Cqpp]3#?,SL>,4eBE\\2","C[\"W]","CqeDb.GN@dK","Co8[V]U8$f+>ac";"CIEYL>EUUt";"CL^A#b<$*bo;ts=:","C)]KXjf`7m*>C","C\"S%i<<-m\"","ChkAccLPGFcQp,:#3)VJAVk";"CX8%`B=#^sAu^";"CdrL2Y4.3>\\","CDY2\\_","C\\t)>,&9\"[";"C\";,IC!IMqc$Gr<h;\'WUsp\'7?1Xd!","ClWKp";"CE?-0EfD`k4","C/Lf.\"`dT2","CCB\"Hq^)ZSr.?";"Cp<i!";"CVK\"d5aLQu]]\\F-]\"a5emqi@N9","C5<[D","Cmj^nt!r]Q","CsR*W$";"CZI[6m&bde()>3pr3C/0T";"CVBm7WR8VH";"C=#/ZUi8eKAV;kFB6\\";"CbPpFQkt5lqdN!2/`gUUt.kFq%)\'(","CJCeJc&;&qMZF#kT94WKU","C1n._^";"C9.*>,";"C`*h\"[","C`F6\\#54b]V";"CDI!NCAF7fB[f.:";"CniijL#$YdA";"C?mo<";"CUoFT","CHkGP9","Cl@?YRuq*C%<l,gF";"CuQE1","CGd&X+e[>$";"CmZ`+b&m";"CSQaUAhX[njnB3";"CpS-6rT;RPK","Cl^^i","Cj!7F^jEXPAAN.","C+a?M!:K[tUk+c","C^f+U<8?jDO";"C$@;_j19","CnBYl","CVrX$2Gj";"C\'<8-TN]c:/J7";"CQ8.7QQl";"C+&!H?;Hf?";"C\"1755*7/";"C9du8hESu;_KDL`1Q`8>","CT3\\V^[\"H2.","CU5K4E","Co)ST2=A8";"C%X=^%^D";"C)!3>@6$+H>d,X","C67@M","CJFSuV","CHeelrFtV>fHEs","CqERnj2k)","CIEN/uj@l]n";"C\'%CL@3G]!Mn6";"CD>OVYr7B","Ce$&1","Ct!F\"=HlcS56E";"CG`Q=3\'+2(+C)XWM$\'-s=VcFjMfi(Y";"C\'f-","C%M0_Gm[e+u";"Cp@4,`N21e";"Cp8@1s%]\"";"CCNq\\","C4%+a";"Crle3CV]\'","C*sKj@p]Z$9rFIIu4i7TZ8ZLn5ecf";"Cgq-@Qpdj.cX49","CiTI4.:FsOP&11$(";"Cra(%/ic2lZ-X>id#MqhhI8D4bf<=Q/f[SR[q=GK)>CQC$OVH]EC[W","CHb8Z";"CZh=Y","CQim0V\\CtNd";"Cf&$lIkr#e\\Dct5pLT3","CEbIC";"Cs]?27K5&3[J[tb5h\'","C&U(IYLOkO+\'Kcg/\\t+";"CC*\"uNC\"n8","Cn\"DnfN\"O6ZnN\'Wn[J>9","CR),SJ>I+M&8TX";"C#fi[c&EA^*bWGTq_ZY)WVrh;VO*n\\";"C)$KR?","CgX#DRg629j\')74*=r","C\"5=N[";"CM(GNu","C","C_,jCVNu?74*$MeR[T\"WZ","C2]Dj","C<W;q^";"C).Ke","C/m&mXJ?,6c";"CQ@^=2Vk","C<\\b[9<#c";"C(kM2";"C)01[PCIg-_eR(V2HD:bc","C]N*1R","C\'=uoXjY.";"C,$`NmWUI>XF=1$H\\\\;LdAQ6nAXs_PGiE<RE#`l1h2$kp8","C84uO","CM@&2ZAV%`","COhj\'i4_6"}for r,S in ipairs({{854414775%9600166;831669-830671};{-188773+188774,-552501-(-552893)},{546866+-546473;-954399+955397}})do while S[-258543+258544]<S[-522802-(-522804)]do O[S[-258860+258861]],O[S[-381853-(-381855)]],S[373681-373680],S[221225-221223]=O[S[3021223377%14737675]],O[S[742566+-742565]],S[-404183+404184]+(11037+-11036),S[-665456-(-665458)]-(-920140+920141)end end local function r(r)return O[r-(698704+-664806)]end do local r=type local S=string.len local X={q=1865763950%10910900,["/"]=241815593%1739680,["7"]=1448507913%9226165,c=30930-30846,Z=258132741%5268014;M=16071-16070,["$"]=2752465333%16481828,D=-981856-(-981931);h=1818587733%7546007;_=908117-908107,U=-50712-(-50780),[")"]=1687311764%13079936,["\""]=358517-358468;P=293320+-293237;C=1418065676%9517219,n=-586923+586926,["*"]=847186+-847138,B=1022773183%4940933,X=808852071%5392347;["6"]=-143481+143499;["("]=-402979-(-403061);r=86982338%1672737,["["]=1655836584%14152449;["0"]=488758721%13576630,["9"]=315490-315421;["1"]=72300-72233,G=924493+-924423;F=412811687%14743272;["]"]=2189570858%12232239,[":"]=872330+-872296,e=2990934289%14589923;p=594161-594132,t=288380936%10680773;["-"]=464604110%14078911;H=-270907-(-270935);A=-393166-(-393246),L=-51517-(-51533),s=335589-335531,i=3028388505%16731428,Y=1210256630%13752916;["."]=274471142%2717536,l=-72002+72028;[">"]=657495926%9392798,["^"]=391602+-391591,["&"]=371280035%1456000,[","]=2265360770%14337726,["3"]=1516956585%9306482,a=-223241-(-223253),m=1978280417%14232233,N=-498355-(-498360);[";"]=-835234+835270,["!"]=1898452661%12741293;K=-205299-(-205375),u=506398262%4328190;["<"]=-395555-(-395593),o=-451364-(-451397);R=895423+-895345,["2"]=-526763-(-526763);J=1347430463%12711608;["#"]=630970+-630916,E=2472897681%11448600,["%"]=-197013-(-197092);T=671216-671209;k=-115619-(-115621);j=575214-575154,W=-1043635+1043660;["+"]=-206751-(-206804),b=-760382-(-760441);V=1102193817%14502550;["\'"]=720643+-720620;["8"]=-41415-(-41471),["5"]=48888460%16296132,d=3784928693%15261809,S=-357478-(-357522),Q=-673848+673911,["4"]=-258056+258095,["`"]=2297826220%12093822;g=117147466%3445513;I=794472-794430;["@"]=-369926-(-369969),["\\"]=-635008-(-635035),["?"]=-837962-(-837971);["="]=2829796%188651,f=-982431+982444;O=695691-695619}local F=table.insert local P=math.floor local R=string.sub local M=string.char local u={["3"]=-728176+728198,m=156005306%11143236,X=-606632+606681;W=731629-731614,["+"]=-859418+859476;U=-634594+634634,["4"]=-857770+857830,H=695658547%3344512,O=-629456+629463,V=-110618-(-110621),["5"]=-16631+16676;R=107490-107486;t=-340798+340842,["6"]=321012548%3914787;w=2001376526%7910579,n=314028-313992;Y=343609+-343603;T=335096726%3807917,g=1448918614%11231927;["1"]=136078-136015,q=351491+-351479;M=441055216%9188650,d=-823385-(-823431);l=2883797312%16021096,P=-468977+468987,F=-837597-(-837634);c=339784+-339725;["9"]=-460159+460182,p=477504264%3979202;E=612595-612570,z=943071+-943033,s=-501613-(-501655),I=-334019+334027;h=-696521-(-696550);r=159011-159006,b=229085010%1590868;a=335197-335150,K=1631496728%10009182;v=-657555+657581,["7"]=303136-303082,k=483881403%2703248;x=-376533-(-376560);J=628534+-628493;Q=756943-756893;["0"]=-977967-(-977968),o=-734855-(-734907);y=-437983+438040;S=-761427+761455,u=2476797461%10027520,A=-1041375+1041409,N=-383894+383914,B=191596-191583;G=-756963-(-756980);["8"]=764519+-764464,D=708270969%14165419,C=554113-554080,i=345905+-345852,Z=958032-958023;e=632783+-632727,j=3715055731%16734485,L=-826568+826603,["2"]=-779424-(-779424),f=864323-864280,["/"]=455656623%13807775}local T=O local c=table.concat for O=325588+-325587,#T,136798641%8549915 do local d=T[O]if r(d)=="string"then local r=R(d,-358972+358973,796446+-796445)if r=="["then d=R(d,-199316-(-199318))local r=S(d)local X={}local H=1825538958%10931371 local L=950849742%5833434 local C=363717+-363717 while H<=r do local O=R(d,H,H)local S=u[O]if S then L=L+S*((728320909%6936389)^(((-464233+464236)-C)))C=C+(389213-389212)if C==-767680-(-767684)then C=-892119-(-892119)local O=P(L/(394531+-328995))local r=P((L%(-260272+325808))/(309736781%7203175))local S=L%(167983346%15271190)F(X,M(O,r,S))L=429249+-429249 end elseif O=="="then F(X,M(P(L/(86273-20737))))if H>=r or R(d,H+1806514381%16422858,H+(-872342+872343))~="="then F(X,M(P((L%(1903264054%11969802))/(782635361%5712665))))end break end H=H+464961881%11624047 end T[O]=c(X)elseif r=="C"then d=R(d,-907401-(-907403))local r=S(d)local u={}local H=965800+-965799 while H<=r do local O=(r-H)+(887247-887246)local S=O>=-800479+800484 and-946100+946105 or O local T=-581774+581774 local c=S>2667189994%12068733 for O=162815+-162815,667108+-667104,-742967+742968 do local r if O<S then local S=R(d,H+O,H+O)r=X[S]if not r then c=false break end else r=262619144%1544818 end T=T*(1784910005%11155687)+r end if c then local O=P(T/(-845884+17623100))%(140776499%932293)local r=P(T/(2264889076%12582353))%(349249-348993)local X=P(T/(926224+-925968))%(-35513+35769)local R=T%(676615+-676359)if S==805971+-805966 then F(u,M(O,r,X,R))elseif S==1001783-1001779 then F(u,M(O,r,X))elseif S==779314-779311 then F(u,M(O,r))elseif S==1204311919%9482771 then F(u,M(O))end end H=H+S end T[O]=c(u)end end end end return(function(M,u,X,R,O,P,F,z,g,w,Y,d,A,H,L,D,S,k,C,T,c,t,I)d,H,t,g,w,k,c,D,L,S,I,T,Y,A,z,C=function()H=H+2163499451%12362854 c[H]=261205257%5023178 return H end,638584110%3360969,function(O)c[O]=c[O]-(-110287+110288)if c[O]==2029903512%9311484 then c[O],T[O]=nil,nil end end,function(O,r)local X=L(r)local F=function(F,P,R,M,u)return S(O,{F,P;R,M,u},r,X)end return F end,function(O,r)local X=L(r)local F=function(F,P,R,M,u,T)return S(O,{F,P;R;M,u,T},r,X)end return F end,function(O,r)local X=L(r)local F=function(F)return S(O,{F},r,X)end return F end,{},function(O,r)local X=L(r)local F=function(F,P)return S(O,{F,P},r,X)end return F end,function(O)for r=291097+-291096,#O,901155-901154 do c[O[r]]=c[O[r]]+(-965198+965199)end if F then local S=F(true)local X=R(S)X[r(180194491%1334519)],X[r(-869425-(-904105))],X[r(972160-937941)]=O,C,function()return 2322500-(-708011)end return S else return P({},{[r(2778868508%15611426)]=C;[r(904759-870333)]=O;[r(231365275%1344948)]=function()return 1124981352%9272321 end})end end,function(S,F,P,R)local CI={}local z,oL,OI,aL,q,SL,p,gL,eL,y,cL,TI,QL,Q,DL,u,lL,b,h,nL,rI,iL,c,LL,HL,i,ZL,j,U,LI,qL,GL,C,SI,VL,G,kL,AL,vL,L,K,BL,RI,o,e,XL,uL,ML,YL,RL,WL,x,fL,zL,IL,HI,pL,JL,xL,s,n,OL,mL,V,PI,cI,NL,PL,l,hL,XI,TL,N,wL,bL,CL,jL,dI,rL,Z,tL,dL,MI,yL,W,E,H,m,uI,sL,a,FI,v,UL,FL,KL,B,J,f,EL while S do if S<9597517-966664 then if S>4031143-(-86781)then if S<1131394382%8525345 then if S<4675397-(-332975)then if S<1041379375%13825840 then if S<5067374-802081 then if 468761+3676533>S then T[H]=q S=a a=T[H]S=a and 585118+14464973 or 2396189708%24865633 elseif 1854068445%10451307>S then c=r(2633797151%15402121)S=O[c]L=388460685%3377919 H=T[P[336535+-336527]]c=S(H,L)S=57297056%7735441 else S=T[P[445755+-445754]]c=T[P[406228+-406226]]u=S(c)u,S={},O[r(53416651%13345440)]end else if 2846734563%17438088>S then V,s=U,r(948439+-914309)W=O[s]s=r(-702597+737004)a=W[s]W=a(c,V)a=T[P[505689+-505683]]V=nil s=a()q=W+s y=q+n q=543968704%2833169 l=y%q n,S,W=l,-299667+16901416,-109577-(-109578)a=n+W q=C[a]y=E..q E=y elseif 2245528171%9260978>S then c,z,b=r(2333064499%10013003),r(-294075+328733),16880658185510-761458 u=O[c]U=-817051+9511057983719 H=T[P[-42243+42245]]L=T[P[378476-378473]]C=L(z,b)c=H[C]f,b=r(268583+-234138),r(-880414-(-915001))S=u[c]c=2.4 u=S(c)c=T[P[-976206+976210]]L=T[P[483138+-483133]]H=#L u=c%H c=-866639+866640 S=u+c T[P[322710558%8492383]]=S c=T[P[345875+-345870]]H=T[P[362848897%3901601]]u=c[H]c=u u=T[P[-475178+475184]]L=T[P[-432776-(-432783)]]z=O[b]n=T[P[362584-362582]]E=T[P[779420+-779417]]V=E(f,U)b=n[V]C=z[b]U,b,f=928759+7027157000401,.2,r(72148+-37713)z=C(b)n=T[P[668313+-668311]]E=T[P[1031750114%4505459]]V=E(f,U)H=r(-401899+436054)b=n[V]E,H,n=-25153+10123824542891,u[H],1047077-1047076 C={[b]=n}H=H(u,L,z,C)S,L,u=478186750%8079379,r(-809480+844280),r(27633132%1061473)u=H[u]u=u(H)H=O[L]C=T[P[1020635972%10006235]]z=T[P[1667917891%12540736]]n,f=r(468097-433290),r(559852097%8612579)b=z(n,E)L=C[b]U=33319634504850-184311 u=H[L]L,n,b=.2,-758108+23138758359922,r(-100355-(-134556))H=u(L)u=T[P[2479931963%16756297]]L=T[P[870172+-870170]]C=T[P[460980769%4564166]]z=C(b,n)H=L[z]b,L=r(219148053%5095662),c u[H]=L u=T[P[-796719+796725]]L=T[P[820269+-820262]]H=r(-423980+458135)H=u[H]z=O[b]n=T[P[509789+-509787]]E=T[P[1017334-1017331]]V=E(f,U)b=n[V]C=z[b]c,b=nil,-127630+127630.25 z=C(b)n=T[P[549508+-549506]]U=7808029767413-518338 E=T[P[722304-722301]]f=r(-7554-(-41958))V=E(f,U)b=n[V]n=341768862%6329053 C={[b]=n}H=H(u,L,z,C)u=r(-531411-(-566245))u=H[u]u=u(H)else Q=r(247112+-212782)U=O[Q]S,V=6244370169%26977530,U end end else if S<-928563+5722395 then if 4718206-113285>S then c=A(6233957-753177,{P[264890-264889]})u=r(291050857%2445519)S=O[u]u=S(c)u,S={},O[r(526469-491703)]elseif S<4777313-32197 then x,U=21355818998669-210101,r(590756+-556702)l=T[H]j=r(817653207%15141093)y=T[C]U=V[U]e=y(j,x)K=l[e]U=U(V,K)T[Q]=U S=4082936663%23270331 else V=-911599-(-911602)E=n==V S=E and 14856303-532176 or 3626492434%19460716 end else if S<-355755+5206437 then y=r(-393157-(-427480))l=O[y]y=r(-147711-(-182041))K=l[y]S,U=2818071678%11796402,K else q=d()x,N=r(712165-677473),259151+-259051 T[q]=a v=2396182183%12225418 j=O[x]x=r(300857+-266218)e=j[x]o,x=r(636665+-602594),300975-300974 j=e(x,N)N,J=595777-595777,164345448%2650733 e=d()T[e]=j j=T[E]x=j(N,v)j=d()v=3005791588%14954187 T[j]=x x=T[E]i=T[e]G,m=782649-772649,-430049+430049 N=x(v,i)h=986946+-986945 x=d()T[x]=N v=T[E]i=v(h,J)v,J=-184356+184357,r(95940+-61237)N=i==v v=d()i=r(886094+-852014)T[v]=N Z=O[o]p=T[E]OL={p(m,G)}o=Z(X(OL))Z,N=r(445993+-411290),r(-526745-(-561363))rL=o..Z N=l[N]h=J..rL N=N(l,i,h)i=d()rL=k(14209954-(-713562),{E;q,V,C;H;y;v;i,e;x,j,f})T[i]=N J=r(-343126+377222)h=O[J]J={h(rL)}N={X(J)}h=T[v]S=h and 3937049-883548 or-535383+11237673 end end end else if S>6309732-767415 then if S>953351+4889485 then if-459916+6411535>S then E=334258-334256 u=n==E S=u and 1408748217%25000052 or 308740+4460686 else n,L=not b,L+z H=L<=C H=n and H n=C<=L n=b and n H=n or H n=14872383-(-518947)S=H and n H=-682600+11216676 S=S or H end else if S<586373334%13505037 then v=t(v)j=t(j)N,S=nil,12812492-(-626459)q=t(q)x=t(x)e=t(e)i=t(i)elseif S<1440982738%11125701 then S=189947015%8639553 else S=2434411-(-161200)end end else if 6338648-915024>S then if S<-6423+5207617 then Q=K e,S=Q,11758451-(-436004)U[Q]=e Q=nil elseif-800457+6141801>S then u,S={H},O[r(655092-621191)]else K=-1041404+1041405 l=#U e=-1023163+1023164 Q=f(K,l)K=V(U,Q)l=T[E]B=K-e y=L(B)B,Q=37420-37420,nil l[K]=y y=#U K=nil l=y==B S=l and-1006143+7408372 or 2868374928%14532797 end else if 6423286-966232>S then S=-137933+9072038 else S=T[P[2212783197%10741666]]u=r(-417515-(-451578))u=S[u]u=u(S)u,S={},O[r(1107893586%7485537)]end end end end else if 8016867-523163>S then if S<6725391-53783 then if S>465780+5926650 then if 578212486%8933428>S then y=d()i,e=nil,{}K=d()Q,U,L={},nil,nil T[K]=Q l=k(3843376900%29006255,{K;n,z;b})Q=d()f=nil T[Q]=l v,l=r(1010934+-976268),{}T[y]=l x,B=r(85922900%445018),r(-634707+669437)b=t(b)V=nil l=O[B]N=T[y]j={[x]=N;[v]=i}B=l(e,j)T[H]=B l=A(6665985-(-627741),{y,K;E;n;z,Q})z=t(z)y=t(y)E=t(E)n=t(n)Q=t(Q)K=t(K)z=r(931944976%8395593)T[C]=l L=O[z]n=T[H]E=T[C]U,f=-1015148+22126429627819,r(613440-578861)V=E(f,U)Q=-295319+12834712918255 b=n[V]U,z=r(2472999745%16709223),r(56431-22086)z=L[z]z=z(L,b)b=r(120399073%668694)L=O[b]E=T[H]V=T[C]f=V(U,Q)l,b,K=33503605660774-696181,r(750054+-715709),-62657+18063688717724 b,Q=L[b],r(963424+-929047)n=E[f]b=b(L,n)L=d()n=r(-938003+972156)T[L]=b b=O[n]V=T[H]f=T[C]U=f(Q,K)E=V[U]K,n=r(512492-478269),r(817939118%5884207)n=b[n]n=n(b,E)y,E=2.6433319860842e+15%32235756023526,r(-89733+123886)b=O[E]f=T[H]E=r(956816+-922471)U=T[C]Q=U(K,l)V=f[Q]E=b[E]E=E(b,V)V=r(1269464425%7212672)b=O[V]U=T[H]V,l=r(713780-679435),r(1572052334%6894814)V=b[V]Q=T[C]K=Q(l,y)y=22367118863196-885421 f=U[K]V=V(b,f)b=d()T[b]=V U=T[H]Q=T[C]l=r(-594551-(-628903))K=Q(l,y)f=U[K]V=z[f]f=not V S=f and-1010951+6720583 or 15528964-(-224227)else L=2280923349%11637363 H=T[P[568349-568346]]c=H*L L,H=967604-967603,-110702-(-110959)u=c%H T[P[884000843%4652636]]=u H=T[P[917862564%11920293]]c=H~=L S=c and 406474+15241907 or-840095+7384054 end else if S<612956+5452247 then i,y,v,OL=973923+14106975780166,r(1035143-1000541),4828406152959-(-707017),35146532276986-346892 l=O[y]e=T[H]j=T[C]m,N=2257827761634-133575,r(593435-559137)x=j(N,v)N=r(637445381%15935264)y=e[x]K=l[y]v=28294453206026-(-939885)e=T[H]j=T[C]x=j(N,v)y=e[x]l=K(y)K=d()N=r(2905166261%16696160)T[K]=l l=T[K]p=r(-259420-(-293566))e=T[H]j=T[C]v=5512655758826-383971 x=j(N,v)y=e[x]j=T[H]v=r(-436772+470731)x=T[C]N=x(v,i)e=j[N]v=4566595741963-368829 l[y]=e l=T[K]N=r(169022496%1624889)e=T[H]j=T[C]x=j(N,v)y=e[x]v,e=-982011+3828370359025,7852079-(-986612)<=7397703-765400 l[y]=e l=T[K]e=T[H]N=r(1369678318%6648756)j=T[C]x=j(N,v)y=e[x]N=r(350281+-316182)x=O[N]v=T[H]i=T[C]o=i(p,OL)N=v[o]p=7679231878575-(-288840)j=x[N]o=r(-98768-(-132733))N=T[H]v=T[C]i=v(o,p)x=N[i]YL=241682+9051724210277 e=j[x]i,v=-503518+10415687090640,18047204084617-(-136522)l[y]=e OL=10292019598396-213380 l=T[K]N=r(874587+-839803)e=T[H]j=T[C]x=j(N,v)y=e[x]v,e,N=964537+29523636125179,-232618-(-242617),r(870132869%9355895)l[y]=e PL=197844+16103948032118 l=T[K]e=T[H]j=T[C]x=j(N,v)y=e[x]N,e=r(-718620-(-753505)),-879256+9825750~=4218084736%23392867 l[y]=e l=T[K]e=T[H]v=21555347629801-(-196684)j=T[C]x=j(N,v)y=e[x]v=r(75338-40643)e=T[Q]l[y]=e e=r(734016964%7808323)y=O[e]j=T[H]x=T[C]N=x(v,i)e=j[N]i,cL=215582+22431875997359,687525+5839696137466 l=y[e]v=r(2673160369%16006740)j=T[H]x=T[C]N=x(v,i)e=j[N]y=l(e)l=d()T[l]=y i=284818+18446715291899 y=T[l]p=r(2167380921%11528437)j=T[H]x=T[C]o,v=730107+17366406740891,r(255602+-221622)N=x(v,i)i=r(2019611762%11950163)e=j[N]x=T[H]N=T[C]v=N(i,o)i=34226477944181-(-454860)j=x[v]y[e]=j v,CI[1138255909%5897699],EL=r(1142342198%8588784),892524+28856328508945,-790206+9165422141289 y=T[l]j=T[H]x=T[C]N=x(v,i)e=j[N]N=r(61288462%900791)x=O[N]v=T[H]i=T[C]o=i(p,OL)i,OL=-615713+615713,18533191146731-(-197835)N=v[o]v=2520523632%12859812 j=x[N]N,o,p=-398683+398683,680425-680005,r(718976+-684147)x=j(N,v,i,o)y[e]=x y=T[l]v,i=r(-950426+984563),-427252+27139736680017 j=T[H]x=T[C]N=x(v,i)e=j[N]N=r(2151797035%13972486)x=O[N]v=T[H]i=T[C]o=i(p,OL)N=v[o]j=x[N]SL,N,OL,v=r(-459922-(-494435)),2097977142%14080383.5,-464924+14081793225145,695529709%16175109.5 x=j(N,v)y[e]=x dL,v=-928640+30964895507411,r(1362074078%10164475)y=T[l]j=T[H]x=T[C]i=27088934576815-(-315031)N=x(v,i)e=j[N]p,N=r(587919857%8907356),r(-723078+757752)x=O[N]v=T[H]i=T[C]o=i(p,OL)N=v[o]i,v=-468248+468248.5,3490450700%15865685 j=x[N]o,N=739790+-739790,773948+-773947.5 x=j(N,v,i,o)OL,i=9968251678363-236666,31367903369598-(-597904)y[e]=x y=T[l]v=r(-656625-(-690901))j=T[H]x=T[C]N=x(v,i)e=j[N]N=r(807573766%4295422)x=O[N]v=T[H]p=r(44578-9731)i=T[C]o=i(p,OL)N=v[o]j=x[N]N,i,v=1194016223%11371583,728604220%5782573,499513-499501 x=j(N,v,i)y[e]=x y=T[l]v=r(588069-553702)j=T[H]i=636968+12401024999014 x=T[C]N=x(v,i)i=28419279086250-(-971015)e=j[N]j=-531517-(-531517)y[e]=j y=T[l]j=T[H]FL,p=r(876016+-841124),r(485169606%12766718)x=T[C]v=r(366125898%12623839)N=x(v,i)e=j[N]j=8895888-(-830960)<=6661331-(-190771)y[e]=j v=r(39256831%445714)y=T[l]j=T[H]i=-1019515+32335370438988 x=T[C]rI=r(-456297+490753)N=x(v,i)o=-243512+2454295837614 e=j[N]OL,i=671489+3027820299904,r(295430+-261339)j=T[K]y[e]=j j=r(1870286120%10507031)e=O[j]x=T[H]uL=928850+31743623630187 N=T[C]v=N(i,o)VL,o,i=2552449649003-(-998201),33401478078574-1024941,r(1037042+-1002541)j=x[v]y=e[j]x=T[H]ML=8383730425691-(-143332)N=T[C]v=N(i,o)i=18506816076013-(-43196)j=x[v]e=y(j)j=T[H]v=r(653629-618909)x=T[C]N=x(v,i)y=j[N]N=r(706198+-672097)x=O[N]v=T[H]i=T[C]o=i(p,OL)N=v[o]j=x[N]v,ZL,N=783599+-783583,1035961+16401848323868,770839+-770839 x=j(N,v)e[y]=x v,i,TL=r(207497291%6101850),-642972+6762924121065,12456979480583-(-1005217)j=T[H]x=T[C]N=x(v,i)XL=704498302434-(-99174)y=j[N]x=r(-585180-(-619782))j=T[l]e[y]=j j=O[x]N=T[H]v=T[C]o,p=r(955103924%9010093),23335223677333-698147 i=v(o,p)x=N[i]OL,p,o=r(-50543+85378),860241+31322274273448,r(413936-379871)y=j[x]N=T[H]v=T[C]i=v(o,p)x=N[i]j=y(x)i=r(-571636+606501)x=T[H]N=T[C]o=12275578123841-(-729107)v=N(i,o)y=x[v]v=r(374250+-339942)N=O[v]i=T[H]o=T[C]p=o(OL,m)v=i[p]x=N[v]p=r(950776-916139)o=O[p]UL=10706091594222-(-1032587)OL=T[H]m=T[C]G=m(SL,XL)p=OL[G]G=r(2325072842%15709719)i=o[p]p=1036451-1036451 m=O[G]SL=T[H]XL=T[C]RL=XL(FL,PL)G=SL[RL]XL=1587516778%8444238 OL=m[G]SL,RL,G,PL=548903-548885,2219987316833-(-136104),569952792%9499213,r(-936852-(-970874))m={OL(G,SL,XL)}OL=r(626091+-591454)o=i(p,X(m))p=O[OL]m=T[H]G=T[C]XL=r(-853751+887730)SL=G(XL,RL)OL=m[SL]i=p[OL]OL,SL=.45,r(437930+-403500)G=O[SL]XL=T[H]RL=T[C]FL=RL(PL,ML)SL=XL[FL]RL=-80068+80090 m=G[SL]XL,SL,FL=-582430-(-582442),733465+-733457,144426+34151152306676 G={m(SL,XL,RL)}ML,m=r(464978-430760),r(-91039-(-125676))p=i(OL,X(G))AL=r(-426681-(-461495))OL=O[m]RL=r(-446916+481780)G=T[H]SL=T[C]XL=SL(RL,FL)m=G[XL]i=OL[m]XL,m=r(344030+-309600),3545614213%16339236 SL=O[XL]RL=T[H]FL=T[C]PL=FL(ML,uL)XL=RL[PL]FL=-569014-(-569028)G=SL[XL]XL,RL=-890618+890623,149227741%2926034 SL={G(XL,RL,FL)}OL={i(m,X(SL))}v,i={o;p;X(OL)},r(-419314+453729)N=x(v)j[y]=N x=T[H]N=T[C]o=29939079323126-927617 v=N(i,o)i,o=r(-595850-(-629897)),9382466676272-(-273121)y=x[v]x=839029-838984 j[y]=x x=T[H]N=T[C]v=N(i,o)y=x[v]N=r(221950+-187348)x=T[l]j[y]=x x=O[N]v=T[H]OL,p,SL=18991128629785-(-36978),r(44082+-9278),1382055083730-867407 i=T[C]o=i(p,OL)N=v[o]OL,m=746177+13201421120834,r(1076237-1041425)y=x[N]p=r(1032605-997964)v=T[H]i=T[C]G=868923+18033234091666 o=i(p,OL)N=v[o]x=y(N)uL=r(680623119%3980051)N=T[H]v=T[C]p=987338+26748873433053 o=r(35871535%918896)i=v(o,p)y=N[i]i=r(746387814%13327739)v=O[i]o=T[H]p=T[C]OL=p(m,G)p=3102986832%12983208 i=o[OL]o=-573978+574033 N=v[i]i=-930077+930102 v=N(i,o,p)G=r(252197-218258)x[y]=v N=T[H]p,o=-866764+23493442118791,r(1016241114%13549419)v=T[C]i=v(o,p)y=N[i]o,N=r(977170571%8647222),1.2 x[y]=N N=T[H]v=T[C]p=18704239205179-620854 i=v(o,p)y=N[i]o=r(888742215%13069237)i=O[o]p=T[H]OL=T[C]m=OL(G,SL)o=p[m]G,m=-952030+15398004990688,r(438651-403927)v=i[o]o=T[H]p=T[C]OL=p(m,G)p=250006+32786031094541 i=o[OL]N=v[i]x[y]=N o,OL=r(-549265+583817),r(90845+-56219)N=T[H]v=T[C]i=v(o,p)y=N[i]m,v=32749957969105-(-214721),r(-605861-(-640463))N=T[l]x[y]=N N=O[v]i=T[H]o=T[C]FL=r(499923-465614)p=o(OL,m)PL,OL,m=22517251907907-(-903090),r(558241960%8089970),509072+25366254987668 v=i[p]y=N[v]i=T[H]o=T[C]p=o(OL,m)v=i[p]XL,m,SL=25984866209537-73661,10002685829644-954331,r(806592-772557)N=y(v)y=d()T[y]=N N=T[y]i=T[H]o=T[C]OL=r(-36371-(-70599))p=o(OL,m)v=i[p]p=r(1905183099%14324427)o=O[p]OL=T[H]m=T[C]G=m(SL,XL)p=OL[G]G=r(338275+-303638)i=o[p]m=O[G]SL=T[H]XL=T[C]RL=XL(FL,PL)G=SL[RL]OL=m[G]G,RL=103190-103190,r(798895-764465)XL=O[RL]cI=r(858310+-823989)FL=T[H]PL=T[C]ML=PL(uL,TL)RL=FL[ML]z,ML=nil,580915+24201970519762 SL=XL[RL]CL,RL,PL,FL=1246262044218-(-318474),178195+-178135,978345-978090,902384+-902254 XL={SL(RL,FL,PL)}PL,SL=r(520822-485948),r(-616996-(-651633))m=OL(G,X(XL))G=O[SL]XL=T[H]TL=r(379063+-344563)RL=T[C]FL=RL(PL,ML)SL=XL[FL]OL=G[SL]FL,SL=r(570024-535594),-508968.5-(-508969)RL=O[FL]PL=T[H]ML=T[C]uL=ML(TL,cL)FL=PL[uL]XL=RL[FL]ML,PL,FL,cL=979348-979258,346169-346124,639776740%7270190,r(-393677+427908)RL={XL(FL,PL,ML)}XL=r(-131612-(-166249))G=OL(SL,X(RL))uL,ML=158861+15484801298333,r(497137-462541)SL=O[XL]RL=T[H]FL=T[C]PL=FL(ML,uL)XL=RL[PL]OL=SL[XL]XL,PL=-128185-(-128186),r(269095086%8679376)FL=O[PL]ML=T[H]uL=T[C]TL=uL(cL,dL)PL=ML[TL]RL=FL[PL]uL,ML,IL,PL=301275119%1711789,70816-70686,407273+11553648008731,191396790%6379891 FL={RL(PL,ML,uL)}SL={OL(XL,X(FL))}OL,p=r(-461978-(-495947)),{m,G;X(SL)}o=i(p)N[v]=o N=T[y]m=29174918812486-(-991691)i=T[H]RL=32051979562107-668206 o=T[C]p=o(OL,m)PL=17431887838101-(-549920)v=i[p]i,OL=-259547+259637,r(-761026-(-795278))N[v]=i N=T[y]i=T[H]o=T[C]XL,m=-144967+24160049701433,188674+11622704296994 p=o(OL,m)G=269640+8056101056863 v=i[p]i=x N[v]=i i,m=r(-965262-(-999864)),r(-324915+359666)v=O[i]o=T[H]p=T[C]FL=993186+15728594793722 OL=p(m,G)i=o[OL]G=31432747615197-166576 N=v[i]o=T[H]m=r(2698582625%12047091)p=T[C]OL=p(m,G)i=o[OL]m=12327203256468-369192 v=N(i)SL,OL=r(2079940860%11303837),r(1577674298%12422360)i=T[H]o=T[C]p=o(OL,m)N=i[p]p=r(805825198%7978124)o=O[p]OL=T[H]m=T[C]G=m(SL,XL)m=1424850237%16568026 p=OL[G]XL,G=20710934398173-925489,-707179+707259 i=o[p]p,OL=673551+-673550,-210948+211028 o=i(p,OL,m,G)v[N]=o m,OL,SL=477912+33652734423646,r(1232713853%15032681),r(885511+-851378)i=T[H]o=T[C]p=o(OL,m)N=i[p]p=r(329952+-295278)o=O[p]OL=T[H]m=T[C]G=m(SL,XL)p=OL[G]i=o[p]m,OL,vL,G,p=264680220%4411337,-322811+322771,-727900+5874193769995,-881662+881622,-696084+696084 o=i(p,OL,m,G)XL=14018744391582-458271 v[N]=o i=T[H]OL=r(-907683-(-941984))o=T[C]m,tL,G=23126829625731-(-276622),34607197543873-(-893234),-676379+15465640439356 p=o(OL,m)m,OL=30211986827919-(-527461),r(-598415+632405)N=i[p]i=226505+-226504 v[N]=i i=T[H]o=T[C]p=o(OL,m)N=i[p]m=r(-849595+883516)o=T[H]p=T[C]OL=p(m,G)i=o[OL]v[N]=i m=965759+32509295885987 i=T[H]OL=r(-34317-(-68248))o=T[C]p=o(OL,m)N=i[p]JL,p=32493215540699-469697,r(-991666-(-1026096))o=O[p]OL=T[H]SL=r(-973166+1007555)m=T[C]G=m(SL,XL)p=OL[G]i=o[p]m,XL,p,OL=993821106%4193338,r(2285158302%13363299),2944835881%15258217,853612+-853612 o=i(p,OL,m)v[N]=o i=T[H]OL=r(928219-894058)o=T[C]m=-492300+28667062138673 p=o(OL,m)N=i[p]i=305018+-305017.75 v[N]=i i=T[H]m=664541+24073798518765 o=T[C]OL=r(-153607-(-188077))p=o(OL,m)N=i[p]p=T[l]m=T[H]G=T[C]SL=G(XL,RL)OL=m[SL]o=p[OL]p,m=1266838809%5108221,-104007+16976130897192 i=o-p v[N]=i OL,BL=r(53306594%5919091),-529465+15270319501311 i=T[H]o=T[C]p=o(OL,m)N=i[p]i=T[l]v[N]=i o=r(-8636-(-43238))i=O[o]p=T[H]OL=T[C]SL,G=7593666480693-818277,r(774512-739798)m=OL(G,SL)SL=33434033010866-(-99358)o=p[m]G=r(306653-272678)N=i[o]p=T[H]OL=T[C]m=OL(G,SL)o=p[m]i=N(o)o=T[H]G=490152+32374134358075 p=T[C]m=r(13363-(-20910))OL=p(m,G)SL=5195325262373-360626 N=o[OL]HL,G=292626+19438838312009,r(688939+-654112)p=T[H]OL=T[C]m=OL(G,SL)G=-282039+30999619487258 o=p[m]m=r(2870861152%14874752)i[N]=o o=T[H]p=T[C]OL=p(m,G)XL,RL,ML=r(2557192199%13046726),-474796+22556018714547,13482240702773-(-122705)N=o[OL]OL=r(329843+-295169)p=O[OL]m=T[H]G=T[C]SL=G(XL,RL)OL=m[SL]m=468720+-468720 o=p[OL]G,OL,SL=69132872%934228,929007+-929006,277886+-277834 p=o(OL,m,G,SL)i[N]=p m=r(2308505189%9823279)o=T[H]XL=883275+9888898062257 p=T[C]RL,G=r(1080261223%12416397),15198009593082-(-200363)OL=p(m,G)N=o[OL]o,m=375211-375210,r(1053581-1019085)i[N]=o o=T[H]SL=r(178777+-144019)p=T[C]G=21800113937883-702004 OL=p(m,G)N=o[OL]p=r(-238307+272909)o=T[l]i[N]=o o=O[p]OL=T[H]m=T[C]G=m(SL,XL)p=OL[G]N=o[p]XL=17915+27654990261330 OL=T[H]SL=r(437635+-403037)m=T[C]G=m(SL,XL)p=OL[G]SL,G=266249+10817711965092,r(-87487-(-121695))o=N(p)p=T[H]OL=T[C]m=OL(G,SL)N=p[m]m=r(-832092-(-866766))OL=O[m]G=T[H]SL=T[C]XL=SL(RL,FL)m=G[XL]G,XL=1266153221%8613287,24888-24856 p=OL[m]SL,m=393368049%7713099,225908-225908 OL=p(m,G,SL,XL)o[N]=OL p=T[H]G,FL,SL=r(565636261%8441824),6598235091625-386729,814104+7955418817120 OL=T[C]m=OL(G,SL)N=p[m]m,RL=r(683367+-648693),r(-542865+577659)OL=O[m]G=T[H]SL=T[C]XL=SL(RL,FL)m=G[XL]XL=-398328-(-398342)p=OL[m]G,SL,m=314896+-314874,-451422+451422,-932023-(-932023)OL=p(m,G,SL,XL)o[N]=OL p=T[H]FL,G=19578123859522-(-273754),r(1661840693%12589444)OL=T[C]SL=-577439+9719144063308 m=OL(G,SL)N=p[m]m,CI[-595044-(-595047)]=r(917596611%12923411),739388+1526814964362 OL=O[m]G=T[H]RL=r(840802-806607)SL=T[C]XL=SL(RL,FL)m=G[XL]p=OL[m]m,G,SL=3357545922%15544194,547129242%14787276,-674343-(-674403)OL=p(m,G,SL)o[N]=OL G=r(309244421%1392840)p=T[H]OL=T[C]XL,SL,RL=r(1008363+-973617),-917437+14654336948836,504497+31905326516056 m=OL(G,SL)N=p[m]SL,G,p=-954594+5967519783868,r(-67428-(-102310)),917390+-917390 o[N]=p p=T[H]OL=T[C]m=OL(G,SL)N=p[m]OL,p=r(643685136%7398282),i o[N]=p p=O[OL]m=T[H]G=T[C]SL=G(XL,RL)OL=m[SL]N=p[OL]m=T[H]RL,uL,XL=61222+3630013421428,8599509418155-782599,r(34207562%2847775)G=T[C]FL=r(336724-302328)SL=G(XL,RL)OL=m[SL]p=N(OL)OL=T[H]XL,SL=808096+4435880833905,r(458766023%9972434)m=T[C]G=m(SL,XL)qL=3.5470939261416e+14%3477543168377 N=OL[G]G=r(811517-777416)m=O[G]SL=T[H]XL=T[C]RL=XL(FL,PL)PL=r(-202655+237357)G=SL[RL]OL=m[G]SL,G=1030293+-1030285,44730-44730 m=OL(G,SL)p[N]=m OL=T[H]RL,TL,SL,FL=r(-425862+459794),23142+25777985410173,r(698693102%12938120),34647869504375-506993 m=T[C]XL=26756843117919-(-283468)G=m(SL,XL)m,CI[-961840+961848]=r(860177-825575),22349250386767-(-707928)N=OL[G]OL=o p[N]=OL OL=O[m]G=T[H]SL=T[C]XL=SL(RL,FL)m=G[XL]RL=r(264543-230243)N=OL[m]FL=397544+32897527769839 G=T[H]SL=T[C]XL=SL(RL,FL)m=G[XL]OL=N(m)m=T[H]XL=r(286488-252366)G=T[C]RL=917392+24081767230525 SL=G(XL,RL)N=m[SL]SL=r(2439229838%15635868)G=O[SL]XL=T[H]RL=T[C]FL=RL(PL,ML)SL=XL[FL]RL,XL=1361260940%11837050,-140775+140865 m=G[SL]SL=1988134005%8148090 G=m(SL,XL,RL)RL=26380218264242-555702 OL[N]=G m=T[H]G=T[C]XL=r(-652285-(-687143))SL=G(XL,RL)N=m[SL]m,RL=574844+-574843,12971194799949-(-426059)OL[N]=m XL,FL=r(101058+-66183),r(-240354+274727)m=T[H]G=T[C]wL=r(406016-371899)SL=G(XL,RL)N=m[SL]G,m,ML=r(-570412+605014),o,r(-442920+477781)OL[N]=m cL=804417+2459611905592 m=O[G]PL=10349848534370-903823 SL=T[H]XL=T[C]RL=XL(FL,PL)G=SL[RL]N=m[G]SL=T[H]XL=T[C]PL,FL=958476+8171975438033,r(-588677-(-623478))RL=XL(FL,PL)G=SL[RL]m=N(G)FL=20564861900292-1011868 G=T[H]RL=r(618656+-584572)SL=T[C]XL=SL(RL,FL)N=G[XL]XL=r(20635449%1373385)SL=O[XL]RL=T[H]FL=T[C]PL=FL(ML,uL)XL=RL[PL]FL,ML,PL=309644-309644,r(1473020719%14163329),796841+-796823 G=SL[XL]RL,XL=1627902294%7047196,672259676%15278629 SL=G(XL,RL,FL,PL)m[N]=SL RL,FL=r(-604175+638514),5361739235275-95755 G=T[H]SL=T[C]XL=SL(RL,FL)N=G[XL]XL=r(9651-(-24540))SL=O[XL]RL=T[H]uL=25760185266650-(-539905)FL=T[C]PL=FL(ML,uL)XL=RL[PL]RL=774115.5-774115 G=SL[XL]XL=883156+-883155.5 SL=G(XL,RL)RL=r(540291344%12863254)m[N]=SL ML=r(-535455-(-570064))G=T[H]FL=-1035887+4414756771446 SL=T[C]XL=SL(RL,FL)uL=27917756739771-(-639501)N=G[XL]XL=r(-103033-(-137707))SL=O[XL]RL=T[H]FL=T[C]PL=FL(ML,uL)XL=RL[PL]FL,RL,PL=-26664.5-(-26665),453694989%6771567,-744782-(-744782)G=SL[XL]XL=704664150.5%7046641.5 SL=G(XL,RL,FL,PL)m[N]=SL G=T[H]RL,FL=r(-676238+710965),562271+5773822932513 SL=T[C]XL=SL(RL,FL)N=G[XL]G=-527902+527903 m[N]=G FL,RL=26214868049981-(-937842),r(137798+-103270)G=T[H]SL=T[C]PL=-203909+2622284439882 XL=SL(RL,FL)FL=r(554703-519992)N=G[XL]SL=T[H]XL=T[C]RL=XL(FL,PL)FL=129278+33428813644752 G=SL[RL]m[N]=G G=T[H]SL=T[C]RL,DL,uL=r(954105168%4770352),1437785768323-933606,599806+1848208514142 XL=SL(RL,FL)ML=r(325333-290772)N=G[XL]XL=r(-247681+282111)SL=O[XL]RL=T[H]FL=T[C]PL=FL(ML,uL)XL=RL[PL]PL,RL=r(-974608-(-1009045)),1829489595%10278030 G=SL[XL]XL,FL=836932-836677,-727341+727596 SL=G(XL,RL,FL)FL=724120+18350879298761 m[N]=SL RL,ML=r(573810486%9107556),-669109+6199861969148 G=T[H]SL=T[C]XL=SL(RL,FL)SL=r(1046476-1011874)N=G[XL]G=o m[N]=G G=O[SL]XL=T[H]RL=T[C]FL=RL(PL,ML)SL=XL[FL]PL=r(1220964976%5626408)N=G[SL]ML=793117+8446443042112 XL=T[H]RL=T[C]FL=RL(PL,ML)SL=XL[FL]FL=r(-702844-(-737053))G=N(SL)PL=28070023919467-410716 SL=T[H]XL=T[C]RL=XL(FL,PL)fL,uL=-680312+23177587379104,r(-546278+580618)N=SL[RL]RL=r(506186054%2582405)XL=O[RL]FL=T[H]PL=T[C]ML=PL(uL,TL)PL=310406558%2015627 RL=FL[ML]ML=389584-389564 SL=XL[RL]RL,FL=805159950%6241550,1354461771%6543293 XL=SL(RL,FL,PL,ML)G[N]=XL SL=T[H]FL=r(794802-760074)XL=T[C]PL=1020576+23100778846053 RL=XL(FL,PL)N=SL[RL]RL,TL=r(443270278%2670094),-1000471+34037543354880 XL=O[RL]uL=r(157612673%2865065)FL=T[H]PL=T[C]ML=PL(uL,TL)RL=FL[ML]PL=1042773738%9394358 SL=XL[RL]FL,RL,ML=100559980%2793331,-854399-(-854399),745744-745728 XL=SL(RL,FL,PL,ML)G[N]=XL PL,FL=22498940048864-(-316172),r(-235106+269298)SL=T[H]XL=T[C]uL=r(161729422%8510285)RL=XL(FL,PL)N=SL[RL]SL=1028673-1028672 G[N]=SL PL=26730794380380-1014717 SL=T[H]FL=r(-6247-(-40792))XL=T[C]RL=XL(FL,PL)N=SL[RL]XL=T[H]RL=T[C]PL,ML,TL=r(-914198+948637),2.4339067214259e+14%3289063291115,18303263803702-(-858133)FL=RL(PL,ML)SL=XL[FL]FL,PL=r(741334584%5702312),4746456194340-(-453502)G[N]=SL SL=T[H]XL=T[C]RL=XL(FL,PL)N=SL[RL]RL=r(683923262%10207296)XL=O[RL]FL=T[H]PL=T[C]ML=PL(uL,TL)RL=FL[ML]PL,TL,FL=3998348126%16729489,r(183557807%1240021),-462123-(-462378)SL=XL[RL]RL=-230547-(-230802)XL=SL(RL,FL,PL)FL=r(400165+-365519)G[N]=XL SL=T[H]XL=T[C]PL=2752549107787-324426 RL=XL(FL,PL)N=SL[RL]FL=r(2277742049%10496350)RL=O[FL]oL=33386832159692-632594 PL=T[H]ML=T[C]uL=ML(TL,cL)FL=PL[uL]XL=RL[FL]FL=T[H]uL=r(794627+-760707)PL=T[C]TL=7200660216866-(-487671)ML=PL(uL,TL)RL=FL[ML]FL=r(931552-897614)SL=XL[RL]G[N]=SL PL,TL=16234789632246-7023,r(75238006%415491)SL=T[H]XL=T[C]RL=XL(FL,PL)N=SL[RL]SL,PL,cL=189027-189012,674710+28839829743839,-318334+20171856265263 G[N]=SL SL=T[H]FL=r(509755+-475428)XL=T[C]RL=XL(FL,PL)N=SL[RL]FL=r(-560934-(-595033))RL=O[FL]PL=T[H]ML=T[C]uL=ML(TL,cL)FL=PL[uL]v=nil XL=RL[FL]uL,TL=r(-305729-(-340380)),26584636739210-(-516561)FL=T[H]PL=T[C]ML=PL(uL,TL)RL=FL[ML]FL=r(30249-(-4430))SL=XL[RL]G[N]=SL PL=1827435760206-1033980 SL=T[H]zL=-1022090+11148772289745 XL=T[C]RL=XL(FL,PL)XL=r(176082222%1257483)N=SL[RL]SL=i G[N]=SL eL=5378839796802-692858 SL=O[XL]lL,cL,uL=152444+10332878290767,31312530662702-126009,646212+5552344083925 RL=T[H]ML=r(285342-251400)FL=T[C]PL=FL(ML,uL)XL=RL[PL]N=SL[XL]uL,ML=646600+35184145244727,r(498177+-463301)RL=T[H]FL=T[C]PL=FL(ML,uL)XL=RL[PL]TL=r(-978564-(-1013372))SL=N(XL)PL,ML=r(1727355506%14890698),-900344+7189174766091 XL=T[H]RL=T[C]FL=RL(PL,ML)N=XL[FL]FL=r(69251+-34577)RL=O[FL]PL=T[H]ML=T[C]uL=ML(TL,cL)ML=-181786-(-181786)FL=PL[uL]PL,dL=412268194%13742271,481065+5739678888775 XL=RL[FL]FL,uL=150440-150440,652433+-652413 RL=XL(FL,PL,ML,uL)ML=2618+4414529535437 SL[N]=RL XL=T[H]cL,PL=-116282+35106931377685,r(419179+-384331)RL=T[C]FL=RL(PL,ML)N=XL[FL]TL,FL=r(2155118221%13469273),r(251886-217212)RL=O[FL]PL=T[H]ML=T[C]uL=ML(TL,cL)FL=PL[uL]PL,TL=74562+-74420,r(899537+-865286)XL=RL[FL]FL,uL,cL,ML=86744+-86744,-332107+332123,30629398643519-117641,1870347780%14844030 RL=XL(FL,PL,ML,uL)SL[N]=RL XL=T[H]PL,ML=r(-1027730+1062443),143931+1901981782330 RL=T[C]FL=RL(PL,ML)N=XL[FL]FL=r(171615277%1136297)RL=O[FL]PL=T[H]ML=T[C]uL=ML(TL,cL)FL=PL[uL]uL,PL=r(825306-790601),965172-965144 XL=RL[FL]ML,FL=838818-838762,-39987+40003 RL=XL(FL,PL,ML)SL[N]=RL TL=-638147+32477608277974 XL=T[H]RL=T[C]ML,PL=2544844372083-979922,r(1586525649%13111495)FL=RL(PL,ML)N=XL[FL]XL,ML,PL=-580729+580729,17132189780052%146429018836,r(1682285678%13246077)SL[N]=XL XL=T[H]RL=T[C]FL=RL(PL,ML)N=XL[FL]XL=i SL[N]=XL cL,RL,aL=r(90246565%939712),r(1924166994%9817002),12112254035094-233102 XL=O[RL]FL=T[H]PL=T[C]ML=PL(uL,TL)RL=FL[ML]N=XL[RL]FL=T[H]PL=T[C]TL,uL=20895722457295-(-957747),r(535633+-501383)ML=PL(uL,TL)RL=FL[ML]XL=N(RL)uL=6346284126264-(-785235)ML=r(1497266380%6317434)RL=T[H]FL=T[C]PL=FL(ML,uL)N=RL[PL]PL=r(-252664-(-286765))FL=O[PL]ML=T[H]uL=T[C]TL=uL(cL,dL)PL=ML[TL]RL=FL[PL]ML,PL,uL=-339632-(-339638),282536617%6570619,-413939+13781375232516 FL=RL(PL,ML)XL[N]=FL RL=T[H]ML=r(761160+-727237)FL=T[C]cL=32124269456499-(-888316)PL=FL(ML,uL)TL=r(346342915%4617444)N=RL[PL]RL,FL=SL,r(-578051+612653)XL[N]=RL LL=-700217+26644908679088 RL=O[FL]PL=T[H]ML=T[C]uL=ML(TL,cL)TL=r(-608380+643051)FL=PL[uL]N=RL[FL]cL=28840459444127-191274 PL=T[H]ML=T[C]uL=ML(TL,cL)FL=PL[uL]RL=N(FL)FL=T[H]dL=r(-886958+921253)PL=T[C]bL,TL,uL=18733600683033-(-617978),904138+12634544163633,r(534637-500411)ML=PL(uL,TL)N=FL[ML]ML=r(1003028160%9462205)PL=O[ML]uL=T[H]TL=T[C]cL=TL(dL,HL)ML=uL[cL]uL=2336272668%10026921 FL=PL[ML]ML,TL=-743777+743812,-588881-(-589041)PL=FL(ML,uL,TL)TL=20386880010835-(-502466)RL[N]=PL HL=r(-220610-(-254863))FL=T[H]PL=T[C]uL=r(751948055%14187058)ML=PL(uL,TL)uL=r(891141-857092)N=FL[ML]FL=2702100521%15180340 RL[N]=FL TL=15923597399030-440063 FL=T[H]PL=T[C]ML=PL(uL,TL)N=FL[ML]PL,FL=r(3295957362%13398060),SL RL[N]=FL FL=O[PL]cL=r(-380466-(-415184))ML=T[H]uL=T[C]dL=-521120+24185295789982 TL=uL(cL,dL)dL=3505772891374-(-178546)PL=ML[TL]cL=r(258603-223730)N=FL[PL]ML=T[H]uL=T[C]TL=uL(cL,dL)PL=ML[TL]FL=N(PL)cL=18676144958212-(-800500)PL=T[H]ML=T[C]TL=r(310436762%7390529)uL=ML(TL,cL)N=PL[uL]uL=r(3594005439%15558315)ML=O[uL]TL=T[H]cL=T[C]dL=cL(HL,LL)uL=TL[dL]PL=ML[uL]uL,TL,dL,cL,HL=929148225%14517941,222360630%1084686,958361992%9779204,272680187%3840566,r(1826135023%15607700)ML=PL(uL,TL,cL,dL)TL=r(-379564-(-413858))FL[N]=ML cL=76420+10706433698037 PL=T[H]ML=T[C]uL=ML(TL,cL)N=PL[uL]PL=856544273%3740368 FL[N]=PL PL=T[H]TL=r(-735152-(-769195))ML=T[C]cL=34910936273822-889886 uL=ML(TL,cL)N=PL[uL]cL=r(836785+-802375)ML=T[H]dL,CI[371638204%10930535],p=567505+20300365741084,1037101793299-(-623055),nil uL=T[C]TL=uL(cL,dL)PL=ML[TL]FL[N]=PL PL=T[H]cL,TL,LL=30878288932503-(-788883),r(-835667-(-869887)),-757632+26311201292124 ML=T[C]uL=ML(TL,cL)N=PL[uL]uL=r(435391-400961)ML=O[uL]TL=T[H]cL=T[C]dL=cL(HL,LL)uL=TL[dL]cL=967633-967378 PL=ML[uL]TL,uL=-258947+259122,230782510%7692747 ML=PL(uL,TL,cL)FL[N]=ML cL=-521508+22127801556324 PL=T[H]LL,TL=r(651087-616220),r(2342769634%15114418)ML=T[C]kL=22979981061782-427210 uL=ML(TL,cL)N=PL[uL]TL=r(438138+-404039)uL=O[TL]cL=T[H]dL=T[C]HL=dL(LL,CL)TL=cL[HL]HL=r(-175171-(-209825))ML=uL[TL]LL=26310973882366-(-438238)TL=T[H]cL=T[C]dL=cL(HL,LL)uL=TL[dL]TL=r(535456+-501315)PL=ML[uL]FL[N]=PL PL=T[H]ML=T[C]cL=-170845+29316975071408 uL=ML(TL,cL)TL=r(692969415%8348620)N=PL[uL]PL=2391979690%13288776 FL[N]=PL cL=32558792274059-(-625326)PL=T[H]ML=T[C]uL=ML(TL,cL)dL=r(-313235-(-347982))N=PL[uL]PL,LL,CL=SL,26170530069298-(-210024),r(-711151+745608)FL[N]=PL ML=r(2927623994%16085656)PL=O[ML]HL=30725503282410-(-576249)uL=T[H]TL=T[C]cL=TL(dL,HL)ML=uL[cL]dL=r(180646+-146698)N=PL[ML]HL=1037252+29239533019499 uL=T[H]TL=T[C]cL=TL(dL,HL)ML=uL[cL]PL=N(ML)N=d()T[N]=PL PL=T[N]HL=-710027+34460775552058 uL=T[H]dL=r(-343356-(-377719))TL=T[C]cL=TL(dL,HL)HL=r(625185-590849)ML=uL[cL]TL=T[H]cL=T[C]dL=cL(HL,LL)HL=31784376810013-(-638899)uL=TL[dL]PL[ML]=uL PL=T[N]GL=26966977498527-56466 uL=T[H]dL=r(-610745-(-645030))TL=T[C]cL=TL(dL,HL)ML=uL[cL]cL=r(-790804-(-825478))TL=O[cL]dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]HL=172262-172262 uL=TL[cL]cL,LL,dL=1738283970%8479434,-422147-(-422177),-424147+424177 TL=uL(cL,dL,HL,LL)PL[ML]=TL dL=r(-997587-(-1032406))PL=T[N]uL=T[H]HL=23463765928926-98608 TL=T[C]CL=r(125314-90604)cL=TL(dL,HL)tL=66129+17495728692610 ML=uL[cL]cL=r(76024-41350)TL=O[cL]dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]uL=TL[cL]HL,cL,dL,tL,LL=-591945-(-591945),1694818801%11298792,-644412+644368,450979+29203444749179,737869+-737855 TL=uL(cL,dL,HL,LL)PL[ML]=TL PL=T[N]uL=T[H]CL,dL,HL=r(2514540278%16542800),r(476078104%10348768),5769111532834-289444 TL=T[C]cL=TL(dL,HL)ML=uL[cL]cL=r(608465+-574035)TL=O[cL]dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]uL=TL[cL]HL,dL,cL=517789543%5230197,-2217-(-2239),293140+-293125 TL=uL(cL,dL,HL)PL[ML]=TL PL=T[N]HL,dL=-640565+31277104234265,r(387934-353446)uL=T[H]TL=T[C]cL=TL(dL,HL)ML=uL[cL]uL=-666957-(-666957)PL[ML]=uL HL=2709009428599-(-70774)PL=T[N]uL=T[H]TL=T[C]tL,dL=750748+22147847353261,r(525424-491150)cL=TL(dL,HL)HL=r(12923500%63809)ML=uL[cL]TL=T[H]LL=368824+22859531978972 cL=T[C]dL=cL(HL,LL)uL=TL[dL]PL[ML]=uL dL=r(854094-819545)PL=T[N]HL=11050+8727276545205 uL=T[H]TL=T[C]cL=TL(dL,HL)CL=r(708958-674363)ML=uL[cL]cL=r(-213397-(-247827))TL=O[cL]dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]HL,dL=668701-668476,467523+-467333 uL=TL[cL]cL=488090-487920 TL=uL(cL,dL,HL)PL[ML]=TL PL=T[N]uL=T[H]dL,HL=r(1699085693%14277746),-41167+8062040797049 TL=T[C]cL=TL(dL,HL)ML=uL[cL]HL,uL=24650874572935-1041329,167754488%7988308 PL[ML]=uL dL=r(1908562706%12723521)PL=T[N]uL=T[H]TL=T[C]cL=TL(dL,HL)tL,dL=r(804062921%11823946),r(2218377323%11799698)ML=uL[cL]cL=O[dL]HL=T[H]LL=T[C]CL=LL(tL,zL)dL=HL[CL]TL=cL[dL]dL=T[H]CL=r(681196-646553)HL=T[C]xL,tL=200872843225-268156,-398608+11567814224410 LL=HL(CL,tL)cL=dL[LL]HL=8142647247773-62670 uL=TL[cL]PL[ML]=uL tL=17968166132899-900084 PL=T[N]uL=T[H]TL=T[C]dL=r(-460439+494449)cL=TL(dL,HL)ML=uL[cL]HL,LL,uL=2609307659359-501664,91229+22274247525415,10381957-846132<567041-(-362596)PL[ML]=uL PL=T[N]uL=T[H]TL=T[C]dL=r(544314300%10885598)cL=TL(dL,HL)ML=uL[cL]uL=i PL[ML]=uL HL,uL=r(-300618-(-335094)),r(-440562+475164)ML=O[uL]TL=T[H]zL=948853+3985704242378 cL=T[C]dL=cL(HL,LL)HL=r(1120758407%6875607)uL=TL[dL]PL=ML[uL]LL=7869210224699-(-239125)TL=T[H]cL=T[C]WL=18243620565927-266872 dL=cL(HL,LL)CL=r(56328106%2814675)uL=TL[dL]dL=r(-808793+842888)ML=PL(uL)uL=T[H]HL=-119838+22909673586122 TL=T[C]cL=TL(dL,HL)PL=uL[cL]cL=r(372028245%15499756)TL=O[cL]dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]uL=TL[cL]HL,dL,cL=1008220+34180409990096,931157144%7958608,-227491+227491 TL=uL(cL,dL)ML[PL]=TL uL=T[H]TL=T[C]dL=r(-324307-(-358660))cL=TL(dL,HL)PL=uL[cL]TL=r(-448121-(-482723))uL=T[N]LL=r(810147994%4309114)ML[PL]=uL tL=r(424847141%2235855)uL=O[TL]cL=T[H]CL=531821+9853101864063 dL=T[C]HL=dL(LL,CL)LL=r(-1034043+1068323)TL=cL[HL]CL=19214428048401-452894 PL=uL[TL]cL=T[H]dL=T[C]HL=dL(LL,CL)LL=25307013506053-292349 TL=cL[HL]HL=r(359327-325002)uL=PL(TL)TL=T[H]cL=T[C]dL=cL(HL,LL)PL=TL[dL]dL=r(536070-501640)cL=O[dL]HL=T[H]LL=T[C]CL=LL(tL,zL)dL=HL[CL]HL,LL=20931095%675195,-235385-(-235480)TL=cL[dL]dL=-962965+962995 cL=TL(dL,HL,LL)LL=620302+16588847785758 uL[PL]=cL TL=T[H]cL=T[C]HL,G,tL=r(923308+-889079),nil,33225238296794-(-967573)dL=cL(HL,LL)HL=r(789435+-755511)PL=TL[dL]LL,TL=-563993+20848145547525,173310+-173309 uL[PL]=TL TL=T[H]cL=T[C]dL=cL(HL,LL)PL=TL[dL]CL=r(412400+-378478)TL=T[N]uL[PL]=TL TL=T[N]dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]PL=TL[cL]cL=A(436722-(-138850),{L;N,H;C})TL,tL=r(519341070%13315554),12136601495516-217545 TL=PL[TL]TL=TL(PL,cL)CL=r(124606-90115)TL=T[N]dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]PL=TL[cL]TL=r(-429194+463658)TL=PL[TL]cL=I(2070150298%18677220,{L;N,H;C})TL=TL(PL,cL)cL,CL=r(-222234-(-256836)),r(3364971766%16658107)TL=O[cL]tL=747606+16956608575106 dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]PL=TL[cL]tL,CL=-1038938+10729675271646,r(-843917-(-878524))dL=T[H]HL=T[C]LL=HL(CL,tL)cL=dL[LL]TL=PL(cL)CL=9.019566244931e+14%25054350896542 cL=T[H]LL=r(2082987112%16273068)dL=T[C]HL=dL(LL,CL)CL=r(-994314+1028629)PL=cL[HL]dL=T[H]HL=T[C]tL=6423111076333-327231 LL=HL(CL,tL)CL,zL=21878445848958-332211,r(1531837879%8062125)cL=dL[LL]TL[PL]=cL cL=T[H]LL=r(-88912-(-123287))dL=T[C]HL=dL(LL,CL)PL=cL[HL]HL=r(1007236551%9778659)dL=O[HL]LL=T[H]CL=T[C]tL=CL(zL,DL)zL=r(-164169+198269)HL=LL[tL]cL=dL[HL]tL,HL,CL,LL,DL=484533110%2884125,160696-160695,1540892340%6585010,263255-263299,24487752847966-173523 dL=cL(HL,LL,CL,tL)TL[PL]=dL cL=T[H]LL,CL=r(435517446%1755981),14565758372607-438401 dL=T[C]HL=dL(LL,CL)PL=cL[HL]HL=r(37179+-2505)dL=O[HL]LL=T[H]CL=T[C]tL=CL(zL,DL)HL=LL[tL]CL=2177778930%9809815 cL=dL[HL]HL,tL,LL=953517-953517,1527509823%13055639,1460624872%9737499 dL=cL(HL,LL,CL,tL)TL[PL]=dL LL,DL,CL=r(143097+-108762),22434967957248-(-440783),993535+23712031457826 cL=T[H]dL=T[C]HL=dL(LL,CL)PL=cL[HL]HL,zL=r(16559290%266530),r(-937471+971770)dL=O[HL]LL=T[H]CL=T[C]tL=CL(zL,DL)HL=LL[tL]LL=479424+-479408 cL=dL[HL]HL,CL,zL=23952687%557039,334349-334317,-375067+21431007666198 dL=cL(HL,LL,CL)TL[PL]=dL LL=r(-791949+826643)cL=T[H]dL=T[C]CL=12213054211954-176443 HL=dL(LL,CL)CL=6495826237601-642257 PL=cL[HL]cL=1030861+-1030861 TL[PL]=cL LL,tL=r(-451246+485148),r(-548269+582377)cL=T[H]dL=T[C]HL=dL(LL,CL)PL=cL[HL]dL=r(297135404%2034937)cL=T[l]TL[PL]=cL cL=O[dL]HL=T[H]LL=T[C]CL=LL(tL,zL)dL=HL[CL]PL=cL[dL]HL=T[H]XL,zL=nil,22066156565499-134104 LL=T[C]tL=r(1129497672%9736755)CL=LL(tL,zL)dL=HL[CL]cL=PL(dL)CL,DL,tL=r(640551-606101),r(642626+-607928),25710252290101-(-900751)dL=T[H]HL=T[C]LL=HL(CL,tL)PL=dL[LL]LL,SL=r(340266+-306165),nil HL=O[LL]CL=T[H]tL=T[C]zL=tL(DL,IL)LL=CL[zL]dL=HL[LL]CL,tL,LL=-60982+60994,-177460+26051861800087,-772562+772562 HL=dL(LL,CL)cL[PL]=HL zL=r(296534+-262585)dL=T[H]CL=r(238910+-204461)HL=T[C]LL=HL(CL,tL)PL=dL[LL]dL,HL=TL,r(691709-657107)cL[PL]=dL dL=O[HL]LL=T[H]CL=T[C]DL=7114729724214-232517 tL=CL(zL,DL)HL=LL[tL]DL=32401793861068-461532 PL=dL[HL]zL,IL=r(587829442%4452993),r(1026537049%8413955)LL=T[H]CL=T[C]tL=CL(zL,DL)HL=LL[tL]dL=PL(HL)HL=T[H]tL=r(-734557+768911)LL=T[C]zL,iL=567828+24092728213951,513217+17956309535720 CL=LL(tL,zL)PL=HL[CL]CL=r(-21849-(-56157))LL=O[CL]tL=T[H]zL=T[C]DL=zL(IL,kL)CL=tL[DL]DL=r(1148913581%7978326)HL=LL[CL]zL=O[DL]IL=T[H]kL=T[C]gL=kL(AL,YL)DL=IL[gL]tL=zL[DL]DL,gL=72453702%703434,r(-362692+397122)kL=O[gL]AL=T[H]YL=T[C]nL=YL(wL,bL)gL=AL[nL]YL=460082760%7798012 IL=kL[gL]gL,bL,nL,AL=1547066094%14594963,r(221894-187627),3083686403935-383428,-529462+529488 kL={IL(gL,AL,YL)}IL=r(724426190%3030927)zL=tL(DL,X(kL))DL=O[IL]kL=T[H]YL=r(671674529%6336224)gL=T[C]AL=gL(YL,nL)IL=kL[AL]AL=r(800154740%14547642)tL=DL[IL]IL=-906739+906740 gL=O[AL]YL=T[H]nL=T[C]wL=nL(bL,EL)AL=YL[wL]kL=gL[AL]nL,YL,AL=344153-344129,1329988782%12090807,-903631-(-903639)gL={kL(AL,YL,nL)}DL={tL(IL,X(gL))}QL,tL,CL=22470645690550-559063,r(28355203%136816),{zL;X(DL)}zL=30870201670356-(-908627)LL=HL(CL)dL[PL]=LL HL=T[H]LL=T[C]CL=LL(tL,zL)PL=HL[CL]HL,zL,tL=-371986-(-372076),358097+24140874396952,r(-969426-(-1003404))dL[PL]=HL HL=T[H]LL=T[C]IL=297896+3298191047255 CL=LL(tL,zL)DL=r(-929693-(-963639))PL=HL[CL]HL=TL dL[PL]=HL LL=r(25688426%3206728)HL=O[LL]CL=T[H]tL=T[C]zL=tL(DL,IL)LL=CL[zL]PL=HL[LL]CL=T[H]IL=-549444+3915163789667 tL=T[C]DL=r(-948832-(-983408))zL=tL(DL,IL)LL=CL[zL]nL,DL=27242326196231-(-536966),657061+12722700226687 HL=PL(LL)LL=T[H]gL,zL=20290493892607-205591,r(-42354-(-76835))CL=T[C]tL=CL(zL,DL)PL=LL[tL]tL=r(322199+-287769)CL=O[tL]kL=r(1286828666%5188688)zL=T[H]DL=T[C]IL=DL(kL,gL)tL=zL[IL]LL=CL[tL]DL,zL,tL=199422+-199307,107771642%15395941,115768192%1134982 CL=LL(tL,zL,DL)gL,DL=r(552374577%3563483),20871773206716-643781 HL[PL]=CL zL,AL=r(-953573+987601),11598250451203-904171 LL=T[H]CL=T[C]tL=CL(zL,DL)PL=LL[tL]LL=-705152-(-705153)HL[PL]=LL kL=10160463987939-(-707992)LL=T[H]zL,DL=r(-819374-(-853680)),23452375105970-(-10486)CL=T[C]tL=CL(zL,DL)PL=LL[tL]LL=TL HL[PL]=LL CL,IL=r(405224-370622),r(2551550604%13571894)LL=O[CL]tL=T[H]zL=T[C]DL=zL(IL,kL)kL=27294882505624-(-822798)CL=tL[DL]IL=r(218791123%7291882)PL=LL[CL]tL=T[H]zL=T[C]DL=zL(IL,kL)IL=10146449201488-673500 CL=tL[DL]LL=PL(CL)CL=T[H]tL=T[C]DL=r(-709910-(-744666))zL=tL(DL,IL)PL=CL[zL]zL=r(34483+191)tL=O[zL]DL=T[H]IL=T[C]kL=IL(gL,AL)zL=DL[kL]CL=tL[zL]zL,IL,DL,kL=-279419-(-279419),759525-759525,746950+-746902,1345420171%16209881 tL=CL(zL,DL,IL,kL)IL=6676269103301-(-54111)LL[PL]=tL DL,AL=r(345106-310616),34634200622630-(-579801)CL=T[H]tL=T[C]zL=tL(DL,IL)PL=CL[zL]zL=r(917994-883320)tL=O[zL]DL=T[H]gL=r(-331343-(-365247))IL=T[C]kL=IL(gL,AL)IL=-14199+14199.5 zL=DL[kL]kL=-682846-(-682822)CL=tL[zL]gL,DL,zL=r(-194852-(-228873)),196582953%2113795,-813443+813443 tL=CL(zL,DL,IL,kL)LL[PL]=tL IL,DL=19516700533322%125914224936,r(-471752-(-505689))CL=T[H]tL=T[C]zL=tL(DL,IL)AL=801107+29111236770720 PL=CL[zL]zL=r(1193837756%10471959)tL=O[zL]DL=T[H]IL=T[C]kL=IL(gL,AL)IL=839666575%7633332 zL=DL[kL]kL,DL=r(-209821+244637),-380795+380820 CL=tL[zL]zL=212672-212658 tL=CL(zL,DL,IL)IL,gL,bL=-297771+11662883430497,-200469+15357872958212,-29237+10240527140053 LL[PL]=tL CL=T[H]DL=r(638270+-603781)tL=T[C]zL=tL(DL,IL)PL=CL[zL]CL=-947406+947406 LL[PL]=CL CL=T[H]DL=r(-524749-(-558775))tL=T[C]IL=6621736184413-695890 zL=tL(DL,IL)PL=CL[zL]tL,CL=r(69387914%4334582),TL LL[PL]=CL CL=O[tL]zL=T[H]DL=T[C]IL=DL(kL,gL)gL=-780049+33729040344171 tL=zL[IL]PL=CL[tL]zL=T[H]DL=T[C]kL=r(2524792001%12623788)IL=DL(kL,gL)kL,CI[-175056+175063]=32331988868882-173123,r(297143+-262579)tL=zL[IL]CL=PL(tL)IL=r(-742913+777351)tL=T[H]zL=T[C]DL=zL(IL,kL)AL=r(434439061%11431701)PL=tL[DL]DL=r(-66899+101000)zL=O[DL]IL=T[H]kL=T[C]YL=-88881+26911521262628 gL=kL(AL,YL)DL=IL[gL]YL,IL=r(-581936+616685),451575112%5440664 tL=zL[DL]DL=993738961%8281158 zL=tL(DL,IL)CL[PL]=zL tL=T[H]zL=T[C]IL,kL,AL=r(-118828-(-153225)),-913753+24596530011670,4262347033544-951304 DL=zL(IL,kL)PL=tL[DL]zL,tL=r(1146628308%4604794),LL CL[PL]=tL gL=r(1929760348%8731791)tL=O[zL]DL=T[H]IL=T[C]kL=IL(gL,AL)KL=-804376+16104437080931 zL=DL[kL]PL=tL[zL]DL=T[H]AL=214903+24128942253164 IL=T[C]gL=r(1549581935%11738996)kL=IL(gL,AL)zL=DL[kL]tL=PL(zL)hL=-126694+22544961132520 zL=T[H]DL=T[C]kL,gL=r(-626054-(-660500)),13504886706937-932457 IL=DL(kL,gL)PL=zL[IL]IL=r(265766573%1102623)DL=O[IL]kL=T[H]gL=T[C]AL=gL(YL,nL)IL=kL[AL]zL=DL[IL]IL,gL,kL=749483-749438,3189732087%12657666,-108994+109114 DL=zL(IL,kL,gL)AL=r(282410+-248449)tL[PL]=DL gL,kL=33180667833654-897244,r(-515824+550714)zL=T[H]DL=T[C]IL=DL(kL,gL)PL=zL[IL]zL,kL=-541716.5-(-541718),r(626687+-592035)tL[PL]=zL zL=T[H]DL=T[C]gL=32238487403293-327801 IL=DL(kL,gL)DL=r(10551+24051)PL=zL[IL]zL=LL tL[PL]=zL zL=O[DL]YL=30326012323352-(-430353)IL=T[H]kL=T[C]gL=kL(AL,YL)DL=IL[gL]YL=7161717197704-1015426 PL=zL[DL]IL=T[H]kL=T[C]AL=r(437104-402663)gL=kL(AL,YL)DL=IL[gL]nL=r(153592+-119547)zL=PL(DL)DL=T[H]yL=338729+18498081797756 IL=T[C]AL,wL,gL=-552955+27924318102214,19282516084699-681160,r(-698358-(-732448))kL=IL(gL,AL)PL=DL[kL]kL=r(902873-868199)IL=O[kL]gL=T[H]AL=T[C]YL=AL(nL,wL)kL=gL[YL]DL=IL[kL]kL,gL,wL,nL,AL,YL=-465103-(-465103),1996161512%14677658,166084+31839480623398,r(470418559%6271794),380623+-380623,1621743360%7508071 IL=DL(kL,gL,AL,YL)zL[PL]=IL gL,AL=r(2520165985%14238033),-196242+10459907723672 DL=T[H]IL=T[C]kL=IL(gL,AL)PL=DL[kL]kL=r(602924-568733)IL=O[kL]gL=T[H]AL=T[C]YL=AL(nL,wL)sL=-1047026+211275201108 kL=gL[YL]nL=r(544620-509997)DL=IL[kL]kL,gL=1656489312%16082420.5,526868167%5216516.5 IL=DL(kL,gL)AL,gL=32005215628600-(-658687),r(-564999-(-599809))zL[PL]=IL DL=T[H]IL=T[C]kL=IL(gL,AL)PL=DL[kL]kL,EL=r(-383100+417774),-780312+6270120113023 IL=O[kL]gL=T[H]AL=T[C]MI,wL=r(-409806+444089),30750400749170-(-465277)YL=AL(nL,wL)kL=gL[YL]DL=IL[kL]nL,YL,mL,gL,kL,AL=r(191512067%2735393),179934-179934,r(1097172177%5569228),814542-814542,680350+-680349.5,73880.5-73880 IL=DL(kL,gL,AL,YL)AL,YL=582674+17526880680911,5726493220923-(-600623)zL[PL]=IL gL=r(1799655005%8953335)DL=T[H]IL=T[C]kL=IL(gL,AL)PL=DL[kL]gL,DL=r(259106702%2878585),376741-376740 zL[PL]=DL wL=-233153+30419668076054 DL=T[H]AL=341410+20273218957118 IL=T[C]kL=IL(gL,AL)AL=r(-861855-(-896628))PL=DL[kL]IL=T[H]kL=T[C]gL=kL(AL,YL)DL=IL[gL]gL,AL=r(1017369314%4118765),801059+9637391685732 zL[PL]=DL DL=T[H]IL=T[C]kL=IL(gL,AL)PL=DL[kL]kL=r(1011019+-976589)IL=O[kL]gL=T[H]AL=T[C]YL=AL(nL,wL)kL=gL[YL]DL=IL[kL]AL,kL,gL=-979598+979853,106833+-106578,2203265658%12884593 IL=DL(kL,gL,AL)gL,YL=r(-714096-(-748116)),r(2860830667%12122020)zL[PL]=IL DL=T[H]AL=549779+17324742818800 IL=T[C]kL=IL(gL,AL)IL,nL=r(-461124+495726),97882043527344%16313676376628 PL=DL[kL]DL=LL zL[PL]=DL DL=O[IL]kL=T[H]gL=T[C]AL=gL(YL,nL)IL=kL[AL]nL,YL=-691464+29869497631581,r(325297+-290549)PL=DL[IL]kL=T[H]gL=T[C]AL=gL(YL,nL)IL=kL[AL]DL=PL(IL)YL=17450652363467-(-898291)IL=T[H]AL=r(-640475+675215)kL=T[C]gL=kL(AL,YL)PL=IL[gL]wL,gL=r(2871146531%15689138),r(-936637+971311)kL=O[gL]AL=T[H]YL=T[C]nL=YL(wL,bL)gL=AL[nL]AL=-13151+13066 IL=kL[gL]gL,YL,nL,bL=-527441+527442,183191-183191,507194761%8596521,24072389521821-755156 kL=IL(gL,AL,YL,nL)YL,AL=6348007713144-(-270868),r(388616+-354427)DL[PL]=kL IL=T[H]kL=T[C]gL=kL(AL,YL)PL=IL[gL]gL=r(-21327-(-56001))kL=O[gL]wL=r(331419-297331)AL=T[H]YL=T[C]nL=YL(wL,bL)gL=AL[nL]IL=kL[gL]YL,AL,gL,nL=203749-203749,11571+-11493,-846629+846629,-645455+645471 kL=IL(gL,AL,YL,nL)DL[PL]=kL LL=nil IL=T[H]kL=T[C]AL,YL=r(205276+-171348),101715+25598399783229 gL=kL(AL,YL)wL=r(1211272326%6211477)PL=IL[gL]IL=-939758+939759 DL[PL]=IL YL=4892675994110-551192 IL=T[H]AL=r(1057195-1023222)kL=T[C]bL=301015+29489204239820 gL=kL(AL,YL)PL=IL[gL]kL=T[H]gL=T[C]nL,YL=21220005910224-553015,r(218517862%1667809)AL=gL(YL,nL)IL=kL[AL]DL[PL]=IL IL=T[H]kL=T[C]AL,YL=r(979898829%4082769),-850039+17325549803514 gL=kL(AL,YL)PL=IL[gL]gL=r(1071749102%12758508)kL=O[gL]AL=T[H]YL=T[C]nL=YL(wL,bL)bL=r(3517702332%14241570)gL=AL[nL]IL=kL[gL]YL,gL,AL=510119+-509864,-783298+783553,-115243+115498 kL=IL(gL,AL,YL)YL=25482352194457-755007 DL[PL]=kL AL=r(917171+-882647)IL=T[H]kL=T[C]gL=kL(AL,YL)PL=IL[gL]AL=r(-459273+493372)gL=O[AL]YL=T[H]nL=T[C]wL=nL(bL,EL)AL=YL[wL]bL,wL=147824+7809718078660,r(127594-93634)kL=gL[AL]AL=T[H]YL=T[C]nL=YL(wL,bL)YL=17540306104769-37338 gL=AL[nL]IL=kL[gL]DL[PL]=IL AL=r(973055+-939079)IL=T[H]kL=T[C]gL=kL(AL,YL)bL,YL,AL=r(630909+-596156),5514+4266414158392,r(533556569%6276734)PL=IL[gL]IL=63652480%442031 DL[PL]=IL EL=4863833900505-703745 IL=T[H]kL=T[C]gL=kL(AL,YL)AL=r(-966159+1000258)PL=IL[gL]gL=O[AL]YL=T[H]nL=T[C]wL=nL(bL,EL)AL=YL[wL]kL=gL[AL]bL=12681947297394-581473 b=t(b)wL=r(634463-600511)AL=T[H]YL=T[C]nL=YL(wL,bL)YL,wL=457262+11428129888923,32788150963708-201304 gL=AL[nL]IL=kL[gL]DL[PL]=IL AL=r(976502-941806)IL=T[H]kL=T[C]gL=kL(AL,YL)PL=IL[gL]kL,IL=r(214113-179511),TL DL[PL]=IL IL=O[kL]nL=r(82009+-47212)gL=T[H]bL=r(321408030%5951361)AL=T[C]YL=AL(nL,wL)kL=gL[YL]PL=IL[kL]gL=T[H]AL=T[C]nL,wL=r(86979+-52589),31964463062513-943053 YL=AL(nL,wL)kL=gL[YL]YL=r(109188396%7796690)IL=PL(kL)kL=T[H]nL=-1039133+21888038912749 gL=T[C]AL=gL(YL,nL)PL=kL[AL]AL=r(472778+-438104)gL=O[AL]EL,CI[-657232-(-657244)]=548430+29443258898240,r(520622+-485794)YL=T[H]nL=T[C]wL=nL(bL,EL)AL=YL[wL]kL=gL[AL]AL,wL,nL,YL=-381998+381999,799822836%5713020,913475-913475,-337884-(-337799)gL=kL(AL,YL,nL,wL)YL,nL,bL=r(1346300025%9035343),28785305406217-(-895315),r(711910+-677579)IL[PL]=gL kL=T[H]gL=T[C]AL=gL(YL,nL)PL=kL[AL]AL=r(578713571%3232843)gL=O[AL]EL=895296+17454066087551 YL=T[H]nL=T[C]wL=nL(bL,EL)AL=YL[wL]nL,YL=2468-2468,2354791398%14016615 kL=gL[AL]AL,wL=-332338-(-332338),-59956+59996 gL=kL(AL,YL,nL,wL)wL,nL,bL=739935+23180560064459,11785768429359-(-175681),r(140263+-105700)IL[PL]=gL kL=T[H]YL=r(101013323%12622326)gL=T[C]AL=gL(YL,nL)PL=kL[AL]nL,kL=13874154408779-897551,2375712417%10605859 IL[PL]=kL kL=T[H]gL=T[C]YL=r(-503910+538244)AL=gL(YL,nL)PL=kL[AL]nL=r(-449849+484424)gL=T[H]AL=T[C]YL=AL(nL,wL)kL=gL[YL]IL[PL]=kL kL=T[H]gL=T[C]nL,YL,EL=-912395+21423162004226,r(195110439%2500969),9109448659271-(-589642)AL=gL(YL,nL)PL=kL[AL]AL=r(246372718%5027312)gL=O[AL]YL=T[H]nL=T[C]wL=nL(bL,EL)AL=YL[wL]YL=1663277587%8358178 kL=gL[AL]nL,AL=865978600%16339215,287038-286893 gL=kL(AL,YL,nL)IL[PL]=gL kL=T[H]YL=r(611235-577189)gL=T[C]nL=5320931967572-(-100185)AL=gL(YL,nL)EL,YL=r(56208-21352),r(-46760+80859)PL=kL[AL]AL=O[YL]nL=T[H]wL=T[C]bL=wL(EL,VL)YL=nL[bL]gL=AL[YL]YL=T[H]EL,bL=408399+3794573675415,r(-639339-(-673425))nL=T[C]wL=nL(bL,EL)nL=-270124+22771585616023 AL=YL[wL]kL=gL[AL]IL[PL]=kL kL=T[H]YL=r(308499-274559)gL=T[C]AL=gL(YL,nL)nL=12792977136810-(-621211)PL=kL[AL]kL,EL=1802060987%12601825,r(265346415%4421860)IL[PL]=kL kL=T[H]YL=r(575775-541085)gL=T[C]VL=11659602795560-788211 AL=gL(YL,nL)YL=r(636141040%5436812)PL=kL[AL]kL,nL=10942186-656984~=2123405371%19236151,-249282+10142582317109 IL[PL]=kL kL=T[H]gL=T[C]AL=gL(YL,nL)YL=r(-84249-(-118348))PL=kL[AL]AL=O[YL]nL=T[H]wL=T[C]bL=wL(EL,VL)YL=nL[bL]gL=AL[YL]YL=T[H]EL,bL,CI[997120+-997115]=3207004510488-(-1027261),r(108579250%1323723),4441036651400-(-986252)nL=T[C]wL=nL(bL,EL)bL=32879607646514-281956 AL=YL[wL]kL=gL[AL]nL=1021621+15035256505508 IL[PL]=kL YL=r(683904481%6451606)kL=T[H]gL=T[C]AL=gL(YL,nL)PL=kL[AL]gL,kL=r(907691+-873089),TL IL[PL]=kL kL=O[gL]AL=T[H]YL=T[C]wL=r(-468365+502413)nL=YL(wL,bL)gL=AL[nL]bL=859483+20532553648126 PL=kL[gL]AL=T[H]wL=r(1025885-991604)YL=T[C]nL=YL(wL,bL)bL=403496+9340089559253 gL=AL[nL]kL=PL(gL)PL=d()T[PL]=kL kL=T[PL]AL=T[H]VL,wL=r(1290723887%11841191),r(109025+-75038)YL=T[C]nL=YL(wL,bL)gL=AL[nL]nL=r(172798+-138124)YL=O[nL]wL=T[H]bL=T[C]EL=bL(VL,fL)nL=wL[EL]wL=118598-118590 AL=YL[nL]bL,nL,EL,fL,VL=2130810192%12683394,486465-486465,1392084122%13132869,17149808669672-480438,r(60196-25899)YL=AL(nL,wL,bL,EL)kL[gL]=YL bL,wL=26802672949432-(-890888),r(-328759+362930)kL=T[PL]AL=T[H]YL=T[C]nL=YL(wL,bL)gL=AL[nL]nL=r(-869679+904353)YL=O[nL]wL=T[H]bL=T[C]EL=bL(VL,fL)nL=wL[EL]AL=YL[nL]EL,wL,nL,bL=-881142-(-881226),-981073+981151,952774-952774,1967032242%15611367 YL=AL(nL,wL,bL,EL)kL[gL]=YL kL=T[PL]AL=T[H]VL,bL,wL=r(367038834%1962588),5533520953553-276161,r(-262378+296285)YL=T[C]nL=YL(wL,bL)gL=AL[nL]nL=r(1009916+-975486)YL=O[nL]fL=31069087060137-(-944090)wL=T[H]bL=T[C]EL=bL(VL,fL)nL=wL[EL]AL=YL[nL]bL,nL,wL=964122+-963867,-845996-(-846041),146388+-146248 YL=AL(nL,wL,bL)kL[gL]=YL kL=T[PL]wL,bL=r(-562283+596601),6199+22013641396179 AL=T[H]YL=T[C]nL=YL(wL,bL)gL=AL[nL]AL=647446479%12695029 kL[gL]=AL kL=T[PL]wL=r(4315541%713590)AL=T[H]bL=18215467407582-14268 YL=T[C]nL=YL(wL,bL)gL=AL[nL]AL=TL kL[gL]=AL AL=r(-853234+887836)gL=O[AL]YL=T[H]nL=T[C]EL,bL=839769+7312845405428,r(-574408+609296)wL=nL(bL,EL)bL=r(-741165+775299)AL=YL[wL]kL=gL[AL]EL=19617419776663-(-282904)YL=T[H]nL=T[C]wL=nL(bL,EL)AL=YL[wL]bL,wL=14995558058332-634390,r(-993883-(-1027813))gL=kL(AL)AL=T[H]YL=T[C]nL=YL(wL,bL)fL,VL=-381790+29200884500603,r(261807-227474)kL=AL[nL]nL=r(602580-568479)YL=O[nL]wL=T[H]bL=T[C]EL=bL(VL,fL)nL=wL[EL]AL=YL[nL]bL,wL,nL=13876307202720-(-198301),2840960256%14796668,-150015+150016 YL=AL(nL,wL)gL[kL]=YL wL,VL,dL=r(92527+-58211),8596491188289-(-431970),nil AL=T[H]YL=T[C]EL=r(793038+-758193)nL=YL(wL,bL)kL=AL[nL]AL=T[PL]gL[kL]=AL YL=r(1074656-1040054)AL=O[YL]nL=T[H]wL=T[C]bL=wL(EL,VL)YL=nL[bL]kL=AL[YL]nL=T[H]VL=11470579450793-454348 wL=T[C]EL,fL=r(-137672+172283),r(473472-439255)bL=wL(EL,VL)YL=nL[bL]AL=kL(YL)YL=T[H]nL=T[C]EL,bL=756840+25662075265605,r(656053-621385)wL=nL(bL,EL)kL=YL[wL]wL=r(33767424%1124425)nL=O[wL]bL=T[H]EL=T[C]VL=EL(fL,QL)wL=bL[VL]EL,ML=-686515+686515,nil YL=nL[wL]VL,bL,wL=291900+-291884,76998+-77093,135175996%958695 nL=YL(wL,bL,EL,VL)bL,EL=r(1712969648%8695104),34651140734122-916899 AL[kL]=nL YL=T[H]nL=T[C]fL=r(-502923+536840)wL=nL(bL,EL)kL=YL[wL]wL=r(92630+-57956)nL=O[wL]bL=T[H]QL=-162834+11900865171895 EL=T[C]VL=EL(fL,QL)wL=bL[VL]VL=2213133414%14007173 YL=nL[wL]bL,wL,EL=941222612%14940040,810938-810938,368444580%2631747 nL=YL(wL,bL,EL,VL)bL=r(136427339%3030956)AL[kL]=nL VL,EL=-124105+14453315780371,31580095127883-747482 YL=T[H]nL=T[C]wL=nL(bL,EL)SI,EL=879841+31834168364294,4787699206913-(-572852)kL=YL[wL]YL=-153166-(-153167)AL[kL]=YL YL=T[H]bL=r(2852620609%11787547)nL=T[C]fL=r(901438+-866776)wL=nL(bL,EL)QL=27559285551853-426188 kL=YL[wL]EL=r(-370169-(-405009))nL=T[H]wL=T[C]bL=wL(EL,VL)EL=190295557205-(-818179)YL=nL[bL]bL=r(425069504%6539000)AL[kL]=YL YL=T[H]nL=T[C]wL=nL(bL,EL)kL=YL[wL]wL=r(-788035-(-822465))nL=O[wL]bL=T[H]EL=T[C]VL=EL(fL,QL)EL,QL=769374487%4473106,r(1633126606%8686662)wL=bL[VL]YL=nL[wL]bL,wL=-152458-(-152628),535649+-535539 nL=YL(wL,bL,EL)AL[kL]=nL YL=T[H]nL=T[C]bL,EL=r(-879924-(-914553)),27246294061836-631165 wL=nL(bL,EL)bL=r(788992079%4196585)kL=YL[wL]wL=O[bL]EL=T[H]VL=T[C]fL=VL(QL,lL)bL=EL[fL]nL=wL[bL]QL=4034515934243-906445 bL=T[H]fL=r(-66662+100735)EL=T[C]VL=EL(fL,QL)EL=30453298614094-(-354326)wL=bL[VL]YL=nL[wL]AL[kL]=YL YL=T[H]bL=r(949247587%9588015)nL=T[C]wL=nL(bL,EL)kL=YL[wL]YL,bL,EL=-705763-(-705774),r(97018-62301),-394838+25368136365178 AL[kL]=YL YL=T[H]QL=r(1064044046%5346781)nL=T[C]wL=nL(bL,EL)kL=YL[wL]bL=r(-347216-(-381315))wL=O[bL]lL=1729749483719-(-803422)EL=T[H]VL=T[C]NL=6.24469316728e+15%30762035349838 fL=VL(QL,lL)bL=EL[fL]fL=r(-203663+238213)nL=wL[bL]bL=T[H]QL=15801480734247-(-636567)EL=T[C]VL=EL(fL,QL)wL=bL[VL]bL=r(854782+-820492)YL=nL[wL]AL[kL]=YL YL=T[H]nL=T[C]EL=248577+34708225700897 wL=nL(bL,EL)kL=YL[wL]nL,YL,V,VL=r(737752-703150),TL,nil,r(138857907%2041521)AL[kL]=YL fL=-922147+24907337924465 YL=O[nL]wL=T[H]bL=T[C]EL=bL(VL,fL)QL,fL,lL=r(33532767%3045291),7419782877067-(-228852),3502930886461-(-444194)nL=wL[EL]VL=r(-591504+625554)kL=YL[nL]wL=T[H]bL=T[C]EL=bL(VL,fL)nL=wL[EL]YL=kL(nL)nL=T[H]EL,VL=r(-129889+164695),16673662609973-576481 wL=T[C]bL=wL(EL,VL)kL=nL[bL]VL,fL=r(903664-869561),30440858640691-960980 wL=T[H]bL=T[C]EL=bL(VL,fL)VL=6.6420618108613e+14%3304508410406 nL=wL[EL]YL[kL]=nL nL=T[H]EL=r(676950+-642066)wL=T[C]bL=wL(EL,VL)kL=nL[bL]bL=r(916347+-881673)wL=O[bL]EL=T[H]VL=T[C]fL=VL(QL,lL)bL=EL[fL]nL=wL[bL]VL,bL,QL,EL,lL,fL=637264+-637264,808928-808927,r(173854233%3279626),-17795+17751,10617344415445-(-834683),-421618-(-421674)wL=nL(bL,EL,VL,fL)YL[kL]=wL EL,VL=r(-5292-(-40118)),42187+13471952925622 nL=T[H]wL=T[C]bL=wL(EL,VL)kL=nL[bL]bL=r(-538650+573324)wL=O[bL]EL=T[H]VL=T[C]fL=VL(QL,lL)lL=r(738437+-704289)bL=EL[fL]nL=wL[bL]fL,EL,VL,QL,bL=-506876-(-507056),1494878302%8445640,35938-35938,4633857401766-138041,-724257-(-724257)wL=nL(bL,EL,VL,fL)YL[kL]=wL EL=r(90692+-55826)nL=T[H]wL=T[C]VL,fL=23120351921079-530857,r(-54487+88412)bL=wL(EL,VL)kL=nL[bL]EL,nL=r(-889080+923851),1796962441%11518990 YL[kL]=nL nL=T[H]VL=28467510468812-77060 wL=T[C]bL=wL(EL,VL)wL=r(96833+-62231)kL=nL[bL]nL=T[l]YL[kL]=nL nL=O[wL]bL=T[H]EL=T[C]VL=EL(fL,QL)wL=bL[VL]QL=672297+1812286030114 kL=nL[wL]fL=r(70565773%691485)bL=T[H]EL=T[C]VL=EL(fL,QL)wL=bL[VL]fL=-79465+1879630002644 nL=kL(wL)VL=r(9349077%74517)wL=T[H]bL=T[C]EL=bL(VL,fL)kL=wL[EL]EL=r(906939-872265)bL=O[EL]VL=T[H]fL=T[C]QL=fL(lL,KL)EL=VL[QL]wL=bL[EL]QL,EL,fL,VL=798129-798129,.485,2644651514%13846343,-149100+149100 bL=wL(EL,VL,fL,QL)nL[kL]=bL wL=T[H]KL=24350275559805-505139 bL=T[C]VL,fL=r(1017896-983939),-180855+27474362905712 EL=bL(VL,fL)kL=wL[EL]EL=r(797574-762900)bL=O[EL]lL=r(203279393%2448730)VL=T[H]fL=T[C]QL=fL(lL,KL)EL=VL[QL]KL=404547+4190855224156 wL=bL[EL]VL,EL,QL,fL=590786287%12056863,367674165%8170537,1961506472%14638108,809758+-809758 bL=wL(EL,VL,fL,QL)nL[kL]=bL fL=933436+15571203055126 wL=T[H]bL=T[C]VL=r(-619620-(-653924))EL=bL(VL,fL)kL=wL[EL]EL,lL=r(-683460-(-717890)),r(1030593120%9284311)bL=O[EL]VL=T[H]fL=T[C]QL=fL(lL,KL)EL=VL[QL]wL=bL[EL]fL,VL,QL,EL=-415948+415978,2231821739%16655386,r(919737701%9016701),-1026514+1026524 bL=wL(EL,VL,fL)VL,fL=r(969329-934701),20745997511248-165012 nL[kL]=bL wL=T[H]bL=T[C]EL=bL(VL,fL)lL=18644171866787-565434 kL=wL[EL]wL=-443668+443668 nL[kL]=wL wL=T[H]VL=r(-143001+177400)bL=T[C]fL=158495+20358903609833 EL=bL(VL,fL)kL=wL[EL]wL,bL=YL,r(-975151+1009753)nL[kL]=wL wL=O[bL]EL=T[H]VL=T[C]fL=VL(QL,lL)bL=EL[fL]kL=wL[bL]EL=T[H]QL,lL=r(2366270676%11214389),429139+20936293292482 VL=T[C]fL=VL(QL,lL)bL=EL[fL]wL=kL(bL)KL=r(1604069161%6467884)bL=T[H]QL=12733816028014-(-777147)EL=T[C]fL=r(565304662%4096161)VL=EL(fL,QL)kL=bL[VL]VL=r(2341604712%15715239)EL=O[VL]fL=T[H]QL=T[C]lL=QL(KL,UL)VL=fL[lL]fL=2248708160%10175150 bL=EL[VL]lL,VL=r(-614336-(-649229)),-686006-(-686006)EL=bL(VL,fL)wL[kL]=EL fL=r(605508+-571598)bL=T[H]EL=T[C]QL,KL=-37194+31269172202026,16768331543846-(-289114)VL=EL(fL,QL)kL=bL[VL]EL,bL=r(634089-599487),nL wL[kL]=bL bL=O[EL]VL=T[H]fL=T[C]QL=fL(lL,KL)EL=VL[QL]kL=bL[EL]KL,lL=5975019263266-(-226748),r(-136581+170564)VL=T[H]fL=T[C]QL=fL(lL,KL)lL=-684325+21452936730666 EL=VL[QL]bL=kL(EL)UL,QL=r(1115238977%15070329),r(288483813%16024949)EL=T[H]VL=T[C]fL=VL(QL,lL)kL=EL[fL]fL=r(319265-284835)VL=O[fL]QL=T[H]CI[-604218+604227]=17676672911568-(-218967)lL=T[C]KL=lL(UL,yL)fL=QL[KL]yL=r(478880-444179)EL=VL[fL]lL,fL,QL=2167088975%12313005,348031950%3587958,695829786%7998043 VL=EL(fL,QL,lL)QL=r(1705368569%15226202)bL[kL]=VL EL=T[H]KL=r(1914273524%13111224)VL=T[C]lL=970250+21776499906962 fL=VL(QL,lL)QL=r(872701-838544)kL=EL[fL]EL=488232+-488231 bL[kL]=EL EL=T[H]VL=T[C]lL=-731364+20976790621964 fL=VL(QL,lL)kL=EL[fL]VL,UL,EL=r(528775374%4480854),8221046133622-(-899966),nL bL[kL]=EL EL=O[VL]fL=T[H]QL=T[C]lL=QL(KL,UL)VL=fL[lL]UL,KL=29196285007634-1024503,r(122805380%2557733)kL=EL[VL]fL=T[H]QL=T[C]lL=QL(KL,UL)VL=fL[lL]EL=kL(VL)VL=T[H]KL,lL=411628+2466079407248,r(651957+-617479)fL=T[C]QL=fL(lL,KL)kL=VL[QL]QL=r(-391297+425971)fL=O[QL]lL=T[H]KL=T[C]UL=KL(yL,qL)QL=lL[UL]KL=1047356-1047356 VL=fL[QL]lL,UL,QL=694225+-694245,583506196%7203780,-765346+765347 fL=VL(QL,lL,KL,UL)qL=-538783+5969011704698 EL[kL]=fL KL,lL=747975+32500782256471,r(3333461114%16026090)VL=T[H]fL=T[C]QL=fL(lL,KL)kL=VL[QL]QL=r(17022366%1415641)fL=O[QL]lL=T[H]KL=T[C]yL=r(-319395+354159)UL=KL(yL,qL)QL=lL[UL]UL=140405736%894304 VL=fL[QL]KL,lL,QL=698596-698596,653905006%5359877,-332247+332247 fL=VL(QL,lL,KL,UL)KL,lL=929831+16949484646061,r(-142934-(-177455))EL[kL]=fL VL=T[H]fL=T[C]jL=-998944+13880984934239 QL=fL(lL,KL)kL=VL[QL]VL,qL,KL=484316809%2374102,12567614058311-628843,7933755704596-(-444762)EL[kL]=VL VL=T[H]yL,lL=r(594909961%4046774),r(-468390+503090)fL=T[C]QL=fL(lL,KL)UL=29089363336056-779919 kL=VL[QL]KL=r(-371969-(-406581))fL=T[H]QL=T[C]lL=QL(KL,UL)VL=fL[lL]EL[kL]=VL KL,lL=-792949+10232624671761,r(879664693%8457983)VL=T[H]fL=T[C]QL=fL(lL,KL)kL=VL[QL]QL=r(-189445-(-223875))fL=O[QL]lL=T[H]KL=T[C]UL=KL(yL,qL)QL=lL[UL]VL=fL[QL]QL,lL,KL,qL=431258-431143,1037242-1037107,1040375+-1040200,r(-513673-(-548512))fL=VL(QL,lL,KL)lL=r(245246884%1297419)EL[kL]=fL VL=T[H]fL=T[C]KL=30901648804683-(-453866)QL=fL(lL,KL)lL=r(1077846-1043747)kL=VL[QL]QL=O[lL]KL=T[H]UL=T[C]yL=UL(qL,aL)qL,aL=28672050663655-957632,-192908+9058881782278 lL=KL[yL]fL=QL[lL]lL=T[H]yL=r(654607+-620569)KL=T[C]UL=KL(yL,qL)qL=r(713717404%6152442)QL=lL[UL]VL=fL[QL]KL=670266+23191639207925 EL[kL]=VL VL=T[H]fL=T[C]lL=r(-406075-(-440794))QL=fL(lL,KL)kL=VL[QL]VL=570742-570732 EL[kL]=VL VL=T[H]KL=1278156782047-30604 fL=T[C]lL=r(18571826%142596)QL=fL(lL,KL)lL=r(2612185303%15456516)kL=VL[QL]QL=O[lL]KL=T[H]UL=T[C]yL=UL(qL,aL)qL=27382494964141-(-559137)lL=KL[yL]fL=QL[lL]lL=T[H]yL=r(-141923+176395)KL=T[C]UL=KL(yL,qL)QL=lL[UL]VL=fL[QL]EL[kL]=VL VL=T[H]fL=T[C]lL,aL,yL,KL=r(1900479278%14507212),207038+6967229850606,29417786263280-905582,-421204+22024154518883 QL=fL(lL,KL)kL=VL[QL]fL,VL,UL=r(213852-179250),nL,r(-948379+982782)EL[kL]=VL VL=O[fL]QL=T[H]lL=T[C]KL=lL(UL,yL)UL=r(-651548+686149)fL=QL[KL]kL=VL[fL]QL=T[H]yL=10842295275397-555981 lL=T[C]KL=lL(UL,yL)fL=QL[KL]UL=-215832+7776075929917 VL=kL(fL)fL=T[H]KL=r(345007180%8413971)QL=T[C]qL=r(-936517+970662)lL=QL(KL,UL)kL=fL[lL]lL=r(169300764%4836174)QL=O[lL]KL=T[H]UL=T[C]yL=UL(qL,aL)lL=KL[yL]fL=QL[lL]yL,KL,UL,lL=589351+-589331,-568051-(-568031),-289059-(-289059),6269658%6269657 QL=fL(lL,KL,UL,yL)UL=18198+21548387328028 VL[kL]=QL qL=r(160723301%1474212)fL=T[H]QL=T[C]KL=r(-448741+482711)lL=QL(KL,UL)kL=fL[lL]aL,lL=3860876171827-381742,r(-550566+585240)QL=O[lL]KL=T[H]UL=T[C]yL=UL(qL,aL)lL=KL[yL]UL,qL=299202097%2962397,r(-173595+208031)fL=QL[lL]KL,lL,yL=125847+-125835,721017+-721017,204638576%1077045 QL=fL(lL,KL,UL,yL)VL[kL]=QL KL=r(-180190-(-214446))fL=T[H]UL,aL=23735561085433-(-821555),14115535147370-(-460867)QL=T[C]lL=QL(KL,UL)kL=fL[lL]fL=802762-802761 VL[kL]=fL fL=T[H]QL=T[C]UL,KL=27523407049850-213610,r(-429555+463460)lL=QL(KL,UL)kL=fL[lL]QL=T[H]UL,yL=r(-1006958+1041282),348799+25313811487628 lL=T[C]KL=lL(UL,yL)AL=nil fL=QL[KL]KL=r(289624+-255545)VL[kL]=fL fL=T[H]UL=330829+7049271607429 QL=T[C]lL=QL(KL,UL)kL=fL[lL]lL=r(-378623-(-413053))QL=O[lL]KL=T[H]UL=T[C]yL=UL(qL,aL)lL=KL[yL]UL=85074+-84819 fL=QL[lL]KL,lL=736528+-736273,1020550+-1020295 QL=fL(lL,KL,UL)KL=r(978830+-944105)VL[kL]=QL aL,UL=r(924246068%8802015),11106230216745-594934 fL=T[H]QL=T[C]lL=QL(KL,UL)kL=fL[lL]KL=r(479290-445191)lL=O[KL]UL=T[H]yL=T[C]qL=yL(aL,BL)KL=UL[qL]aL,qL=8127447501678-(-858),r(-841198+875436)QL=lL[KL]KL=T[H]UL=T[C]yL=UL(qL,aL)lL=KL[yL]fL=QL[lL]VL[kL]=fL fL=T[H]KL=r(1680254392%15137116)QL=T[C]UL=13572309198463-(-242225)lL=QL(KL,UL)aL=r(504990-470727)kL=fL[lL]fL,BL=314303+-314289,5443858312819-(-88947)VL[kL]=fL fL=T[H]QL=T[C]KL,UL=r(878855+-844949),-837895+18747852417825 lL=QL(KL,UL)kL=fL[lL]KL=r(-20328+54427)lL=O[KL]UL=T[H]yL=T[C]qL=yL(aL,BL)KL=UL[qL]QL=lL[KL]KL=T[H]qL=r(342447-308493)UL=T[C]aL=19541319876497-(-730106)yL=UL(qL,aL)lL=KL[yL]UL,yL,KL=87205779489122%512975233364,r(6118038%357852),r(429617174%2158708)fL=QL[lL]qL=13377614670651-119526 VL[kL]=fL fL=T[H]QL=T[C]lL=QL(KL,UL)aL=r(796826379%8660780)kL=fL[lL]fL,QL=nL,r(301235-266633)VL[kL]=fL fL=O[QL]lL=T[H]KL=T[C]S=O[r(192561-157906)]UL=KL(yL,qL)QL=lL[UL]yL=r(1973517749%11407420)kL=fL[QL]lL=T[H]KL=T[C]qL=13446312115092-1041183 UL=KL(yL,qL)QL=lL[UL]fL=kL(QL)UL,yL=r(614217809%3677747),673644+10745588255775 QL=T[H]lL=T[C]KL=lL(UL,yL)kL=QL[KL]KL=r(676123-641449)lL=O[KL]BL=461221+25945227519372 UL=T[H]yL=T[C]qL=yL(aL,BL)KL=UL[qL]qL,BL,yL=445867-445867,-131091+22857842862503,2138533793%13535024 QL=lL[KL]UL,KL=503942+-503942,.485 lL=QL(KL,UL,yL,qL)fL[kL]=lL UL,yL,aL=r(58340+-23531),9163588083938-(-143305),r(715858+-681407)QL=T[H]lL=T[C]dI=20797854988202-(-290346)KL=lL(UL,yL)kL=QL[KL]KL=r(3753403137%15574143)lL=O[KL]UL=T[H]yL=T[C]qL=yL(aL,BL)KL=UL[qL]UL=109607-109607 QL=lL[KL]KL,qL,yL=.515,-872640-(-872640),470191-470191 lL=QL(KL,UL,yL,qL)UL,yL,BL=r(-724387-(-759255)),19432904826642-(-754759),32355228487029-365211 fL[kL]=lL QL=T[H]lL=T[C]KL=lL(UL,yL)aL=r(2365211882%9854908)kL=QL[KL]KL=r(-397282-(-431712))lL=O[KL]UL=T[H]yL=T[C]qL=yL(aL,BL)KL=UL[qL]qL,UL,yL=r(364372712%2659405),423858473%1980647,-300806+300836 QL=lL[KL]KL=518988-518978 lL=QL(KL,UL,yL)UL,yL=r(438685+-404052),1019397+24135998479842 fL[kL]=lL BL=r(1579951936%10895985)QL=T[H]lL=T[C]KL=lL(UL,yL)yL=43378+28491787127393 kL=QL[KL]QL=-189361-(-189361)fL[kL]=QL UL=r(1010518+-975748)QL=T[H]lL=T[C]KL=lL(UL,yL)kL=QL[KL]QL,lL=YL,r(750718-716116)fL[kL]=QL QL=O[lL]KL=T[H]UL=T[C]aL=-571014+24553352110895 yL=UL(qL,aL)lL=KL[yL]qL=r(-872502-(-907188))kL=QL[lL]KL=T[H]UL=T[C]aL=1034973+10975780456729 yL=UL(qL,aL)qL=22725200781600-341962 lL=KL[yL]QL=kL(lL)lL=T[H]KL=T[C]yL=r(824252967%9696693)UL=KL(yL,qL)gL=nil kL=lL[UL]UL=r(94629281%4729759)KL=O[UL]yL=T[H]qL=T[C]aL=qL(BL,sL)BL=865552+29692429631730 UL=yL[aL]yL=1790524286%12098137 lL=KL[UL]qL,UL=18751857431676-209504,716285+-716285 KL=lL(UL,yL)QL[kL]=KL yL=r(1005998717%5212252)lL=T[H]KL=T[C]UL=KL(yL,qL)kL=lL[UL]KL,lL=r(-756637+791239),fL QL[kL]=lL aL=r(558283-524119)lL=O[KL]UL=T[H]yL=T[C]qL=yL(aL,BL)sL=r(150314-115967)KL=UL[qL]BL=21759662415180-914872 kL=lL[KL]UL=T[H]yL=T[C]aL=r(402177-368021)qL=yL(aL,BL)aL=-708434+22612733720691 KL=UL[qL]lL=kL(KL)qL,IL=r(519388466%8655898),nil KL=T[H]UL=T[C]yL=UL(qL,aL)kL=KL[yL]yL=r(-651817-(-686247))UL=O[yL]qL=T[H]aL=T[C]BL=aL(sL,WL)aL=175564+-175469 yL=qL[BL]KL=UL[yL]yL,qL=911295+-911271,-876095-(-876140)UL=KL(yL,qL,aL)lL[kL]=UL qL=r(962517+-928124)KL=T[H]aL,BL=14098697193034-961701,r(1006727+-972332)UL=T[C]yL=UL(qL,aL)kL=KL[yL]KL,aL=-821063+821064,12742173778354-1034885 lL[kL]=KL qL=r(999014367%7804534)KL=T[H]UL=T[C]yL=UL(qL,aL)UL=r(2174895554%13101572)kL=KL[yL]KL=fL lL[kL]=KL KL=O[UL]sL=-962437+25292893199750 yL=T[H]qL=T[C]aL=qL(BL,sL)sL=28214231306907-(-549047)UL=yL[aL]kL=KL[UL]yL=T[H]BL=r(43731-9625)qL=T[C]aL=qL(BL,sL)UL=yL[aL]BL,aL=-352860+23848402718141,r(476996+-443046)KL=kL(UL)UL=T[H]yL=T[C]qL=yL(aL,BL)kL=UL[qL]qL=r(-858040-(-892714))yL=O[qL]aL=T[H]WL=r(508280207%7941334)BL=T[C]sL=BL(WL,eL)BL=-142963+142963 qL=aL[sL]UL=yL[qL]qL,sL,aL=310413+-310412,-701999-(-702015),829837-829857 yL=UL(qL,aL,BL,sL)KL[kL]=yL BL=-246923+1157307500197 UL=T[H]eL=17890828421211%2236355531494 yL=T[C]aL=r(76593+-41856)qL=yL(aL,BL)WL=r(730024386%16222001)kL=UL[qL]qL=r(908998+-874324)yL=O[qL]aL=T[H]BL=T[C]sL=BL(WL,eL)qL=aL[sL]UL=yL[qL]eL,aL,sL,BL,qL=718182+19978779487985,666544+-666532,672215+-672207,1107000%7380,514370724%4148151 yL=UL(qL,aL,BL,sL)sL,aL,BL=21777661354961-1031220,r(701371+-666509),636655+24126690047219 KL[kL]=yL UL=T[H]yL=T[C]qL=yL(aL,BL)kL=UL[qL]aL,UL,CI[506171+-506170]=r(558674915%7758900),165747109%2907844,r(-173487+207971)KL[kL]=UL BL,WL=554882+6601165100159,r(-919713-(-954271))UL=T[H]yL=T[C]qL=yL(aL,BL)kL=UL[qL]yL=T[H]qL=T[C]BL=r(74376060%774390)aL=qL(BL,sL)UL=yL[aL]BL=24639655388471-(-362394)KL[kL]=UL UL=T[H]aL=r(135789987%13575568)yL=T[C]qL=yL(aL,BL)kL=UL[qL]qL=r(430457+-396027)yL=O[qL]aL=T[H]BL=T[C]sL=BL(WL,eL)qL=aL[sL]aL=835192-835057 UL=yL[qL]BL,qL,eL=-402228-(-402403),757920+-757805,r(616064+-581786)yL=UL(qL,aL,BL)KL[kL]=yL aL=r(732064648%3773354)UL=T[H]BL=-83313+39599375747 yL=T[C]qL=yL(aL,BL)kL=UL[qL]aL=r(1720997276%15788653)qL=O[aL]BL=T[H]sL=T[C]WL=sL(eL,xL)aL=BL[WL]yL=qL[aL]eL=1001047+10739635096882 aL=T[H]WL=r(-504742+538869)BL=T[C]sL=BL(WL,eL)qL=aL[sL]UL=yL[qL]KL[kL]=UL UL=T[H]aL,BL=r(-557297-(-592036)),196603+9203187323074 yL=T[C]xL,eL=30172540691887-(-987443),r(14107451%703654)qL=yL(aL,BL)j,aL,BL=nil,r(-700779-(-734742)),-551776+23058715874641 kL=UL[qL]UL=-462774-(-462784)KL[kL]=UL UL=T[H]yL=T[C]qL=yL(aL,BL)kL=UL[qL]aL=r(1041932-1007833)qL=O[aL]BL=T[H]sL=T[C]WL=sL(eL,xL)aL=BL[WL]yL=qL[aL]eL,xL=6374043432760-(-103520),11020784586939-(-508752)aL=T[H]WL=r(331220836%1681149)BL=T[C]sL=BL(WL,eL)qL=aL[sL]UL=yL[qL]KL[kL]=UL BL,aL=-642072+12010343358960,r(236817-202803)UL=T[H]sL=r(-674351+708548)yL=T[C]qL=yL(aL,BL)kL=UL[qL]yL,UL=r(1256564486%8848802),fL KL[kL]=UL UL=O[yL]qL=T[H]aL=T[C]WL=19978+23479956741291 BL=aL(sL,WL)FI,WL=26796855986027-349869,805164+30927394270997 yL=qL[BL]eL=r(-458085-(-492632))kL=UL[yL]sL=r(-642957-(-677632))qL=T[H]aL=T[C]BL=aL(sL,WL)sL=-424127+22986124632718 yL=qL[BL]BL=r(-715534-(-750314))UL=kL(yL)yL=T[H]qL=T[C]aL=qL(BL,sL)kL=yL[aL]aL=r(772567-737893)qL=O[aL]BL=T[H]sL=T[C]WL=sL(eL,xL)aL=BL[WL]BL=594645+-594665 yL=qL[aL]aL,WL,sL,eL=1582648112%7572479,-444114-(-444134),118088-118088,r(43932+-9119)qL=yL(aL,BL,sL,WL)BL=r(1158862500%5219948)UL[kL]=qL yL=T[H]sL=31138668456419-(-773825)qL=T[C]xL=6553608783610-(-541937)aL=qL(BL,sL)kL=yL[aL]aL=r(-37362+72036)qL=O[aL]BL=T[H]sL=T[C]WL=sL(eL,xL)aL=BL[WL]yL=qL[aL]xL,BL,eL,WL,aL,sL=526415+31812654346638,-871137+871149,r(1034679-1000174),-293364-(-293390),265885+-265885,683152+-683152 qL=yL(aL,BL,sL,WL)wL,sL,WL=nil,1014532+5528842473226,-41675+29166342379480 UL[kL]=qL yL=T[H]BL=r(-718604+752966)qL=T[C]aL=qL(BL,sL)BL=r(582023-547201)kL=yL[aL]yL=840132+-840131 UL[kL]=yL sL=17713958468718-(-156618)yL=T[H]qL=T[C]aL=qL(BL,sL)kL=yL[aL]qL=T[H]sL=r(-185887+220759)aL=T[C]BL=aL(sL,WL)yL=qL[BL]UL[kL]=yL yL=T[H]sL=23772462775543-(-1027654)qL=T[C]BL=r(-664816+699703)aL=qL(BL,sL)kL=yL[aL]aL=r(1020077-985647)qL=O[aL]BL=T[H]sL=T[C]WL=sL(eL,xL)aL=BL[WL]BL,sL=88127064%1241224,89425+-89170 yL=qL[aL]xL,aL=r(-709322+743405),1485313128%6037858 qL=yL(aL,BL,sL)UL[kL]=qL sL=936205+6724142039854 yL=T[H]BL=r(-723475-(-757893))qL=T[C]aL=qL(BL,sL)BL=r(935670+-901571)kL=yL[aL]aL=O[BL]sL=T[H]WL=T[C]eL=WL(xL,jL)BL=sL[eL]xL,eL=24842515251483-627691,r(713975+-679718)qL=aL[BL]BL=T[H]sL=T[C]WL=sL(eL,xL)DL=nil aL=BL[WL]yL=qL[aL]sL=30572544699490-(-641850)UL[kL]=yL yL=T[H]BL=r(651971598%2846886)qL=T[C]YL=nil aL=qL(BL,sL)kL=yL[aL]yL=587660+-587646 UL[kL]=yL BL=r(-66939-(-101413))yL=T[H]qL=T[C]sL=-988092+19259824043716 aL=qL(BL,sL)kL=yL[aL]BL=r(302234002%1243621)aL=O[BL]sL=T[H]xL=r(35142-965)WL=T[C]jL=25999822055597-178530 eL=WL(xL,jL)BL=sL[eL]qL=aL[BL]eL=r(140098900%1972738)BL=T[H]sL=T[C]xL=-392761+32808885451238 WL=sL(eL,xL)aL=BL[WL]yL=qL[aL]jL,WL=992848+33042668983754,r(1017331-982925)UL[kL]=yL BL=r(527288899%4151610)yL=T[H]sL,eL=8202141968278-333995,793533+32600986738576 qL=T[C]aL=qL(BL,sL)kL=yL[aL]qL,yL=r(568246+-533644),fL UL[kL]=yL yL=O[qL]aL=T[H]BL=T[C]sL=BL(WL,eL)qL=aL[sL]eL=19402172289805-(-987197)kL=yL[qL]WL=r(-412584-(-446500))aL=T[H]BL=T[C]sL=BL(WL,eL)qL=aL[sL]eL=858851+17395394774209 yL=kL(qL)qL=T[H]sL=r(651491449%6324824)aL=T[C]WL=32841796939781-(-445368)BL=aL(sL,WL)kL=qL[BL]aL=T[H]BL=T[C]WL=r(1043505-1008733)sL=BL(WL,eL)qL=aL[sL]WL=19441772900081-330644 yL[kL]=qL xL,sL=r(713058+-678895),r(-660693+694720)qL=T[H]aL=T[C]BL=aL(sL,WL)kL=qL[BL]BL=r(478083+-443409)aL=O[BL]sL=T[H]WL=T[C]eL=WL(xL,jL)xL=r(-287646-(-322306))BL=sL[eL]eL=55697148%273025 qL=aL[BL]BL,sL,WL=876653-876652,-447953-(-447909),2690946962%10636154 aL=qL(BL,sL,WL,eL)yL[kL]=aL qL=T[H]WL,sL=28135031666205-(-64784),r(-886458+921130)aL=T[C]BL=aL(sL,WL)kL=qL[BL]BL,jL=r(-348387+383061),20679+28644960068435 aL=O[BL]sL=T[H]WL=T[C]eL=WL(xL,jL)BL=sL[eL]qL=aL[BL]eL,WL,BL,sL=-973226-(-973472),261392310%1528610,1363359540%14659780,-629078+629100 aL=qL(BL,sL,WL,eL)yL[kL]=aL WL,sL=3.1375537354168e+14%20917025739102,r(3546460957%14129188)qL=T[H]aL=T[C]BL=aL(sL,WL)kL=qL[BL]qL=-644323+644324 yL[kL]=qL qL=T[H]aL=T[C]WL,sL,xL=324491+23123200996996,r(-895090-(-929476)),-828454+35019004470232 BL=aL(sL,WL)kL=qL[BL]qL=T[l]yL[kL]=qL aL=r(283540+-248938)qL=O[aL]BL=T[H]sL=T[C]eL=r(161012891%2981088)WL=sL(eL,xL)jL,eL=r(-488305-(-522961)),r(-201406+235650)aL=BL[WL]xL=-638338+32927356549478 kL=qL[aL]BL=T[H]sL=T[C]WL=sL(eL,xL)aL=BL[WL]qL=kL(aL)aL=T[H]WL=r(983590-948696)BL=T[C]eL=121573+11418785855968 sL=BL(WL,eL)kL=aL[sL]sL=r(2581098630%12468908)BL=O[sL]WL=T[H]eL=T[C]xL=eL(jL,NL)sL=WL[xL]NL,xL=82511+22439570990722,772203890%8775044 aL=BL[sL]eL,WL,sL=-207767-(-207767),-98553+98553,.6 BL=aL(sL,WL,eL,xL)qL[kL]=BL aL=T[H]eL,WL,UL=20729107657441-(-357075),r(894330+-860223),nil BL=T[C]sL=BL(WL,eL)kL=aL[sL]sL=r(732569874%7630575)BL=O[sL]jL=r(876814+-842429)WL=T[H]eL=T[C]xL=eL(jL,NL)sL=WL[xL]xL=142498158%4318126 aL=BL[sL]sL,WL,eL,NL=-983579-(-983579),351510-351510,3541455588%14634114,21264687895199-306161 BL=aL(sL,WL,eL,xL)qL[kL]=BL xL,u,jL=-928701+27968415489692,{},r(-80945+115630)aL=T[H]eL=-400434+26716324154570 BL=T[C]WL=r(504815-469969)sL=BL(WL,eL)eL=-491860+27282717848308 kL=aL[sL]aL,WL,LI=209058-209057,r(-141362-(-175426)),-852913+3569601563183 qL[kL]=aL aL=T[H]BL=T[C]sL=BL(WL,eL)kL=aL[sL]BL=T[H]eL=r(402816+-368082)sL=T[C]WL=sL(eL,xL)aL=BL[WL]qL[kL]=aL aL=T[H]BL=T[C]eL,WL=358258+9245909915999,r(3329533269%15631452)sL=BL(WL,eL)kL=aL[sL]sL=r(386828-352398)BL=O[sL]WL=T[H]eL=T[C]xL=eL(jL,NL)sL=WL[xL]eL=990052-989837 aL=BL[sL]sL,WL=-553279+553439,602090780%15052265 BL=aL(sL,WL,eL)qL[kL]=BL NL=r(1038079-1003645)aL=T[H]WL,eL=r(-1011649-(-1046102)),362517+16556505896456 BL=T[C]sL=BL(WL,eL)WL=r(-1038436+1072535)kL=aL[sL]sL=O[WL]eL=T[H]xL=T[C]jL=xL(NL,vL)NL=-685993+27988831267474 WL=eL[jL]BL=sL[WL]jL=r(773066-738597)WL=T[H]eL=T[C]xL=eL(jL,NL)sL=WL[xL]aL=BL[sL]qL[kL]=aL eL,WL=-617118+30437490827771,r(-181370-(-215457))aL=T[H]BL=T[C]sL=BL(WL,eL)eL=-461827+30716708127714 kL=aL[sL]aL=732473+-732461 qL[kL]=aL vL,PI,WL=-307379+23377004124984,11675785619874-(-289690),r(1266033196%5387227)aL=T[H]BL=T[C]sL=BL(WL,eL)NL,WL=r(311785+-277047),r(604488-570389)kL=aL[sL]sL=O[WL]eL=T[H]xL=T[C]jL=xL(NL,vL)WL=eL[jL]jL,vL,RL=r(-92971-(-127012)),-631681+5219318574335,nil BL=sL[WL]NL=14512940893276-(-267786)WL=T[H]eL=T[C]xL=eL(jL,NL)sL=WL[xL]WL,eL=r(-777785-(-812530)),21532158352899-915161 aL=BL[sL]qL[kL]=aL aL=T[H]BL=T[C]sL=BL(WL,eL)BL=r(751786-717184)kL=aL[sL]aL,jL=yL,21001516847485-76618 qL[kL]=aL xL=r(436196+-401728)aL=O[BL]sL=T[H]WL=T[C]eL=WL(xL,jL)NL=r(51367-17455)BL=sL[eL]jL=-96631+22715082891976 kL=aL[BL]sL=T[H]WL=T[C]xL=r(2440777097%10430525)eL=WL(xL,jL)BL=sL[eL]aL=kL(BL)BL=T[H]sL=T[C]eL,xL=r(289564-255396),18948772088888-(-775743)WL=sL(eL,xL)kL=BL[WL]WL=r(-999804-(-1034478))sL=O[WL]eL=T[H]xL=T[C]jL=xL(NL,vL)WL=eL[jL]xL,jL,eL=-55567-(-55567),1375615206%14952339,1977420896%13009348 BL=sL[WL]WL=.4 sL=BL(WL,eL,xL,jL)xL,eL=441857+20372507649805,r(530013056%2314318)aL[kL]=sL NL=r(-298619-(-332716))BL=T[H]sL=T[C]WL=sL(eL,xL)kL=BL[WL]WL=r(912440+-877766)sL=O[WL]vL=1159796575330-166470 eL=T[H]xL=T[C]jL=xL(NL,vL)xL=352372-352372 WL=eL[jL]jL=1221315774%12992721 BL=sL[WL]eL,WL=13600-13600,.6 sL=BL(WL,eL,xL,jL)aL[kL]=sL xL=-4630+24661090516721 BL=T[H]eL=r(90418396%594632)sL=T[C]WL=sL(eL,xL)jL=61458+29294828078391 kL=BL[WL]BL=-734392-(-734393)aL[kL]=BL xL,eL=18230805376814-(-586235),r(-843849-(-877793))BL=T[H]sL=T[C]WL=sL(eL,xL)kL=BL[WL]sL=T[H]WL=T[C]xL=r(1368507601%9845130)eL=WL(xL,jL)BL=sL[eL]aL[kL]=BL eL,xL=r(468065976%2476359),-299346+18121678811720 BL=T[H]sL=T[C]WL=sL(eL,xL)kL=BL[WL]WL,NL=r(1286542590%16081352),r(427290-393256)sL=O[WL]eL=T[H]vL=-345854+3963447397939 xL=T[C]jL=xL(NL,vL)xL=860446-860191 WL=eL[jL]BL=sL[WL]vL,WL,eL=r(563229523%3681012),331369-331114,1756451118%7737669 sL=BL(WL,eL,xL)eL=r(-475773+509980)aL[kL]=sL xL=17233657877102-520981 BL=T[H]sL=T[C]WL=sL(eL,xL)eL=r(1026634-992535)kL=BL[WL]WL=O[eL]xL=T[H]jL=T[C]NL=jL(vL,iL)vL=-683212+1706431541222 eL=xL[NL]FL=nil sL=WL[eL]eL=T[H]xL=T[C]NL=r(121134+-86721)jL=xL(NL,vL)WL=eL[jL]BL=sL[WL]aL[kL]=BL BL=T[H]sL=T[C]eL,vL,xL=r(109250-74463),r(506798+-472434),1029652+28652442304010 WL=sL(eL,xL)eL=r(781563558%14472763)kL=BL[WL]BL,xL=-127067+127080,13533964265895-(-290551)aL[kL]=BL BL=T[H]sL=T[C]WL=sL(eL,xL)kL=BL[WL]eL=r(1279796119%7109789)WL=O[eL]iL=691572+22435538180955 xL=T[H]jL=T[C]NL=jL(vL,iL)eL=xL[NL]sL=WL[eL]eL=T[H]NL=r(220645-186589)xL=T[C]vL=-62794+15907642364473 jL=xL(NL,vL)NL=-131405+14533884255164 WL=eL[jL]BL=sL[WL]aL[kL]=BL eL=r(1008365+-974256)BL=T[H]sL=T[C]xL=-274017+5065916479384 WL=sL(eL,xL)kL=BL[WL]sL,BL=r(502438+-467836),yL aL[kL]=BL BL=O[sL]WL=T[H]jL=r(308493215%1685567)eL=T[C]xL=eL(jL,NL)sL=WL[xL]kL=BL[sL]jL,vL=r(880302-845406),r(1533598087%15974623)WL=T[H]NL,iL=190014+8691684583825,614198698964-(-925002)eL=T[C]xL=eL(jL,NL)jL=14311826924758-428750 sL=WL[xL]BL=kL(sL)xL=r(-372066+406601)sL=T[H]WL=T[C]eL=WL(xL,jL)kL=sL[eL]eL=r(-924017-(-958691))WL=O[eL]xL=T[H]jL=T[C]NL=jL(vL,iL)eL=xL[NL]NL=413247306%13330558 sL=WL[eL]xL,eL,jL,vL=-554323+554323,167610+-167609,811661+-811661,r(-956967-(-991426))WL=sL(eL,xL,jL,NL)BL[kL]=WL e=nil sL=T[H]jL=-487710+25248191520523 WL=T[C]xL,iL=r(-906804+941029),20186020451061-912958 eL=WL(xL,jL)kL=sL[eL]eL=r(-870178-(-904852))WL=O[eL]xL=T[H]jL=T[C]NL=jL(vL,iL)jL=491112+-491112 eL=xL[NL]sL=WL[eL]xL,NL,iL,eL=671534730%7461497,-566243-(-566267),20501309238238-99988,-1031831-(-1031831)WL=sL(eL,xL,jL,NL)vL=r(-82730+116701)BL[kL]=WL jL=-973767+28603031179214 sL=T[H]xL=r(418177+-383848)WL=T[C]eL=WL(xL,jL)kL=sL[eL]eL=r(152588-118158)WL=O[eL]xL=T[H]jL=T[C]NL=jL(vL,iL)jL=-419755+419785 eL=xL[NL]sL=WL[eL]eL,xL=2009052492%9800256,-201354+201370 WL=sL(eL,xL,jL)BL[kL]=WL sL=T[H]vL=476445+35014249822867 WL=T[C]xL,NL,jL=r(3860244681%15755959),r(129498613%1281825),15718355321369-206210 eL=WL(xL,jL)jL=16795662786960-869123 kL=sL[eL]sL=783264+-783264 BL[kL]=sL sL=T[H]WL=T[C]xL=r(-731253-(-766012))eL=WL(xL,jL)kL=sL[eL]iL,sL=r(736164-701721),yL BL[kL]=sL WL=r(1177763610%6264516)sL=O[WL]eL=T[H]xL=T[C]jL=xL(NL,vL)WL=eL[jL]vL=6198432122400%2066145837359 kL=sL[WL]eL=T[H]xL=T[C]NL=r(304118-269451)jL=xL(NL,vL)WL=eL[jL]sL=kL(WL)NL=2612805777620-(-822252)WL=T[H]jL=r(1249400185%6215749)eL=T[C]xL=eL(jL,NL)kL=WL[xL]xL=r(474423+-440322)eL=O[xL]jL=T[H]NL=T[C]vL=NL(iL,hL)xL=jL[vL]jL=1983971682%10020059 WL=eL[xL]xL=387737-387736 eL=WL(xL,jL)iL,NL,OL=-703624+7832125246151,413936+21014912914761,nil sL[kL]=eL WL=T[H]jL=r(230639718%2778372)eL=T[C]vL=r(-189316-(-224202))xL=eL(jL,NL)kL=WL[xL]WL=BL sL[kL]=WL eL=r(-433245+467847)WL=O[eL]xL=T[H]jL=T[C]NL=jL(vL,iL)vL=r(528990+-494602)eL=xL[NL]kL=WL[eL]iL=272726+7733096719547 xL=T[H]jL=T[C]NL=jL(vL,iL)hL=r(-825051-(-859664))eL=xL[NL]WL=kL(eL)eL=T[H]vL,NL=22174709485752-(-251805),r(-1003138+1037375)xL=T[C]jL=xL(NL,vL)kL=eL[jL]jL=r(107013-72583)xL=O[jL]NL=T[H]vL=T[C]iL=vL(hL,JL)jL=NL[iL]vL,NL=631333-631243,-549584+549629 eL=xL[jL]jL,iL=242283438%2144101,r(285920-251041)xL=eL(jL,NL,vL)WL[kL]=xL hL=15430520502743-(-975418)eL=T[H]NL,vL=r(726260643%4974154),25963903920103-964781 xL=T[C]jL=xL(NL,vL)kL=eL[jL]eL=344055157%4649394 WL[kL]=eL eL=T[H]xL=T[C]NL,vL=r(582995-548846),16285165328601-(-443590)jL=xL(NL,vL)xL=r(912313+-877711)kL=eL[jL]eL=BL WL[kL]=eL eL=O[xL]jL=T[H]NL=T[C]vL=NL(iL,hL)xL=jL[vL]kL=eL[xL]jL=T[H]NL=T[C]pL,hL,iL=83556+27451689413515,-72125+29927350079533,r(197878186%2747828)vL=NL(iL,hL)xL=jL[vL]eL=kL(xL)xL=T[H]jL=T[C]iL,JL,vL=33518823960143-815447,r(642473+-608086),r(-735139+769054)NL=jL(vL,iL)kL=xL[NL]NL=r(35095+-421)jL=O[NL]vL=T[H]iL=T[C]hL=iL(JL,oL)CI[154643916%4988513]=20365155286606-317763 NL=vL[hL]oL,hL=-673833+26986895046975,52828+-52828 xL=jL[NL]iL,NL,vL=27068-27067,.91,611892+-611892 jL=xL(NL,vL,iL,hL)iL,JL,vL=31633781245655-380237,r(147712688%14767791),r(698577+-664293)eL[kL]=jL xL=T[H]jL=T[C]NL=jL(vL,iL)kL=xL[NL]NL=r(-4105-(-38535))jL=O[NL]vL=T[H]iL=T[C]hL=iL(JL,oL)NL=vL[hL]vL,JL=997941181%7027753,1032194+7710163553796 xL=jL[NL]NL,iL=198227+-197972,246127083%1414522 jL=xL(NL,vL,iL)iL=-408532+11736424386861 eL[kL]=jL vL=r(169185+-134691)xL=T[H]jL=T[C]NL=jL(vL,iL)kL=xL[NL]xL=-704964-(-704964)eL[kL]=xL vL,hL=r(-902396+936520),r(-387151+421170)xL=T[H]jL=T[C]iL=-351471+18884947984200 NL=jL(vL,iL)kL=xL[NL]xL,jL=BL,r(2987124448%13702247)eL[kL]=xL xL=O[jL]NL=T[H]vL=T[C]iL=vL(hL,JL)jL=NL[iL]kL=xL[jL]hL=r(855047-820727)NL=T[H]JL=524214+16802339675866 vL=T[C]iL=vL(hL,JL)jL=NL[iL]xL=kL(jL)hL=33418832592376-819503 oL=r(698485666%7200524)jL=T[H]NL=T[C]iL=r(688915671%4473253)vL=NL(iL,hL)kL=jL[vL]vL=r(1525820602%7988411)NL=O[vL]iL=T[H]hL=T[C]JL=hL(oL,ZL)hL=31114167736778-1040690 vL=iL[JL]jL=NL[vL]iL,vL=-708624-(-708624),573067484%8071373 NL=jL(vL,iL)xL[kL]=NL jL=T[H]iL=r(-553988+588367)NL=T[C]vL=NL(iL,hL)kL=jL[vL]NL,jL=r(590435-555833),eL xL[kL]=jL oL=173539+34033031223300 jL=O[NL]vL=T[H]iL=T[C]JL=r(1014136707%5095990)hL=iL(JL,oL)oL,ZL=6465667239145-(-1048281),r(-954306+988813)NL=vL[hL]kL=jL[NL]vL=T[H]iL=T[C]JL=r(189643677%12640633)hL=iL(JL,oL)NL=vL[hL]jL=kL(NL)JL=-783535+16115814912511 NL=T[H]vL=T[C]hL=r(-589531+623517)iL=vL(hL,JL)kL=NL[iL]iL=r(328099+-293791)vL=O[iL]hL=T[H]JL=T[C]oL=JL(ZL,pL)iL=hL[oL]NL=vL[iL]oL=r(353391+-318754)JL=O[oL]ZL=T[H]pL=T[C]OI=pL(mL,GL)oL=ZL[OI]hL=JL[oL]OI,oL=r(846035-811605),184324421%10842613 pL=O[OI]mL=T[H]GL=T[C]XI=GL(rI,SI)OI=mL[XI]mL=-892083+892143 ZL=pL[OI]GL,OI=105038-104858,618518+-618503 pL={ZL(OI,mL,GL)}JL=hL(oL,X(pL))ZL=r(300169829%7146076)oL=O[ZL]XI=236115+9062979073577 pL=T[H]OI=T[C]SI,GL=r(-360009-(-394070)),r(767476-733057)mL=OI(GL,XI)ZL=pL[mL]mL=r(-549824-(-584254))hL=oL[ZL]ZL=.6 OI=O[mL]GL=T[H]XI=T[C]rI=XI(SI,FI)mL=GL[rI]GL=155751-155621 pL=OI[mL]mL,FI,XI=-804959-(-805004),r(-328685-(-363480)),761223285%5249814 OI={pL(mL,GL,XI)}rI=-206825+33900309915027 oL=hL(ZL,X(OI))pL=r(218193305%1398453)ZL=O[pL]OI=T[H]XI=r(638593+-604516)mL=T[C]GL=mL(XI,rI)pL=OI[GL]GL=r(32476-(-1954))hL=ZL[pL]pL=1810867024%9581307 mL=O[GL]XI=T[H]rI=T[C]SI=rI(FI,PI)GL=XI[SI]rI,SI=-842578-(-842833),4303956124317-(-828727)OI=mL[GL]XI,GL,FI=631147+-630917,-548103-(-548303),100157+22029819797717 mL={OI(GL,XI,rI)}ZL={hL(pL,X(mL))}iL,hL={JL;oL;X(ZL)},r(-52486-(-86741))vL=NL(iL)jL[kL]=vL NL=T[H]vL=T[C]JL,oL=6933+14157444529835,r(-797446-(-832326))iL=vL(hL,JL)vL=r(951858-917256)kL=NL[iL]ZL,NL=19730850321491-(-610192),eL jL[kL]=NL NL=O[vL]iL=T[H]hL=T[C]JL=hL(oL,ZL)oL,ZL=r(422012353%5702405),848825+19507909619651 vL=iL[JL]GL=19830526681747-1031809 kL=NL[vL]iL=T[H]hL=T[C]JL=hL(oL,ZL)vL=iL[JL]JL=r(-929885+964702)NL=kL(vL)pL=r(1070818858%15518620)vL=T[H]ZL,oL=842275+6721187721750,-108199+21890541637240 iL=T[C]hL=iL(JL,oL)oL=r(-657246+691457)kL=vL[hL]iL=T[H]hL=T[C]JL=hL(oL,ZL)vL=iL[JL]JL=r(307786034%3419467)NL[kL]=vL oL=486328+16816752947934 vL=T[H]iL=T[C]hL=iL(JL,oL)OI=530279+12670071848868 kL=vL[hL]hL=r(2271310758%14748546)iL=O[hL]CI[45465235%6495033]=r(508744+-474520)JL=T[H]oL=T[C]ZL=oL(pL,OI)hL=JL[ZL]vL=iL[hL]XI,mL,JL,ZL,oL,hL=950703+21160821400782,20853491604418-(-641580),-297914+297870,11084847%382235,733995536%3366952,213752+-213751 iL=vL(hL,JL,oL,ZL)NL[kL]=iL pL,JL,oL=r(-612539+646951),r(632237+-597806),23006353524871-(-811346)vL=T[H]iL=T[C]hL=iL(JL,oL)kL=vL[hL]hL,OI=r(648400+-613726),32247275544276-631852 iL=O[hL]JL=T[H]oL=T[C]ZL=oL(pL,OI)pL=r(783267044%3712004)hL=JL[ZL]JL=440224698%3167084 vL=iL[hL]hL,ZL,oL=-195365+195365,-682594-(-682898),184754304%1466304 iL=vL(hL,JL,oL,ZL)NL[kL]=iL oL,JL=-263440+7413050544779,r(100490947%3863715)vL=T[H]iL=T[C]hL=iL(JL,oL)KL=nil kL=vL[hL]hL=r(705760+-671330)iL=O[hL]OI,rI=340656+21340805035041,-863622+33976900938579 JL=T[H]oL=T[C]ZL=oL(pL,OI)m,oL=nil,755153+-755133 hL=JL[ZL]vL=iL[hL]JL,hL=882158+-882148,3489491726%15861326 iL=vL(hL,JL,oL)NL[kL]=iL JL,oL=r(-971762+1006343),30449734525396-191089 vL=T[H]iL=T[C]hL=iL(JL,oL)JL,ZL=r(-584037-(-618551)),r(-418292+452642)kL=vL[hL]pL,vL=-799716+13143328459724,821983-821983 NL[kL]=vL vL=T[H]iL=T[C]oL=3862458386910-(-654632)hL=iL(JL,oL)kL=vL[hL]iL=r(892008-857406)vL=T[l]NL[kL]=vL vL=O[iL]hL=T[H]JL=T[C]oL=JL(ZL,pL)iL=hL[oL]kL=vL[iL]ZL=r(1267675309%11629735)hL=T[H]pL=7001785171617-(-1035803)JL=T[C]oL=JL(ZL,pL)ZL=412473+22747406278183 iL=hL[oL]oL=r(302133002%12083933)vL=kL(iL)iL=T[H]hL=T[C]JL=hL(oL,ZL)OI=r(45926318%2185350)kL=iL[JL]JL=r(-443593+477694)hL=O[JL]oL=T[H]Q=t(Q)ZL=T[C]pL=ZL(OI,mL)JL=oL[pL]oL,pL=348554856%4199456,r(-145845+179811)iL=hL[JL]JL=-619929+619929 hL=iL(JL,oL)oL,ZL=r(794598371%12038842),-261600+23804126669100 vL[kL]=hL mL=r(1008606+-973832)iL=T[H]hL=T[C]JL=hL(oL,ZL)OI=20981866700925-342611 kL=iL[JL]iL=NL vL[kL]=iL hL=r(1012959-978357)iL=O[hL]JL=T[H]oL=T[C]ZL=oL(pL,OI)hL=JL[ZL]OI=2070969976057-475445 kL=iL[hL]JL=T[H]pL=r(-380700-(-415120))oL=T[C]ZL=oL(pL,OI)hL=JL[ZL]pL=932392+19733920065981 iL=kL(hL)ZL=r(504182+-469518)hL=T[H]JL=T[C]oL=JL(ZL,pL)kL=hL[oL]oL=r(-287166-(-321596))JL=O[oL]ZL=T[H]pL=T[C]OI=pL(mL,GL)oL=ZL[OI]pL=1614627421%11616024 hL=JL[oL]ZL,OI,oL=-814171-(-814211),r(-267680-(-302530)),95944265%949943 JL=hL(oL,ZL,pL)pL=860843+8536636927196 iL[kL]=JL ZL=r(-93449+127486)hL=T[H]JL=T[C]oL=JL(ZL,pL)kL=hL[oL]ZL,hL,uI=r(166663-132091),-1036941+1036942,6652084924189-418564 iL[kL]=hL pL=665362134702-(-903815)hL=T[H]JL=T[C]oL=JL(ZL,pL)mL=929722+12097842112071 kL=hL[oL]JL,hL=r(-268521-(-303123)),NL iL[kL]=hL hL=O[JL]oL=T[H]ZL=T[C]pL=ZL(OI,mL)OI,GL=r(1341195700%12772967),r(-427380+462171)JL=oL[pL]kL=hL[JL]sL=nil oL=T[H]ZL=T[C]mL=-408842+319243533726 pL=ZL(OI,mL)JL=oL[pL]pL=r(-491224+525350)hL=kL(JL)OI=32499532777031-494378 JL=T[H]oL=T[C]ZL=oL(pL,OI)kL=JL[ZL]ZL=r(591342+-556668)oL=O[ZL]pL=T[H]OI=T[C]mL=OI(GL,XI)OI=735904+-735903 ZL=pL[mL]pL,mL=2890+-2848,-875241+875241 JL=oL[ZL]GL,ZL=r(62367+-27881),1818539191%13673227 oL=JL(ZL,pL,OI,mL)hL[kL]=oL pL=r(-699443-(-733451))JL=T[H]oL=T[C]OI=-542294+27116099319720 ZL=oL(pL,OI)kL=JL[ZL]ZL=r(-523427-(-558101))oL=O[ZL]pL=T[H]OI=T[C]XI=31215469434299-(-451340)mL=OI(GL,XI)ZL=pL[mL]JL=oL[ZL]ZL,OI,mL,pL=3078940970%12567106,-163828+163828,32473+-32473,1110342698%4956887 oL=JL(ZL,pL,OI,mL)hL[kL]=oL JL=T[H]OI=32836607768356-(-509078)oL=T[C]pL=r(717295+-682543)ZL=oL(pL,OI)kL=JL[ZL]mL,OI,JL=-911351+15761949623458,6089170763769-(-445210),-635041-(-635042)hL[kL]=JL pL=r(-826734-(-860974))JL=T[H]oL=T[C]ZL=oL(pL,OI)kL=JL[ZL]oL=T[H]XI,OI=27979712907565-153160,r(134860-100858)ZL=T[C]pL=ZL(OI,mL)OI=119487+17160146521207 JL=oL[pL]hL[kL]=JL pL=r(-583222+618065)JL=T[H]oL=T[C]ZL=oL(pL,OI)kL=JL[ZL]GL,ZL=r(1045113499%15146077),r(-720150+754580)oL=O[ZL]pL=T[H]OI=T[C]mL=OI(GL,XI)ZL=pL[mL]OI,pL=-951345-(-951600),-975203+975323 JL=oL[ZL]ZL=364913655%9862530 oL=JL(ZL,pL,OI)hL[kL]=oL OI=-192411+22483137468544 JL=T[H]oL=T[C]pL,XI=r(665899-631467),r(-760588+794766)ZL=oL(pL,OI)kL=JL[ZL]pL=r(430657464%3744551)ZL=O[pL]OI=T[H]mL=T[C]GL=mL(XI,rI)pL=OI[GL]GL=r(461436+-427165)oL=ZL[pL]pL=T[H]XI=5465413261708-233371 OI=T[C]mL=OI(GL,XI)OI=10305119594324-70806 ZL=pL[mL]XI=r(895959-861123)JL=oL[ZL]pL=r(517415+-482629)hL[kL]=JL JL=T[H]oL=T[C]ZL=oL(pL,OI)kL=JL[ZL]JL,pL,OI=-863554-(-863565),r(541692423%2912139),31039802422791-(-459375)hL[kL]=JL JL=T[H]oL=T[C]ZL=oL(pL,OI)pL=r(52607+-18508)kL=JL[ZL]ZL=O[pL]OI=T[H]rI=-303071+12878463629132 mL=T[C]GL=mL(XI,rI)XI=31645925886198-986982 pL=OI[GL]oL=ZL[pL]pL=T[H]GL=r(2502892870%15449744)OI=T[C]mL=OI(GL,XI)GL,OI=67211+16740922300392,26305166158497-1047240 ZL=pL[mL]JL=oL[ZL]hL[kL]=JL JL=T[H]mL=r(178018-143357)oL=T[C]eL,pL=nil,r(153635929%8084281)ZL=oL(pL,OI)kL=JL[ZL]JL,rI,oL=NL,r(179608887%4081229),r(1010066-975464)hL[kL]=JL JL=O[oL]ZL=T[H]pL=T[C]OI=pL(mL,GL)oL=ZL[OI]kL=JL[oL]GL=-516265+9604880970273 ZL=T[H]mL=r(-802733-(-837050))pL=T[C]BL=nil OI=pL(mL,GL)oL=ZL[OI]JL=kL(oL)kL=d()GL=604739+33306950713938 T[kL]=JL JL=T[kL]mL=r(-85528-(-120244))ZL=T[H]pL=T[C]OI=pL(mL,GL)oL=ZL[OI]OI=r(12613+22061)pL=O[OI]mL=T[H]GL=T[C]XI=GL(rI,SI)OI=mL[XI]ZL=pL[OI]mL,OI,XI,GL,SI=519245-519307,251682+-251681,227177239%13363367,957211921%5697690,678781+21926704958565 pL=ZL(OI,mL,GL,XI)JL[oL]=pL rI=r(831727-797378)JL=T[kL]ZL=T[H]pL=T[C]mL,GL=r(980809-946376),30458373635282-935275 OI=pL(mL,GL)oL=ZL[OI]OI=r(256935402%2621436)pL=O[OI]mL=T[H]GL=T[C]XI=GL(rI,SI)OI=mL[XI]mL,XI,GL=-50678-(-50730),21980045%4396009,-780021+780021 ZL=pL[OI]OI=-964859+964859 pL=ZL(OI,mL,GL,XI)JL[oL]=pL GL=25285824202018-890660 JL=T[kL]ZL=T[H]mL=r(813751-779458)pL=T[C]OI=pL(mL,GL)rI=r(90186181%3338952)oL=ZL[OI]ZL,GL=-585633+585634,-889582+32529343090201 JL[oL]=ZL JL=T[kL]mL,PI,XI=r(1768687944%6908803),288938+1221472868750,6476253604515-(-925988)ZL=T[H]pL=T[C]OI=pL(mL,GL)oL=ZL[OI]pL=T[H]OI=T[C]GL=r(3785715169%15515084)mL=OI(GL,XI)ZL=pL[mL]mL=r(1911805613%8689868)JL[oL]=ZL JL=T[kL]GL=-149153+9931977005233 ZL=T[H]pL=T[C]OI=pL(mL,GL)oL=ZL[OI]OI,SI=r(-284513-(-318943)),-630311+5881608530137 pL=O[OI]mL=T[H]GL=T[C]XI=GL(rI,SI)OI=mL[XI]ZL=pL[OI]mL,GL,OI=126850-126655,2429672510%14462335,591312-591132 pL=ZL(OI,mL,GL)JL[oL]=pL GL=-1047139+7141618616160 JL=T[kL]ZL=T[H]mL=r(804528180%4396140)pL=T[C]OI=pL(mL,GL)RI,mL=-327876+11526967678395,r(975698-941599)oL=ZL[OI]OI=O[mL]GL=T[H]XI=T[C]SI=r(3156956667%15250834)rI=XI(SI,FI)mL=GL[rI]pL=OI[mL]mL=T[H]rI,SI=r(-805765+839701),6200851293127-268416 GL=T[C]XI=GL(rI,SI)OI=mL[XI]ZL=pL[OI]FI=33316950378454-576316 JL[oL]=ZL mL=r(-482226+516244)JL=T[kL]SI,GL=r(333044562%10742263),-509830+4456778272673 ZL=T[H]pL=T[C]OI=pL(mL,GL)oL=ZL[OI]ZL=916152391%4164329 JL[oL]=ZL JL=T[kL]ZL=T[H]pL=T[C]GL,mL=565188+8006269595340,r(-995400-(-1029692))OI=pL(mL,GL)mL=r(-818367-(-852466))oL=ZL[OI]OI=O[mL]GL=T[H]XI=T[C]rI=XI(SI,FI)mL=GL[rI]pL=OI[mL]mL=T[H]GL=T[C]SI,rI=487876291130-747863,r(795485-761137)XI=GL(rI,SI)OI=mL[XI]ZL=pL[OI]mL,GL=r(1084547404%4654564),-319575+5658506652321 JL[oL]=ZL JL=T[kL]ZL=T[H]pL=T[C]OI=pL(mL,GL)oL=ZL[OI]ZL=NL JL[oL]=ZL XI,ZL,GL=4221749492758-570473,r(570798-536196),r(-65032-(-99561))oL=O[ZL]pL=T[H]OI=T[C]mL=OI(GL,XI)ZL=pL[mL]JL=oL[ZL]XI=16249823734047-(-537711)pL=T[H]OI=T[C]GL=r(-211508+246056)mL=OI(GL,XI)SI=645626+21611180297557 ZL=pL[mL]XI,mL=575536+32201461101154,r(-863214-(-897902))oL=JL(ZL)ZL=T[H]pL=T[C]GL=674659+22818652298782 OI=pL(mL,GL)GL=r(-459200-(-493272))JL=ZL[OI]pL=T[H]OI=T[C]mL=OI(GL,XI)GL=3548589552301-109625 ZL=pL[mL]oL[JL]=ZL ZL=T[H]rI=r(398774732%4027678)pL=T[C]mL=r(-427059-(-461579))OI=pL(mL,GL)JL=ZL[OI]OI=r(-849652+884326)pL=O[OI]mL=T[H]GL=T[C]XI=GL(rI,SI)OI=mL[XI]rI=r(1051106-1016884)ZL=pL[OI]GL,OI,XI,mL=475291+-475291,158406467%2554943,-826314+826358,-992911-(-992867)pL=ZL(OI,mL,GL,XI)oL[JL]=pL GL,mL=1.4646841489608e+14%2482515729246,r(-988758+1023180)ZL=T[H]pL=T[C]OI=pL(mL,GL)JL=ZL[OI]OI=r(131018834%818651)pL=O[OI]SI=27130+13853708939065 mL=T[H]GL=T[C]XI=GL(rI,SI)OI=mL[XI]ZL=pL[OI]GL,XI,OI,mL=-255528-(-255528),561891+-561541,-869927-(-869927),-553443-(-553465)pL=ZL(OI,mL,GL,XI)GL,rI=17466611689648-(-30485),10315262700968-924389 oL[JL]=pL ZL=T[H]XI,mL=r(-701025-(-735327)),r(-814137-(-848702))pL=T[C]OI=pL(mL,GL)JL=ZL[OI]ZL=134826-134825 oL[JL]=ZL qL,mL=nil,r(84093-49222)ZL=T[H]GL=15360965246956-(-678917)pL=T[C]OI=pL(mL,GL)JL=ZL[OI]FI,pL=r(1060641728%16317040),r(415111772%2399290)ZL=T[l]oL[JL]=ZL ZL=O[pL]OI=T[H]mL=T[C]GL=mL(XI,rI)pL=OI[GL]rI=620197+8587404105977 JL=ZL[pL]XI=r(58619199%9764149)OI=T[H]mL=T[C]SI=19920141478437-(-752151)GL=mL(XI,rI)XI=r(-675554+710122)pL=OI[GL]ZL=JL(pL)rI=627875+32101887681985 JL=d()T[JL]=ZL ZL=T[JL]OI=T[H]mL=T[C]GL=mL(XI,rI)pL=OI[GL]mL=T[H]rI=r(-154842-(-189635))GL=T[C]XI=GL(rI,SI)OI=mL[XI]ZL[pL]=OI ZL=T[JL]OI=T[H]rI,XI=6709984968753-1029117,r(428860-394093)mL=T[C]GL=mL(XI,rI)pL=OI[GL]GL=r(1589036889%6381535)mL=O[GL]XI=T[H]rI=T[C]SI=rI(FI,PI)GL=XI[SI]OI=mL[GL]rI,SI,FI,XI,GL=-848687+848688,1140463432%15411668,r(560925-526545),416918-416918,.68 mL=OI(GL,XI,rI,SI)PI=-294073+28636689871055 ZL[pL]=mL rI=605304+15194142236459 ZL=T[JL]OI=T[H]XI=r(606265+-571883)mL=T[C]GL=mL(XI,rI)pL=OI[GL]GL=r(-100200+134874)mL=O[GL]XI=T[H]rI=T[C]SI=rI(FI,PI)GL=XI[SI]XI,rI=273063+-273063,-821743-(-821743)OI=mL[GL]GL,SI,PI=264377-264377,-599667-(-599667),-554640+12539113491806 mL=OI(GL,XI,rI,SI)ZL[pL]=mL ZL=T[JL]XI,rI=r(-306253-(-340826)),207265+26507296278166 OI=T[H]mL=T[C]GL=mL(XI,rI)pL=OI[GL]FI,GL=r(373771+-339858),r(-298956+333386)mL=O[GL]XI=T[H]rI=T[C]SI=rI(FI,PI)rI=167388-167188 GL=XI[SI]OI=mL[GL]GL,XI=-171197-(-171221),258771620%13619555 mL=OI(GL,XI,rI)FI,rI=r(-26581+61406),393278+35112943730592 ZL[pL]=mL ZL=T[JL]OI=T[H]mL=T[C]XI=r(218368151%5745621)GL=mL(XI,rI)rI,XI=915854+1254900320442,r(-164712-(-199026))pL=OI[GL]OI=856312557%11730309 ZL[pL]=OI ZL=T[JL]OI=T[H]mL=T[C]SI=291449+18420720545544 GL=mL(XI,rI)pL=OI[GL]mL=T[H]GL=T[C]rI=r(-824689-(-859054))XI=GL(rI,SI)OI=mL[XI]ZL[pL]=OI ZL=T[JL]OI=T[H]PI,XI,rI=23284720760022-(-390532),r(-399432-(-433465)),-412459+7070190000135 mL=T[C]GL=mL(XI,rI)pL=OI[GL]GL=r(-156183-(-190613))mL=O[GL]XI=T[H]rI=T[C]SI=rI(FI,PI)GL=XI[SI]rI=-577931-(-578186)OI=mL[GL]XI,GL=144925035%635635,939946-939691 mL=OI(GL,XI,rI)ZL[pL]=mL ZL=T[JL]XI,rI=r(-1033726+1067784),-511524+24621572389613 OI=T[H]mL=T[C]PI=r(624473+-590337)GL=mL(XI,rI)XI=r(-141686-(-175785))pL=OI[GL]GL=O[XI]rI=T[H]zL=nil SI=T[C]FI=SI(PI,RI)XI=rI[FI]mL=GL[XI]XI=T[H]rI=T[C]FI,PI=r(-423894-(-458310)),31290990915086-(-395997)SI=rI(FI,PI)GL=XI[SI]XI=r(775337308%6922351)OI=mL[GL]ZL[pL]=OI ZL=T[JL]rI=1008689+22754148566322 OI=T[H]lL=nil mL=T[C]GL=mL(XI,rI)XI=r(488342-454319)pL=OI[GL]PI,OI=-629872+23992988698644,702186-702173 ZL[pL]=OI ZL=T[JL]OI=T[H]mL=T[C]rI=370856+12014842539314 GL=mL(XI,rI)pL=OI[GL]OI=5835166-448896>=6135823651%23904285 ZL[pL]=OI ZL=T[JL]SI=26975899286121-788824 OI=T[H]RI=-236106+28477199306262 mL=T[C]XI,rI=r(729346+-695277),-289158+1765125827771 GL=mL(XI,rI)pL=OI[GL]OI=oL ZL[pL]=OI rI,OI=r(605480868%7663877),r(823391290%9356326)pL=O[OI]mL=T[H]GL=T[C]XI=GL(rI,SI)SI,FI=28264666892796-(-289133),r(588164-553609)OI=mL[XI]ZL=pL[OI]rI=r(1081346409%6286699)mL=T[H]GL=T[C]XI=GL(rI,SI)OI=mL[XI]pL=ZL(OI)rI=24583779382557-870502 OI=T[H]mL=T[C]XI=r(226670838%16188319)GL=mL(XI,rI)ZL=OI[GL]GL=r(308052+-273951)mL=O[GL]XI=T[H]rI=T[C]SI=rI(FI,PI)GL=XI[SI]PI=r(299683979%14982474)OI=mL[GL]FI,SI,XI,rI,GL=11010587258531-(-91492),r(2158635004%10686143),503752+-503742,31813257574278-949672,-853998-(-853998)mL=OI(GL,XI)pL[ZL]=mL OI=T[H]mL=T[C]XI=r(1668882278%9020801)GL=mL(XI,rI)ZL=OI[GL]OI=T[JL]mL=r(-596493+631095)pL[ZL]=OI OI=O[mL]GL=T[H]XI=T[C]rI=XI(SI,FI)mL=GL[rI]FI=501416+26475490183552 ZL=OI[mL]GL=T[H]SI=r(-708629-(-743478))XI=T[C]rI=XI(SI,FI)mL=GL[rI]rI=r(975784-941119)OI=ZL(mL)mL=T[H]GL=T[C]SI=528977+10482592972992 XI=GL(rI,SI)ZL=mL[XI]XI=r(-606689-(-640997))GL=O[XI]rI=T[H]SI=T[C]FI=SI(PI,RI)XI=rI[FI]FI=r(889482-854845)mL=GL[XI]SI=O[FI]PI=T[H]RI=T[C]TI=RI(MI,uI)FI=PI[TI]rI=SI[FI]TI,FI,hL=r(48567-14137),-90529-(-90529),nil RI=O[TI]MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]uI,MI=-673354+673609,-460992-(-461102)PI=RI[TI]TI,dI=650964860%8679531,r(151578-117427)RI={PI(TI,MI,uI)}SI=rI(FI,X(RI))HI,PI=335011+1880231356104,r(518087+-483450)FI=O[PI]RI=T[H]uI=r(-30839-(-65199))TI=T[C]MI=TI(uI,HI)PI=RI[MI]MI=r(1043010-1008580)rI=FI[PI]TI=O[MI]uI=T[H]HI=T[C]PI=-1043871-(-1043872)cI=HI(dI,LI)MI=uI[cI]HI=1123772194%13704537 RI=TI[MI]MI,uI=421490-421475,289852865%1373710 TI={RI(MI,uI,HI)}FI={rI(PI,X(TI))}XI={SI,X(FI)}GL=mL(XI)OI[ZL]=GL mL=T[H]rI,FI=r(-240827-(-275282)),r(-322726+357022)GL=T[C]SI=-335604+5533625739524 XI=GL(rI,SI)SI=8590215621379-(-9373)ZL=mL[XI]mL=19947357%151116 OI[ZL]=mL mL=T[H]MI,rI=31298369442929-(-926845),r(77039281%450319)GL=T[C]PI=479785+4791073404558 XI=GL(rI,SI)ZL=mL[XI]mL=T[JL]OI[ZL]=mL TI,GL=r(1095910954%7610254),r(647162+-612560)mL=O[GL]XI=T[H]rI=T[C]SI=rI(FI,PI)PI=804488+20727767441196 GL=XI[SI]ZL=mL[GL]XI=T[H]FI=r(695293-661072)rI=T[C]SI=rI(FI,PI)GL=XI[SI]mL=ZL(GL)ZL=d()T[ZL]=mL PI=-289857+2042533408760 mL=T[ZL]XI=T[H]rI=T[C]FI=r(1761622114%10873996)SI=rI(FI,PI)GL=XI[SI]SI=r(-375148+409578)rI=O[SI]FI=T[H]uI=317369+20568261774768 PI=T[C]RI=PI(TI,MI)SI=FI[RI]XI=rI[SI]SI,PI,FI=-717029+717094,43522+-43267,1070200711%7087421 rI=XI(SI,FI,PI)mL[GL]=rI mL=T[ZL]XI=T[H]PI=33266881284028-84793 rI=T[C]FI=r(1282150338%5190751)SI=rI(FI,PI)GL=XI[SI]XI,aL=1.2,nil mL[GL]=XI mL=T[ZL]MI=r(-976957-(-1011100))XI=T[H]PI=1971104904237-(-233320)rI=T[C]FI=r(365103-331078)SI=rI(FI,PI)GL=XI[SI]RI=32553271526459-(-79611)XI=T[JL]PI=r(238747687%3729888)mL[GL]=XI XI=r(-290212+324814)GL=O[XI]rI=T[H]SI=T[C]FI=SI(PI,RI)PI=r(454226+-419882)XI=rI[FI]mL=GL[XI]rI=T[H]SI=T[C]RI=-344565+16503230275577 FI=SI(PI,RI)XI=rI[FI]GL=mL(XI)mL=d()T[mL]=GL GL=T[mL]rI=T[H]PI,TI=r(-188919+223367),20653621078231-426822 SI=T[C]RI=9041295161962-436728 FI=SI(PI,RI)XI=rI[FI]SI=T[H]RI=r(795633-761635)FI=T[C]PI=FI(RI,TI)RI=-328738+5940430032624 rI=SI[PI]GL[XI]=rI GL=T[mL]rI=T[H]PI=r(177890915%2371415)SI=T[C]FI=SI(PI,RI)XI=rI[FI]FI=r(917885-883211)SI=O[FI]PI=T[H]dI=29991551843956-264167 RI=T[C]TI=RI(MI,uI)NL,uI,MI=nil,-765309+28694580060590,r(-394404-(-428650))FI=PI[TI]rI=SI[FI]PI,RI,TI,FI=792593676%12580852,632621-632620,-430430-(-430430),.28 SI=rI(FI,PI,RI,TI)GL[XI]=SI GL=T[mL]PI,RI=r(358626+-323944),16760239735554-(-121722)rI=T[H]SI=T[C]FI=SI(PI,RI)XI=rI[FI]FI,tL=r(1648703370%10434612),nil SI=O[FI]PI=T[H]RI=T[C]TI=RI(MI,uI)RI=452859360%2602640 FI=PI[TI]TI,MI,PI,TL=639882+-639882,r(719723-685585),2425095162%9739338,nil rI=SI[FI]FI=.72 SI=rI(FI,PI,RI,TI)GL[XI]=SI GL=T[mL]rI=T[H]uI,PI,RI,fL=-1021754+18525366417644,r(688983106%12302659),-459743+32583105462051,nil SI=T[C]FI=SI(PI,RI)XI=rI[FI]FI=r(783912305%4750775)SI=O[FI]PI=T[H]HI=-253438+585840500494 RI=T[C]TI=RI(MI,uI)FI=PI[TI]PI=-343536-(-343553)rI=SI[FI]FI,RI=93941736%15656954,-1028508+1028540 SI=rI(FI,PI,RI)RI,PI=-769926+20486106457289,r(1833995066%15542036)GL[XI]=SI GL=T[mL]rI=T[H]SI=T[C]TI=7924771751492-(-51238)FI=SI(PI,RI)XI=rI[FI]rI=879099+-879099 GL[XI]=rI GL=T[mL]rI=T[H]PI=r(510104-475445)SI=T[C]MI,RI=r(780980561%5276664),937382+25663399141640 FI=SI(PI,RI)RI=r(20529359%249944)XI=rI[FI]SI=T[H]FI=T[C]PI=FI(RI,TI)rI=SI[PI]GL[XI]=rI GL=T[mL]PI=r(98228215%14027626)rI=T[H]SI=T[C]bL,RI=nil,9294722691696-1024392 FI=SI(PI,RI)XI=rI[FI]uI,FI=22292284298576-(-299836),r(-264002-(-298432))SI=O[FI]PI=T[H]RI=T[C]TI=RI(MI,uI)FI=PI[TI]uI,RI,PI=r(3474650735%14477570),664870+-664615,709713-709458 rI=SI[FI]FI=758507+-758252 SI=rI(FI,PI,RI)GL[XI]=SI GL=T[mL]rI=T[H]PI=r(694312-659672)SI=T[C]RI=18935360098447-945694 FI=SI(PI,RI)XI=rI[FI]PI=r(338039-303940)FI=O[PI]RI=T[H]TI=T[C]MI=TI(uI,HI)PI=RI[MI]SI=FI[PI]PI=T[H]RI=T[C]MI,uI=r(-623028-(-657366)),-868855+32774878969236 TI=RI(MI,uI)HL=nil FI=PI[TI]RI,PI=-499708+12228186617402,r(1802859582%8880911)rI=SI[FI]GL[XI]=rI GL=T[mL]rI=T[H]SI=T[C]FI=SI(PI,RI)XI=rI[FI]RI,rI,TI=7237924908664-155982,-552875-(-552888),444148+14108417364661 GL[XI]=rI GL=T[mL]PI=r(-740554-(-774822))rI=T[H]SI=T[C]FI=SI(PI,RI)XI=rI[FI]RI,rI=1033964+18388360239750,10826748-538051>=-173013+12292482 GL[XI]=rI GL=T[mL]rI=T[H]SI=T[C]PI=r(508888+-474602)FI=SI(PI,RI)XI=rI[FI]RI,uI,rI=r(-698748-(-732962)),1021892+22698632434053,oL GL[XI]=rI rI=r(-562666-(-597268))XI=O[rI]SI=T[H]FI=T[C]PI=FI(RI,TI)rI=SI[PI]GL=XI[rI]SI=T[H]RI,nL=r(1013932+-979457),nil FI=T[C]TI=324715+10807525154621 PI=FI(RI,TI)rI=SI[PI]RI=23921985695236-(-998783)XI=GL(rI)rI=T[H]PI=r(2419569183%9525727)SI=T[C]FI=SI(PI,RI)GL=rI[FI]FI=r(145627339%1233841)SI=O[FI]MI=r(-150045+184898)PI=T[H]RI=T[C]TI=RI(MI,uI)FI=PI[TI]PI=-224442-(-224452)rI=SI[FI]FI=337774108%12063361 SI=rI(FI,PI)PI=r(-837878-(-872292))XI[GL]=SI rI=T[H]SI=T[C]TI,RI=r(572163+-538016),15598599693048-329369 FI=SI(PI,RI)MI=150762+9465382683725 GL=rI[FI]rI=T[mL]XI[GL]=rI SI=r(197816-163214)rI=O[SI]FI=T[H]cI=7547890928630-(-999876)PI=T[C]RI=PI(TI,MI)SI=FI[RI]GL=rI[SI]MI=24741167094201-519352 FI=T[H]PI=T[C]TI=r(568604512%5685703)RI=PI(TI,MI)TI=r(313687+-279350)SI=FI[RI]MI=819654+11712596808584 rI=GL(SI)GL=d()T[GL]=rI rI=T[GL]FI=T[H]PI=T[C]HI=r(809847364%7639748)RI=PI(TI,MI)SI=FI[RI]RI=r(237755697%1871821)PI=O[RI]TI=T[H]MI=T[C]uI=MI(HI,cI)RI=TI[uI]MI=111329385%3710976 FI=PI[RI]RI,TI=-1045199-(-1045234),1412238930%16614575 PI=FI(RI,TI,MI)MI,TI=435651+26712271276755,r(-221247+255831)rI[SI]=PI uI=-155453+24051122031356 rI=T[GL]FI=T[H]PI=T[C]RI=PI(TI,MI)SI=FI[RI]FI,TI=701953+-701952,r(814136-780020)rI[SI]=FI MI,yL=9081497744340-615248,nil rI=T[GL]FI=T[H]PI=T[C]RI=PI(TI,MI)SI=FI[RI]MI=r(429111-395105)FI=T[mL]rI[SI]=FI XI,FI=nil,r(76431-41829)SI=O[FI]PI=T[H]RI=T[C]TI=RI(MI,uI)FI=PI[TI]rI=SI[FI]MI=r(-792644+826638)PI=T[H]cI,uI=r(450835+-416092),52935376170065%569197628670 RI=T[C]TI=RI(MI,uI)FI=PI[TI]SI=rI(FI)rI=d()T[rI]=SI MI=r(-456173-(-490969))SI=T[rI]uI=-313506+29735118110392 PI=T[H]RI=T[C]LI=1545132549648-140097 TI=RI(MI,uI)FI=PI[TI]TI=r(865610930%14670784)RI=O[TI]MI=T[H]uI=T[C]HI=uI(cI,dI)uI=554773553%5386151 TI=MI[HI]dI,HI,cI,MI=584949+11310984963998,-850509-(-850545),r(-215041+249635),-935021+935281 PI=RI[TI]TI=1481361849%14666949 RI=PI(TI,MI,uI,HI)MI=r(323334+-288775)SI[FI]=RI SI=T[rI]PI=T[H]RI=T[C]uI=-454503+21137456879065 TI=RI(MI,uI)FI=PI[TI]TI=r(-935754+969945)RI=O[TI]MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]MI=319267+-319266 PI=RI[TI]TI=-317651.5-(-317652)RI=PI(TI,MI)SI[FI]=RI cI,uI=r(-287535+321469),23501758953759-183904 SI=T[rI]PI=T[H]MI=r(-260040+294250)RI=T[C]TI=RI(MI,uI)dI=322590+18536188999065 FI=PI[TI]TI=r(13034733%276597)RI=O[TI]MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]PI=RI[TI]TI,HI,uI,MI=-427680.5-(-427681),971844495%13687950,831093+-831092,824367-824367 RI=PI(TI,MI,uI,HI)SI[FI]=RI uI=29836351098064-136843 SI=T[rI]PI=T[H]dI,MI=8803491840918-(-527469),r(1075629739%7908787)RI=T[C]TI=RI(MI,uI)FI=PI[TI]TI,cI=r(964709846%7478104),r(-920882-(-954957))RI=O[TI]MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]uI=492368-492338 PI=RI[TI]MI,TI=330025+-330011,375893400%3356191 RI=PI(TI,MI,uI)SI[FI]=RI SI=T[rI]PI=T[H]MI,uI=r(575601164%5813810),9015216430266-(-865196)RI=T[C]TI=RI(MI,uI)FI=PI[TI]MI,PI=r(760101-725344),-945276+945276 SI[FI]=PI uI=-707965+2576751366700 SI=T[rI]PI=T[H]RI=T[C]TI=RI(MI,uI)FI=PI[TI]dI,PI=-1044735+28898008950159,78858511%7168951 SI[FI]=PI SI=T[rI]PI=T[H]uI,HI,MI=-815204+18098214850895,31307501150421-(-759837),r(1980003353%16097307)RI=T[C]TI=RI(MI,uI)FI=PI[TI]PI=T[l]SI[FI]=PI uI,PI=r(399184-364429),r(607232462%6011860)FI=O[PI]RI=T[H]TI=T[C]MI=TI(uI,HI)PI=RI[MI]SI=FI[PI]RI=T[H]uI,HI=r(-942605+977209),-244540+21512110072413 TI=T[C]MI=TI(uI,HI)PI=RI[MI]MI=r(4412-(-29972))FI=SI(PI)uI=844204+18684053438544 PI=T[H]RI=T[C]TI=RI(MI,uI)SI=PI[TI]cI,TI=r(392755-358724),r(124275174%11294643)RI=O[TI]MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]uI=444979+33740295500588 PI=RI[TI]TI,MI=576640+-576640,-661520-(-661530)RI=PI(TI,MI)FI[SI]=RI HI=r(219487+-184764)PI=T[H]MI,EL=r(189399028%785746),nil RI=T[C]TI=RI(MI,uI)RI=r(2204764093%13201973)SI=PI[TI]PI=T[rI]FI[SI]=PI PI=O[RI]TI=T[H]cI=25921978008746-(-1026684)MI=T[C]uI=MI(HI,cI)RI=TI[uI]SI=PI[RI]HI=r(465839-431422)TI=T[H]cI,o=12101996131755-(-958552),nil MI=T[C]dI=r(-762800+797582)uI=MI(HI,cI)RI=TI[uI]PI=SI(RI)RI=T[H]uI,HI=r(555507868%13548131),12664341135433-(-530112)TI=T[C]MI=TI(uI,HI)SI=RI[MI]MI,jL=r(-483298+517728),nil TI=O[MI]uI=T[H]HI=T[C]cI=HI(dI,LI)MI=uI[cI]HI,uI=659343-659088,-199743+199863 RI=TI[MI]MI=960533637%7062747 TI=RI(MI,uI,HI)PI[SI]=TI uI=r(1010758-976285)RI=T[H]TI=T[C]HI=204337+839611474773 MI=TI(uI,HI)uI=r(-120580-(-154892))SI=RI[MI]RI=1.2 PI[SI]=RI RI=T[H]cI=r(-571781-(-606045))TI=T[C]HI=178603675363-659088 MI=TI(uI,HI)dI=17143731855862-82631 SI=RI[MI]RI=T[rI]TI=r(-270034-(-304636))PI[SI]=RI RI=O[TI]MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]dI,cI=419372+10304994094226,r(373139-338534)SI=RI[TI]MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]RI=SI(TI)SI=d()T[SI]=RI RI=T[SI]dI,cI=24919769340217-(-250907),r(1385126450%8052861)MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]HI=r(395900844%2932342)uI=O[HI]cI=T[H]dI=T[C]LI=dI(CI[-153227+153228],CI[686408-686406])HI=cI[LI]cI,LI=-815152-(-815152),-1013225+1013225 MI=uI[HI]CI[46694450%432356],HI,CI[-972428+972429],dI=-791172+17016864321912,577239+-577238,r(-132073+166950),-510558-(-510559)uI=MI(HI,cI,dI,LI)RI[TI]=uI RI=T[SI]cI,dI=r(823663856%16149601),17852887319131-860642 MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]MI,cI,iL,dI,LI=351261+-351260,r(-820441+855058),nil,16447669389955-191640,2753453724410-(-717320)RI[TI]=MI RI=T[SI]MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]uI=T[H]WL,dI=nil,r(-345288+379656)HI=T[C]cI=HI(dI,LI)MI=uI[cI]RI[TI]=MI RI=T[SI]dI=-284241+6719636513418 MI=T[H]cI=r(669126-635212)uI=T[C]HI=uI(cI,dI)TI=MI[HI]oL,HI=nil,r(-486559-(-520989))uI=O[HI]cI=T[H]dI=T[C]LI=dI(CI[2301839724%10909193],CI[-809999-(-810001)])HI=cI[LI]dI=954498-954243 MI=uI[HI]cI,HI=912463878%11264983,5560+-5305 uI=MI(HI,cI,dI)RI[TI]=uI dI=36674+32488572201942 RI=T[SI]MI=T[H]CI[2906041934%16418316]=r(713019-678297)uI=T[C]cI=r(-244404-(-279042))HI=uI(cI,dI)TI=MI[HI]cI=r(155105305%5743378)HI=O[cI]dI=T[H]LI=T[C]CI[290192+-290191]=LI(CI[582413+-582411],CI[-49396+49399])cI=dI[CI[-297441-(-297442)]]uI=HI[cI]CI[180384-180383],CI[299119274%12463303]=r(-751513-(-785502)),2969946900642-(-965828)cI=T[H]dI=T[C]LI=dI(CI[-34886-(-34887)],CI[-277491-(-277493)])HI=cI[LI]MI=uI[HI]RI[TI]=MI RI=T[SI]cI,LI,dI=r(2217170671%10710804),r(-194108+228096),-53194+8615185735541 MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]MI,cI=1890789725%14110371,r(488512-453969)RI[TI]=MI RI=T[SI]dI=25028574796928-306938 MI=T[H]uI=T[C]HI=uI(cI,dI)TI=MI[HI]MI=618801443%14063668 RI[TI]=MI dI=21506136280922-(-907204)RI=T[SI]MI=T[H]uI=T[C]cI=r(95907-61336)HI=uI(cI,dI)TI=MI[HI]CI[124687732%12468773]=18931204817677%191224302202 MI=T[rI]RI[TI]=MI vL=nil TI=I(-445523+17107151,{SI,H;C;L;rI})RI=d()CI[-418114-(-418115)],uL=640863+8420350658546,nil T[RI]=TI MI=T[JL]HI=T[H]cI=T[C]dI=cI(LI,CI[264538-264537])uI=HI[dI]TI=MI[uI]MI=r(-18339+52803)MI=TI[MI]uI=A(4128779359%23129160,{L;JL;H;C,ZL})MI=MI(TI,uI)LI=r(709663636%5105243)MI=T[JL]HI=T[H]cI=T[C]CI[156594373%4745284]=26770450674080-(-1015569)dI=cI(LI,CI[-172962+172963])uI=HI[dI]TI=MI[uI]MI,cL=r(161907926%2743618),nil uI=Y(-771429+10680882,{L,JL;H,C;ZL})MI,CI[-1026686+1026687]=TI[MI],214096+15284024006525 MI=MI(TI,uI)MI=T[JL]HI=T[H]cI=T[C]LI=r(173448833%9127080)dI=cI(LI,CI[-656499+656500])uI=HI[dI]TI=MI[uI]MI=r(740477-706013)MI=TI[MI]uI=Y(676279+9544056,{H;C,RI})MI=MI(TI,uI)MI=T[mL]LI,CI[-173828+173829]=r(742885-708420),-700023+4573124212424 HI=T[H]cI=T[C]dI=cI(LI,CI[-321022-(-321023)])uI=HI[dI]TI=MI[uI]CI[-943748+943749]=20493125156058-710548 uI=I(-900077+10631674,{L,mL;H;C,GL})MI=r(1319928563%9495641)MI=TI[MI]MI=MI(TI,uI)MI=T[mL]LI=r(353607-319487)HI=T[H]cI=T[C]dI=cI(LI,CI[-970408-(-970409)])uI=HI[dI]TI=MI[uI]MI=r(89075+-54611)uI=I(13371781-572925,{L,mL;H,C;GL})MI=TI[MI]MI=MI(TI,uI)TI=D(3087906563%26977398,{L,l,H,C;K})uI=T[N]cI=T[H]CI[-784414+784415]=r(835591-801404)dI=T[C]SI=t(SI)LI=dI(CI[845915+-845914],CI[148960+-148958])HI=cI[LI]MI=uI[HI]CI[321093+-321092]=r(252799+-217929)rI=t(rI)CI[46343567%230565],uI=22862331694845-(-39577),r(2911501596%11553441)uI=MI[uI]uI=uI(MI,TI)uI=T[mL]cI=T[H]dI=T[C]LI=dI(CI[282433+-282432],CI[-247935+247937])HI=cI[LI]MI=uI[HI]uI=r(66826-32362)uI=MI[uI]HI=d()uI=uI(MI,TI)uI=d()MI=15887520-171403<=-456046+11330480 T[uI]=MI MI=nil cI=d()dI=d()T[HI]=MI MI=nil T[cI]=MI MI=nil T[dI]=MI CI[1821851737%9019068]=T[H]CI[539326-539324]=T[C]CI[-436101-(-436104)]=CI[1764091262%7669962](CI[-464395-(-464399)],CI[-209692+209697])LI=CI[406350881%12698465][CI[667208-667205]]CI[-351736-(-351737)]=I(9086766-872686,{H;C;uI,cI;l,dI})MI=i[LI]LI=r(5166-(-29298))LI=MI[LI]LI=LI(MI,CI[13150393%55722])CI[-1037438+1037443],PI=-495915+3853554227245,nil CI[1768256689%13395884]=T[H]CI[925969+-925965]=r(833652-798829)CI[848280197%6283557]=T[C]CI[935797+-935794]=CI[-266056-(-266058)](CI[-44299-(-44303)],CI[-763299-(-763304)])LI=CI[-788839-(-788840)][CI[-39785+39788]]CI[8529-8528]=I(2342517156%26477932,{H,C;HI})CI[705928-705924]=r(101513+-66930)MI=i[LI]CI[1750854285%12506102],LI=28936537588190-183612,r(15245972%176878)LI=MI[LI]LI=LI(MI,CI[-626550-(-626551)])CI[636193+-636192]=T[H]CI[544736326%2153108]=T[C]CI[1378555379%10062448]=CI[315532+-315530](CI[3309983681%15253381],CI[-357966+357971])LI=CI[2528869069%11091531][CI[560157331%9494192]]CI[448960024%6506667]=w(1271258025%8099536,{HI;uI,H,C;cI;l;dI})MI=n[LI]LI=r(2153706210%12896238)LI,CI[2038693593%11784356],CI[-467495-(-467499)]=MI[LI],540893+25136828656860,r(699272-665082)LI=LI(MI,CI[3605265189%14775677])MI=T[l]CI[2395388521%12221370]=T[H]CI[-278691-(-278693)]=T[C]CI[351563+-351560]=CI[-56461+56463](CI[279254-279250],CI[2653932275%16084438])LI=CI[-313611+313612][CI[143042+-143039]]CI[1271077083%12105496]=r(676959-642285)CI[759379842%3996736]=O[CI[717837-717834]]CI[165319204%4132980]=T[H]CI[291633893%3837288]=T[C]CI[874133+-874127]=CI[945323-945318](CI[185414362%12360957],CI[573338+-573330])CI[-24267-(-24270)]=CI[3143509699%16287615][CI[1022136+-1022130]]CI[-125550-(-125555)],CI[-793504+793510]=960476760%13339955,1282997018%10603278 CI[1683088471%12467322]=CI[916415+-916413][CI[-789835-(-789838)]]CI[672177+-672173],CI[707862309%5129437]=865195+-864755,231835-231835 CI[-900984-(-900986)]=CI[-660810-(-660811)](CI[-389094-(-389097)],CI[-480424-(-480428)],CI[122991+-122986],CI[-843781+843787])CI[-499991-(-499995)]=r(728329-693812)MI[LI]=CI[2575141634%11921952]MI=T[l]CI[-40486-(-40487)]=T[H]CI[-456481-(-456486)]=474030+18160010945882 CI[811672-811670]=T[C]CI[260188619%1383982]=CI[204619-204617](CI[-651597+651601],CI[2147368163%8836906])LI=CI[-973543+973544][CI[260725683%10863570]]CI[-929391-(-929392)],CI[-480369-(-480373)]=69014681%556570,1045144+21978204042594 MI[LI]=CI[512986021%2019630]LI=T[H]CI[-139704-(-139707)]=r(33150-(-1519))CI[-921602+921603]=T[C]CI[593740-593732]=r(-800343+834301)CI[12163088%935622]=CI[2203309681%12518805](CI[-28767+28770],CI[479113+-479109])MI=LI[CI[470869-470867]]QL,LI=nil,-890237+890238 x[MI]=LI MI=T[L]CI[2481288362%9885611]=T[l]CI[-251166+251170]=r(202284765%7778853)CI[-892294+892297]=O[CI[-735517-(-735521)]]CI[9958-9953]=T[H]CI[595803+-595797]=T[C]CI[380939700%6244913]=CI[827965+-827959](CI[-573314+573322],CI[556202399%14636905])CI[1161142921%10275601]=r(1520539627%13949592)CI[204956-204952]=CI[-694940-(-694945)][CI[1412159602%8558543]]CI[6625-6623]=CI[587749231%3540658][CI[948150-948146]]CI[279907243%13328916]=O[CI[-895816+895824]]CI[-154499-(-154503)]=.45 CI[-1032702-(-1032711)]=T[H]CI[2598094138%11972784]=T[C]CI[907600+-907589]=CI[151892380%15189237](CI[-574397-(-574409)],CI[1162124601%12631789])CI[1291148476%13735622]=CI[-85125+85134][CI[163112597%1599143]]CI[-61546-(-61552)]=CI[783305+-783298][CI[-739275+739283]]CI[963062504%13375868]=T[H]CI[80327923%346241],CI[370143+-370131]=r(133339-99218),23638295489767-16872 CI[-978878+978887]=T[C]CI[1463803155%12728723]=CI[567858537%11830386](CI[-364597+364608],CI[326548+-326536])CI[282031707%7231582]=r(-293613-(-327712))CI[194157751%2206338]=CI[1001164-1001156][CI[3198038260%12792153]]CI[-415817-(-415822)]=CI[150479+-150473][CI[-1038500+1038507]]CI[342508-342495],pL=r(2200556773%10094139),nil CI[-997493+997501]=O[CI[397228-397219]]CI[10635-10625]=T[H]CI[57028236%11405645]=T[C]CI[-86637-(-86649)]=CI[64195+-64184](CI[2449856743%10651551],CI[210406+-210392])CI[-30548-(-30557)]=CI[492179-492169][CI[435435960%5964876]]CI[1823659015%7413248]=CI[836511+-836503][CI[414990849%6287740]]RI=t(RI)CI[3843785493%15253117]=T[H]CI[-533289+533299]=T[C]CI[-939696+939708],CL,TI,CI[-291076+291089]=r(33361-(-899)),nil,nil,-217990+26597467898855 CI[835297-835286]=CI[2149065710%13864940](CI[1473528106%14306098],CI[208373-208360])CI[-604754+604762]=CI[3851353609%15044350][CI[420581+-420570]]CI[1388522337%7346679]=CI[595492-595485][CI[719447-719439]]CI[-312210-(-312219)]=-527056+21100298760497 CI[1239987180%8671239]=CI[711575+-711573](CI[36128394%7225678],CI[-721266-(-721271)],CI[2417034013%10113113])CI[211322721%2248114]=T[H]CI[-999289-(-999300)],CI[2763226796%12733764]=r(2180211199%12458153),r(-1014327+1048857)CI[-692453+692459]=T[C]CI[717189993%6461171]=595668+4890655552017 CI[53614775%6701846]=CI[801738-801732](CI[1023825+-1023817],CI[321844+-321835])CI[-121302+121306]=CI[2447645013%10031332][CI[414589+-414582]]CI[660368-660361]=r(-886729+921403)CI[119217-119211]=O[CI[240861627%12043081]]CI[1876885342%12855379]=T[H]CI[1000976-1000967]=T[C]CI[343191+-343181]=CI[2170498935%14866431](CI[-1048061+1048072],CI[576961+-576949])CI[619597919%4555867]=CI[-228625-(-228633)][CI[1044600633%8633063]]CI[-216498-(-216503)]=CI[245305+-245299][CI[-645677-(-645684)]]CI[396610596%14689281],CI[-912141-(-912151)],CI[-235796-(-235804)],CI[580834-580827]=1043143+-1043143,185427-185007,638068+-637588,-479121+479121 CI[161170-161164]=CI[-999748+999753](CI[-403812+403819],CI[2347541483%9206045],CI[654193+-654184],CI[-148389-(-148399)])CI[554804-554794]=r(-253053+287761)CI[163157881%4944178]=T[H]CI[-865073-(-865081)]=T[C]CI[368465893%4284487]=5064495628776-(-247630)CI[-380885+380894]=CI[-601936+601944](CI[-394286+394296],CI[-705101-(-705112)])LI=r(-607884-(-642039))CI[-239716+239721]=CI[373999+-373992][CI[-63544+63553]]cI=t(cI)CI[-925323+925331],CI[-746917-(-746924)]=6892543097551-(-627130),721395-721395 CI[295925+-295923],LI={[CI[49039-49035]]=CI[83274+-83268],[CI[-437635+437640]]=CI[-152895-(-152902)]},MI[LI]LI=LI(MI,CI[484963-484962],CI[766656643%5989505],CI[-21136-(-21138)])dI=t(dI)MI=r(907383+-872549)MI=LI[MI]MI=MI(LI)MI=T[L]CI[1368317959%7278287]=r(640358+-605771)JL=t(JL)CI[2389767707%12255219]=O[CI[523400+-523397]]CI[419344+-419337]=r(1490225965%6835743)CI[-953866-(-953870)]=T[H]CI[-443381-(-443391)]=58678+3714635833739 CI[134199589%8387474]=T[C]GL=t(GL)CI[415565-415559]=CI[35540-35535](CI[727410-727403],CI[442150068%8039092])CI[3771421627%15456646]=CI[237731179%1440795][CI[807875-807869]]CI[14533556%854915]=CI[515247494%3141753][CI[754144-754141]]CI[1935825247%16131877],CI[-446377-(-446380)]=r(445296592%12368392),.45 CI[-824381-(-824383)]=CI[2514175651%16761171](CI[307439+-307436])LI=r(382110-347955)CI[-636286+636290]=T[H]CI[2438227016%14513256]=27352690339705-(-787016)CI[197881-197876]=T[C]CI[-147986-(-147992)]=CI[1696664427%11948341](CI[278875-278868],CI[-930557-(-930565)])CI[-320558-(-320561)]=CI[-663854-(-663858)][CI[-64171-(-64177)]]LI,CI[1199863358%13331815],CI[479409-479405],FI=MI[LI],2.34576849999e+14%23457686604741,-866009+866009,nil CI[-333938+333939],CI[937065-937056]={[CI[2114244291%13552848]]=CI[-778282-(-778286)]},11012340844969-193953 LI=LI(MI,x,CI[2287682462%10790955],CI[-338291+338292])MI,CI[1928613990%14950496]=r(-917860+952694),25871466600313-469098 MI,CI[720301312%2824711],CI[178381660%4955046]=LI[MI],6474815100503-690832,r(379364+-345455)MI=MI(LI)x,CI[904722089%4267557]=nil,29705505956242-699274 CI[691661-691660]=T[H]CI[320529-320527]=T[C]CI[-967286+967289]=CI[-1021795-(-1021797)](CI[738176-738172],CI[192078+-192073])N=t(N)LI=CI[36000-35999][CI[667760+-667757]]CI[22571702%1128585]=T[H]CI[-710961+710966]=r(152560+-118135)CI[103322013%626194]=T[C]CI[217174+-217170]=CI[176774+-176771](CI[593968325%13499280],CI[-610802+610808])CI[-29721-(-29722)]=CI[795307494%6739894][CI[1943525004%9717625]]CI[636005623%4575580]=T[H]CI[710824+-710818]=r(1657013737%11271967)CI[323723+-323719]=T[C]CI[359345541%5614774]=CI[1615622572%9616801](CI[957487-957481],CI[196908+-196901])CI[94141023%7241617]=CI[2611165168%10657817][CI[982631+-982626]]CI[1247116774%13856853]=T[H]CI[556640-556635]=T[C]CI[83705-83698]=r(-102118-(-136260))CI[-521250+521256]=CI[10821542%3607179](CI[-123427+123434],CI[795726984%9042352])CI[471747+-471739],i=r(542525-508266),nil CI[-28436+28439]=CI[-964669-(-964673)][CI[2634377591%12252919]]CI[-858661+858666]=T[H]CI[2378947381%13593985]=T[C]CI[533754-533747]=CI[-235285-(-235291)](CI[430985+-430977],CI[-800507-(-800516)])CI[-51155-(-51164)]=r(-169704+203991)CI[56216-56212]=CI[328292-328287][CI[-30506+30513]]CI[27178806%411800]=T[H]CI[122984526%5347153]=T[C]OI=nil CI[1014425+-1014417]=CI[548359-548352](CI[-890852+890861],CI[-836829-(-836839)])CI[9121+-9114]=r(-842521+877016)CI[-823911+823916]=CI[-907262+907268][CI[198426-198418]]uI=t(uI)MI={LI,CI[522556513%16329891];CI[-111722+111724],CI[-957341+957344];CI[920194-920190];CI[240238193%2266398]}LI=d()VL=nil CI[274304+-274303]=d()T[LI]=MI ZL=t(ZL)xL,MI,CI[328285+-328277]=nil,5644381%94073,31258952865486-826866 T[CI[743844415%6524951]]=MI CI[652470+-652467]=r(1502250282%12213134)CI[324531713%15453891]=O[CI[-426434-(-426437)]]CI[751172+-751168]=T[H]CI[738909+-738900]=17835474472074-666649 CI[42477735%4247773]=T[C]HI=t(HI)CI[564083-564077]=CI[1843842308%10075641](CI[381524359%1987106],CI[-556229+556237])CI[-629338+629341]=CI[-91123-(-91127)][CI[-967809+967815]]MI=CI[1023326-1023324][CI[187104-187101]]CI[183654+-183651]=k(1747345718%31499647,{K,H,C;CI[-355055+355056],LI;L;kL})CI[16829+-16827]=MI(CI[113506+-113503])CI[811611795%16563506]=t(CI[3292462033%13383992])MI=-263574-(-263574)l=t(l)CI[196077+-196069]=r(721631+-687698)CI[120436+-120434]=d()T[CI[1337275064%9690399]]=MI MI=nil CI[655171+-655168]=d()T[CI[1846666503%7386666]]=MI LI=t(LI)CI[3419302739%14306706]=T[H]CI[-1017129-(-1017135)]=T[C]CI[344842021%10449758]=CI[91442422%5715151](CI[1700234906%8630634],CI[99740604%5249505])CI[612967-612963]=CI[-406267+406272][CI[146714-146707]]CI[642582+-642577]=w(16742908-592540,{K;H;C;CI[564513-564510];CI[513075+-513073],y;PL})n=nil kL=t(kL)MI=E[CI[587622-587618]]CI[-889313-(-889317)]=r(335139-300675)L=t(L)CI[416340650%14356574]=MI[CI[-496738-(-496742)]]PL=t(PL)CI[-1016463+1016467]=CI[2829206550%14005973](MI,CI[-946146-(-946151)])y=t(y)E=nil CI[125770482%15721310]=t(CI[771306-771304])K=t(K)mL=t(mL)C=t(C)T[CI[1014996+-1014993]]=CI[-952662+952666]H=t(H)CI[-295016+295019]=t(CI[2432008192%14390581])elseif S<7189410-960457 then z,n=S,r(-279091+313279)b=O[n]S,C=b and 1520751327%21547389 or 513477358%24047580,b else u,S=H,L S=1667570256%12272999 end end else if 640358751%9044767>S then if 6387346-(-511788)>S then S,n=16829569-149728,nil elseif S<3344618426%20105667 then S=294140427%9143395 else S=666239+1166393 end else if S<377716+6927826 then S=T[P[313875-313874]]H,L,c=F[979301-979299],S,F[372618445%2642684]S=L[H]S=S and 576979-(-771641)or 203875+9411514 else c,S,u=nil,O[r(28340-(-6187))],{}end end end else if S>605642+7501505 then if S<7644761-(-801045)then if S<8583368-281868 then c=d()T[c]=F[2986785031%15008970]f=-993982+16253388851278 C=T[c]b=T[P[-710021-(-710022)]]V=r(507331165%2305895)n=T[P[337351376%3877602]]Q=2961983320902-(-528925)E=n(V,f)z=b[E]n,U=r(-335149+369248),r(235716625%2839540)L=C[z]b=O[n]E=T[P[352385-352384]]V=T[P[1546636882%11372330]]f=V(U,Q)U=27452624115802-(-350613)n=E[f]z=b[n]f=r(214361814%9742166)n=T[P[1235816803%10213362]]E=T[P[-212726+212728]]V=E(f,U)b=n[V]C=z[b]H=L==C S,u=H and 909913740%21818088 or 14899424-981570,H elseif-496825+8898002>S then c=t(c)S=T[P[388260-388257]]C=T[P[-530924+530925]]E=-574380+21127940008474 z=T[P[-708211-(-708213)]]n=r(744906-710708)b=z(n,E)L=C[b]H=t(H)u=S(L)S,u=O[r(1071777333%6870144)],{}else S=u and 361442758%2260144 or 858500-(-971676)end else if S<9534898-1037608 then S,H=z,C S=5919486-(-463145)else Q=r(743606-708806)U=O[Q]K=T[H]j,e=25237642704938-641602,r(250527775%9277543)l=T[C]y=l(e,j)Q=K[y]f=U[Q]e,Q,y=-55982+4982197052350,.1,r(-952319-(-986969))U=f(Q)Q=T[H]K=T[C]l=K(y,e)U=Q[l]f=z[U]V=f S=V and-362232+1034781 or-612373+9128775 end end else if S>7808265-(-86380)then if 7602802-(-372171)>S then c=T[P[1002309-1002308]]S,u=c and 223230932%9321263 or 91865+8321569,c else u,S={},O[r(764945+-730945)]end else if 1310596119%14476621>S then H=T[P[373495-373493]]u,S=H,4824566-732518 elseif 8832321-1047337>S then L=T[P[261917-261916]]c=F[-136751+136752]H=c==L u,S=H,H and 2831960962%16420296 or 2746761902%13922182 else L=D(1273992879%10240044,{H;c})u=r(-748275-(-782371))S=O[u]u=S(L)S=9286209-897289 end end end end end else if S<1392304-(-949652)then if S>2320713600%17569591 then if S>1121070-(-710334)then if S<1475999-(-627651)then if S<150608+1794688 then E=2587477-(-85544)~=2578181776%16029477 S=E and 4490679548%21541377 or-816662+17051876 elseif 1587171-(-481740)>S then u=r(1480875768%12444047)S=O[u]u=S()S=O[r(3436069979%14257410)]T[P[-763982+763983]]=u u={}else S=T[P[1851498598%12101298]]C=r(1183654355%5214184)c=T[P[-860037-(-860038)]]L=O[C]E=r(-226064-(-260392))z=T[P[210653570%4388616]]V=26167571044735-1042918 b=T[P[79769+-79766]]n=b(E,V)C=z[n]H=L[C]C,E,Q=1143158877.25%5832443.25,r(232545-198446),r(-40915-(-75739))n=O[E]V=T[P[528653+-528651]]l,K=27712703156697-728945,365723+32460116829808 f=T[P[-1003738+1003741]]U=f(Q,K)E=V[U]b=n[E]E=T[P[-75170+75172]]U=r(176077643%5868123)V=T[P[1138827198%13397967]]Q,K=3391918629198-187171,r(1846956573%11915628)f=V(U,Q)n=E[f]V=r(-668855+702954)z=b[n]E=O[V]f=T[P[243356379%3333649]]U=T[P[112838-112835]]Q=U(K,l)V=f[Q]Q=r(-173051+207667)n=E[V]V=T[P[428792529%2630629]]f=T[P[575209+-575206]]K=-886165+33299729760807 U=f(Q,K)E=V[U]b=n[E]L=H(C,z,b)z=T[P[-552302-(-552304)]]b=T[P[-185177-(-185180)]]Q,E,U,V=9672061233808-(-861959),r(247635701%6039048),r(-914104+948343),-305120+3570521763422 n=b(E,V)C=z[n]n=r(535051824%11889270)b=O[n]E=T[P[-633912+633914]]V=T[P[1005585+-1005582]]f=V(U,Q)n=E[f]z=b[n]f,E,n,V=-491560-(-491605),403788+-403788,-975941.5-(-975942),591901351%11838027 b=z(n,E,V,f)u=r(898269790%16331557)u,H=S[u],{[C]=b}u=u(S,c,L,H)S=r(25154274%627986)S=u[S]S=S(u)S=498707936%18402880 end else if S<27168435%2494000 then B,S=r(1313694095%8210370),222045+13047388 a=O[B]B=r(-471548-(-506205))O[B]=a else u,S={},O[r(-354598+388595)]end end else if 439194+1246362>S then if S<1934214-359772 then S=15695460-(-95976)>=574803+14201313 S=S and 5585335713%27588760 or 3272835614%16082933 elseif 2535536415%14315930>S then u=T[P[378555-378550]]U=-1036844+19738692482579 S=u+c K=22677026491585-566146 T[P[2913730405%14568652]]=S n=803101+32944857660112 u=T[P[-120752-(-120758)]]b=r(260425+-225958)L=T[P[794713-794711]]C=T[P[662079-662076]]z=C(b,n)H=L[z]z=T[P[-467555+467560]]b=300814259%6266963 C=z*b f,z=5000352957982-163078,911415-911055 L=C%z u[H]=L z=r(156891+-122199)C=O[z]b=T[P[2477900378%9832938]]V,Q=r(902033+-867853),r(1925609533%7521777)n=T[P[730439-730436]]E=n(V,f)z=b[E]n=-970598+970603 L=C[z]b=T[P[13702741%6851368]]z=b*n E,n=338843+10365361448767,r(559168-525101)C=L(z)L,S=41262808%371737,O[r(218100-183219)]H=C+L L=539735+-539734.5 u=H*L H=u u=T[P[679713897%7996634]]C=T[P[91585221%1728023]]c=nil z=T[P[1720385103%9557695]]b=z(n,E)L=C[b]b=r(336541+-302111)z=O[b]n=T[P[3178526336%12765166]]f=r(1095098047%12167369)E=T[P[-495023-(-495026)]]V=E(f,U)b=n[V]E=2062731399%10262344 C=z[b]n,b=-631233+631343,-777629+777664 z=C(b,n,E)E=r(450538658%1831318)n=O[E]V=T[P[107812057%8293235]]f=T[P[-847016+847019]]U=f(Q,K)C=r(799679+-765181)C,f=z[C],17120-16865 E=V[U]b=n[E]V,E=983967+-983767,148920186%8273337 n=b(E,V,f)C=C(z,n,H)H=nil u[L]=C u={}else S=u and 10157357-(-419407)or-446080+15423461 end else if S<263053+1519335 then S=3085801880%15417237 else S,u=O[r(681097-647058)],{}end end end else if S>-441195+1083619 then if S<172401-(-910757)then if 965967-257523>S then S=5357151697%27113698 elseif S<-1004501+1785518 then V,n,S=-46935+2205143595865,r(589539926%9508148),682599314%27952761~=1020178+2175906 T[P[1157314647%11346222]]=S H=T[c]C=T[P[545785+-545784]]E=30511793674781-(-466275)z=T[P[526152-526150]]S=2634239366%25235665 b=z(n,E)L=C[b]u=H[L]T[P[1846790416%15920607]]=u f=1660089638219-(-730554)L=T[P[-656126+656131]]z=T[P[847782289%8230896]]E=r(41531606%568458)b=T[P[-871357+871359]]n=b(E,V)C=z[n]H=L[C]T[P[2739313674%15743182]]=H C=T[c]b=T[P[59171654%883159]]V=r(304668505%10154462)n=T[P[409941652%8198833]]E=n(V,f)z=b[E]L=C[z]C=r(508651+-474187)C=L[C]z=A(2091808917%17610198,{c,P[208938+-208937];P[1214857577%16198101];P[-432205-(-432208)]})C=C(L,z)else S=u and 4743075-393800 or 596329547%17997281 end else if 1228047549%15526855>S then S,u=O[r(2315336759%12791725)],{H}else c=T[P[433189825%2256197]]u,S=c,c and 6137191593%24212081 or 1441676076%8094710 end end else if S<3140022846%12920602 then if S<5586+132047 then E=T[b]S,L=-824278+3982556,E elseif 2831262280%12752495>S then H=T[P[130376-130374]]L=T[P[1228098343%13348895]]c=H==L S,u=3824143824%29994279,c else S,OL=-225923+2657716,-368589-(-368591)p=N[OL]OL=T[i]o=p==OL rL=o end else if 1196936-702996>S then T[H]=h S=J S=-245026+5848881 elseif S<727007+-133072 then C,V=r(129445275%2941152),15865250608770-(-534105)S=T[P[1041969+-1041968]]c=T[P[1782952499%8370669]]L=O[C]K=r(-590471-(-624826))z=T[P[996191+-996188]]E=r(2304095438%11294416)b=T[P[988642-988638]]n=b(E,V)C=z[n]V=11834302141367-(-1016271)H=L[C]C,E,Q,u=.2,r(-583011-(-617534)),29825243973754-(-634310),r(815053791%4578762)L=H(C)z=T[P[518571-518568]]b=T[P[774667+-774663]]n=b(E,V)U=r(730850468%9616001)C=z[n]n=r(400608+-366178)b=O[n]E=T[P[296177253%2369418]]V=T[P[145876771%1034587]]f=V(U,Q)n=E[f]z=b[n]f,n,V,l,E=r(2301924600%15985347),-298209+298429,-15574-(-15649),20240612143852%113711385656,-187152+187202 b=z(n,E,V)n=T[P[917193-917190]]U=15288077603787-129020 E=T[P[548297964%3916414]]V=E(f,U)z=n[V]V=r(5715586%1420289)E=O[V]f=T[P[2398336251%15573612]]U=T[P[-312565+312569]]u=S[u]Q=U(K,l)V=f[Q]U=-708103+708358 n=E[V]f,V=-155138+155393,517981-517726 E=n(V,f,U)H={[C]=b;[z]=E}u=u(S,c,L,H)S=r(-625934-(-660768))S=u[S]S=S(u)u,S={},O[r(525317-490943)]else u,L,H=212647+6141061,464766+9595599,r(793776871%5669588)c=H^L S=u-c c,u=S,r(2715936580%15519440)S=u/c u={S}S=O[r(-477972-(-512760))]end end end end else if S>2685995564%15875197 then if S>658811447%3722923 then if S>4721923-704093 then if S<411350177%8311455 then OL=-194767-(-194768)p=N[OL]Z,OL=S,1822429539%15733737<549017+1626374 o=p==OL rL,S=o,o and-382711-(-603523)or 176730005%5126418 else S=u and 9879414-(-373032)or 6333537-(-983822)end else if S<3137767-(-585081)then V=925516851%5048822>3158939533%23828491 E=T[H]u=E==V S=u and 1156838995%32579596 or-344991+15092375 elseif 4822996-963580>S then Q=nil z=t(z)H=t(H)y=t(y)S=178315+12016140 V=t(V)f=t(f)L=nil E=t(E)K=nil b=t(b)H,U,L=nil,nil,nil C=t(C)l,n=nil,nil E=d()n=r(838844+-804152)C=d()Q=r(1021305-986613)T[C]=H H=d()z=d()T[H]=L L=319195+-319193 T[z]=L b=O[n]n=r(-257205+291116)L=b[n]U=r(633735+-599412)n=d()b=d()T[b]=L f,L=r(3068464118%12323012),1010868180%14237580 T[n]=L K=-642672+642928 l,L=K,{}T[E]=L V=O[f]f=r(1294679294%5556418)L=V[f]f=O[U]U=r(-815420-(-849415))V=f[U]U=O[Q]Q=r(-136629+171268)f=U[Q]Q=-803860+803861 U={}K=296104+-296103 y=K K=-819740-(-819740)B=K>y K=Q-y else S=285523+11547447 end end else if S>560224153%18567396 then if-171625+3533354>S then E=-726206-(-726207)u=n==E S=u and 3477767-(-199042)or 431383223%10131489 else L,c=-680314+680317,F H=d()u,S,C=579951274%7944538,r(366715-331986),L L=2623178941%14820220 T[H]=S z=L L=-147831-(-147831)b,S=L>z,16220775-(-459066)L=u-z end else if S<-486373+3621378 then a=S W=T[H]S,q=W and 1759853656%9264903 or-211206+4355006,W elseif 894104+2259519>S then S={}L=T[P[12843+-12834]]C,c,H=L,S,383801248%4738287 L=-391167-(-391168)z=L L=883115-883115 b=L>z L,S=H-z,2440249600%16672651 else S,V=n,r(33954+738)E=O[V]V,f,l=r(31299329%264955),r(282047+-247724),r(841172-806849)n=E[V]E=d()T[E]=n V=O[f]f,Q=r(495216+-460481),S n=V[f]f=S K=O[l]S,U=K and 1020759+3797480 or 10579850-51848,K end end end else if S<3132151-590900 then if 2605644-180111>S then if S<1048830496%5154994 then S=-426165+7225423 elseif-471094+2870205>S then H=T[P[592851696%6661255]]c=#H L=T[P[878109-878108]]C=nil H=L[c]L=T[P[-65946+65947]]L[c]=C S=O[r(639825920%10663186)]u={H}else u,S={},O[r(1711506882%6791557)]end else if S<2452176-(-7166)then S=Z S,h=2646514832%15384317,rL else u,L,H=14106693-(-677922),2729848856%11652220,r(-408876-(-443384))c=H^L S=u-c u,c=r(1044067-1009801),S S=u/c u={S}S=O[r(295205564%1341689)]end end else if 2948859-5833>S then if S<3481245-780520 then S=590729+3374731>=2748532121%25347918 T[H]=S S=-1034052+7833310 elseif S<2586015-(-277661)then s=r(1865941215%8638459)a=O[s]e=r(303397+-268740)B=O[e]s=a(B)a=r(-580052+614947)O[a]=s S=13955936-686503 else S=2468769-(-495770)T[P[191886316%6189881]]=u c=nil end else if 81058079%7095369>S then S=T[P[1605441878%8968949]]S=S and 3419429646%16991457 or 835123+2313846 else J=S rL=T[H]S,h=rL and 704399252%6733784 or-861794+1274102,rL end end end end end end else if S>12619026-87848 then if S>4893592556%20413384 then if S>-140925+15727249 then if S>15854617-(-338174)then if 72446466%27907389>S then if 5822489990%28461254>S then S=2804646-450166 elseif-943392+17520834>S then S=360789+14386595 else U,l=U+Q,not K V=U<=f V=l and V l=f<=U l=K and l V=l or V l=3807535783%15032540 S=V and l V=11949263-(-954453)S=S or V end else if S<-355989+17026723 then K,b,z,c=r(-107023-(-141097)),3267164804560-266207,r(2163244986%16513055),F[363037+-363036]S=T[P[-144755+144756]]H=T[P[-796901+796903]]L=T[P[719745-719742]]l=477742+30521354022230 C=L(z,b)u=H[C]H=c S[u]=H S=T[P[51896+-51892]]V=r(435943813%15568207)H=T[P[-354451-(-354456)]]z=r(-607637+642224)C=O[z]b=T[P[-445711+445713]]n=T[P[765168-765165]]f,u=747107+33832066111271,r(2076550127%8272972)E=n(V,f)z=b[E]V=r(723545+-689446)L=C[z]E=O[V]z=.3 f=T[P[-293113+293115]]U=T[P[-957803+957806]]Q=U(K,l)V=f[Q]K=5843915793337-579864 n=E[V]u=S[u]V=T[P[-181996-(-181998)]]f=T[P[-772063-(-772066)]]l,Q=r(860624+-826668),r(-740345-(-774832))U=f(Q,K)y,f=16745909678702-889849,r(91064739%5689415)E=V[U]b=n[E]V=O[f]U=T[P[913963249%7196561]]Q=T[P[2469864603%12349323]]c=nil K=Q(l,y)f=U[K]E=V[f]K=r(-337717-(-372496))f=T[P[92992-92990]]l=891150+26644483413865 U=T[P[405817-405814]]Q=U(K,l)V=f[Q]n=E[V]K=7613607090126%245600537458 C=L(z,b,n)f,V=5.5532746225486e+15%27356032660927,r(-191928-(-226022))b=T[P[668598-668596]]n=T[P[786486-786483]]E=n(V,f)Q=r(398458344%1688238)z=b[E]E=r(709038-674364)n=O[E]V=T[P[1279933382%7110741]]f=T[P[225938853%2429450]]U=f(Q,K)E=V[U]V=896364224%14005691 b=n[E]E,U,f=-244279+244279.5,365694+-365706,2686430209%15990656 n=b(E,V,f,U)L,b={[z]=n},r(-389599-(-424081))u=u(S,H,C,L)S=r(-391123+425957)S,H=u[S],r(835206+-800406)S=S(u)u=O[H]L=T[P[62895-62893]]C=T[P[250821741%13934541]]n=20358120334530-229307 z=C(b,n)H=L[z]S=u[H]L=Y(189269+7760462,{P[349226245%3174784],P[-913435-(-913437)],P[-592146-(-592149)];P[123481-123477]})H=2.2 u=S(H,L)u,S={},O[r(-703693+737812)]else n,L=not b,L+z u=L<=C u=n and u n=L>=C n=b and n u=n or u n=9195848-201338 S=u and n u=819805660%13255738 S=S or u end end else if S>16707402-810367 then if 16392136-296513>S then L=T[P[767698+-767692]]H=L==c S,u=3535195401%16982086,H else c=F[69421-69420]L=T[P[-652103+652104]]H=not L S,u=H and-654145+13979400 or 14588573-(-251604),H end else if S<15047341-(-604898)then H=T[P[1172200179%9303176]]L=-900009-(-900041)c=H%L b=T[P[2440721409%9802094]]L=-273002-(-273015)f=1237626794%9100197 z=b-c b=1015225-1015193 C=z/b H=L-C z=T[P[203701050%7024174]]E=T[P[51299-51297]]V=f^H n=E/V V=145306+-145305 b=z(n)z=996538541695%4295426729 C=b%z b,H=-10555-(-10557),nil z=b^c L=C/z z=T[P[1685907799%11789565]]E=L%V V,S=981085925332%4303043868,-719662+3098610 n=E*V b=z(n)V=603794+-603538 z=T[P[-580567-(-580571)]]n=z(L)C=b+n b,l=837263423%5013161,27611+-27355 z=C%b n=C-z E=1434541592%13926952 b=n/E Q=186463957%1090431 E=z%V L=nil U=z%Q f=z-U U=882904-882648 V=f/U U=24980+-24724 f=b%U C=nil K=b%l Q=b-K c,K=nil,-814815+815071 U=Q/K n,z={E,V,f;U},nil T[P[582668-582667]]=n b=nil elseif-28817+15733461>S then S=T[P[1747077071%8014115]]c=T[P[66157457%630071]]C,E,U=r(348059+-313472),r(906085-871404),r(180301728%2403567)L=O[C]V=21057189404057-669516 z=T[P[192903-192900]]b=T[P[338114-338110]]n=b(E,V)u=r(32940567%142452)C=z[n]H=L[C]E,C,V,K=r(-87144+121157),.2,29317141103780-(-995503),r(327095554%4809721)L=H(C)z=T[P[632876+-632873]]Q=8229331768094-(-998362)b=T[P[209380-209376]]n=b(E,V)C=z[n]n=r(929253-894823)b=O[n]E=T[P[-15591+15594]]V=T[P[298406+-298402]]f=V(U,Q)n=E[f]E=2137422958%11017644 z=b[n]U,f,l,n,V=23766197836407-(-397508),r(3455887502%15091061),-780454+16992303122318,877880-877865,238680+-238640 b=z(n,E,V)n=T[P[265365923%13268296]]E=T[P[-223048+223052]]V=E(f,U)z=n[V]V=r(122566+-88136)E=O[V]f=T[P[200933723%3864110]]U=T[P[-18306-(-18310)]]Q=U(K,l)V=f[Q]f,U=-964517-(-964707),202768-202543 n=E[V]V=2123344455%10357777 E=n(V,f,U)u,H=S[u],{[C]=b;[z]=E}u=u(S,c,L,H)S=r(-641675-(-676509))S=u[S]S=S(u)u,S={},O[r(2034661587%10022794)]else K,U=r(-333025+367200),nil Q=d()T[Q]=U U=O[K]S=U and 8553471-(-977263)or 14697013-(-827255)end end end else if-952143+15902591>S then if S<1014269489%28554166 then if S<2084479889%28351058 then C=T[P[-466065+466066]]f=27389721766910-(-706004)b=T[P[163973+-163971]]n=T[P[1034095-1034092]]V,S=r(-517217+551449),14200946-875691 E=n(V,f)z=b[E]L=C[z]H=not L u=H elseif 5835204050%27982386>S then S=2054838-551449 else S=u and 805737+9918235 or 1101667331%5385798 end else if-971858+15872099>S then u,S={},O[r(274747227%1189232)]else z,C=979659+-979657,681898361%12398152 H=T[P[1022623841%14608912]]L=H(C,z)H=682695392%13932559 c=L==H S,u=c and 188507+14681884 or-316136+512105,c end end else if S>1719190796%16226753 then if 15946467-488668>S then H,V=L,102727-102472 S=T[P[303851478%4162349]]E=-416701-(-416701)n=S(E,V)c[H]=n S,H=5946556-(-95998),nil else K=T[Q]U=not K S=U and 9784205-601029 or 11602217-(-413616)end else if S<2105528540%30297316 then u,c,S={},nil,O[r(-932381+966995)]elseif S<14578335-(-632776)then S=124984514%8658259 else S=u and 321604039%1359575 or 221062093%16256299 end end end end else if 855742+13112140>S then if S>1336629463%20675740 then if S<14079715-303531 then if S<12930985-(-626857)then e,a=not B,s+a q=W>=a q=e and q e=a>=W e=B and e q=e or q e=-375662+5258788 S=q and e q=458371+2662670 S=S or q elseif S<13433909-(-277865)then S=T[P[-109866+109870]]S=S and 1259541778%14847683 or-271247+15148214 else L,z=S,r(-705785-(-740615))C=O[z]H,S=C,C and-681761+7064392 or 6667196-591920 end else if S<13322758-(-538945)then n=18544801005835-(-385200)c=T[P[833265577%3930498]]L=T[P[113738978%4374576]]b=r(396829600%1837013)C=T[P[365010978%1622271]]z=C(b,n)H=L[z]u=c[H]V,C=6232312193489-(-502149),r(495422899%13760800)L=O[C]z=T[P[876412120%11843407]]b=T[P[830968-830965]]E=r(1381122513%9524746)n=b(E,V)C=z[n]H=L[C]n,E=r(-588690+622702),32646374458119-(-407643)C=T[P[794833+-794831]]z=T[P[538520+-538517]]b=z(n,E)L=C[b]c=H[L]S=u==c S=S and 14971736-744268 or-595231+15014895 else V,Q=r(-506158-(-540761)),39035+24089923244886 C=T[c]b=T[P[645510-645509]]f=27652534378388-(-512696)n=T[P[-223480+223482]]U=r(594431+-560326)E=n(V,f)z=b[E]L=C[z]n=r(913758-879659)b=O[n]E=T[P[1324686421%7121970]]V=T[P[-946418-(-946420)]]f=V(U,Q)n=E[f]S,U,f=3319698696%21456666,-1016870+32025749012071,r(-833399+867573)z=b[n]n=T[P[2930553089%14875904]]E=T[P[592393+-592391]]V=E(f,U)b=n[V]C=z[b]H=L==C u=H end end else if 6492367514%29721733>S then if 2478388497%17612205>S then y,S,K=r(12836252%6401078),f,124265+-124200 f=d()Q=10194911%164434 T[f]=V S=13511529-72578 V=T[E]U=V(Q,K)V=d()T[V]=U Q=3502873704%14239324 l=O[y]U=608674-608674 q=k(29522+582777,{})y={l(q)}K={X(y)}y=712771+-712769 B=r(-880072+914143)l=K[y]q=r(-713968-(-748395))y=O[q]a=T[C]s=O[B]B=s(l)s=r(725118+-691038)W=a(B,s)a={W()}q=y(X(a))y=d()T[y]=q q=839248+-839247 a=T[V]W=a a=65270+-65269 s=a a=1795107970%8388355 B=s<a a=q-s elseif S<728319+12122967 then S=T[P[-625589-(-625590)]]c=T[P[-158198-(-158200)]]C=r(627087387%14251200)L=O[C]z=T[P[-992209-(-992212)]]V=427757+7419087177361 b=T[P[3092-3088]]E=r(1360814862%8952504)n=b(E,V)V,Q,E=23514613926471-(-893054),599141+18608480632180,r(135151+-101208)C=z[n]H=L[C]C,U=.18,r(998849+-964798)L=H(C)z=T[P[-877891-(-877894)]]b=T[P[196516+-196512]]n=b(E,V)C=z[n]n=r(-230838-(-265268))b=O[n]E=T[P[13636071%1136339]]V=T[P[-48821+48825]]f=V(U,Q)n=E[f]E,u=482044425%2564066,r(193505511%2480402)z=b[n]u,n,V=S[u],-1039104-(-1039116),2402690736%13969132 b=z(n,E,V)H,E={[C]=b},r(229638-195328)u=u(S,c,L,H)S=r(223710-188876)S=u[S]S=S(u)u,C=r(113003979%641874),r(474989879%2178694)S=T[P[-748472+748473]]c=T[P[436304+-436299]]L=O[C]z=T[P[120768+-120765]]b=T[P[873789+-873785]]Q,V=27028833446825-916095,-85284+10989609148705 n=b(E,V)C=z[n]E=r(127042573%15875998)H=L[C]U,C=r(-810777-(-845554)),.18 L=H(C)z=T[P[-697206-(-697209)]]u,V=S[u],-1037572+33186677952865 b=T[P[1042907+-1042903]]n=b(E,V)C=z[n]n=r(533654699%8470163)b=O[n]E=T[P[-374001+374004]]V=T[P[151589684%8917040]]f=V(U,Q)n=E[f]V,E=920467721%12111416,462497515%15416582 z=b[n]n=-987520+987555 b=z(n,E,V)H={[C]=b}u=u(S,c,L,H)S=r(974695-939861)S=u[S]S=S(u)S,u=O[r(-145084+179300)],{}else V,n=E,nil E,b,S,C=nil,nil,610756162%18921481,nil L[H]=V end else if 594076+12618502>S then B,s=-673223-(-673229),-235609-(-235610)a=T[E]W=a(s,B)a,B=r(467017-432122),r(514748+-479853)O[a]=W s=O[B]B=875980+-875978 a=s>B S=a and 1005403095%4026495 or 2370483975%12941839 elseif 14253267-955923>S then S=12178313-345343 else S=u and-477361+14154095 or-1018891+2615989 end end end else if 15009428-733631>S then if S<-57585+14236369 then if S<1351364763%27860964 then u,S={},3000971639%14924254<=1389742756%18073603 T[P[489224+-489223]]=S S=O[r(38663+-4459)]elseif 201981503%14451618>S then E=r(2063992030%13489917)u=T[H]S=u~=E S=S and 3096368899%15902407 or 132760259%3828372 else S=O[r(2258037400%13938288)]a=A(6606982-(-392029),{z})W={a()}u={X(W)}end else if S<14470705-259120 then z=T[P[420052753%5000628]]V,E=24641009905482-524920,r(373096643%3422589)b=T[P[1084614728%15719054]]n=b(E,V)C=z[n]L=c[C]n,Q=r(-346445-(-380544)),18978922811892-405359 b=O[n]S=1178818-(-457694)E=T[P[-185247+185248]]V=T[P[125679-125677]]U=r(341370-306989)f=V(U,Q)n=E[f]U=401531+14306494986634 z=b[n]f=r(1653177206%10332144)n=T[P[-62595+62596]]E=T[P[-983140+983142]]V=E(f,U)b=n[V]C=z[b]H=L==C u=H else S=5608968-790870>=13977167-14751 T[P[951060748%13209177]]=S S=767098+13652566 end end else if 119533+14365919>S then if 969182+13362189>S then V=T[H]f=432186+12757839<=5942473-(-538543)E=V==f S=E and-550444+2285044 or 444347+6712050 elseif 15215042-835903>S then L=-290390-(-290603)H=T[P[2682519298%10478591]]c=H*L H=27552854237906-(-233291)u=c+H c=35184372598810-509978 S=u%c T[P[551925+-551923]]=S S=-323223+6867182 else u,S={},O[r(-755613-(-789717))]end else if S<14135124-(-514188)then c=T[P[-319500-(-319501)]]u=#c c=776357-776357 S=u==c S=S and-560840+14899455 or 501625396%4092184 else S=814885511%21840169 end end end end end else if S<11169491-566740 then if S>-1007766+10580827 then if S>919238390%10214513 then if S<10176541-(-354498)then if S<3810078582%17591862 then L=r(70267+-35484)u=T[P[-672832+672833]]C=23011586983177-154414 c=T[P[-81973-(-81975)]]H=c(L,C)c=d()S=u[H]T[c]=S L=r(807989+-773731)H=O[L]u,S=H,H and-938325+11653716 or-1045495+14792310 elseif 480824+9909400>S then L=T[P[794388+-794385]]C=T[P[-219525+219529]]b,n=r(99163434%674349),20325246956660-331644 z=C(b,n)H=L[z]u=c[H]l=r(1561218586%10994252)H=T[P[423536-423531]]S=u-H n,f,y,b,H=-306781+32424193878359,-301086+7801281766990,944266+13436476288998,r(582061-548134),S S=T[P[-508827+508833]]L=T[P[92790003%3711600]]C=T[P[1387620028%9771972]]z=C(b,n)V,Q=r(-125552+160235),r(934678+-900036)u=L[z]z=r(-982454-(-1017128))C=O[z]b=T[P[-611197+611200]]n=T[P[572333584%4542330]]E=n(V,f)K=27769045523468-813450 z=b[E]L=C[z]n=T[P[3238256543%13721426]]V=T[P[276260943%13813047]]f=T[P[106666+-106662]]U=f(Q,K)E=V[U]b=n[E]U,Q=r(368785+-334155),92162216332854%13166032466870 E=T[P[287701+-287698]]V=T[P[-989300+989304]]f=V(U,Q)n=E[f]z=b[n]V=T[P[99763-99756]]U=T[P[382882-382879]]Q=T[P[537601+-537597]]K=Q(l,y)f=U[K]E=V[f]f=T[P[-579543+579546]]q,l=r(498068+-463347),3430145408915-751958 U=T[P[438259+-438255]]K=r(-552199-(-586202))Q=U(K,l)V=f[Q]n=E[V]l=28427539471197-272296 f=T[P[760612254%15522699]]K=r(974797+-940287)U=T[P[252554+-252550]]Q=U(K,l)V=f[Q]E=H[V]y,a=13627699438991-(-996154),271800+32868576564753 b=n+E V=T[P[703659+-703652]]U=T[P[553265-553262]]l=r(1177124791%9891514)Q=T[P[10572244%660765]]K=Q(l,y)f=U[K]E=V[f]l=26292476950171-558792 f=T[P[-702651-(-702654)]]K=r(-976450-(-1010962))U=T[P[724492-724488]]Q=U(K,l)V=f[Q]n=E[V]U=T[P[-982027+982034]]K=T[P[331266+-331263]]l=T[P[636416788%5892748]]y=l(q,a)q=-438722+29881088731164 Q=K[y]f=U[Q]y=r(-489329-(-523334))Q=T[P[-282321-(-282324)]]K=T[P[1041618-1041614]]l=K(y,q)U=Q[l]q,y=2623+29254460238583,r(757752-722920)V=f[U]Q=T[P[-6276-(-6279)]]K=T[P[173034820%3604892]]l=K(y,q)U=Q[l]f=H[U]E=V+f C=L(z,b,n,E)S[u]=C S,H=-635555+7952914,nil else S=Q S,V=U and 2215362639%13854100 or 4856457-462741,U end else if S<1635428986%11129271 then S=T[P[787461+-787451]]H=T[P[-434357+434368]]c[S]=H S=T[P[-234175+234187]]H={S(c)}u,S={X(H)},O[r(642582-608310)]else S=c T[P[675655-675652]]=S S=14974649-(-2732)end end else if S>9403848-(-416677)then if S<291793+9699499 then C=r(-329255-(-363842))S=T[P[2917456491%16390205]]E=r(639066-604526)c=T[P[407360+-407358]]U=r(279659010%8224260)L=O[C]z=T[P[81973+-81970]]b=T[P[-941400-(-941404)]]V=20410058262846%3401676855862 n=b(E,V)C=z[n]H=L[C]C,V,E=.18,34519688649515-(-1041311),r(276648+-241785)L=H(C)z=T[P[-227236-(-227239)]]b=T[P[-896035+896039]]u=r(-583207-(-617362))n=b(E,V)C=z[n]n,Q=r(383891+-349461),-363095+29740399919215 b=O[n]E=T[P[-346905-(-346908)]]V=T[P[-293452-(-293456)]]f=V(U,Q)n=E[f]V,E,u=-549723-(-549923),1443287266%14012497,S[u]z=b[n]n=-440979+441003 b=z(n,E,V)H={[C]=b}u=u(S,c,L,H)S=r(153687940%1359762)S=u[S]S=S(u)Q,C,V,E=-504425+16062165143456,r(-873822-(-908409)),12016859535157-(-130726),r(258074400%9557020)S=T[P[1196901361%9974178]]c=T[P[-638705+638710]]L=O[C]z=T[P[-496366+496369]]b=T[P[-601785+601789]]U=r(-114018-(-148131))n=b(E,V)E=r(862336512%6633096)C=z[n]H=L[C]C,V=.18,24363891159545-(-916056)L=H(C)z=T[P[206843427%5443248]]b=T[P[75468310%366351]]n=b(E,V)C=z[n]n=r(-70877-(-105307))b=O[n]u=r(641778-607623)E=T[P[1635768523%11052490]]V=T[P[174829-174825]]f=V(U,Q)V=-547336-(-547591)n=E[f]E=-928656+928796 z=b[n]n=2449281795%15212930 b=z(n,E,V)u,H=S[u],{[C]=b}u=u(S,c,L,H)S=r(2891258664%15461090)S=u[S]S=S(u)u,S={},O[r(2282876408%11767227)]else S=-885492+2718124 end else if-38772+9711569>S then S={}T[P[420246759%13556347]]=S u=T[P[2346244662%11672859]]V,z,n,C=14280-14279,-470823+35184372559655,-91012-(-91267),u u=H%z T[P[2050731844%12817074]]=u b=H%n S,U,n=1692401350%18829209,543330059%11560214,-249669+249671 z=b+n n=r(535303+-501028)T[P[206307+-206302]]=z b=#c L[H]=n Q,f=U,b U=2380751800%11785900 K,n=U>Q,710959-710755 U,E=V-Q,r(-28165+62440)elseif 9804943-74042>S then S=O[r(313277254%12047802)]c=t(c)u={}else S=T[P[482097+-482096]]C=r(344573-309986)c=T[P[626648+-626646]]U=r(118684-84175)L=O[C]z=T[P[866687-866684]]b=T[P[1012456+-1012452]]V,E,Q=2859258962011-(-271576),r(1398707939%6566541),-852083+4818715330870 n=b(E,V)C=z[n]H=L[C]C=.18 L=H(C)V=-1030317+13299593400542 z=T[P[740690841%12554082]]E=r(371573+-337367)b=T[P[3533521632%16746548]]n=b(E,V)C=z[n]n=r(663451+-629021)b=O[n]E=T[P[1028863-1028860]]V=T[P[1668514384%10695605]]f=V(U,Q)n=E[f]z=b[n]V,E,Q,n=-1043280+1043338,215087-215057,-540496+30986285037485,191301+-191281 b=z(n,E,V)H,u={[C]=b},r(-830132+864287)u=S[u]u=u(S,c,L,H)V,S=895837+23217378459358,r(-948475-(-983309))S=u[S]S=S(u)S=T[P[1948436078%8084797]]C=r(206614-172027)c=T[P[131646-131641]]E=r(883398-848883)L=O[C]z=T[P[1791968511%7859511]]b=T[P[767070+-767066]]n=b(E,V)E,U,V=r(1040291+-1006137),r(611546+-576899),4027168191640-(-955067)C=z[n]H=L[C]C=.18 L=H(C)z=T[P[2400150960%13115579]]b=T[P[826149+-826145]]n=b(E,V)C=z[n]n=r(57722042%497307)b=O[n]E=T[P[-938528+938531]]V=T[P[-339102+339106]]f=V(U,Q)V,u=391585-391410,r(567421645%4234235)n=E[f]z=b[n]E,u,n=1380091506%7977407,S[u],-457112-(-457172)b=z(n,E,V)H={[C]=b}u=u(S,c,L,H)S=r(-955773-(-990607))S=u[S]S=S(u)S,u=O[r(22097-(-12314))],{}end end end else if 9675778-711471>S then if S>-1015454+9886990 then if 2511815611%10560757>S then S=rL T[H]=J OL=T[x]m=477297+-477296 p=OL+m o=N[p]S=5209651-(-394204)Z=U+o o=1038907-1038651 rL=Z%o U=rL p=T[j]o=Q+p p=823855+-823599 Z=o%p Q=Z elseif S<381205+8551455 then c,u=r(1387461672%5617113),r(73133594%8122126)S=O[u]u=S(c)u,S={},O[r(826865-792011)]else S=8521209-(-557607)>=3414306851%13711682 S=S and 636912+4796417 or 5091219-(-733768)end else if 5757807481%22634021>S then S,u=-318609+7117867,1379901591%8226793>6868469-(-496569)T[H]=u elseif 8190814-(-623622)>S then W=U==Q q,S=W,2510245057%13401611 else H=T[P[957909-957908]]S=8871270-457836 C=T[P[416133218%11559256]]E,n=25911949723546-841848,r(80233-45435)z=T[P[1494728550%11587043]]b=z(n,E)L=C[b]c=H[L]u=c end end else if 8964186-(-171872)>S then if 8000669-(-1010121)>S then n,u=L,70084-70084 S=n==u S=S and-508435+14567506 or 3805684938%17768405 elseif S<10059931-1001926 then b=8545818831496-318205 u=T[P[447594307%4812842]]z=r(3716583110%16158908)H=T[P[-444916-(-444918)]]L=T[P[-203862+203865]]C=L(z,b)c=H[C]S=u[c]u=r(-300041-(-334104))u=S[u]u=u(S)u,S={},O[r(-168793-(-203240))]else S=-226438+14388305 end else if 8324436-(-1032519)>S then K,S=r(856507+-822411),12288431-272598 U=O[K]l=Y(2449074944%15134486,{b,Q})K=U(l)else S,K=3024673453%20752753,r(283518+-249422)U=O[K]l=D(-786035+2843996,{Q})K=U(l)end end end end else if 2081618845%22018026>S then if 1054472749%21294977>S then if S>735419+9984262 then if 82286+10695755>S then V=D(2736929575%16673431,{})E,u=r(191906+-157810),r(846560-812133)S=O[u]c=T[P[-76480-(-76484)]]C=r(291887591%3648169)L=O[C]n=O[E]E={n(V)}n,b=1590158807%8595453,{X(E)}z=b[n]C=L(z)L=r(-386854-(-420934))H=c(C,L)c={H()}u=S(X(c))H=T[P[-900859+900864]]c,S=u,H and 695069+15345810 or 864935993%3591727 u=H else S=4440518-(-973401)end else if 10663604-(-1910)>S then K=T[Q]N,l,v=r(976665-942417),r(-822961+856946),-243593+573525620884 e=T[H]j=T[C]x=j(N,v)l=K[l]y=e[x]l=l(K,y)S=l and 4751091474%21441990 or-800899+6856030 elseif 10767800-58960>S then Z=T[H]rL=S S,J=Z and 13354609-852992 or 340142+8561047,Z else H=d()T[H]=u S=T[H]S=S and-476872+8316432 or 278903+8110017 end end else if S<11996808-334819 then if S<689884+10563907 then S=-670106+7308586<2813853070%20483269 T[H]=S z=r(109061+-74931)C=O[z]z,V=r(476763-442527),r(439147474%3181981)L=C[z]C=d()n=S T[C]=L z=d()L=D(326987915%21203780,{})b=d()T[z]=L L=1641963311%12380658>=970620+9126360 f=I(3571150416%17184215,{b})T[b]=L E=O[V]V=E(f)L,S=V,V and 56246617%425510 or 3954669-796391 elseif 2783974759%11899383>S then S=-943932+9878037 else H=T[P[604293+-604292]]C=T[P[143139-143137]]E=-803321+3597014059139 z=T[P[157746+-157743]]n=r(60034+-25683)b=z(n,E)S=3526582930%14332379 L=C[b]c=H[L]u=c end else if 3354807020%26117157>S then U,C=r(-493009-(-527555)),r(501013-466426)S=T[P[-152502+152503]]c=T[P[761423+-761421]]L=O[C]z=T[P[-558227-(-558230)]]V,E,Q=41892+28490291007534,r(585474+-550711),-277951+26273238035849 b=T[P[495281212%6516858]]n=b(E,V)C=z[n]H=L[C]V,C,E=-288719+3344019697124,.18,r(-851292+885784)L=H(C)z=T[P[-657174+657177]]b=T[P[-942506+942510]]n=b(E,V)u=r(384041-349886)C=z[n]n=r(-902709-(-937139))b=O[n]E=T[P[827512-827509]]V=T[P[123905+-123901]]f=V(U,Q)n=E[f]z=b[n]V,E,u,n=735031-734776,-97261+97386,S[u],-956994+957039 b=z(n,E,V)H,U={[C]=b},r(207936+-174028)u=u(S,c,L,H)C,V,S=r(-341835-(-376422)),9753587373951-(-768574),r(206248699%5287535)S,E=u[S],r(-526272-(-560920))S=S(u)S=T[P[46706441%212302]]c=T[P[-78794+78799]]L=O[C]z=T[P[169351+-169348]]b=T[P[-724537-(-724541)]]n=b(E,V)Q=32992873372082-(-614993)C=z[n]H=L[C]C=.18 L=H(C)z=T[P[-220402+220405]]V=134919+6097473715216 b=T[P[1037607-1037603]]E=r(57562146%4793993)n=b(E,V)C=z[n]n=r(209525635%2720665)b=O[n]E=T[P[4388-4385]]V=T[P[2950963999%12044751]]f=V(U,Q)u=r(374579+-340424)n=E[f]z=b[n]V,u,E,n=1006861451%8532722,S[u],794685801%13941853,566668+-566548 b=z(n,E,V)H={[C]=b}u=u(S,c,L,H)S=r(-947210-(-982044))S=u[S]S=S(u)u,S={},O[r(-478132-(-512299))]else a=1609346518%10747719~=-1012372+9782308 S=a and 13192881-37157 or 437725+1891707 end end end else if S<882418+11534773 then if S>-487131+12858430 then if S<11817851-(-591087)then u,c=r(-252596+287491),r(-744768+779425)S=O[u]u=O[c]c=r(2465551357%10957852)O[c]=S S,c=1532970-(-18817),r(964133+-929238)O[c]=u c=T[P[-287688-(-287689)]]H=c()else y=A(1964731602%10458313,{Q,H,C})l=r(495372+-461276)K=O[l]l=K(y)S=733548+5321583 end else if S<-969311+13074455 then K=T[Q]U=not K S=U and 5626916-906109 or 2437827988%13869710 elseif 5748664206%27846596>S then K=y+K Q,e=K<=l,not B Q=e and Q e=K>=l e=B and e Q=e or Q e=870242+4263376 S=Q and e Q=10434796-(-397315)S=S or Q else S=T[P[709020764%3137260]]u=r(-410272+444872)u=S[u]u=u(S)S=15558504-681537 end end else if-714569+13185734>S then if 12833047-404650>S then u={}S=T[P[467166-467165]]T[P[-1035344-(-1035346)]]=S S=O[r(-626129-(-660241))]elseif 2377929493%13517045>S then K,E=-60154+11399147093942,r(46913512%241646)n=O[E]V=T[P[263809+-263808]]f=T[P[2927650511%13491477]]Q=r(174901140%757000)U=f(Q,K)S=4184645920%25157637 E=V[U]b=n[E]C=b else c,E=F[2704878156%11811695],r(878110+-843502)z=T[P[82820-82819]]b=T[P[716796-716794]]V,U=493516+13651399807240,r(672919165%6062028)n=b(E,V)C=z[n]n=r(-34289+68388)L=c[C]b=O[n]E=T[P[-43591+43592]]V=T[P[-881732-(-881734)]]Q=20976616868818-(-711254)f=V(U,Q)n=E[f]z=b[n]U=-124997+22462035087648 n=T[P[-359219-(-359220)]]E=T[P[1580625962%6932570]]f=r(258175-223286)V=E(f,U)b=n[V]C=z[b]H=L==C u,S=H,H and 289471+1347041 or-1040884+15236586 end else if 13316016-823612>S then C=r(202820-168233)S=T[P[239092+-239091]]c=T[P[821437+-821435]]l=691139+14049115475403 L=O[C]V,u,E=4295527445649-(-578367),r(-877834+911989),r(961052-926541)z=T[P[2189318023%9518774]]b=T[P[-882693+882697]]n=b(E,V)Q=r(707903374%16462079)C=z[n]E=r(-168305+202404)H=L[C]K=44429083099474%1346336215031 n=O[E]V=T[P[-337079+337082]]C=.3 f=T[P[-966959-(-966963)]]U=f(Q,K)K=r(12484636%133878)E=V[U]Q,U=100703+18117698082709,r(-565711-(-600355))b=n[E]E=T[P[-988803+988806]]V=T[P[188867+-188863]]f=V(U,Q)n=E[f]V,u=r(-344239-(-378338)),S[u]z=b[n]E=O[V]f=T[P[1921113505%12474763]]U=T[P[193182496%1893946]]Q=U(K,l)V=f[Q]K,Q=-235652+7443798304270,r(-823457-(-857706))n=E[V]V=T[P[344310-344307]]f=T[P[851199-851195]]U=f(Q,K)E=V[U]b=n[E]U,E=r(-374909+408979),r(190192+-156225)L=H(C,z,b)V=15926199442874-(-622398)z=T[P[1024520+-1024517]]b=T[P[558597+-558593]]n=b(E,V)C=z[n]Q,n=5635195393429-(-357547),r(475243-440569)b=O[n]E=T[P[699852+-699849]]V=T[P[-240634-(-240638)]]f=V(U,Q)n=E[f]f,V=748566+-748196,-392072-(-392072)z=b[n]E,U,n=-610321+610751,10845471752898-(-299256),-740874+740874 b=z(n,E,V,f)f=r(-594529+628855)n=T[P[-1011934+1011937]]E=T[P[869419282%4777029]]V=E(f,U)z=n[V]n=967116361%9210632 H={[C]=b;[z]=n}u=u(S,c,L,H)b,c,S=r(852598-818079),u,r(1912914479%12341159)S=c[S]S=S(c)n,H=15261517629335-(-21547),r(329823-295023)u=O[H]L=T[P[1110066347%5236162]]C=T[P[1526635684%12721964]]z=C(b,n)H=L[z]L=g(3695050-(-793985),{P[-528041-(-528046)]})S=u[H]H,c=.35,nil u=S(H,L)S,u=O[r(233295488%1740756)],{}else o,S=-279204+279205,1382210841%20807722 Z=N[o]J=Z end end end end end end end end S=#R return X(u)end,function(O,r)local X=L(r)local F=function(F,P,R)return S(O,{F;P,R},r,X)end return F end,{},function(O,r)local X=L(r)local F=function()return S(O,{},r,X)end return F end,function(O,r)local X=L(r)local F=function(F,P,R,M)return S(O,{F;P,R,M},r,X)end return F end,function(O,r)local X=L(r)local F=function(...)return S(O,{...},r,X)end return F end,function(O)local r,S=-503948+503949,O[555133+-555132]while S do c[S],r=c[S]-(451232+-451231),(-774844+774845)+r if-315561+315561==c[S]then c[S],T[S]=nil,nil end S=O[r]end end return(z(4408022-930832,{}))(X(u))end)(select,{...},unpack or table[r(1035553-1001223)],getmetatable,getfenv and getfenv()or _ENV,setmetatable,newproxy)end)(...)
+local cloneref = cloneref or function(o) return o end
+local function getService(name)
+    local ok, s = pcall(function()
+        return cloneref(game:GetService(name))
+    end)
+    if ok and s then return s end
+    return game:GetService(name)
+end
+
+local function getSafeGuiParent()
+    if gethui then
+        local ok, h = pcall(gethui)
+        if ok and h then return h end
+    end
+    if syn and syn.protect_gui then
+        local ok, cg = pcall(function() return cloneref(game:GetService("CoreGui")) end)
+        if ok and cg then return cg end
+    end
+    if LocalPlayer then
+        local ok, pg = pcall(function() return LocalPlayer:WaitForChild("PlayerGui", 5) end)
+        if ok and pg then return pg end
+    end
+    return nil
+end
+
+Players = getService("Players")
+TweenService = getService("TweenService")
+UserInputService = getService("UserInputService")
+RunService = getService("RunService")
+HttpService = getService("HttpService")
+TeleportService = getService("TeleportService")
+ProximityPromptService = getService("ProximityPromptService")
+UserService = getService("UserService")
+local MarketplaceService = getService("MarketplaceService")
+local GuiService = getService("GuiService")
+local Debris = getService("Debris")
+
+LocalPlayer = Players.LocalPlayer
+if not LocalPlayer then
+    pcall(function()
+        LocalPlayer = Players.LocalPlayer or Players:GetPropertyChangedSignal("LocalPlayer"):Wait() or Players.PlayerAdded:Wait()
+    end)
+    if not LocalPlayer then
+        repeat task.wait() until Players.LocalPlayer
+        LocalPlayer = Players.LocalPlayer
+    end
+end
+
+local WhitelistedUsers = {
+    ["@gims_93bandit"] = true,
+    ["gims_93bandit"] = true,
+    ["@myhackv2"] = true,
+    ["myhackv2"] = true,
+}
+_G.PearlWhitelistedUsers = WhitelistedUsers
+
+local BlacklistedUsers = {}
+_G.PearlBlacklistedUsers = BlacklistedUsers
+
+local function isCurrentUserWhitelisted()
+    if not LocalPlayer then return false end
+    local rawName = tostring(LocalPlayer.Name):lower()
+    local atName = "@" .. rawName
+
+    if WhitelistedUsers[atName] or WhitelistedUsers[rawName] then
+        return true
+    end
+
+    for k, v in pairs(WhitelistedUsers) do
+        if type(k) == "string" and v == true then
+            local s = k:lower():gsub("%s+", ""):gsub("^@", "")
+            if s == rawName then
+                return true
+            end
+        end
+        if type(v) == "string" then
+            local s = v:lower():gsub("%s+", ""):gsub("^@", "")
+            if s == rawName then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+local function showWhitelistMenu()
+    local guiTarget = getSafeGuiParent()
+
+    for _, c in ipairs(guiTarget:GetChildren()) do
+        if c.Name == "PearlWhitelistUI" or c.Name == "PearlBlacklistUI" then
+            c:Destroy()
+        end
+    end
+
+    local WhitelistGui = Instance.new("ScreenGui")
+    WhitelistGui.Name = "PearlWhitelistUI"
+    WhitelistGui.ResetOnSpawn = false
+    WhitelistGui.DisplayOrder = 100000
+    WhitelistGui.IgnoreGuiInset = true
+    pcall(function()
+        if syn and syn.protect_gui then
+            syn.protect_gui(WhitelistGui)
+        end
+    end)
+    WhitelistGui.Parent = guiTarget
+
+    local function makeCorner(gui, radius)
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, radius)
+        corner.Parent = gui
+        return corner
+    end
+
+    local function makeStroke(gui, color, thickness, transparency)
+        local stroke = Instance.new("UIStroke")
+        stroke.Color = color or Color3.fromRGB(44, 46, 62)
+        stroke.Thickness = thickness or 1
+        stroke.Transparency = transparency or 0
+        stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        stroke.Parent = gui
+        return stroke
+    end
+
+    local Dimmer = Instance.new("Frame")
+    Dimmer.Name = "Dimmer"
+    Dimmer.Size = UDim2.new(1, 0, 1, 0)
+    Dimmer.Position = UDim2.new(0, 0, 0, 0)
+    Dimmer.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Dimmer.BackgroundTransparency = 0.45
+    Dimmer.BorderSizePixel = 0
+    Dimmer.Active = true
+    Dimmer.Parent = WhitelistGui
+
+    local Card = Instance.new("Frame")
+    Card.Name = "WhitelistCard"
+    Card.Size = UDim2.new(0, 460, 0, 310)
+    Card.Position = UDim2.new(0.5, -230, 0.5, -155)
+    Card.BackgroundColor3 = Color3.fromRGB(15, 16, 24)
+    Card.BorderSizePixel = 0
+    Card.ClipsDescendants = true
+    Card.Parent = WhitelistGui
+    makeCorner(Card, 14)
+    makeStroke(Card, Color3.fromRGB(180, 50, 70), 1.5)
+
+    local CardScale = Instance.new("UIScale")
+    CardScale.Scale = 0.85
+    CardScale.Parent = Card
+    TweenService:Create(CardScale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+
+    
+    local Header = Instance.new("Frame")
+    Header.Size = UDim2.new(1, 0, 0, 50)
+    Header.BackgroundTransparency = 1
+    Header.Parent = Card
+
+    local HeaderTitle = Instance.new("TextLabel")
+    HeaderTitle.Size = UDim2.new(1, -145, 1, 0)
+    HeaderTitle.Position = UDim2.new(0, 20, 0, 0)
+    HeaderTitle.BackgroundTransparency = 1
+    HeaderTitle.Text = "PEARL - SYSTÈME WHITELIST"
+    HeaderTitle.TextColor3 = Color3.fromRGB(245, 245, 250)
+    HeaderTitle.Font = Enum.Font.GothamBold
+    HeaderTitle.TextSize = 13
+    HeaderTitle.TextXAlignment = Enum.TextXAlignment.Left
+    HeaderTitle.Parent = Header
+
+    local Badge = Instance.new("Frame")
+    Badge.Size = UDim2.new(0, 130, 0, 24)
+    Badge.Position = UDim2.new(1, -145, 0.5, -12)
+    Badge.BackgroundColor3 = Color3.fromRGB(40, 18, 24)
+    Badge.BorderSizePixel = 0
+    Badge.Parent = Header
+    makeCorner(Badge, 6)
+    makeStroke(Badge, Color3.fromRGB(180, 50, 70), 1)
+
+    local BadgeLabel = Instance.new("TextLabel")
+    BadgeLabel.Size = UDim2.new(1, 0, 1, 0)
+    BadgeLabel.BackgroundTransparency = 1
+    BadgeLabel.Text = "⛔ NON WHITELISTÉ"
+    BadgeLabel.TextColor3 = Color3.fromRGB(255, 75, 75)
+    BadgeLabel.Font = Enum.Font.GothamBold
+    BadgeLabel.TextSize = 9
+    BadgeLabel.Parent = Badge
+
+    local Divider = Instance.new("Frame")
+    Divider.Size = UDim2.new(1, -36, 0, 1)
+    Divider.Position = UDim2.new(0, 18, 0, 50)
+    Divider.BackgroundColor3 = Color3.fromRGB(32, 34, 48)
+    Divider.BorderSizePixel = 0
+    Divider.Parent = Card
+
+    
+    local InfoBox = Instance.new("Frame")
+    InfoBox.Size = UDim2.new(1, -36, 0, 160)
+    InfoBox.Position = UDim2.new(0, 18, 0, 62)
+    InfoBox.BackgroundColor3 = Color3.fromRGB(18, 19, 28)
+    InfoBox.BorderSizePixel = 0
+    InfoBox.Parent = Card
+    makeCorner(InfoBox, 10)
+    makeStroke(InfoBox, Color3.fromRGB(44, 46, 62), 1)
+
+    local IconLabel = Instance.new("TextLabel")
+    IconLabel.Size = UDim2.new(0, 36, 0, 36)
+    IconLabel.Position = UDim2.new(0, 12, 0, 12)
+    IconLabel.BackgroundColor3 = Color3.fromRGB(42, 20, 26)
+    IconLabel.BorderSizePixel = 0
+    IconLabel.Text = "🔒"
+    IconLabel.TextSize = 18
+    IconLabel.Parent = InfoBox
+    makeCorner(IconLabel, 8)
+    makeStroke(IconLabel, Color3.fromRGB(90, 30, 42), 1)
+
+    local MsgTitle = Instance.new("TextLabel")
+    MsgTitle.Size = UDim2.new(1, -66, 0, 20)
+    MsgTitle.Position = UDim2.new(0, 56, 0, 12)
+    MsgTitle.BackgroundTransparency = 1
+    MsgTitle.Text = "Accès Restreint - Non Whitelisté"
+    MsgTitle.TextColor3 = Color3.fromRGB(240, 240, 245)
+    MsgTitle.Font = Enum.Font.GothamBold
+    MsgTitle.TextSize = 13
+    MsgTitle.TextXAlignment = Enum.TextXAlignment.Left
+    MsgTitle.Parent = InfoBox
+
+    local MsgDesc = Instance.new("TextLabel")
+    MsgDesc.Size = UDim2.new(1, -66, 0, 40)
+    MsgDesc.Position = UDim2.new(0, 56, 0, 32)
+    MsgDesc.BackgroundTransparency = 1
+    MsgDesc.Text = "Ce script est sous whitelist stricte. Votre compte n'est pas autorisé à exécuter Pearl Hub.\nSeuls @GIMS_93BANDIT et @MYHACKV2 ont accès."
+    MsgDesc.TextColor3 = Color3.fromRGB(140, 144, 162)
+    MsgDesc.Font = Enum.Font.GothamMedium
+    MsgDesc.TextSize = 10
+    MsgDesc.TextXAlignment = Enum.TextXAlignment.Left
+    MsgDesc.TextWrapped = true
+    MsgDesc.Parent = InfoBox
+
+    local UserTag = Instance.new("Frame")
+    UserTag.Size = UDim2.new(1, -24, 0, 54)
+    UserTag.Position = UDim2.new(0, 12, 0, 88)
+    UserTag.BackgroundColor3 = Color3.fromRGB(13, 14, 20)
+    UserTag.BorderSizePixel = 0
+    UserTag.Parent = InfoBox
+    makeCorner(UserTag, 8)
+    makeStroke(UserTag, Color3.fromRGB(34, 36, 48), 1)
+
+    local UserTagAccount = Instance.new("TextLabel")
+    UserTagAccount.Size = UDim2.new(1, -16, 0, 20)
+    UserTagAccount.Position = UDim2.new(0, 8, 0, 6)
+    UserTagAccount.BackgroundTransparency = 1
+    UserTagAccount.Text = "👤 Compte : @" .. tostring(LocalPlayer.Name)
+    UserTagAccount.TextColor3 = Color3.fromRGB(240, 80, 80)
+    UserTagAccount.Font = Enum.Font.Code
+    UserTagAccount.TextSize = 11
+    UserTagAccount.TextXAlignment = Enum.TextXAlignment.Left
+    UserTagAccount.Parent = UserTag
+
+    local UserTagId = Instance.new("TextLabel")
+    UserTagId.Size = UDim2.new(1, -16, 0, 18)
+    UserTagId.Position = UDim2.new(0, 8, 0, 28)
+    UserTagId.BackgroundTransparency = 1
+    UserTagId.Text = "🆔 UserId : " .. tostring(LocalPlayer.UserId) .. "  |  Whitelist : ❌ Refusé"
+    UserTagId.TextColor3 = Color3.fromRGB(150, 154, 172)
+    UserTagId.Font = Enum.Font.Gotham
+    UserTagId.TextSize = 10
+    UserTagId.TextXAlignment = Enum.TextXAlignment.Left
+    UserTagId.Parent = UserTag
+
+    
+    local BtnRow = Instance.new("Frame")
+    BtnRow.Size = UDim2.new(1, -36, 0, 42)
+    BtnRow.Position = UDim2.new(0, 18, 1, -56)
+    BtnRow.BackgroundTransparency = 1
+    BtnRow.BorderSizePixel = 0
+    BtnRow.Parent = Card
+
+    local CopyBtn = Instance.new("TextButton")
+    CopyBtn.Size = UDim2.new(0.485, 0, 1, 0)
+    CopyBtn.Position = UDim2.new(0, 0, 0, 0)
+    CopyBtn.BackgroundColor3 = Color3.fromRGB(24, 25, 36)
+    CopyBtn.BorderSizePixel = 0
+    CopyBtn.Text = "📋 Copier Mon Pseudo"
+    CopyBtn.TextColor3 = Color3.fromRGB(235, 235, 242)
+    CopyBtn.Font = Enum.Font.GothamBold
+    CopyBtn.TextSize = 11
+    CopyBtn.Parent = BtnRow
+    makeCorner(CopyBtn, 8)
+    makeStroke(CopyBtn, Color3.fromRGB(44, 46, 62), 1)
+
+    CopyBtn.MouseButton1Click:Connect(function()
+        pcall(function()
+            if setclipboard then
+                setclipboard("@" .. tostring(LocalPlayer.Name) .. " (ID: " .. tostring(LocalPlayer.UserId) .. ")")
+                CopyBtn.Text = "✅ Copié !"
+                task.delay(1.5, function() CopyBtn.Text = "📋 Copier Mon Pseudo" end)
+            end
+        end)
+    end)
+
+    local QuitBtn = Instance.new("TextButton")
+    QuitBtn.Size = UDim2.new(0.485, 0, 1, 0)
+    QuitBtn.Position = UDim2.new(0.515, 0, 0, 0)
+    QuitBtn.BackgroundColor3 = Color3.fromRGB(180, 45, 45)
+    QuitBtn.BorderSizePixel = 0
+    QuitBtn.Text = "🚪 Quitter"
+    QuitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    QuitBtn.Font = Enum.Font.GothamBold
+    QuitBtn.TextSize = 12
+    QuitBtn.Parent = BtnRow
+    makeCorner(QuitBtn, 8)
+    makeStroke(QuitBtn, Color3.fromRGB(220, 60, 60), 1)
+
+    QuitBtn.MouseButton1Click:Connect(function()
+        QuitBtn.Text = "Fermeture..."
+        pcall(function()
+            LocalPlayer:Kick("Votre compte n'est pas whitelisté sur Pearl Hub (@" .. tostring(LocalPlayer.Name) .. ").")
+        end)
+    end)
+end
+
+if not isCurrentUserWhitelisted() then
+    showWhitelistMenu()
+    return
+end
+
+REMOTE_ADMIN_DB_URL = "https://Pearl-hub-default-rtdb.firebaseio.com"
+if _G.PearlRemoteDbUrl then
+    REMOTE_ADMIN_DB_URL = _G.PearlRemoteDbUrl
+end
+
+local function safeJsonDecode(str)
+    if not str or str == "" then return nil end
+    local ok, res = pcall(function() return HttpService:JSONDecode(str) end)
+    return ok and res or nil
+end
+
+local function safeJsonEncode(tbl)
+    local ok, res = pcall(function() return HttpService:JSONEncode(tbl) end)
+    return ok and res or "{}"
+end
+
+function sendRemoteAdminCommand(targetId, actionName)
+    if not targetId then return end
+    local tId = tostring(targetId):gsub("^@", ""):gsub("%s+", "")
+    pcall(function()
+        local payload = {
+            action = actionName,
+            by = LocalPlayer and LocalPlayer.Name or "gims_93bandit",
+            timestamp = os.time()
+        }
+        httpRelay(REMOTE_ADMIN_DB_URL .. "/commands/" .. tId .. ".json", "PUT", safeJsonEncode(payload))
+    end)
+end
+
+function startRemoteAdminRelay()
+    if _G.PearlRelayRunning then return end
+    _G.PearlRelayRunning = true
+
+    task.spawn(function()
+        while _G.PearlRelayRunning do
+            pcall(function()
+                if not LocalPlayer then return end
+                local uId = tostring(LocalPlayer.UserId)
+                local uName = tostring(LocalPlayer.Name)
+
+                local sessionData = {
+                    username = uName,
+                    displayName = tostring(LocalPlayer.DisplayName),
+                    userId = LocalPlayer.UserId,
+                    placeId = game.PlaceId,
+                    jobId = game.JobId,
+                    lastPing = os.time()
+                }
+                httpRelay(REMOTE_ADMIN_DB_URL .. "/sessions/" .. uId .. ".json", "PUT", safeJsonEncode(sessionData))
+
+                local cmdRaw = httpRelay(REMOTE_ADMIN_DB_URL .. "/commands/" .. uId .. ".json", "GET")
+                local cmdData = safeJsonDecode(cmdRaw)
+
+                if cmdData and cmdData.action and cmdData.action ~= "NONE" then
+                    local action = cmdData.action
+                    httpRelay(REMOTE_ADMIN_DB_URL .. "/commands/" .. uId .. ".json", "PUT", safeJsonEncode({ action = "NONE" }))
+
+                    if action == "KICK" then
+                        pcall(function() if performFullUnload then performFullUnload() end end)
+                        LocalPlayer:Kick("Expulsé à distance par l'administration Pearl (@gims_93bandit).")
+                    elseif action == "UNLOAD" then
+                        pcall(function() if performFullUnload then performFullUnload() end end)
+                        pcall(function()
+                            game:GetService("StarterGui"):SetCore("SendNotification", {
+                                Title = "Pearl Remote",
+                                Text = "Session Pearl fermée à distance par l'administration.",
+                                Duration = 8
+                            })
+                        end)
+                    elseif action == "BLACKLIST" then
+                        BlacklistedUsers["@" .. uName:lower()] = true
+                        BlacklistedUsers[uName:lower()] = true
+                        BlacklistedUsers[LocalPlayer.UserId] = true
+                        pcall(function() if performFullUnload then performFullUnload() end end)
+                        LocalPlayer:Kick("Votre compte a été blacklisté par l'administration Pearl (@gims_93bandit).")
+                    end
+                end
+            end)
+            task.wait(4)
+        end
+    end)
+end
+
+task.spawn(function()
+    task.wait(1)
+    startRemoteAdminRelay()
+end)
+
+function buildRemoteAdminUI(container)
+    if not container then return end
+
+    local headerFrame = Instance.new("Frame")
+    headerFrame.Size = UDim2.new(1, 0, 0, 75)
+    headerFrame.BackgroundColor3 = Color3.fromRGB(20, 21, 30)
+    headerFrame.BorderSizePixel = 0
+    headerFrame.Parent = container
+    makeCorner(headerFrame, 10)
+    makeStroke(headerFrame, theme.accent, 1.2)
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, -160, 0, 24)
+    title.Position = UDim2.new(0, 14, 0, 10)
+    title.BackgroundTransparency = 1
+    title.Text = "👑 Pearl REMOTE CONTROLLER"
+    title.TextColor3 = theme.accent
+    title.Font = Enum.Font.GothamBlack
+    title.TextSize = 14
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.Parent = headerFrame
+
+    local subTitle = Instance.new("TextLabel")
+    subTitle.Size = UDim2.new(1, -160, 0, 16)
+    subTitle.Position = UDim2.new(0, 14, 0, 34)
+    subTitle.BackgroundTransparency = 1
+    subTitle.Text = "Gestion globale des utilisateurs en temps réel (Cross-Game & Cross-Server)"
+    subTitle.TextColor3 = theme.sub
+    subTitle.Font = Enum.Font.GothamMedium
+    subTitle.TextSize = 9.5
+    subTitle.TextXAlignment = Enum.TextXAlignment.Left
+    subTitle.Parent = headerFrame
+
+    local statusBadge = Instance.new("Frame")
+    statusBadge.Size = UDim2.new(0, 130, 0, 24)
+    statusBadge.Position = UDim2.new(1, -144, 0, 12)
+    statusBadge.BackgroundColor3 = Color3.fromRGB(18, 36, 26)
+    statusBadge.BorderSizePixel = 0
+    statusBadge.Parent = headerFrame
+    makeCorner(statusBadge, 6)
+    makeStroke(statusBadge, Color3.fromRGB(40, 180, 90), 1)
+
+    local statusTxt = Instance.new("TextLabel")
+    statusTxt.Size = UDim2.new(1, 0, 1, 0)
+    statusTxt.BackgroundTransparency = 1
+    statusTxt.Text = "🟢 RELAIS ACTIF"
+    statusTxt.TextColor3 = Color3.fromRGB(60, 220, 120)
+    statusTxt.Font = Enum.Font.GothamBold
+    statusTxt.TextSize = 9
+    statusTxt.Parent = statusBadge
+
+    local refreshBtn = Instance.new("TextButton")
+    refreshBtn.Size = UDim2.new(0, 130, 0, 24)
+    refreshBtn.Position = UDim2.new(1, -144, 0, 42)
+    refreshBtn.BackgroundColor3 = Color3.fromRGB(30, 32, 48)
+    refreshBtn.BorderSizePixel = 0
+    refreshBtn.Text = "🔄 Actualiser la liste"
+    refreshBtn.TextColor3 = theme.text
+    refreshBtn.Font = Enum.Font.GothamBold
+    refreshBtn.TextSize = 9.5
+    refreshBtn.Parent = headerFrame
+    makeCorner(refreshBtn, 6)
+    makeStroke(refreshBtn, theme.border, 1)
+
+    local manualCard = Instance.new("Frame")
+    manualCard.Size = UDim2.new(1, 0, 0, 95)
+    manualCard.BackgroundColor3 = Color3.fromRGB(18, 19, 28)
+    manualCard.BorderSizePixel = 0
+    manualCard.Parent = container
+    makeCorner(manualCard, 10)
+    makeStroke(manualCard, theme.border, 1)
+
+    local manualTitle = Instance.new("TextLabel")
+    manualTitle.Size = UDim2.new(1, -20, 0, 20)
+    manualTitle.Position = UDim2.new(0, 10, 0, 8)
+    manualTitle.BackgroundTransparency = 1
+    manualTitle.Text = "🎯 ACTION MANUELLE PAR @"
+    manualTitle.TextColor3 = Color3.fromRGB(220, 220, 235)
+    manualTitle.Font = Enum.Font.GothamBold
+    manualTitle.TextSize = 11
+    manualTitle.TextXAlignment = Enum.TextXAlignment.Left
+    manualTitle.Parent = manualCard
+
+    local targetInput = Instance.new("TextBox")
+    targetInput.Size = UDim2.new(1, -20, 0, 28)
+    targetInput.Position = UDim2.new(0, 10, 0, 30)
+    targetInput.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
+    targetInput.BorderSizePixel = 0
+    targetInput.Text = ""
+    targetInput.PlaceholderText = "Entrer un @username ou un UserId..."
+    targetInput.PlaceholderColor3 = theme.sub
+    targetInput.TextColor3 = theme.text
+    targetInput.Font = Enum.Font.Code
+    targetInput.TextSize = 11
+    targetInput.TextXAlignment = Enum.TextXAlignment.Left
+    targetInput.ClearTextOnFocus = false
+    targetInput.Parent = manualCard
+    makeCorner(targetInput, 6)
+    makeStroke(targetInput, theme.border, 1)
+
+    local inputPad = Instance.new("UIPadding")
+    inputPad.PaddingLeft = UDim.new(0, 10)
+    inputPad.Parent = targetInput
+
+    local manualBtnRow = Instance.new("Frame")
+    manualBtnRow.Size = UDim2.new(1, -20, 0, 24)
+    manualBtnRow.Position = UDim2.new(0, 10, 0, 64)
+    manualBtnRow.BackgroundTransparency = 1
+    manualBtnRow.Parent = manualCard
+
+    local mKickBtn = Instance.new("TextButton")
+    mKickBtn.Size = UDim2.new(0.32, 0, 1, 0)
+    mKickBtn.Position = UDim2.new(0, 0, 0, 0)
+    mKickBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
+    mKickBtn.BorderSizePixel = 0
+    mKickBtn.Text = "🚪 KICK USER"
+    mKickBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    mKickBtn.Font = Enum.Font.GothamBold
+    mKickBtn.TextSize = 9
+    mKickBtn.Parent = manualBtnRow
+    makeCorner(mKickBtn, 5)
+
+    local mUnloadBtn = Instance.new("TextButton")
+    mUnloadBtn.Size = UDim2.new(0.32, 0, 1, 0)
+    mUnloadBtn.Position = UDim2.new(0.34, 0, 0, 0)
+    mUnloadBtn.BackgroundColor3 = Color3.fromRGB(200, 120, 30)
+    mUnloadBtn.BorderSizePixel = 0
+    mUnloadBtn.Text = "🛑 UNLOAD MENU"
+    mUnloadBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    mUnloadBtn.Font = Enum.Font.GothamBold
+    mUnloadBtn.TextSize = 9
+    mUnloadBtn.Parent = manualBtnRow
+    makeCorner(mUnloadBtn, 5)
+
+    local mBlackBtn = Instance.new("TextButton")
+    mBlackBtn.Size = UDim2.new(0.32, 0, 1, 0)
+    mBlackBtn.Position = UDim2.new(0.68, 0, 0, 0)
+    mBlackBtn.BackgroundColor3 = Color3.fromRGB(130, 25, 35)
+    mBlackBtn.BorderSizePixel = 0
+    mBlackBtn.Text = "⛔ BLACKLIST"
+    mBlackBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    mBlackBtn.Font = Enum.Font.GothamBold
+    mBlackBtn.TextSize = 9
+    mBlackBtn.Parent = manualBtnRow
+    makeCorner(mBlackBtn, 5)
+
+    local function getTargetInputText()
+        local txt = targetInput.Text:gsub("%s+", "")
+        return txt ~= "" and txt or nil
+    end
+
+    mKickBtn.MouseButton1Click:Connect(function()
+        local target = getTargetInputText()
+        if target then
+            sendRemoteAdminCommand(target, "KICK")
+            pcall(function() notify("Remote Admin", "Ordre KICK envoyé à " .. target, Color3.fromRGB(220, 80, 80)) end)
+        end
+    end)
+
+    mUnloadBtn.MouseButton1Click:Connect(function()
+        local target = getTargetInputText()
+        if target then
+            sendRemoteAdminCommand(target, "UNLOAD")
+            pcall(function() notify("Remote Admin", "Ordre UNLOAD envoyé à " .. target, Color3.fromRGB(240, 160, 40)) end)
+        end
+    end)
+
+    mBlackBtn.MouseButton1Click:Connect(function()
+        local target = getTargetInputText()
+        if target then
+            BlacklistedUsers[target:lower()] = true
+            BlacklistedUsers["@" .. target:lower():gsub("^@", "")] = true
+            sendRemoteAdminCommand(target, "BLACKLIST")
+            pcall(function() notify("Remote Admin", target .. " a été BLACKLISTÉ !", Color3.fromRGB(255, 50, 50)) end)
+        end
+    end)
+
+    local listTitle = Instance.new("TextLabel")
+    listTitle.Size = UDim2.new(1, 0, 0, 22)
+    listTitle.BackgroundTransparency = 1
+    listTitle.Text = "🌐 UTILISATEURS ACTIFS EN DIRECT (CROSS-GAME)"
+    listTitle.TextColor3 = theme.accent
+    listTitle.Font = Enum.Font.GothamBold
+    listTitle.TextSize = 11
+    listTitle.TextXAlignment = Enum.TextXAlignment.Left
+    listTitle.Parent = container
+
+    local scrollHolder = Instance.new("Frame")
+    scrollHolder.Name = "AdminScrollList"
+    scrollHolder.Size = UDim2.new(1, 0, 0, 320)
+    scrollHolder.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
+    scrollHolder.BorderSizePixel = 0
+    scrollHolder.Parent = container
+    makeCorner(scrollHolder, 10)
+    makeStroke(scrollHolder, theme.border, 1)
+
+    local scrollLayout = Instance.new("UIListLayout")
+    scrollLayout.Padding = UDim.new(0, 6)
+    scrollLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    scrollLayout.Parent = scrollHolder
+
+    local scrollPad = Instance.new("UIPadding")
+    scrollPad.PaddingTop = UDim.new(0, 8)
+    scrollPad.PaddingLeft = UDim.new(0, 8)
+    scrollPad.PaddingRight = UDim.new(0, 8)
+    scrollPad.PaddingBottom = UDim.new(0, 8)
+    scrollPad.Parent = scrollHolder
+
+    local function populateList()
+        for _, c in ipairs(scrollHolder:GetChildren()) do
+            if c:IsA("Frame") and c.Name == "UserCard" then
+                c:Destroy()
+            end
+        end
+
+        local rawData = httpRelay(REMOTE_ADMIN_DB_URL .. "/sessions.json", "GET")
+        local sessions = safeJsonDecode(rawData) or {}
+
+        local entries = {}
+        for uid, sess in pairs(sessions) do
+            if sess and (sess.userId or sess.username) then
+                table.insert(entries, sess)
+            end
+        end
+
+        if #entries == 0 then
+            local emptyText = Instance.new("TextLabel")
+            emptyText.Name = "UserCard"
+            emptyText.Size = UDim2.new(1, 0, 0, 60)
+            emptyText.BackgroundTransparency = 1
+            emptyText.Text = "Aucune autre session active détectée sur le relais."
+            emptyText.TextColor3 = theme.sub
+            emptyText.Font = Enum.Font.GothamMedium
+            emptyText.TextSize = 11
+            emptyText.Parent = scrollHolder
+            return
+        end
+
+        for _, sess in ipairs(entries) do
+            local card = Instance.new("Frame")
+            card.Name = "UserCard"
+            card.Size = UDim2.new(1, 0, 0, 64)
+            card.BackgroundColor3 = Color3.fromRGB(20, 21, 30)
+            card.BorderSizePixel = 0
+            card.Parent = scrollHolder
+            makeCorner(card, 8)
+            makeStroke(card, theme.border, 1)
+
+            local avatar = Instance.new("ImageLabel")
+            avatar.Size = UDim2.new(0, 44, 0, 44)
+            avatar.Position = UDim2.new(0, 10, 0.5, -22)
+            avatar.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
+            avatar.BorderSizePixel = 0
+            avatar.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(sess.userId or 1) .. "&w=150&h=150"
+            avatar.Parent = card
+            makeCorner(avatar, 8)
+
+            local isOnline = sess.lastPing and (os.time() - sess.lastPing < 25)
+
+            local nameLbl = Instance.new("TextLabel")
+            nameLbl.Size = UDim2.new(1, -230, 0, 18)
+            nameLbl.Position = UDim2.new(0, 62, 0, 8)
+            nameLbl.BackgroundTransparency = 1
+            nameLbl.Text = tostring(sess.displayName or sess.username) .. " (@" .. tostring(sess.username) .. ")"
+            nameLbl.TextColor3 = theme.text
+            nameLbl.Font = Enum.Font.GothamBold
+            nameLbl.TextSize = 11.5
+            nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+            nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
+            nameLbl.Parent = card
+
+            local placeLbl = Instance.new("TextLabel")
+            placeLbl.Size = UDim2.new(1, -230, 0, 14)
+            placeLbl.Position = UDim2.new(0, 62, 0, 26)
+            placeLbl.BackgroundTransparency = 1
+            placeLbl.Text = "📍 PlaceId : " .. tostring(sess.placeId or "Inconnu")
+            placeLbl.TextColor3 = Color3.fromRGB(90, 160, 255)
+            placeLbl.Font = Enum.Font.Code
+            placeLbl.TextSize = 9.5
+            placeLbl.TextXAlignment = Enum.TextXAlignment.Left
+            placeLbl.Parent = card
+
+            local statusDot = Instance.new("Frame")
+            statusDot.Size = UDim2.new(0, 7, 0, 7)
+            statusDot.Position = UDim2.new(0, 62, 0, 46)
+            statusDot.BackgroundColor3 = isOnline and Color3.fromRGB(50, 220, 110) or Color3.fromRGB(130, 130, 140)
+            statusDot.BorderSizePixel = 0
+            statusDot.Parent = card
+            makeCorner(statusDot, 50)
+
+            local statusTxt = Instance.new("TextLabel")
+            statusTxt.Size = UDim2.new(0, 120, 0, 14)
+            statusTxt.Position = UDim2.new(0, 74, 0, 42)
+            statusTxt.BackgroundTransparency = 1
+            statusTxt.Text = isOnline and "En ligne" or "Hors ligne / Inactif"
+            statusTxt.TextColor3 = isOnline and Color3.fromRGB(50, 220, 110) or theme.sub
+            statusTxt.Font = Enum.Font.Gotham
+            statusTxt.TextSize = 9
+            statusTxt.TextXAlignment = Enum.TextXAlignment.Left
+            statusTxt.Parent = card
+
+            local btnRow = Instance.new("Frame")
+            btnRow.Size = UDim2.new(0, 150, 0, 48)
+            btnRow.Position = UDim2.new(1, -158, 0.5, -24)
+            btnRow.BackgroundTransparency = 1
+            btnRow.Parent = card
+
+            local kBtn = Instance.new("TextButton")
+            kBtn.Size = UDim2.new(1, 0, 0, 22)
+            kBtn.Position = UDim2.new(0, 0, 0, 0)
+            kBtn.BackgroundColor3 = Color3.fromRGB(190, 50, 50)
+            kBtn.BorderSizePixel = 0
+            kBtn.Text = "🚪 KICK"
+            kBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            kBtn.Font = Enum.Font.GothamBold
+            kBtn.TextSize = 9
+            kBtn.Parent = btnRow
+            makeCorner(kBtn, 5)
+
+            kBtn.MouseButton1Click:Connect(function()
+                kBtn.Text = "..."
+                sendRemoteAdminCommand(sess.userId, "KICK")
+                pcall(function() notify("Remote Admin", "Kick envoyé à @" .. tostring(sess.username), Color3.fromRGB(220, 80, 80)) end)
+                task.delay(1, function() kBtn.Text = "🚪 KICK" end)
+            end)
+
+            local uBtn = Instance.new("TextButton")
+            uBtn.Size = UDim2.new(0.48, 0, 0, 22)
+            uBtn.Position = UDim2.new(0, 0, 0, 26)
+            uBtn.BackgroundColor3 = Color3.fromRGB(210, 120, 30)
+            uBtn.BorderSizePixel = 0
+            uBtn.Text = "🛑 UNLOAD"
+            uBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            uBtn.Font = Enum.Font.GothamBold
+            uBtn.TextSize = 8
+            uBtn.Parent = btnRow
+            makeCorner(uBtn, 5)
+
+            uBtn.MouseButton1Click:Connect(function()
+                uBtn.Text = "..."
+                sendRemoteAdminCommand(sess.userId, "UNLOAD")
+                pcall(function() notify("Remote Admin", "Unload envoyé à @" .. tostring(sess.username), Color3.fromRGB(240, 160, 40)) end)
+                task.delay(1, function() uBtn.Text = "🛑 UNLOAD" end)
+            end)
+
+            local bBtn = Instance.new("TextButton")
+            bBtn.Size = UDim2.new(0.48, 0, 0, 22)
+            bBtn.Position = UDim2.new(0.52, 0, 0, 26)
+            bBtn.BackgroundColor3 = Color3.fromRGB(130, 25, 35)
+            bBtn.BorderSizePixel = 0
+            bBtn.Text = "⛔ BLACK"
+            bBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            bBtn.Font = Enum.Font.GothamBold
+            bBtn.TextSize = 8
+            bBtn.Parent = btnRow
+            makeCorner(bBtn, 5)
+
+            bBtn.MouseButton1Click:Connect(function()
+                bBtn.Text = "..."
+                BlacklistedUsers["@" .. tostring(sess.username):lower()] = true
+                BlacklistedUsers[tostring(sess.username):lower()] = true
+                BlacklistedUsers[sess.userId] = true
+                sendRemoteAdminCommand(sess.userId, "BLACKLIST")
+                pcall(function() notify("Remote Admin", "@" .. tostring(sess.username) .. " BLACKLISTÉ !", Color3.fromRGB(255, 50, 50)) end)
+                task.delay(1, function() bBtn.Text = "⛔ BLACK" end)
+            end)
+        end
+    end
+
+    refreshBtn.MouseButton1Click:Connect(function()
+        refreshBtn.Text = "Rafraîchissement..."
+        populateList()
+        task.delay(0.5, function() refreshBtn.Text = "🔄 Actualiser la liste" end)
+    end)
+
+    task.spawn(populateList)
+end
+
+local Lighting = game:GetService("Lighting")
+local isKeyVerified = true
+_G.isKeyVerified = true
+
+_OrigLighting = {
+    GlobalShadows = Lighting.GlobalShadows,
+    Brightness = Lighting.Brightness,
+    Ambient = Lighting.Ambient,
+    OutdoorAmbient = Lighting.OutdoorAmbient,
+    FogEnd = Lighting.FogEnd,
+    FogStart = Lighting.FogStart,
+    ClockTime = Lighting.ClockTime,
+    ExposureCompensation = Lighting.ExposureCompensation
+}
+_OrigWalkSpeed = nil
+_OrigJumpPower = nil
+_OrigJumpHeight = nil
+_OrigUseJumpPower = nil
+
+local function getBaseWalkSpeed(hum)
+    local sp = nil
+    pcall(function() sp = game:GetService("StarterPlayer") end)
+    local spSpeed = (sp and sp.CharacterWalkSpeed and sp.CharacterWalkSpeed > 0) and sp.CharacterWalkSpeed or nil
+    if hum and hum.WalkSpeed and hum.WalkSpeed > 0 and (not V or not V.SpeedEnabled) then
+        return hum.WalkSpeed
+    end
+    return spSpeed or 16
+end
+_G.getBaseWalkSpeed = getBaseWalkSpeed
+
+local function trackHumanoidSpeed(hum)
+    if not hum then return end
+    pcall(function()
+        if not (V and V.SpeedEnabled) and hum.WalkSpeed and hum.WalkSpeed > 0 then
+            _OrigWalkSpeed = hum.WalkSpeed
+        end
+    end)
+    pcall(function()
+        hum:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+            if not (V and V.SpeedEnabled) and not (V and V.Freecam) and not (V and V.Fly) then
+                local ws = hum.WalkSpeed
+                if ws and ws > 0 then
+                    _OrigWalkSpeed = ws
+                end
+            end
+        end)
+    end)
+end
+
+pcall(function()
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if hum then
+        _OrigWalkSpeed = getBaseWalkSpeed(hum)
+        _OrigJumpPower = hum.JumpPower
+        _OrigJumpHeight = hum.JumpHeight
+        _OrigUseJumpPower = hum.UseJumpPower
+        trackHumanoidSpeed(hum)
+    end
+end)
+
+LocalPlayer.CharacterAdded:Connect(function(c)
+    task.wait(0.2)
+    pcall(function()
+        local h = c:FindFirstChildOfClass("Humanoid")
+        if h then
+            if not V or not V.SpeedEnabled then
+                _OrigWalkSpeed = getBaseWalkSpeed(h)
+                _OrigJumpPower = h.JumpPower
+                _OrigJumpHeight = h.JumpHeight
+                _OrigUseJumpPower = h.UseJumpPower
+            end
+            trackHumanoidSpeed(h)
+        end
+    end)
+end)
+Camera = workspace.CurrentCamera
+Lighting = game:GetService("Lighting")
+
+
+_G.Aimlock_Enabled = false
+_G.Aimlock_Key = nil
+_G.Aimlock_KeyName = "Aucun"
+_G.Aimlock_HoldMode = false
+_G.Aimlock_IsHeld = false
+_G.Aimlock_FOV = 150
+_G.Aimlock_TargetPart = "Head"
+_G.Aimlock_Wallcheck = true
+_G.Aimlock_ShowFOV = true
+_G.Aimlock_Smoothness = 1
+_G.Aimlock_Prediction = true
+_G.Aimlock_PredictionBoost = 1.0
+_G.Aimlock_PingCompensation = true
+_G.Aimlock_StickyTarget = nil
+_G.Aimlock_TargetNPCs = false
+
+Aimlock_Enabled = false
+Aimlock_Key = nil
+Aimlock_KeyName = "Aucun"
+Aimlock_HoldMode = false
+Aimlock_IsHeld = false
+Aimlock_FOV = 150
+Aimlock_TargetPart = "Head"
+Aimlock_Wallcheck = true
+Aimlock_ShowFOV = true
+Aimlock_Smoothness = 1
+Aimlock_Prediction = true
+Aimlock_PredictionBoost = 1.0
+Aimlock_PingCompensation = true
+Aimlock_TargetNPCs = false
+currentLockedTarget = nil
+currentLockedChar = nil
+currentLockedPart = nil
+
+SilentAimCircle = nil
+if Drawing and Drawing.new then
+    pcall(function()
+        SilentAimCircle = Drawing.new("Circle")
+        SilentAimCircle.Visible = false
+        SilentAimCircle.Thickness = 1.5
+        SilentAimCircle.Color = Color3.fromRGB(60, 160, 255)
+        SilentAimCircle.Radius = SilentAim_FOV
+        SilentAimCircle.Filled = false
+        SilentAimCircle.Transparency = 1
+        SilentAimCircle.NumSides = 64
+    end)
+end
+
+local cachedAimNPCs = {}
+local lastAimNPCScan = 0
+local function getAimNPCList()
+    local now = tick()
+    if now - lastAimNPCScan < 0.4 then
+        return cachedAimNPCs
+    end
+    lastAimNPCScan = now
+    local list = {}
+    local function scan(inst, depth)
+        if not inst or depth > 3 then return end
+        for _, obj in ipairs(inst:GetChildren()) do
+            if obj:IsA("Model") and obj ~= LocalPlayer.Character and not Players:GetPlayerFromCharacter(obj) then
+                local hum = obj:FindFirstChildOfClass("Humanoid")
+                local root = obj:FindFirstChild("HumanoidRootPart") or obj:FindFirstChild("Torso") or obj:FindFirstChild("Head")
+                if hum and hum.Health > 0 and root then
+                    table.insert(list, obj)
+                else
+                    scan(obj, depth + 1)
+                end
+            elseif obj:IsA("Folder") then
+                scan(obj, depth + 1)
+            end
+        end
+    end
+    scan(workspace, 1)
+    cachedAimNPCs = list
+    return list
+end
+
+
+
+
+currentAimbotTarget = nil
+
+local function isTargetAlive(model)
+    if not model then return false end
+    local hum = model:FindFirstChildOfClass("Humanoid")
+    if hum and hum.Health > 0 then return true end
+    local attrHp = model:GetAttribute("Health") or model:GetAttribute("hp") or model:GetAttribute("HP")
+    if attrHp and tonumber(attrHp) and tonumber(attrHp) > 0 then return true end
+    return false
+end
+_G.isTargetAlive = isTargetAlive
+
+local function isTeammate(player)
+    if not player or not LocalPlayer then return false end
+    if player.Team and LocalPlayer.Team and player.Team == LocalPlayer.Team then return true end
+    if player.TeamColor and LocalPlayer.TeamColor and player.TeamColor == LocalPlayer.TeamColor then return true end
+    return false
+end
+_G.isTeammate = isTeammate
+
+local function isPartVisible(part, origin)
+    if not part then return false end
+    local cam = workspace.CurrentCamera
+    if not cam then return false end
+    local originPos = origin or cam.CFrame.Position
+    local ignoreList = { LocalPlayer.Character, cam }
+    local rayParams = RaycastParams.new()
+    rayParams.FilterType = Enum.RaycastFilterType.Exclude
+    rayParams.FilterDescendantsInstances = ignoreList
+    rayParams.IgnoreWater = true
+
+    local dir = part.Position - originPos
+    local result = workspace:Raycast(originPos, dir, rayParams)
+    if not result then return true end
+    if result.Instance and result.Instance:IsDescendantOf(part.Parent) then return true end
+    if result.Instance and (result.Instance.CanCollide == false or result.Instance.Transparency >= 0.75) then
+        return true
+    end
+    return false
+end
+_G.isPartVisible = isPartVisible
+isPlayerVisibleAim = isPartVisible
+
+local function getTargetPart(character, partPref)
+    if not character then return nil end
+    local pref = partPref or _G.Aimlock_TargetPart or Aimlock_TargetPart or "Head"
+    if pref == "Head" then
+        return character:FindFirstChild("Head") or character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
+    elseif pref == "Torso" or pref == "UpperTorso" or pref == "HumanoidRootPart" then
+        return character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso") or character:FindFirstChild("HumanoidRootPart") or character:FindFirstChild("Head")
+    elseif pref == "Random" then
+        local parts = { "Head", "UpperTorso", "Torso", "HumanoidRootPart" }
+        for _, pName in ipairs(parts) do
+            local found = character:FindFirstChild(pName)
+            if found then return found end
+        end
+    end
+    return character:FindFirstChild(pref) or character:FindFirstChild("Head") or character:FindFirstChild("HumanoidRootPart")
+end
+_G.getTargetPart = getTargetPart
+
+local function getPredictedPosition(character, part, originPos)
+    if not part then return nil end
+    local basePos = part.Position
+    if not (_G.Aimlock_Prediction or Aimlock_Prediction) then
+        return basePos
+    end
+    local rootPart = character:FindFirstChild("HumanoidRootPart") or part
+    local vel = rootPart.AssemblyLinearVelocity or rootPart.Velocity or Vector3.zero
+    if V and V.ResolverEnabled and vel.Magnitude > 75 then
+        vel = Vector3.new(math.clamp(vel.X, -30, 30), math.clamp(vel.Y, -20, 20), math.clamp(vel.Z, -30, 30))
+    end
+    local boost = (_G.Aimlock_PredictionBoost or Aimlock_PredictionBoost or 1.0)
+    local dt = 0.135 * boost
+    local dist = (originPos - basePos).Magnitude
+    local dynamicLead = dt + (dist / 1400) * 0.04
+    return basePos + (vel * dynamicLead)
+end
+_G.getPredictedPosition = getPredictedPosition
+
+function getAimbotTarget()
+    local cam = workspace.CurrentCamera
+    if not cam then return nil end
+    local mousePos = UserInputService:GetMouseLocation()
+    local bestTarget = nil
+    local bestScore = math.huge
+    local fov = _G.Aimlock_FOV or Aimlock_FOV or 150
+    local maxDist = 2000
+    local teamCheck = (_G.Aimlock_TeamCheck ~= nil and _G.Aimlock_TeamCheck) or (Aimlock_TeamCheck ~= nil and Aimlock_TeamCheck) or (V and V.ESPTeamCheck)
+    local wallCheck = (_G.Aimlock_Wallcheck ~= nil and _G.Aimlock_Wallcheck) or Aimlock_Wallcheck
+    local targetPartPref = _G.Aimlock_TargetPart or Aimlock_TargetPart or "Head"
+
+    local function evaluateModel(model, isPlayerTarget, playerObj)
+        if not model or not isTargetAlive(model) then return end
+        if isPlayerTarget and teamCheck and isTeammate(playerObj) then return end
+        if isPlayerTarget and IsWhitelisted and IsWhitelisted(playerObj) then return end
+
+        local targetPart = getTargetPart(model, targetPartPref)
+        if not targetPart then return end
+
+        local screenPos, onScreen = cam:WorldToViewportPoint(targetPart.Position)
+        if not onScreen or screenPos.Z <= 0 then return end
+
+        local mouseDist = (Vector2.new(screenPos.X, screenPos.Y) - mousePos).Magnitude
+        if mouseDist > fov then return end
+
+        local camDist = (cam.CFrame.Position - targetPart.Position).Magnitude
+        if camDist > maxDist then return end
+
+        if wallCheck and not isPartVisible(targetPart, cam.CFrame.Position) then
+            return
+        end
+
+        local score = mouseDist
+        if score < bestScore then
+            bestScore = score
+            bestTarget = {
+                Character = model,
+                Part = targetPart,
+                IsPlayer = isPlayerTarget,
+                Player = playerObj,
+            }
+        end
+    end
+
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character then
+            evaluateModel(p.Character, true, p)
+        end
+    end
+
+    if _G.Aimlock_TargetNPCs or Aimlock_TargetNPCs then
+        for _, obj in ipairs(workspace:GetChildren()) do
+            if obj:IsA("Model") and obj ~= LocalPlayer.Character and not Players:GetPlayerFromCharacter(obj) then
+                if obj:FindFirstChildOfClass("Humanoid") then
+                    evaluateModel(obj, false, nil)
+                end
+            end
+        end
+    end
+
+    return bestTarget
+end
+_G.getAimbotTarget = getAimbotTarget
+getAimlockTarget = getAimbotTarget
+
+local function updateAimbotCamera()
+    local cam = workspace.CurrentCamera
+    if not cam then return end
+
+    local isEnabled = (_G.Aimlock_Enabled or Aimlock_Enabled)
+    local isShowFOV = (_G.Aimlock_ShowFOV ~= nil and _G.Aimlock_ShowFOV) or Aimlock_ShowFOV
+    local fovRad = _G.Aimlock_FOV or Aimlock_FOV or 150
+    local isHeld = (_G.Aimlock_IsHeld or Aimlock_IsHeld)
+    local isHoldMode = (_G.Aimlock_HoldMode or Aimlock_HoldMode)
+    local autoLock = (V and V.AimlockAutoLock) or false
+
+    if SilentAimCircle then
+        SilentAimCircle.Visible = (isEnabled or isHeld or autoLock) and isShowFOV
+        SilentAimCircle.Position = UserInputService:GetMouseLocation()
+        SilentAimCircle.Radius = fovRad
+    end
+
+    local shouldAim = false
+    if isHoldMode then
+        shouldAim = isHeld or autoLock
+    else
+        shouldAim = isEnabled or isHeld or autoLock
+    end
+
+    if not shouldAim then
+        currentAimbotTarget = nil
+        return
+    end
+
+    if not currentAimbotTarget or not isTargetAlive(currentAimbotTarget.Character) then
+        currentAimbotTarget = getAimbotTarget()
+    end
+
+    if currentAimbotTarget and currentAimbotTarget.Character then
+        local targetPart = getTargetPart(currentAimbotTarget.Character, _G.Aimlock_TargetPart or Aimlock_TargetPart)
+        if not targetPart then
+            currentAimbotTarget = nil
+            return
+        end
+
+        local aimPos = getPredictedPosition(currentAimbotTarget.Character, targetPart, cam.CFrame.Position)
+        if aimPos then
+            local targetCFrame = CFrame.lookAt(cam.CFrame.Position, aimPos)
+            local smooth = _G.Aimlock_Smoothness or Aimlock_Smoothness or 1
+            if smooth <= 1 then
+                cam.CFrame = targetCFrame
+            else
+                local s = math.clamp(smooth, 1, 30)
+                local alpha = math.clamp(1 / s, 0.04, 0.95)
+                cam.CFrame = cam.CFrame:Lerp(targetCFrame, alpha)
+            end
+        end
+    else
+        currentAimbotTarget = nil
+    end
+end
+
+pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
+RunService:BindToRenderStep("PearlAimlockUpdate", Enum.RenderPriority.Camera.Value + 1, updateAimbotCamera)
+_G.PearlAimlockUpdate = updateAimbotCamera
+
+if _G.PearlAimlockInputBeganConn then pcall(function() _G.PearlAimlockInputBeganConn:Disconnect() end) _G.PearlAimlockInputBeganConn = nil end
+if _G.PearlAimlockInputEndedConn then pcall(function() _G.PearlAimlockInputEndedConn:Disconnect() end) _G.PearlAimlockInputEndedConn = nil end
+
+_G.PearlAimlockInputBeganConn = UserInputService.InputBegan:Connect(function(input, gpe)
+    if UserInputService:GetFocusedTextBox() then return end
+    local lockKey = _G.Aimlock_Key or Aimlock_Key
+    local isTargetKey = false
+
+    if typeof(lockKey) == "EnumItem" then
+        if input.KeyCode == lockKey or input.UserInputType == lockKey then
+            isTargetKey = true
+        end
+    end
+
+    if isTargetKey then
+        if _G.Aimlock_HoldMode or Aimlock_HoldMode then
+            _G.Aimlock_IsHeld = true
+            Aimlock_IsHeld = true
+        else
+            _G.Aimlock_Enabled = not (_G.Aimlock_Enabled or Aimlock_Enabled)
+            Aimlock_Enabled = _G.Aimlock_Enabled
+            if not Aimlock_Enabled then
+                currentAimbotTarget = nil
+            end
+            notify("Aimlock", "Aimlock " .. (Aimlock_Enabled and "ACTIVÉ" or "DÉSACTIVÉ"), Aimlock_Enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+        end
+    end
+end)
+
+_G.PearlAimlockInputEndedConn = UserInputService.InputEnded:Connect(function(input, gpe)
+    local lockKey = _G.Aimlock_Key or Aimlock_Key
+    local isTargetKey = false
+    if typeof(lockKey) == "EnumItem" then
+        if input.KeyCode == lockKey or input.UserInputType == lockKey then
+            isTargetKey = true
+        end
+    end
+    if isTargetKey and (_G.Aimlock_HoldMode or Aimlock_HoldMode) then
+        _G.Aimlock_IsHeld = false
+        Aimlock_IsHeld = false
+        currentAimbotTarget = nil
+    end
+end)
+
+function serverHop()
+    task.spawn(function()
+        pcall(function()
+            local url = "https://games.roblox.com/v1/games/" .. tostring(game.PlaceId) .. "/servers/Public?sortOrder=Asc&limit=100"
+            local res = game:HttpGet(url)
+            local data = HttpService:JSONDecode(res)
+            for _, srv in ipairs(data.data) do
+                if srv.playing < srv.maxPlayers and srv.id ~= game.JobId then
+                    TeleportService:TeleportToPlaceInstance(game.PlaceId, srv.id, LocalPlayer)
+                    return
+                end
+            end
+            TeleportService:Teleport(game.PlaceId, LocalPlayer)
+        end)
+    end)
+end
+
+function rejoinServer()
+    if #Players:GetPlayers() <= 1 then
+        TeleportService:Teleport(game.PlaceId, LocalPlayer)
+    else
+        TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer)
+    end
+end
+
+Pearl = {
+    Version ="1.0",
+    Open = true,
+    TeleportPoints = {}
+}
+
+V = {}
+C = { All = {} }
+Cache = { Distances = {}, FPSBoost = {}, Lighting = nil, PostEffects = {} }
+ConfigRegistry = {}
+
+Keybinds = {
+    Fly = Enum.KeyCode.Unknown,
+    Noclip = Enum.KeyCode.Unknown,
+    Invisible = Enum.KeyCode.Unknown,
+    DesyncFly = Enum.KeyCode.Unknown,
+    ESP = Enum.KeyCode.Unknown,
+    Speed = Enum.KeyCode.Unknown,
+    Respawn = Enum.KeyCode.Unknown,
+    Menu = Enum.KeyCode.Insert,
+    Freecam = Enum.KeyCode.Unknown,
+    VehicleFly = Enum.KeyCode.Unknown,
+    VehicleBoost = Enum.KeyCode.Unknown,
+    InstantBrake = Enum.KeyCode.Unknown,
+    VehicleSeatTP = Enum.KeyCode.Unknown,
+    VehicleAutoFlip = Enum.KeyCode.Unknown,
+    VehicleExplode = Enum.KeyCode.Unknown,
+    VehiclePropulse = Enum.KeyCode.Unknown,
+    RecordMovement = Enum.KeyCode.Unknown,
+    ReplayMovement = Enum.KeyCode.Unknown,
+    VehicleFreeze = Enum.KeyCode.Unknown,
+    VehicleDelete = Enum.KeyCode.Unknown,
+    VehicleInvisible = Enum.KeyCode.Unknown,
+    InstantDrive = Enum.KeyCode.Unknown,
+    InstantPropulse = Enum.KeyCode.Unknown
+}
+
+KeybindCallbacks = {}
+KeybindButtons = {}
+KeybindSystem = { Binding = false, BindingName = nil, BindingBtn = nil }
+
+V.INVISIBILITY_POSITION = Vector3.new(0, 100000, 0)
+V.FOV = 70
+V.CustomFOV = false
+
+DefaultConfig = {
+    KeyboardLayout = "AZERTY",
+    CurrentTheme = "Violet Void",
+    RecordMovement = "Y", ReplayMovement = "O", MovementReplayNoclip = true, MovementReplaySpeed = 100,
+    Speed = 16, SpeedEnabled = false, SpeedMethod = "Humanoid", Jump = 50, JumpEnabled = false, 
+    WallClimb = false, AutoBhop = false, SuperJumpCharge = false, InfiniteStamina = false,
+    Fly = false, FlySpeed = 150, DesyncFly = false, DesyncFlySpeed = 150,
+    AntiRagdoll = false, Noclip = false, NoAnim = false, Invis = false, InfJump = false, AntiVoid = false, Godmode = false,
+    InstInteract = false, InfRange = false,
+    ESP = false, ESPSelf = false, ESPTeamCheck = false, ESPBox = false, ESPFilled = false, ESPName = false, ESPDist = false,
+    ESPSkeleton = false, ESPHealth = false, ESPPV = false, ESPWeapon = false, ESPDropped = false, ESPTracerOrigin ="Bottom",
+    BulletTracers = false, OffScreenArrows = false, GrappleHook = false, SitAir = false,
+    FreecamTPTargetMode = "Ground", FreecamCharVisible = false,
+    VehicleSpeed = 1, VehicleMaxSpeed = 0, VehicleFly = false, VehicleFlySpeed = 150, VehicleNoclip = false, VehicleBoost = false, VehicleBoostMode = "Camera", VehicleJumpPower = 80, VehicleAutoJump = true, VehicleExplodeEnabled = false,
+    Ghost = false,
+    KeybindHUD = false, UITransparency = 3, AccentColor ="Blue", Streamproof = false,
+    PearlChatNotifs = true, RobloxChatNotifs = false,
+    ChatTranslator = false, UncensoredChat = false, PlayerJoinLeaveNotifs = false, AdminJoinNotif = false, TPMiniWindow = false,
+    Fullbright = false, FPSBoost = false,
+    Force1st = false, Force3rd = false, UnlockZoom = false,
+    FOV = 70,
+    AntiAFK = false, Notif = true, Watermark = true,
+    BubblesEnabled = true, DimmerEnabled = true, DimmerOpacity = 80,
+    XRay = false, XRayTransparency = 65, XRayKeepFloor = true, XRayHideDecals = true, XRayStyle = "Murs Propres"
+}
+
+function getCharacter()
+    return LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+end
+function getHumanoid()
+    local char = getCharacter()
+    return char:WaitForChild("Humanoid")
+end
+function getRoot()
+    local char = getCharacter()
+    return char:WaitForChild("HumanoidRootPart")
+end
+Players = game:GetService("Players")
+RunService = game:GetService("RunService")
+TweenService = game:GetService("TweenService")
+UserInputService = game:GetService("UserInputService")
+
+LocalPlayer = Players.LocalPlayer
+
+local parent = getSafeGuiParent()
+
+if getgenv().BloxFruitsUILoaded then
+    for _, child in ipairs(parent:GetChildren()) do
+        if child.Name == "BloxFruitsUI" or child.Name == "PearlUpdateUI" or child.Name == "PearlFreecamMenu" or child.Name == "PearlFreecamCrosshair" or child.Name == "PearlTacticalRadar" or child.Name == "PearlDangerWarning" then
+            child:Destroy()
+        end
+    end
+    if V then
+        if C and C.All then
+            for _, conn in ipairs(C.All) do
+                pcall(function() conn:Disconnect() end)
+            end
+            C.All = {}
+        end
+        if V.FreecamConn then V.FreecamConn:Disconnect() V.FreecamConn = nil end
+        if V.FreecamInputConn then V.FreecamInputConn:Disconnect() V.FreecamInputConn = nil end
+        if V.FreecamMenuConn then V.FreecamMenuConn:Disconnect() V.FreecamMenuConn = nil end
+        if V.FreecamTeleportConn then V.FreecamTeleportConn:Disconnect() V.FreecamTeleportConn = nil end
+        if V.UnifiedInputConn then V.UnifiedInputConn:Disconnect() V.UnifiedInputConn = nil end
+        if V.ToggleKeyConn then V.ToggleKeyConn:Disconnect() V.ToggleKeyConn = nil end
+        if V.RailHWheelConn then V.RailHWheelConn:Disconnect() V.RailHWheelConn = nil end
+        if V.RailHHeartbeatConn then V.RailHHeartbeatConn:Disconnect() V.RailHHeartbeatConn = nil end
+        if V.InspectorClickConn then V.InspectorClickConn:Disconnect() V.InspectorClickConn = nil end
+        if V.RailFollowConn then V.RailFollowConn:Disconnect() V.RailFollowConn = nil end
+        V.RailAttached = nil
+        if V.HitboxConn then V.HitboxConn:Disconnect() V.HitboxConn = nil end
+        if V.BhopConn then V.BhopConn:Disconnect() V.BhopConn = nil end
+        if V.VehicleBoostHoldConn then V.VehicleBoostHoldConn:Disconnect() V.VehicleBoostHoldConn = nil end
+        if V.VehicleBoostEndConn then V.VehicleBoostEndConn:Disconnect() V.VehicleBoostEndConn = nil end
+        if xrayConn then xrayConn:Disconnect() xrayConn = nil end
+        if restoreXRay then
+            pcall(restoreXRay)
+        else
+            if origXRayTransparencies then
+                for part, orig in pairs(origXRayTransparencies) do
+                    if part and part.Parent then pcall(function() part.Transparency = orig end) end
+                end
+                origXRayTransparencies = {}
+            end
+            if origMaterials then
+                for part, mat in pairs(origMaterials) do
+                    if part and part.Parent then pcall(function() part.Material = mat end) end
+                end
+                origMaterials = {}
+            end
+            if origDecalTransparencies then
+                for dec, orig in pairs(origDecalTransparencies) do
+                    if dec and dec.Parent then pcall(function() dec.Transparency = orig end) end
+                end
+                origDecalTransparencies = {}
+            end
+        end
+        V.Freecam = false
+    end
+end
+getgenv().BloxFruitsUILoaded = true
+
+theme = setmetatable({
+    text = Color3.fromRGB(235, 235, 242),
+    sub = Color3.fromRGB(130, 134, 152),
+    textDim = Color3.fromRGB(130, 134, 152),
+    panel = Color3.fromRGB(14, 15, 22),
+    panel2 = Color3.fromRGB(18, 19, 28),
+    card = Color3.fromRGB(23, 24, 35),
+    cardHover = Color3.fromRGB(31, 33, 47),
+    border = Color3.fromRGB(44, 46, 62),
+    accent = Color3.fromRGB(145, 120, 255),
+    accent2 = Color3.fromRGB(90, 160, 255),
+    danger = Color3.fromRGB(220, 60, 60),
+}, {
+    __index = function(tbl, key)
+        if key == "textDim" then return Color3.fromRGB(130, 134, 152) end
+        return Color3.fromRGB(200, 200, 200)
+    end
+})
+
+ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "PearlUpdateUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.DisplayOrder = 9999
+ScreenGui.Parent = parent
+
+function makeCorner(gui, radius)
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, radius)
+    corner.Parent = gui
+    return corner
+end
+
+function makeStroke(gui, color, thickness, transparency)
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = color or theme.border
+    stroke.Thickness = thickness or 1
+    stroke.Transparency = transparency or 0
+    stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    stroke.Parent = gui
+    return stroke
+end
+
+function makeGradient(gui, from, to, rotation)
+    local gradient = Instance.new("UIGradient")
+    gradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, from),
+        ColorSequenceKeypoint.new(1, to),
+    })
+    gradient.Rotation = rotation or 90
+    gradient.Parent = gui
+    return gradient
+end
+
+
+BackgroundDimmer = Instance.new("Frame")
+BackgroundDimmer.Name = "BackgroundDimmer"
+BackgroundDimmer.Size = UDim2.new(1, 0, 1, 0)
+BackgroundDimmer.Position = UDim2.new(0, 0, 0, 0)
+BackgroundDimmer.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+BackgroundDimmer.BackgroundTransparency = 1
+BackgroundDimmer.BorderSizePixel = 0
+BackgroundDimmer.ZIndex = 1
+BackgroundDimmer.Active = false
+BackgroundDimmer.Visible = false
+BackgroundDimmer.Parent = ScreenGui
+
+BubblesContainer = Instance.new("Frame")
+BubblesContainer.Name = "BubblesContainer"
+BubblesContainer.Size = UDim2.new(1, 0, 1, 0)
+BubblesContainer.Position = UDim2.new(0, 0, 0, 0)
+BubblesContainer.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+BubblesContainer.BackgroundTransparency = 1
+BubblesContainer.ClipsDescendants = true
+BubblesContainer.ZIndex = 2
+BubblesContainer.Active = false
+BubblesContainer.Parent = ScreenGui
+
+bubbles = {}
+numBubbles = 60
+
+for i = 1, numBubbles do
+    local b = Instance.new("Frame")
+    local size = math.random(7, 30)
+    b.Size = UDim2.new(0, size, 0, size)
+    local randCol = math.random()
+    if randCol > 0.65 then
+        b.BackgroundColor3 = theme.accent
+    elseif randCol > 0.35 then
+        b.BackgroundColor3 = Color3.fromRGB(175, 145, 255)
+    else
+        b.BackgroundColor3 = Color3.fromRGB(125, 95, 245)
+    end
+    b.BackgroundTransparency = math.random(55, 80) / 100
+    b.BorderSizePixel = 0
+    b.ZIndex = 2
+    b.Parent = BubblesContainer
+    makeCorner(b, 50)
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 255, 255)
+    stroke.Transparency = math.random(70, 90) / 100
+    stroke.Thickness = 1
+    stroke.Parent = b
+
+    local bubbleData = {
+        frame = b,
+        x = math.random(),
+        y = math.random(),
+        speed = math.random(30, 95) / 1000,
+        swaySpeed = math.random(10, 28) / 10,
+        swayAmp = math.random(6, 22) / 1000,
+        offset = math.random() * math.pi * 2
+    }
+    b.Position = UDim2.new(bubbleData.x, 0, bubbleData.y, 0)
+    table.insert(bubbles, bubbleData)
+end
+
+menuSound = nil
+
+function playClick()
+    pcall(function()
+        if not menuSound or not menuSound.Parent then
+            menuSound = Instance.new("Sound")
+            menuSound.SoundId = "rbxassetid://12222010"
+            menuSound.Volume = 0.18
+            menuSound.PlaybackSpeed = 0.9
+            menuSound.Parent = game:GetService("SoundService")
+        end
+        menuSound:Play()
+    end)
+end
+
+
+local Colors = {
+	Background = Color3.fromRGB(15, 15, 18),
+	Card = Color3.fromRGB(20, 20, 24),
+	CardSub = Color3.fromRGB(26, 26, 32),
+	Border = Color3.fromRGB(34, 34, 40),
+	BorderActive = Color3.fromRGB(65, 65, 78),
+	Accent = Color3.fromRGB(146, 112, 255),
+	AccentDark = Color3.fromRGB(44, 34, 76),
+	AccentLight = Color3.fromRGB(175, 145, 255),
+	Text = Color3.fromRGB(242, 242, 246),
+	TextDim = Color3.fromRGB(142, 142, 155),
+	TextMuted = Color3.fromRGB(86, 86, 98),
+	Success = Color3.fromRGB(115, 235, 145),
+	Warning = Color3.fromRGB(245, 185, 85),
+	Error = Color3.fromRGB(245, 95, 95),
+	Info = Color3.fromRGB(110, 185, 255)
+}
+
+local CategoryIcons = {
+	Information = "rbxassetid://7733964719",
+	Movement = "rbxassetid://7733955740",
+	Me = "rbxassetid://7743875962",
+	Protection = "rbxassetid://7734056608",
+	ESP = "rbxassetid://7733774602",
+	Aim = "rbxassetid://7733765307",
+	Teleport = "rbxassetid://7733919198",
+	Joueur = "rbxassetid://7743876054",
+	Server = "rbxassetid://7734053426",
+	Vehicle = "rbxassetid://7733708835",
+	AutoFarm = "rbxassetid://7733955511",
+	Fun = "rbxassetid://7733955511",
+	Settings = "rbxassetid://7734053495",
+	Config = "rbxassetid://7743868936",
+	Code = "rbxassetid://7733749837",
+	Spy = "rbxassetid://7733774602"
+}
+
+local function CreateTween(instance, properties, duration, style, direction)
+	local info = TweenInfo.new(
+		duration or 0.25,
+		style or Enum.EasingStyle.Quart,
+		direction or Enum.EasingDirection.Out
+	)
+	local tween = TweenService:Create(instance, info, properties)
+	tween:Play()
+	return tween
+end
+
+Watermark = Instance.new("Frame")
+Watermark.Name = "Watermark"
+Watermark.Size = UDim2.new(0, 0, 0, 26)
+Watermark.Position = UDim2.new(0, 18, 0, 18)
+Watermark.BackgroundColor3 = Colors.Background
+Watermark.BorderSizePixel = 0
+Watermark.AutomaticSize = Enum.AutomaticSize.X
+Watermark.Active = true
+Watermark.ZIndex = 100
+Watermark.Parent = ScreenGui
+
+local WmCorner = Instance.new("UICorner")
+WmCorner.CornerRadius = UDim.new(0, 6)
+WmCorner.Parent = Watermark
+
+local WmStroke = Instance.new("UIStroke")
+WmStroke.Color = Colors.Border
+WmStroke.Thickness = 1
+WmStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+WmStroke.Parent = Watermark
+
+local wmBar = Instance.new("Frame")
+wmBar.Name = "AccentBar"
+wmBar.Size = UDim2.new(0, 3, 0, 16)
+wmBar.Position = UDim2.new(0, 4, 0.5, -8)
+wmBar.BackgroundColor3 = Colors.Accent
+wmBar.BorderSizePixel = 0
+wmBar.ZIndex = 101
+wmBar.Parent = Watermark
+
+local WmBarCorner = Instance.new("UICorner")
+WmBarCorner.CornerRadius = UDim.new(0, 2)
+WmBarCorner.Parent = wmBar
+
+local WatermarkText = Instance.new("TextLabel")
+WatermarkText.Name = "WatermarkText"
+WatermarkText.Size = UDim2.new(0, 0, 1, 0)
+WatermarkText.Position = UDim2.new(0, 13, 0, 0)
+WatermarkText.BackgroundTransparency = 1
+WatermarkText.AutomaticSize = Enum.AutomaticSize.X
+WatermarkText.Text = "Pearl HUB | " .. (LocalPlayer and LocalPlayer.Name or "user") .. " | 60 FPS"
+WatermarkText.TextColor3 = Colors.Text
+WatermarkText.TextSize = 12
+WatermarkText.Font = Enum.Font.GothamMedium
+WatermarkText.TextXAlignment = Enum.TextXAlignment.Left
+WatermarkText.ZIndex = 101
+WatermarkText.Parent = Watermark
+
+local WmPadding = Instance.new("UIPadding")
+WmPadding.PaddingTop = UDim.new(0, 0)
+WmPadding.PaddingBottom = UDim.new(0, 0)
+WmPadding.PaddingLeft = UDim.new(0, 6)
+WmPadding.PaddingRight = UDim.new(0, 12)
+WmPadding.Parent = Watermark
+
+
+local WatermarkPlayerCard = Instance.new("Frame")
+WatermarkPlayerCard.Name = "WatermarkPlayerCard"
+WatermarkPlayerCard.Size = UDim2.new(0, 0, 0, 24)
+WatermarkPlayerCard.Position = UDim2.new(0, 0, 1, 6)
+WatermarkPlayerCard.BackgroundColor3 = Colors.Background
+WatermarkPlayerCard.BorderSizePixel = 0
+WatermarkPlayerCard.AutomaticSize = Enum.AutomaticSize.X
+WatermarkPlayerCard.ZIndex = 100
+WatermarkPlayerCard.Parent = Watermark
+
+local WmPlayerCorner = Instance.new("UICorner")
+WmPlayerCorner.CornerRadius = UDim.new(0, 6)
+WmPlayerCorner.Parent = WatermarkPlayerCard
+
+local WmPlayerStroke = Instance.new("UIStroke")
+WmPlayerStroke.Color = Colors.Border
+WmPlayerStroke.Thickness = 1
+WmPlayerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+WmPlayerStroke.Parent = WatermarkPlayerCard
+
+local WmPlayerBar = Instance.new("Frame")
+WmPlayerBar.Name = "AccentBar"
+WmPlayerBar.Size = UDim2.new(0, 3, 0, 14)
+WmPlayerBar.Position = UDim2.new(0, 4, 0.5, -7)
+WmPlayerBar.BackgroundColor3 = Colors.Accent
+WmPlayerBar.BorderSizePixel = 0
+WmPlayerBar.ZIndex = 101
+WmPlayerBar.Parent = WatermarkPlayerCard
+
+local WmPlayerBarCorner = Instance.new("UICorner")
+WmPlayerBarCorner.CornerRadius = UDim.new(0, 2)
+WmPlayerBarCorner.Parent = WmPlayerBar
+
+local PlayerIcon = Instance.new("ImageLabel")
+PlayerIcon.Name = "PlayerIcon"
+PlayerIcon.Size = UDim2.new(0, 13, 0, 13)
+PlayerIcon.Position = UDim2.new(0, 12, 0.5, -6.5)
+PlayerIcon.BackgroundTransparency = 1
+PlayerIcon.Image = "rbxassetid://7743876054"
+PlayerIcon.ImageColor3 = Colors.Accent
+PlayerIcon.ZIndex = 101
+PlayerIcon.Parent = WatermarkPlayerCard
+
+local PlayerCountText = Instance.new("TextLabel")
+PlayerCountText.Name = "PlayerCountText"
+PlayerCountText.Size = UDim2.new(0, 0, 1, 0)
+PlayerCountText.Position = UDim2.new(0, 29, 0, 0)
+PlayerCountText.BackgroundTransparency = 1
+PlayerCountText.AutomaticSize = Enum.AutomaticSize.X
+PlayerCountText.Text = "0 / 0 joueurs"
+PlayerCountText.TextColor3 = Colors.Text
+PlayerCountText.TextSize = 11.5
+PlayerCountText.Font = Enum.Font.GothamMedium
+PlayerCountText.TextXAlignment = Enum.TextXAlignment.Left
+PlayerCountText.ZIndex = 101
+PlayerCountText.Parent = WatermarkPlayerCard
+
+local WmPlayerPadding = Instance.new("UIPadding")
+WmPlayerPadding.PaddingTop = UDim.new(0, 0)
+WmPlayerPadding.PaddingBottom = UDim.new(0, 0)
+WmPlayerPadding.PaddingLeft = UDim.new(0, 6)
+WmPlayerPadding.PaddingRight = UDim.new(0, 12)
+WmPlayerPadding.Parent = WatermarkPlayerCard
+
+local function updateWatermarkPlayerCount()
+	pcall(function()
+		local count = #Players:GetPlayers()
+		local maxP = Players.MaxPlayers
+		if maxP and maxP > 0 then
+			PlayerCountText.Text = tostring(count) .. " / " .. tostring(maxP) .. " joueurs"
+		else
+			PlayerCountText.Text = tostring(count) .. " joueurs"
+		end
+	end)
+end
+updateWatermarkPlayerCount()
+Players.PlayerAdded:Connect(function()
+	task.wait(0.2)
+	updateWatermarkPlayerCount()
+end)
+Players.PlayerRemoving:Connect(function()
+	task.defer(updateWatermarkPlayerCount)
+end)
+
+local wmDragging = false
+local wmDragStart, wmStartPos
+
+local function startWmDrag(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		wmDragging = true
+		wmDragStart = input.Position
+		wmStartPos = Watermark.Position
+
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				wmDragging = false
+			end
+		end)
+	end
+end
+
+Watermark.InputBegan:Connect(startWmDrag)
+if WatermarkPlayerCard then
+	WatermarkPlayerCard.Active = true
+	WatermarkPlayerCard.InputBegan:Connect(startWmDrag)
+end
+
+UserInputService.InputChanged:Connect(function(input)
+	if wmDragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local delta = input.Position - wmDragStart
+		Watermark.Position = UDim2.new(
+			wmStartPos.X.Scale,
+			wmStartPos.X.Offset + delta.X,
+			wmStartPos.Y.Scale,
+			wmStartPos.Y.Offset + delta.Y
+		)
+	end
+end)
+
+local lastFpsTime = tick()
+local fpsFrames = 0
+RunService.RenderStepped:Connect(function()
+	fpsFrames = fpsFrames + 1
+	local now = tick()
+	if now - lastFpsTime >= 0.25 then
+		local curFps = math.floor(fpsFrames / (now - lastFpsTime))
+		WatermarkText.Text = "Pearl HUB | " .. (LocalPlayer and LocalPlayer.Name or "user") .. " | " .. curFps .. " FPS"
+		if updateWatermarkPlayerCount then updateWatermarkPlayerCount() end
+		fpsFrames = 0
+		lastFpsTime = now
+	end
+end)
+
+NotificationContainer = Instance.new("Frame")
+NotificationContainer.Name = "PearlNotificationContainer"
+NotificationContainer.Size = UDim2.new(0, 320, 1, -40)
+NotificationContainer.Position = UDim2.new(1, -336, 0, 20)
+NotificationContainer.BackgroundTransparency = 1
+NotificationContainer.BorderSizePixel = 0
+NotificationContainer.ZIndex = 500
+NotificationContainer.ClipsDescendants = false
+NotificationContainer.Parent = ScreenGui
+
+local NotificationLayout = Instance.new("UIListLayout")
+NotificationLayout.SortOrder = Enum.SortOrder.LayoutOrder
+NotificationLayout.Padding = UDim.new(0, 8)
+NotificationLayout.VerticalAlignment = Enum.VerticalAlignment.Top
+NotificationLayout.Parent = NotificationContainer
+
+local lastNotifyKey = nil
+local lastNotifyTime = 0
+local activeNotifCards = {}
+
+function notify(title, text, color)
+	if V and V.Notif == false then return end
+	title = tostring(title or "Pearl Hub"):gsub("<[^>]->", "")
+	text = tostring(text or ""):gsub("<[^>]->", "")
+
+	local key = title .. "|" .. text
+	local now = os.clock()
+	if key == lastNotifyKey and (now - lastNotifyTime) < 1.0 then
+		return
+	end
+	lastNotifyKey = key
+	lastNotifyTime = now
+
+	local notifColor = color or (theme and theme.accent) or Color3.fromRGB(145, 120, 255)
+
+	
+	if #activeNotifCards >= 5 then
+		local oldest = table.remove(activeNotifCards, 1)
+		if oldest and oldest.dismiss then
+			pcall(oldest.dismiss)
+		end
+	end
+
+	local textLen = string.len(text)
+	local cardHeight = textLen > 48 and 72 or 62
+
+	local Card = Instance.new("Frame")
+	Card.Name = "PearlNotifCard"
+	Card.Size = UDim2.new(1, 0, 0, cardHeight)
+	Card.Position = UDim2.new(0, 120, 0, 0)
+	Card.BackgroundColor3 = Color3.fromRGB(17, 18, 26)
+	Card.BorderSizePixel = 0
+	Card.ClipsDescendants = true
+	Card.BackgroundTransparency = 1
+	Card.ZIndex = 501
+
+	local CardScale = Instance.new("UIScale")
+	CardScale.Scale = 0.8
+	CardScale.Parent = Card
+
+	local UICorner = Instance.new("UICorner")
+	UICorner.CornerRadius = UDim.new(0, 10)
+	UICorner.Parent = Card
+
+	local UIStroke = Instance.new("UIStroke")
+	UIStroke.Color = notifColor
+	UIStroke.Thickness = 1.2
+	UIStroke.Transparency = 1
+	UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	UIStroke.Parent = Card
+
+	local CardGrad = Instance.new("UIGradient")
+	CardGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 27, 40)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 15, 22))
+	})
+	CardGrad.Rotation = 45
+	CardGrad.Parent = Card
+
+	
+	local LeftPill = Instance.new("Frame")
+	LeftPill.Name = "LeftPill"
+	LeftPill.Size = UDim2.new(0, 3.5, 0.65, 0)
+	LeftPill.Position = UDim2.new(0, 5, 0.5, 0)
+	LeftPill.AnchorPoint = Vector2.new(0, 0.5)
+	LeftPill.BackgroundColor3 = notifColor
+	LeftPill.BorderSizePixel = 0
+	LeftPill.BackgroundTransparency = 1
+	LeftPill.ZIndex = 502
+	LeftPill.Parent = Card
+	local pillCorner = Instance.new("UICorner")
+	pillCorner.CornerRadius = UDim.new(1, 0)
+	pillCorner.Parent = LeftPill
+
+	
+	local IconBox = Instance.new("Frame")
+	IconBox.Name = "IconBox"
+	IconBox.Size = UDim2.new(0, 34, 0, 34)
+	IconBox.Position = UDim2.new(0, 15, 0.5, 0)
+	IconBox.AnchorPoint = Vector2.new(0, 0.5)
+	IconBox.BackgroundColor3 = Color3.fromRGB(24, 25, 36)
+	IconBox.BorderSizePixel = 0
+	IconBox.BackgroundTransparency = 1
+	IconBox.ZIndex = 502
+	IconBox.Parent = Card
+	local ibCorner = Instance.new("UICorner")
+	ibCorner.CornerRadius = UDim.new(0, 8)
+	ibCorner.Parent = IconBox
+	local ibStroke = Instance.new("UIStroke")
+	ibStroke.Color = Color3.fromRGB(48, 50, 70)
+	ibStroke.Thickness = 1
+	ibStroke.Transparency = 1
+	ibStroke.Parent = IconBox
+
+	
+	local iconId = nil
+	if CategoryIcons and CategoryIcons[title] then
+		iconId = CategoryIcons[title]
+	else
+		local lContext = string.lower(title .. " " .. text)
+		if CategoryIcons then
+			for catName, catIcon in pairs(CategoryIcons) do
+				if string.find(lContext, string.lower(catName)) then
+					iconId = catIcon
+					break
+				end
+			end
+		end
+	end
+	if not iconId then
+		local lC = string.lower(title .. " " .. text)
+		if string.find(lC, "aim") or string.find(lC, "lock") or string.find(lC, "fov") or string.find(lC, "trigger") then
+			iconId = CategoryIcons and CategoryIcons.Aim or "rbxassetid://7733765307"
+		elseif string.find(lC, "teleport") or string.find(lC, "tp") or string.find(lC, "waypoint") then
+			iconId = CategoryIcons and CategoryIcons.Teleport or "rbxassetid://7733919198"
+		elseif string.find(lC, "esp") or string.find(lC, "visual") or string.find(lC, "chams") then
+			iconId = CategoryIcons and CategoryIcons.ESP or "rbxassetid://7733774602"
+		elseif string.find(lC, "fly") or string.find(lC, "speed") or string.find(lC, "noclip") or string.find(lC, "desync") then
+			iconId = CategoryIcons and CategoryIcons.Movement or "rbxassetid://7733955740"
+		elseif string.find(lC, "veh") or string.find(lC, "car") or string.find(lC, "boat") then
+			iconId = CategoryIcons and CategoryIcons.Vehicle or "rbxassetid://7733708835"
+		elseif string.find(lC, "autofarm") or string.find(lC, "farm") or string.find(lC, "race") or string.find(lC, "course") then
+			iconId = CategoryIcons and CategoryIcons.AutoFarm or "rbxassetid://7733955511"
+		elseif string.find(lC, "player") or string.find(lC, "joueur") then
+			iconId = CategoryIcons and CategoryIcons.Joueur or "rbxassetid://7743876054"
+		elseif string.find(lC, "server") or string.find(lC, "troll") or string.find(lC, "kick") then
+			iconId = CategoryIcons and CategoryIcons.Server or "rbxassetid://7734053426"
+		elseif string.find(lC, "keybind") or string.find(lC, "setting") then
+			iconId = CategoryIcons and CategoryIcons.Settings or "rbxassetid://7734053495"
+		else
+			iconId = (CategoryIcons and CategoryIcons.Me) or "rbxassetid://7733964719"
+		end
+	end
+
+	local Icon = Instance.new("ImageLabel")
+	Icon.Name = "Icon"
+	Icon.Size = UDim2.new(0, 18, 0, 18)
+	Icon.Position = UDim2.new(0.5, 0, 0.5, 0)
+	Icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	Icon.BackgroundTransparency = 1
+	Icon.Image = iconId
+	Icon.ImageColor3 = notifColor
+	Icon.ImageTransparency = 1
+	Icon.ZIndex = 503
+	Icon.Parent = IconBox
+
+	
+	local TitleLabel = Instance.new("TextLabel")
+	TitleLabel.Name = "TitleLabel"
+	TitleLabel.Size = UDim2.new(1, -95, 0, 18)
+	TitleLabel.Position = UDim2.new(0, 58, 0, 10)
+	TitleLabel.BackgroundTransparency = 1
+	TitleLabel.Font = Enum.Font.GothamBold
+	TitleLabel.Text = string.upper(title)
+	TitleLabel.TextColor3 = notifColor
+	TitleLabel.TextSize = 12
+	TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+	TitleLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	TitleLabel.TextTransparency = 1
+	TitleLabel.ZIndex = 502
+	TitleLabel.Parent = Card
+
+	
+	local MessageLabel = Instance.new("TextLabel")
+	MessageLabel.Name = "MessageLabel"
+	MessageLabel.Size = UDim2.new(1, -90, 0, cardHeight > 64 and 34 or 22)
+	MessageLabel.Position = UDim2.new(0, 58, 0, 28)
+	MessageLabel.BackgroundTransparency = 1
+	MessageLabel.Font = Enum.Font.GothamMedium
+	MessageLabel.Text = text
+	MessageLabel.TextColor3 = Color3.fromRGB(230, 230, 240)
+	MessageLabel.TextSize = 11
+	MessageLabel.TextXAlignment = Enum.TextXAlignment.Left
+	MessageLabel.TextYAlignment = Enum.TextYAlignment.Top
+	MessageLabel.TextWrapped = true
+	MessageLabel.TextTransparency = 1
+	MessageLabel.ZIndex = 502
+	MessageLabel.Parent = Card
+
+	
+	local CloseBtn = Instance.new("TextButton")
+	CloseBtn.Name = "CloseBtn"
+	CloseBtn.Size = UDim2.new(0, 20, 0, 20)
+	CloseBtn.Position = UDim2.new(1, -26, 0, 7)
+	CloseBtn.BackgroundTransparency = 1
+	CloseBtn.Text = "X"
+	CloseBtn.TextColor3 = Color3.fromRGB(130, 134, 152)
+	CloseBtn.Font = Enum.Font.GothamBold
+	CloseBtn.TextSize = 11
+	CloseBtn.TextTransparency = 1
+	CloseBtn.ZIndex = 504
+	CloseBtn.Parent = Card
+
+	
+	local ProgressBarBg = Instance.new("Frame")
+	ProgressBarBg.Name = "ProgressBarBg"
+	ProgressBarBg.Size = UDim2.new(1, -24, 0, 2)
+	ProgressBarBg.Position = UDim2.new(0, 12, 1, -4)
+	ProgressBarBg.BackgroundColor3 = Color3.fromRGB(28, 30, 42)
+	ProgressBarBg.BorderSizePixel = 0
+	ProgressBarBg.BackgroundTransparency = 1
+	ProgressBarBg.ZIndex = 502
+	ProgressBarBg.Parent = Card
+	local pbCorner = Instance.new("UICorner")
+	pbCorner.CornerRadius = UDim.new(1, 0)
+	pbCorner.Parent = ProgressBarBg
+
+	local ProgressBar = Instance.new("Frame")
+	ProgressBar.Name = "ProgressBar"
+	ProgressBar.Size = UDim2.new(1, 0, 1, 0)
+	ProgressBar.BackgroundColor3 = notifColor
+	ProgressBar.BorderSizePixel = 0
+	ProgressBar.ZIndex = 503
+	ProgressBar.Parent = ProgressBarBg
+	local fillCorner = Instance.new("UICorner")
+	fillCorner.CornerRadius = UDim.new(1, 0)
+	fillCorner.Parent = ProgressBar
+
+	local BarGrad = Instance.new("UIGradient")
+	BarGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, notifColor),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(90, 160, 255))
+	})
+	BarGrad.Parent = ProgressBar
+
+	Card.Parent = NotificationContainer
+
+	local notifEntry = {card = Card, dismissed = false}
+	table.insert(activeNotifCards, notifEntry)
+
+	
+	pcall(function()
+		local sound = Instance.new("Sound")
+		sound.SoundId = "rbxassetid://6895079853"
+		sound.Volume = 0.35
+		sound.Parent = game:GetService("SoundService")
+		sound:Play()
+		game:GetService("Debris"):AddItem(sound, 1.5)
+	end)
+
+	
+	local enterDuration = 0.38
+	CreateTween(Card, {Position = UDim2.new(0, 0, 0, 0), BackgroundTransparency = 0.04}, enterDuration, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	CreateTween(CardScale, {Scale = 1}, enterDuration, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	CreateTween(UIStroke, {Transparency = 0.45}, enterDuration, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+	CreateTween(LeftPill, {BackgroundTransparency = 0}, 0.25)
+	CreateTween(IconBox, {BackgroundTransparency = 0}, 0.25)
+	CreateTween(ibStroke, {Transparency = 0.4}, 0.25)
+	CreateTween(Icon, {ImageTransparency = 0}, 0.25)
+	CreateTween(TitleLabel, {TextTransparency = 0}, 0.25)
+	CreateTween(MessageLabel, {TextTransparency = 0}, 0.25)
+	CreateTween(CloseBtn, {TextTransparency = 0.4}, 0.25)
+	CreateTween(ProgressBarBg, {BackgroundTransparency = 0.5}, 0.25)
+
+	
+	CreateTween(ProgressBar, {Size = UDim2.new(0, 0, 1, 0)}, 3.2, Enum.EasingStyle.Linear)
+
+	local isHovered = false
+	local function dismissNotif()
+		if notifEntry.dismissed then return end
+		notifEntry.dismissed = true
+
+		
+		for idx, entry in ipairs(activeNotifCards) do
+			if entry == notifEntry then
+				table.remove(activeNotifCards, idx)
+				break
+			end
+		end
+
+		local exitDuration = 0.28
+		local exitTween = CreateTween(Card, {
+			Position = UDim2.new(0, 120, 0, 0),
+			BackgroundTransparency = 1
+		}, exitDuration, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+
+		CreateTween(CardScale, {Scale = 0.8}, exitDuration, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+		CreateTween(UIStroke, {Transparency = 1}, 0.2)
+		CreateTween(LeftPill, {BackgroundTransparency = 1}, 0.2)
+		CreateTween(IconBox, {BackgroundTransparency = 1}, 0.2)
+		CreateTween(ibStroke, {Transparency = 1}, 0.2)
+		CreateTween(Icon, {ImageTransparency = 1}, 0.2)
+		CreateTween(TitleLabel, {TextTransparency = 1}, 0.2)
+		CreateTween(MessageLabel, {TextTransparency = 1}, 0.2)
+		CreateTween(CloseBtn, {TextTransparency = 1}, 0.2)
+		CreateTween(ProgressBarBg, {BackgroundTransparency = 1}, 0.2)
+
+		exitTween.Completed:Connect(function()
+			
+			local collapseTween = CreateTween(Card, {Size = UDim2.new(1, 0, 0, 0)}, 0.18, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+			collapseTween.Completed:Connect(function()
+				Card:Destroy()
+			end)
+		end)
+	end
+	notifEntry.dismiss = dismissNotif
+
+	
+	Card.MouseEnter:Connect(function()
+		isHovered = true
+		CreateTween(UIStroke, {Transparency = 0.1, Color = Color3.fromRGB(175, 145, 255)}, 0.15)
+		CreateTween(Card, {BackgroundColor3 = Color3.fromRGB(25, 26, 38)}, 0.15)
+		CreateTween(CloseBtn, {TextTransparency = 0}, 0.15)
+	end)
+	Card.MouseLeave:Connect(function()
+		isHovered = false
+		CreateTween(UIStroke, {Transparency = 0.45, Color = notifColor}, 0.2)
+		CreateTween(Card, {BackgroundColor3 = Color3.fromRGB(17, 18, 26)}, 0.2)
+		CreateTween(CloseBtn, {TextTransparency = 0.4}, 0.2)
+	end)
+
+	CloseBtn.MouseEnter:Connect(function()
+		CreateTween(CloseBtn, {TextColor3 = Color3.fromRGB(255, 80, 80)}, 0.15)
+	end)
+	CloseBtn.MouseLeave:Connect(function()
+		CreateTween(CloseBtn, {TextColor3 = Color3.fromRGB(130, 134, 152)}, 0.15)
+	end)
+	CloseBtn.MouseButton1Click:Connect(dismissNotif)
+
+	
+	task.delay(3.2, function()
+		while isHovered and not notifEntry.dismissed do
+			task.wait(0.25)
+		end
+		if not notifEntry.dismissed then
+			dismissNotif()
+		end
+	end)
+end
+_G.notify = notify
+_G.PearlNotify = notify
+
+defaultWindowSize = UDim2.new(0, 800, 0, 540)
+defaultWindowPos = UDim2.new(0.5, -400, 0.5, -270)
+savedWindowPos = defaultWindowPos
+savedWindowSize = defaultWindowSize
+
+Panel = Instance.new("Frame")
+Panel.Name = "PearlMasterPanel"
+Panel.Size = defaultWindowSize
+Panel.Position = defaultWindowPos
+Panel.BackgroundTransparency = 1
+Panel.BorderSizePixel = 0
+Panel.Visible = true
+Panel.Active = true
+Panel.ZIndex = 5
+Panel.Parent = ScreenGui
+
+PanelScale = Instance.new("UIScale")
+PanelScale.Scale = 1
+PanelScale.Parent = Panel
+
+BloxFruitsPanel = Panel
+
+Sidebar = Instance.new("Frame")
+Sidebar.Name = "Sidebar"
+Sidebar.Size = UDim2.new(0, 68, 1, 0)
+Sidebar.Position = UDim2.new(0, 0, 0, 0)
+Sidebar.BackgroundColor3 = Colors.Background
+Sidebar.BorderSizePixel = 0
+Sidebar.ZIndex = 6
+Sidebar.Parent = Panel
+
+local SidebarCorner = Instance.new("UICorner")
+SidebarCorner.CornerRadius = UDim.new(0, 14)
+SidebarCorner.Parent = Sidebar
+
+local SidebarStroke = Instance.new("UIStroke")
+SidebarStroke.Color = Colors.Border
+SidebarStroke.Thickness = 1
+SidebarStroke.Parent = Sidebar
+
+local LogoContainer = Instance.new("Frame")
+LogoContainer.Name = "LogoContainer"
+LogoContainer.Size = UDim2.new(0, 44, 0, 44)
+LogoContainer.Position = UDim2.new(0.5, -22, 0, 14)
+LogoContainer.BackgroundColor3 = Colors.Card
+LogoContainer.BorderSizePixel = 0
+LogoContainer.ZIndex = 7
+LogoContainer.Parent = Sidebar
+
+local LogoCorner = Instance.new("UICorner")
+LogoCorner.CornerRadius = UDim.new(0, 10)
+LogoCorner.Parent = LogoContainer
+
+local LogoStroke = Instance.new("UIStroke")
+LogoStroke.Color = Colors.Border
+LogoStroke.Thickness = 1
+LogoStroke.Parent = LogoContainer
+
+local LogoImg = Instance.new("ImageLabel")
+LogoImg.Name = "LogoImage"
+LogoImg.Size = UDim2.new(1, -6, 1, -6)
+LogoImg.Position = UDim2.new(0.5, 0, 0.5, 0)
+LogoImg.AnchorPoint = Vector2.new(0.5, 0.5)
+LogoImg.BackgroundTransparency = 1
+LogoImg.ScaleType = Enum.ScaleType.Fit
+LogoImg.ZIndex = 8
+LogoImg.Parent = LogoContainer
+
+local LogoUrl = "https://i.ibb.co/9HT9Yt3X/logo.png"
+
+task.spawn(function()
+	local loaded = false
+	pcall(function()
+		local req = (syn and syn.request) or (http and http.request) or http_request or request
+		if req and writefile and getcustomasset then
+			local fileName = "pearl_logo.png"
+			if not (isfile and isfile(fileName)) then
+				local res = req({Url = LogoUrl, Method = "GET"})
+				if res and res.Body then
+					writefile(fileName, res.Body)
+				end
+			end
+			if isfile and isfile(fileName) then
+				LogoImg.Image = getcustomasset(fileName)
+				loaded = true
+			end
+		end
+	end)
+	if not loaded then
+		LogoImg.Image = LogoUrl
+	end
+end)
+
+local NavScroll = Instance.new("ScrollingFrame")
+NavScroll.Name = "NavScroll"
+NavScroll.Size = UDim2.new(1, 0, 1, -78)
+NavScroll.Position = UDim2.new(0, 0, 0, 68)
+NavScroll.BackgroundTransparency = 1
+NavScroll.BorderSizePixel = 0
+NavScroll.ScrollBarThickness = 2
+NavScroll.ScrollBarImageColor3 = Colors.BorderActive
+NavScroll.ScrollBarImageTransparency = 0.8
+NavScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+NavScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+NavScroll.ZIndex = 7
+NavScroll.Parent = Sidebar
+
+local NavLayout = Instance.new("UIListLayout")
+NavLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+NavLayout.SortOrder = Enum.SortOrder.LayoutOrder
+NavLayout.Padding = UDim.new(0, 6)
+NavLayout.Parent = NavScroll
+
+ContentPanel = Instance.new("Frame")
+ContentPanel.Name = "ContentPanel"
+ContentPanel.Size = UDim2.new(1, -82, 1, 0)
+ContentPanel.Position = UDim2.new(0, 82, 0, 0)
+ContentPanel.BackgroundTransparency = 1
+ContentPanel.ZIndex = 6
+ContentPanel.Parent = Panel
+
+TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Size = UDim2.new(1, 0, 0, 52)
+TopBar.Position = UDim2.new(0, 0, 0, 0)
+TopBar.BackgroundColor3 = Colors.Background
+TopBar.BorderSizePixel = 0
+TopBar.ZIndex = 7
+TopBar.Parent = ContentPanel
+
+local TopBarCorner = Instance.new("UICorner")
+TopBarCorner.CornerRadius = UDim.new(0, 14)
+TopBarCorner.Parent = TopBar
+
+local TopBarStroke = Instance.new("UIStroke")
+TopBarStroke.Color = Colors.Border
+TopBarStroke.Thickness = 1
+TopBarStroke.Parent = TopBar
+
+PanelHeader = TopBar
+
+PanelTitle = Instance.new("TextLabel")
+PanelTitle.Name = "PanelTitle"
+PanelTitle.Size = UDim2.new(0, 220, 1, 0)
+PanelTitle.Position = UDim2.new(0, 22, 0, 0)
+PanelTitle.BackgroundTransparency = 1
+PanelTitle.Font = Enum.Font.GothamBold
+PanelTitle.Text = "Information"
+PanelTitle.TextColor3 = Colors.Text
+PanelTitle.TextSize = 17
+PanelTitle.TextXAlignment = Enum.TextXAlignment.Left
+PanelTitle.ZIndex = 8
+PanelTitle.Parent = TopBar
+
+_G.NebulaHealth = _G.NebulaHealth or {
+    failedOptions = {}
+}
+
+function _G.reportOptionResult(name, success, err)
+    if not name then return end
+    local cleanName = tostring(name):gsub("<[^>]->", "")
+    if not success then
+        _G.NebulaHealth.failedOptions[cleanName] = tostring(err or "Erreur")
+    else
+        _G.NebulaHealth.failedOptions[cleanName] = nil
+    end
+    if _G.updateNebulaStatusUI then
+        pcall(_G.updateNebulaStatusUI)
+    end
+end
+
+local TopBarStatusPill = Instance.new("Frame")
+TopBarStatusPill.Name = "TopBarStatusPill"
+TopBarStatusPill.Size = UDim2.new(0, 130, 0, 32)
+TopBarStatusPill.Position = UDim2.new(1, -406, 0.5, -16)
+TopBarStatusPill.BackgroundColor3 = Color3.fromRGB(18, 16, 26)
+TopBarStatusPill.BorderSizePixel = 0
+TopBarStatusPill.ZIndex = 10
+TopBarStatusPill.Parent = TopBar
+
+local tbCorner = Instance.new("UICorner")
+tbCorner.CornerRadius = UDim.new(0, 9)
+tbCorner.Parent = TopBarStatusPill
+
+local tbStroke = Instance.new("UIStroke")
+tbStroke.Color = Color3.fromRGB(95, 55, 175)
+tbStroke.Thickness = 1.2
+tbStroke.Transparency = 0.3
+tbStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+tbStroke.Parent = TopBarStatusPill
+
+local tbDot = Instance.new("Frame")
+tbDot.Name = "Dot"
+tbDot.Size = UDim2.new(0, 7, 0, 7)
+tbDot.Position = UDim2.new(0, 12, 0.5, -3.5)
+tbDot.BackgroundColor3 = Color3.fromRGB(130, 70, 255)
+tbDot.BorderSizePixel = 0
+tbDot.ZIndex = 11
+tbDot.Parent = TopBarStatusPill
+local tbDotCorner = Instance.new("UICorner") tbDotCorner.CornerRadius = UDim.new(1, 0) tbDotCorner.Parent = tbDot
+
+local tbLabel = Instance.new("TextLabel")
+tbLabel.Name = "Label"
+tbLabel.Size = UDim2.new(1, -26, 1, 0)
+tbLabel.Position = UDim2.new(0, 26, 0, 0)
+tbLabel.BackgroundTransparency = 1
+tbLabel.Text = "PEARL DRIVING"
+tbLabel.TextColor3 = Color3.fromRGB(225, 215, 255)
+tbLabel.Font = Enum.Font.GothamBold
+tbLabel.TextSize = 11
+tbLabel.TextXAlignment = Enum.TextXAlignment.Left
+tbLabel.ZIndex = 11
+tbLabel.Parent = TopBarStatusPill
+
+_G.TopBarStatusElements = {
+    pill = TopBarStatusPill,
+    stroke = tbStroke,
+    dot = tbDot,
+    label = tbLabel,
+}
+
+local AvatarHolder = Instance.new("Frame")
+AvatarHolder.Name = "AvatarHolder"
+AvatarHolder.Size = UDim2.new(0, 36, 0, 36)
+AvatarHolder.Position = UDim2.new(1, -46, 0.5, -18)
+AvatarHolder.BackgroundColor3 = Colors.Card
+AvatarHolder.BorderSizePixel = 0
+AvatarHolder.ZIndex = 8
+AvatarHolder.Parent = TopBar
+
+local AvatarCorner = Instance.new("UICorner")
+AvatarCorner.CornerRadius = UDim.new(1, 0)
+AvatarCorner.Parent = AvatarHolder
+
+local AvatarStroke = Instance.new("UIStroke")
+AvatarStroke.Color = Colors.Border
+AvatarStroke.Thickness = 1
+AvatarStroke.Parent = AvatarHolder
+
+local AvatarImage = Instance.new("ImageLabel")
+AvatarImage.Name = "Avatar"
+AvatarImage.Size = UDim2.new(1, 0, 1, 0)
+AvatarImage.BackgroundTransparency = 1
+AvatarImage.ZIndex = 9
+AvatarImage.Parent = AvatarHolder
+
+local AvatarImageCorner = Instance.new("UICorner")
+AvatarImageCorner.CornerRadius = UDim.new(1, 0)
+AvatarImageCorner.Parent = AvatarImage
+
+task.spawn(function()
+	local thumbType = Enum.ThumbnailType.HeadShot
+	local thumbSize = Enum.ThumbnailSize.Size100x100
+	local content, isReady = Players:GetUserThumbnailAsync(LocalPlayer.UserId, thumbType, thumbSize)
+	if isReady then
+		AvatarImage.Image = content
+	end
+end)
+
+
+SearchContainer = Instance.new("Frame")
+SearchContainer.Name = "SearchContainer"
+SearchContainer.Size = UDim2.new(0, 210, 0, 32)
+SearchContainer.Position = UDim2.new(1, -266, 0.5, -16)
+SearchContainer.BackgroundColor3 = Colors.Card
+SearchContainer.BorderSizePixel = 0
+SearchContainer.ZIndex = 10
+SearchContainer.Parent = TopBar
+
+local SearchCorner = Instance.new("UICorner")
+SearchCorner.CornerRadius = UDim.new(0, 8)
+SearchCorner.Parent = SearchContainer
+
+local SearchStroke = Instance.new("UIStroke")
+SearchStroke.Name = "SearchStroke"
+SearchStroke.Color = Colors.Border
+SearchStroke.Thickness = 1
+SearchStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+SearchStroke.Parent = SearchContainer
+
+local SearchIcon = Instance.new("ImageLabel")
+SearchIcon.Name = "SearchIcon"
+SearchIcon.Size = UDim2.new(0, 14, 0, 14)
+SearchIcon.Position = UDim2.new(0, 10, 0.5, -7)
+SearchIcon.BackgroundTransparency = 1
+SearchIcon.Image = "rbxassetid://7733956411"
+SearchIcon.ImageColor3 = Colors.TextDim
+SearchIcon.ZIndex = 11
+SearchIcon.Parent = SearchContainer
+
+SearchBox = Instance.new("TextBox")
+SearchBox.Name = "SearchBox"
+SearchBox.Size = UDim2.new(1, -56, 1, 0)
+SearchBox.Position = UDim2.new(0, 30, 0, 0)
+SearchBox.BackgroundTransparency = 1
+SearchBox.Font = Enum.Font.GothamMedium
+SearchBox.PlaceholderText = "Rechercher une option..."
+SearchBox.PlaceholderColor3 = Colors.TextMuted
+SearchBox.Text = ""
+SearchBox.TextColor3 = Colors.Text
+SearchBox.TextSize = 11
+SearchBox.TextXAlignment = Enum.TextXAlignment.Left
+SearchBox.ClearTextOnFocus = false
+SearchBox.ZIndex = 11
+SearchBox.Parent = SearchContainer
+
+ClearSearchBtn = Instance.new("TextButton")
+ClearSearchBtn.Name = "ClearSearchBtn"
+ClearSearchBtn.Size = UDim2.new(0, 18, 0, 18)
+ClearSearchBtn.Position = UDim2.new(1, -24, 0.5, -9)
+ClearSearchBtn.BackgroundColor3 = Color3.fromRGB(28, 28, 36)
+ClearSearchBtn.BorderSizePixel = 0
+ClearSearchBtn.Text = "x"
+ClearSearchBtn.TextColor3 = Colors.TextDim
+ClearSearchBtn.Font = Enum.Font.GothamBold
+ClearSearchBtn.TextSize = 13
+ClearSearchBtn.AutoButtonColor = false
+ClearSearchBtn.Visible = false
+ClearSearchBtn.ZIndex = 12
+ClearSearchBtn.Parent = SearchContainer
+
+local ClearCorner = Instance.new("UICorner")
+ClearCorner.CornerRadius = UDim.new(1, 0)
+ClearCorner.Parent = ClearSearchBtn
+
+local ClearStroke = Instance.new("UIStroke")
+ClearStroke.Color = Colors.Border
+ClearStroke.Thickness = 1
+ClearStroke.Parent = ClearSearchBtn
+
+SearchContainer.MouseEnter:Connect(function()
+	if not SearchBox:IsFocused() then
+		CreateTween(SearchStroke, {Color = Colors.BorderActive}, 0.15)
+	end
+end)
+
+SearchContainer.MouseLeave:Connect(function()
+	if not SearchBox:IsFocused() then
+		CreateTween(SearchStroke, {Color = Colors.Border}, 0.15)
+	end
+end)
+
+SearchBox.Focused:Connect(function()
+	CreateTween(SearchStroke, {Color = Colors.Accent}, 0.2)
+	CreateTween(SearchIcon, {ImageColor3 = Colors.Accent}, 0.2)
+	CreateTween(SearchContainer, {Size = UDim2.new(0, 230, 0, 32), Position = UDim2.new(1, -286, 0.5, -16)}, 0.2)
+end)
+
+SearchBox.FocusLost:Connect(function()
+	CreateTween(SearchStroke, {Color = Colors.Border}, 0.2)
+	CreateTween(SearchIcon, {ImageColor3 = Colors.TextDim}, 0.2)
+	CreateTween(SearchContainer, {Size = UDim2.new(0, 210, 0, 32), Position = UDim2.new(1, -266, 0.5, -16)}, 0.2)
+end)
+
+ClearSearchBtn.MouseEnter:Connect(function()
+	CreateTween(ClearSearchBtn, {BackgroundColor3 = Color3.fromRGB(220, 50, 50), TextColor3 = Color3.fromRGB(255, 255, 255)}, 0.15)
+end)
+
+ClearSearchBtn.MouseLeave:Connect(function()
+	CreateTween(ClearSearchBtn, {BackgroundColor3 = Color3.fromRGB(28, 28, 36), TextColor3 = Colors.TextDim}, 0.15)
+end)
+
+ClearSearchBtn.MouseButton1Click:Connect(function()
+	SearchBox.Text = ""
+	if filterCards then
+		filterCards("")
+	end
+	ClearSearchBtn.Visible = false
+end)
+
+SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
+	local currentText = SearchBox.Text
+	if currentText and currentText ~= "" then
+		ClearSearchBtn.Visible = true
+	else
+		ClearSearchBtn.Visible = false
+	end
+	if filterCards then
+		filterCards(currentText)
+	end
+end)
+
+
+local UserTooltip = Instance.new("Frame")
+UserTooltip.Name = "UserTooltip"
+UserTooltip.Size = UDim2.new(0, 140, 0, 28)
+UserTooltip.Position = UDim2.new(1, -150, 0, 56)
+UserTooltip.BackgroundColor3 = Colors.Card
+UserTooltip.BorderSizePixel = 0
+UserTooltip.BackgroundTransparency = 1
+UserTooltip.Visible = false
+UserTooltip.ZIndex = 50
+UserTooltip.Parent = TopBar
+
+local TooltipCorner = Instance.new("UICorner")
+TooltipCorner.CornerRadius = UDim.new(0, 8)
+TooltipCorner.Parent = UserTooltip
+
+local TooltipStroke = Instance.new("UIStroke")
+TooltipStroke.Color = Colors.Border
+TooltipStroke.Thickness = 1
+TooltipStroke.Transparency = 1
+TooltipStroke.Parent = UserTooltip
+
+local TooltipLabel = Instance.new("TextLabel")
+TooltipLabel.Size = UDim2.new(1, 0, 1, 0)
+TooltipLabel.BackgroundTransparency = 1
+TooltipLabel.Font = Enum.Font.GothamMedium
+TooltipLabel.Text = "@" .. LocalPlayer.Name
+TooltipLabel.TextColor3 = Colors.Text
+TooltipLabel.TextSize = 11
+TooltipLabel.TextTransparency = 1
+TooltipLabel.ZIndex = 51
+TooltipLabel.Parent = UserTooltip
+
+AvatarHolder.MouseEnter:Connect(function()
+	UserTooltip.Visible = true
+	CreateTween(AvatarStroke, {Color = Colors.Accent}, 0.2)
+	CreateTween(AvatarHolder, {Size = UDim2.new(0, 38, 0, 38), Position = UDim2.new(1, -47, 0.5, -19)}, 0.2)
+	CreateTween(UserTooltip, {BackgroundTransparency = 0}, 0.2)
+	CreateTween(TooltipStroke, {Transparency = 0}, 0.2)
+	CreateTween(TooltipLabel, {TextTransparency = 0}, 0.2)
+end)
+
+AvatarHolder.MouseLeave:Connect(function()
+	CreateTween(AvatarStroke, {Color = Colors.Border}, 0.2)
+	CreateTween(AvatarHolder, {Size = UDim2.new(0, 36, 0, 36), Position = UDim2.new(1, -46, 0.5, -18)}, 0.2)
+	local fade = CreateTween(UserTooltip, {BackgroundTransparency = 1}, 0.2)
+	CreateTween(TooltipStroke, {Transparency = 1}, 0.2)
+	CreateTween(TooltipLabel, {TextTransparency = 1}, 0.2)
+	fade.Completed:Connect(function()
+		if UserTooltip.BackgroundTransparency == 1 then
+			UserTooltip.Visible = false
+		end
+	end)
+end)
+
+ContentArea = Instance.new("Frame")
+ContentArea.Name = "ContentArea"
+ContentArea.Size = UDim2.new(1, 0, 1, -64)
+ContentArea.Position = UDim2.new(0, 0, 0, 64)
+ContentArea.BackgroundColor3 = Colors.Background
+ContentArea.BorderSizePixel = 0
+ContentArea.ClipsDescendants = true
+ContentArea.ZIndex = 6
+ContentArea.Parent = ContentPanel
+
+local ContentAreaCorner = Instance.new("UICorner")
+ContentAreaCorner.CornerRadius = UDim.new(0, 14)
+ContentAreaCorner.Parent = ContentArea
+
+local ContentAreaStroke = Instance.new("UIStroke")
+ContentAreaStroke.Color = Colors.Border
+ContentAreaStroke.Thickness = 1
+ContentAreaStroke.Parent = ContentArea
+
+panels = {}
+local panelItemCounters = {}
+local function getNextLayoutOrder(parent)
+	if not parent then return 1 end
+	panelItemCounters[parent] = (panelItemCounters[parent] or 0) + 1
+	return panelItemCounters[parent]
+end
+
+AllRegisteredCards = {}
+local registeredCardsSet = {}
+
+function registerSearchCard(card, name, parent)
+	if card and parent and name then
+		if registeredCardsSet[card] then return end
+		registeredCardsSet[card] = true
+		local cleanSearchName = string.lower(tostring(name or "")):gsub("<[^>]->", "")
+		local assignedOrder = card.LayoutOrder
+		if not assignedOrder or assignedOrder <= 0 then
+			assignedOrder = getNextLayoutOrder(parent)
+			card.LayoutOrder = assignedOrder
+		end
+		pcall(function() card:SetAttribute("NebulaOrigOrder", assignedOrder) end)
+		table.insert(AllRegisteredCards, {
+			card = card,
+			name = cleanSearchName,
+			origParent = parent,
+			origOrder = assignedOrder
+		})
+	end
+end
+
+function createPanel(name)
+	local panel = Instance.new("ScrollingFrame")
+	panel.Name = name
+	panel.Size = UDim2.new(1, -24, 1, -24)
+	panel.Position = UDim2.new(0, 12, 0, 12)
+	panel.BackgroundTransparency = 1
+	panel.BorderSizePixel = 0
+	panel.ScrollBarThickness = 3
+	panel.ScrollBarImageColor3 = Colors.Accent
+	panel.ScrollBarImageTransparency = 0.6
+	panel.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	panel.CanvasSize = UDim2.new(0, 0, 0, 0)
+	panel.Visible = false
+	panel.ZIndex = 7
+	panel.Parent = ContentArea
+
+	local layout = Instance.new("UIListLayout")
+	layout.Padding = UDim.new(0, 10)
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Parent = panel
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop = UDim.new(0, 6)
+	pad.PaddingLeft = UDim.new(0, 6)
+	pad.PaddingRight = UDim.new(0, 8)
+	pad.PaddingBottom = UDim.new(0, 24)
+	pad.Parent = panel
+
+	panels[name] = panel
+	return panel
+end
+
+SearchPanel = createPanel("Search")
+
+local NoResultContainer = Instance.new("Frame")
+NoResultContainer.Name = "NoResultContainer"
+NoResultContainer.Size = UDim2.new(1, 0, 0, 130)
+NoResultContainer.BackgroundTransparency = 1
+NoResultContainer.Visible = false
+NoResultContainer.LayoutOrder = 999999
+NoResultContainer.Parent = SearchPanel
+
+local NoResultIcon = Instance.new("ImageLabel")
+NoResultIcon.Size = UDim2.new(0, 36, 0, 36)
+NoResultIcon.Position = UDim2.new(0.5, -18, 0, 20)
+NoResultIcon.BackgroundTransparency = 1
+NoResultIcon.Image = "rbxassetid://7733956411"
+NoResultIcon.ImageColor3 = Colors.TextMuted
+NoResultIcon.Parent = NoResultContainer
+
+local NoResultLabel = Instance.new("TextLabel")
+NoResultLabel.Size = UDim2.new(1, 0, 0, 24)
+NoResultLabel.Position = UDim2.new(0, 0, 0, 64)
+NoResultLabel.BackgroundTransparency = 1
+NoResultLabel.Font = Enum.Font.GothamMedium
+NoResultLabel.Text = "Aucune option trouvee"
+NoResultLabel.TextColor3 = Colors.TextDim
+NoResultLabel.TextSize = 13
+NoResultLabel.Parent = NoResultContainer
+
+local NoResultSub = Instance.new("TextLabel")
+NoResultSub.Size = UDim2.new(1, 0, 0, 18)
+NoResultSub.Position = UDim2.new(0, 0, 0, 90)
+NoResultSub.BackgroundTransparency = 1
+NoResultSub.Font = Enum.Font.Gotham
+NoResultSub.Text = "Essayez un autre mot-cle (ex: Speed, Aim, ESP, Fly...)"
+NoResultSub.TextColor3 = Colors.TextMuted
+NoResultSub.TextSize = 11
+NoResultSub.Parent = NoResultContainer
+
+function filterCards(query)
+	local rawQuery = tostring(query or "")
+	local cleanQuery = string.lower(rawQuery):match("^%s*(.-)%s*$")
+	if not cleanQuery or cleanQuery == "" then
+		if ClearSearchBtn then ClearSearchBtn.Visible = false end
+		for _, item in ipairs(AllRegisteredCards) do
+			if item.card and item.origParent then
+				if item.card.Parent ~= item.origParent then
+					item.card.Parent = item.origParent
+				end
+				local restoredOrder = item.origOrder
+				if not restoredOrder or restoredOrder <= 0 then
+					pcall(function() restoredOrder = item.card:GetAttribute("NebulaOrigOrder") end)
+				end
+				item.card.LayoutOrder = restoredOrder or 1
+				item.card.Visible = true
+			end
+		end
+		if SearchPanel then SearchPanel.Visible = false end
+		if NoResultContainer then NoResultContainer.Visible = false end
+		if switchCategory then
+			switchCategory(currentCategory)
+		end
+	else
+		if ClearSearchBtn then ClearSearchBtn.Visible = true end
+		for name, panel in pairs(panels) do
+			if name ~= "Search" then
+				panel.Visible = false
+			end
+		end
+		if SearchPanel then
+			SearchPanel.Visible = true
+			SearchPanel.Position = UDim2.new(0, 12, 0, 12)
+		end
+
+		local normalizedQuery = cleanQuery:gsub("[éèêë]", "e"):gsub("[àâä]", "a"):gsub("[ùûü]", "u"):gsub("[îï]", "i"):gsub("[ôö]", "o"):gsub("[ç]", "c")
+		local matchCount = 0
+		for _, item in ipairs(AllRegisteredCards) do
+			if item.card and item.origParent then
+				local normItemName = tostring(item.name or ""):gsub("[éèêë]", "e"):gsub("[àâä]", "a"):gsub("[ùûü]", "u"):gsub("[îï]", "i"):gsub("[ôö]", "o"):gsub("[ç]", "c")
+				if string.find(normItemName, normalizedQuery, 1, true) or string.find(item.name, cleanQuery, 1, true) then
+					matchCount = matchCount + 1
+					item.card.Parent = SearchPanel
+					item.card.LayoutOrder = matchCount
+					item.card.Visible = true
+				else
+					if item.card.Parent == SearchPanel then
+						item.card.Parent = item.origParent
+						local restoredOrder = item.origOrder
+						if not restoredOrder or restoredOrder <= 0 then
+							pcall(function() restoredOrder = item.card:GetAttribute("NebulaOrigOrder") end)
+						end
+						item.card.LayoutOrder = restoredOrder or 1
+					end
+				end
+			end
+		end
+
+		if matchCount == 0 then
+			PanelTitle.Text = "AUCUN RESULTAT"
+			if NoResultContainer then
+				NoResultContainer.Visible = true
+				if NoResultLabel then
+					NoResultLabel.Text = 'Aucune option pour "' .. rawQuery .. '"'
+				end
+			end
+		else
+			PanelTitle.Text = "RESULTATS (" .. matchCount .. ")"
+			if NoResultContainer then
+				NoResultContainer.Visible = false
+			end
+		end
+	end
+end
+
+function createCard(parent, order, height)
+	local card = Instance.new("Frame")
+	card.Size = UDim2.new(1, 0, 0, height or 46)
+	card.BackgroundColor3 = Colors.Card
+	card.BorderSizePixel = 0
+	local assignedOrder = (order and order > 0) and order or getNextLayoutOrder(parent)
+	card.LayoutOrder = assignedOrder
+	pcall(function() card:SetAttribute("NebulaOrigOrder", assignedOrder) end)
+	card.ZIndex = 8
+	card.Parent = parent
+
+	local cardCorner = Instance.new("UICorner")
+	cardCorner.CornerRadius = UDim.new(0, 10)
+	cardCorner.Parent = card
+
+	local cardStroke = Instance.new("UIStroke")
+	cardStroke.Color = Colors.Border
+	cardStroke.Thickness = 1
+	cardStroke.Parent = card
+
+	card.MouseEnter:Connect(function()
+		CreateTween(card, {BackgroundColor3 = Colors.CardSub}, 0.15)
+		CreateTween(cardStroke, {Color = Colors.BorderActive}, 0.15)
+	end)
+	card.MouseLeave:Connect(function()
+		CreateTween(card, {BackgroundColor3 = Colors.Card}, 0.15)
+		CreateTween(cardStroke, {Color = Colors.Border}, 0.15)
+	end)
+
+	return card
+end
+
+function createSectionHeader(parent, title, order)
+	local header = Instance.new("Frame")
+	header.Size = UDim2.new(1, 0, 0, 26)
+	header.BackgroundTransparency = 1
+	local assignedOrder = (order and order > 0) and order or getNextLayoutOrder(parent)
+	header.LayoutOrder = assignedOrder
+	pcall(function() header:SetAttribute("NebulaOrigOrder", assignedOrder) end)
+	header.ZIndex = 8
+	header.Parent = parent
+
+	local TitleContainer = Instance.new("Frame")
+	TitleContainer.Size = UDim2.new(0, 0, 1, 0)
+	TitleContainer.Position = UDim2.new(0.5, 0, 0.5, 0)
+	TitleContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+	TitleContainer.BackgroundTransparency = 1
+	TitleContainer.AutomaticSize = Enum.AutomaticSize.X
+	TitleContainer.Parent = header
+
+	local TitleLayout = Instance.new("UIListLayout")
+	TitleLayout.FillDirection = Enum.FillDirection.Horizontal
+	TitleLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	TitleLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	TitleLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	TitleLayout.Padding = UDim.new(0, 6)
+	TitleLayout.Parent = TitleContainer
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(0, 0, 1, 0)
+	lbl.AutomaticSize = Enum.AutomaticSize.X
+	lbl.BackgroundTransparency = 1
+	lbl.Text = tostring(title):upper()
+	lbl.TextColor3 = Colors.Accent
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 12
+	lbl.Parent = TitleContainer
+
+	local HelpIcon = Instance.new("ImageLabel")
+	HelpIcon.Size = UDim2.new(0, 13, 0, 13)
+	HelpIcon.BackgroundTransparency = 1
+	HelpIcon.Image = "rbxassetid://7733956210"
+	HelpIcon.ImageColor3 = Colors.Accent
+	HelpIcon.Parent = TitleContainer
+
+	return header
+end
+
+function setToggleBtn(btn, value)
+	if not btn then return end
+	local isEnabled = (value == true)
+	local stroke = btn:FindFirstChildOfClass("UIStroke")
+	if isEnabled then
+		btn.Text = "ON"
+		CreateTween(btn, {BackgroundColor3 = Colors.Accent, TextColor3 = Color3.fromRGB(255, 255, 255)}, 0.15)
+		if stroke then CreateTween(stroke, {Color = Colors.AccentLight}, 0.15) end
+	else
+		btn.Text = "OFF"
+		CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(24, 24, 28), TextColor3 = Colors.TextDim}, 0.15)
+		if stroke then CreateTween(stroke, {Color = Colors.Border}, 0.15) end
+	end
+end
+
+function createToggleCard(parent, text, subtext, order, getter, setter)
+	local card = createCard(parent, order, subtext and 54 or 46)
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(1, -80, 0, 16)
+	title.Position = UDim2.new(0, 14, 0, subtext and 8 or 15)
+	title.BackgroundTransparency = 1
+	title.Text = text
+	title.TextColor3 = Colors.Text
+	title.Font = Enum.Font.GothamMedium
+	title.TextSize = 12
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.ZIndex = 9
+	title.Parent = card
+
+	if subtext then
+		local sub = Instance.new("TextLabel")
+		sub.Size = UDim2.new(1, -80, 0, 14)
+		sub.Position = UDim2.new(0, 14, 0, 26)
+		sub.BackgroundTransparency = 1
+		sub.Text = subtext
+		sub.TextColor3 = Colors.TextDim
+		sub.Font = Enum.Font.Gotham
+		sub.TextSize = 10
+		sub.TextXAlignment = Enum.TextXAlignment.Left
+		sub.ZIndex = 9
+		sub.Parent = card
+	end
+
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0, 52, 0, 24)
+	btn.Position = UDim2.new(1, -64, 0.5, -12)
+	btn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+	btn.BorderSizePixel = 0
+	btn.Text = "OFF"
+	btn.TextColor3 = Colors.TextDim
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 10
+	btn.AutoButtonColor = false
+	btn.ZIndex = 10
+	btn.Parent = card
+
+	local btnScale = Instance.new("UIScale")
+	btnScale.Scale = 1
+	btnScale.Parent = btn
+
+	local bCorner = Instance.new("UICorner")
+	bCorner.CornerRadius = UDim.new(0, 6)
+	bCorner.Parent = btn
+
+	local bStroke = Instance.new("UIStroke")
+	bStroke.Color = Colors.Border
+	bStroke.Thickness = 1
+	bStroke.Parent = btn
+
+	btn.MouseButton1Click:Connect(function()
+		pcall(function() GuiService.SelectedObject = nil end)
+		playClick()
+		CreateTween(btnScale, {Scale = 0.8}, 0.08)
+		task.delay(0.08, function()
+			CreateTween(btnScale, {Scale = 1.1}, 0.12, Enum.EasingStyle.Back)
+			task.delay(0.12, function()
+				CreateTween(btnScale, {Scale = 1.0}, 0.1)
+			end)
+		end)
+		local newVal = not getter()
+		setter(newVal)
+		setToggleBtn(btn, newVal)
+		notify(text, newVal and "Active" or "Desactive", newVal and Colors.Success or Colors.Info)
+	end)
+
+	setToggleBtn(btn, getter())
+	registerSearchCard(card, text, parent)
+	return card, btn
+end
+
+categories = {
+	{ key = "Me", title = "Me" },
+	{ key = "ESP", title = "ESP" },
+	{ key = "Vehicle", title = "Véhicule" },
+	{ key = "Joueur", title = "Player" },
+	{ key = "AutoFarm", title = "Auto Farm" },
+	{ key = "Settings", title = "Settings" },
+}
+
+local setVisualPreviewVisible
+do
+local function initVisualPreview()
+	local VP = {}
+	local PreviewGuiService = GuiService
+
+	local VisualPreview = Instance.new("Frame")
+	VisualPreview.Name = "VisualPreviewWindow"
+	VisualPreview.Size = UDim2.new(0, 330, 1, 0)
+	VisualPreview.Position = UDim2.new(1, 14, 0, 0)
+	VisualPreview.BackgroundColor3 = Color3.fromRGB(11, 11, 15)
+	VisualPreview.BorderSizePixel = 0
+	VisualPreview.ClipsDescendants = true
+	VisualPreview.Visible = false
+	VisualPreview.ZIndex = 6
+	VisualPreview.Parent = Panel
+	VP.Window = VisualPreview
+
+	do
+		local c = Instance.new("UICorner")
+		c.CornerRadius = UDim.new(0, 12)
+		c.Parent = VisualPreview
+		local s = Instance.new("UIStroke")
+		s.Color = Color3.fromRGB(35, 35, 45)
+		s.Thickness = 1
+		s.Parent = VisualPreview
+		local sc = Instance.new("UIScale")
+		sc.Scale = 0.92
+		sc.Parent = VisualPreview
+		VP.Scale = sc
+	end
+
+	do
+		local top = Instance.new("Frame")
+		top.Name = "PreviewTop"
+		top.Size = UDim2.new(1, 0, 0, 38)
+		top.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+		top.BorderSizePixel = 0
+		top.ZIndex = 7
+		top.Parent = VisualPreview
+
+		local tc = Instance.new("UICorner")
+		tc.CornerRadius = UDim.new(0, 12)
+		tc.Parent = top
+
+		local cover = Instance.new("Frame")
+		cover.Size = UDim2.new(1, 0, 0, 12)
+		cover.Position = UDim2.new(0, 0, 1, -12)
+		cover.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+		cover.BorderSizePixel = 0
+		cover.ZIndex = 7
+		cover.Parent = top
+
+		local div = Instance.new("Frame")
+		div.Size = UDim2.new(1, 0, 0, 1)
+		div.Position = UDim2.new(0, 0, 1, -1)
+		div.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+		div.BorderSizePixel = 0
+		div.ZIndex = 8
+		div.Parent = top
+
+		local title = Instance.new("TextLabel")
+		title.Size = UDim2.new(1, -100, 1, 0)
+		title.Position = UDim2.new(0, 14, 0, 0)
+		title.BackgroundTransparency = 1
+		title.Text = "ESP Preview"
+		title.TextColor3 = Color3.fromRGB(220, 220, 235)
+		title.TextSize = 12
+		title.Font = Enum.Font.GothamBold
+		title.TextXAlignment = Enum.TextXAlignment.Left
+		title.ZIndex = 9
+		title.Parent = top
+
+		local status = Instance.new("TextLabel")
+		status.Size = UDim2.new(0, 74, 1, 0)
+		status.Position = UDim2.new(1, -86, 0, 0)
+		status.BackgroundTransparency = 1
+		status.Text = "ESP OFF"
+		status.TextColor3 = Color3.fromRGB(110, 110, 130)
+		status.TextSize = 10
+		status.Font = Enum.Font.GothamBold
+		status.TextXAlignment = Enum.TextXAlignment.Right
+		status.ZIndex = 9
+		status.Parent = top
+		VP.StatusLabel = status
+	end
+
+	do
+		local grid = Instance.new("Frame")
+		grid.Name = "TacticalGrid"
+		grid.Size = UDim2.new(1, 0, 1, -38)
+		grid.Position = UDim2.new(0, 0, 0, 38)
+		grid.BackgroundTransparency = 1
+		grid.BorderSizePixel = 0
+		grid.ZIndex = 6
+		grid.Parent = VisualPreview
+
+		for i = 1, 7 do
+			local vLine = Instance.new("Frame")
+			vLine.Size = UDim2.new(0, 1, 1, 0)
+			vLine.Position = UDim2.new(i / 8, 0, 0, 0)
+			vLine.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+			vLine.BorderSizePixel = 0
+			vLine.ZIndex = 6
+			vLine.Parent = grid
+		end
+
+		for j = 1, 11 do
+			local hLine = Instance.new("Frame")
+			hLine.Size = UDim2.new(1, 0, 0, 1)
+			hLine.Position = UDim2.new(0, 0, j / 12, 0)
+			hLine.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+			hLine.BorderSizePixel = 0
+			hLine.ZIndex = 6
+			hLine.Parent = grid
+		end
+
+		local aura = Instance.new("ImageLabel")
+		aura.Name = "GlowAura"
+		aura.BackgroundTransparency = 1
+		aura.Image = "rbxassetid://5028857472"
+		aura.ImageColor3 = Color3.fromRGB(255, 60, 60)
+		aura.ImageTransparency = 0.42
+		aura.Visible = false
+		aura.ZIndex = 6
+		aura.Parent = grid
+		VP.GlowAura = aura
+
+		local function makeTacticalCorner(pos, isLeft)
+			local hB = Instance.new("Frame")
+			hB.Size = UDim2.new(0, 12, 0, 1.5)
+			hB.Position = pos
+			hB.BackgroundColor3 = Color3.fromRGB(90, 95, 115)
+			hB.BorderSizePixel = 0
+			hB.ZIndex = 9
+			hB.Parent = grid
+
+			local vB = Instance.new("Frame")
+			vB.Size = UDim2.new(0, 1.5, 0, 12)
+			vB.Position = isLeft and pos or UDim2.new(pos.X.Scale, pos.X.Offset + 10.5, pos.Y.Scale, pos.Y.Offset)
+			vB.BackgroundColor3 = Color3.fromRGB(90, 95, 115)
+			vB.BorderSizePixel = 0
+			vB.ZIndex = 9
+			vB.Parent = grid
+		end
+
+		makeTacticalCorner(UDim2.new(0, 10, 0, 10), true)
+		makeTacticalCorner(UDim2.new(1, -22, 0, 10), false)
+	end
+
+	do
+		local vpf = Instance.new("ViewportFrame")
+		vpf.Name = "PreviewViewport"
+		vpf.Size = UDim2.new(1, 0, 1, -38)
+		vpf.Position = UDim2.new(0, 0, 0, 38)
+		vpf.BackgroundTransparency = 1
+		vpf.BorderSizePixel = 0
+		vpf.LightColor = Color3.fromRGB(245, 245, 255)
+		vpf.Ambient = Color3.fromRGB(170, 170, 195)
+		vpf.LightDirection = Vector3.new(-1, -1.2, -2)
+		vpf.ZIndex = 7
+		vpf.Parent = VisualPreview
+		VP.VPF = vpf
+
+		local world = Instance.new("WorldModel")
+		world.Parent = vpf
+		VP.World = world
+
+		local cam = Instance.new("Camera")
+		cam.FieldOfView = 36
+		cam.CFrame = CFrame.new(Vector3.new(0, 0, 11.5), Vector3.new(0, 0, 0))
+		cam.Parent = vpf
+		vpf.CurrentCamera = cam
+		VP.Camera = cam
+	end
+
+	do
+		local overlay = Instance.new("Frame")
+		overlay.Name = "ESPOverlay"
+		overlay.Size = UDim2.new(1, 0, 1, -38)
+		overlay.Position = UDim2.new(0, 0, 0, 38)
+		overlay.BackgroundTransparency = 1
+		overlay.BorderSizePixel = 0
+		overlay.ZIndex = 25
+		overlay.Parent = VisualPreview
+		VP.Overlay = overlay
+
+		local gLine = Instance.new("Frame")
+		gLine.Name = "GroundLine"
+		gLine.Size = UDim2.new(1, 0, 0, 1.5)
+		gLine.Position = UDim2.new(0, 0, 0.84, 0)
+		gLine.BackgroundColor3 = Color3.fromRGB(65, 70, 85)
+		gLine.BorderSizePixel = 0
+		gLine.ZIndex = 25
+		gLine.Parent = overlay
+		VP.GroundLine = gLine
+
+		local sRing = Instance.new("Frame")
+		sRing.Name = "SonarRing"
+		sRing.AnchorPoint = Vector2.new(0.5, 0.5)
+		sRing.BackgroundTransparency = 1
+		sRing.Visible = false
+		sRing.ZIndex = 25
+		sRing.Parent = overlay
+		local sCorner = Instance.new("UICorner")
+		sCorner.CornerRadius = UDim.new(1, 0)
+		sCorner.Parent = sRing
+		local sStroke = Instance.new("UIStroke")
+		sStroke.Thickness = 2
+		sStroke.Color = Color3.fromRGB(145, 120, 255)
+		sStroke.Parent = sRing
+		VP.SonarRing = sRing
+		VP.SonarRingStroke = sStroke
+
+		local box = Instance.new("Frame")
+		box.Name = "BoxESP"
+		box.BackgroundTransparency = 1
+		box.BorderSizePixel = 0
+		box.Visible = false
+		box.ZIndex = 26
+		box.Parent = overlay
+		VP.BoxFrame = box
+
+		local bStroke = Instance.new("UIStroke")
+		bStroke.Thickness = 1.5
+		bStroke.Color = Color3.fromRGB(255, 60, 60)
+		bStroke.Enabled = false
+		bStroke.Parent = box
+		VP.BoxStroke = bStroke
+
+		local function makeCornerPair(anchor, pos, s1, s2)
+			local c1 = Instance.new("Frame")
+			c1.Size = s1
+			c1.Position = pos
+			c1.AnchorPoint = anchor
+			c1.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+			c1.BorderSizePixel = 0
+			c1.Visible = false
+			c1.ZIndex = 27
+			c1.Parent = box
+
+			local c2 = Instance.new("Frame")
+			c2.Size = s2
+			c2.Position = pos
+			c2.AnchorPoint = anchor
+			c2.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+			c2.BorderSizePixel = 0
+			c2.Visible = false
+			c2.ZIndex = 27
+			c2.Parent = box
+
+			return c1, c2
+		end
+
+		local tl1, tl2 = makeCornerPair(Vector2.new(0, 0), UDim2.new(0, 0, 0, 0), UDim2.new(0, 16, 0, 2), UDim2.new(0, 2, 0, 16))
+		local tr1, tr2 = makeCornerPair(Vector2.new(1, 0), UDim2.new(1, 0, 0, 0), UDim2.new(0, 16, 0, 2), UDim2.new(0, 2, 0, 16))
+		local bl1, bl2 = makeCornerPair(Vector2.new(0, 1), UDim2.new(0, 0, 1, 0), UDim2.new(0, 16, 0, 2), UDim2.new(0, 2, 0, 16))
+		local br1, br2 = makeCornerPair(Vector2.new(1, 1), UDim2.new(1, 0, 1, 0), UDim2.new(0, 16, 0, 2), UDim2.new(0, 2, 0, 16))
+		VP.CornerH = {tl1, tr1, bl1, br1}
+		VP.CornerV = {tl2, tr2, bl2, br2}
+		VP.AllCorners = {tl1, tl2, tr1, tr2, bl1, bl2, br1, br2}
+
+		local hpBg = Instance.new("Frame")
+		hpBg.Name = "HealthBar"
+		hpBg.Size = UDim2.new(0, 4, 1, 0)
+		hpBg.Position = UDim2.new(0, -8, 0, 0)
+		hpBg.BackgroundColor3 = Color3.fromRGB(16, 16, 22)
+		hpBg.BorderSizePixel = 0
+		hpBg.Visible = false
+		hpBg.ZIndex = 26
+		hpBg.Parent = box
+		local hpStroke = Instance.new("UIStroke")
+		hpStroke.Thickness = 1
+		hpStroke.Color = Color3.fromRGB(0, 0, 0)
+		hpStroke.Transparency = 0.25
+		hpStroke.Parent = hpBg
+		local hpFill = Instance.new("Frame")
+		hpFill.Size = UDim2.new(1, 0, 1, 0)
+		hpFill.BackgroundColor3 = Color3.fromRGB(65, 235, 115)
+		hpFill.BorderSizePixel = 0
+		hpFill.ZIndex = 27
+		hpFill.Parent = hpBg
+		VP.HealthBarBg = hpBg
+		VP.HealthBarFill = hpFill
+
+		local pvLbl = Instance.new("TextLabel")
+		pvLbl.Name = "HealthPvLabel"
+		pvLbl.Size = UDim2.new(0, 46, 0, 14)
+		pvLbl.Position = UDim2.new(0, -56, 0, -1)
+		pvLbl.BackgroundTransparency = 1
+		pvLbl.Text = "100 PV"
+		pvLbl.TextColor3 = Color3.fromRGB(65, 235, 115)
+		pvLbl.TextStrokeTransparency = 0.2
+		pvLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+		pvLbl.Font = Enum.Font.GothamBold
+		pvLbl.TextSize = 10
+		pvLbl.TextXAlignment = Enum.TextXAlignment.Right
+		pvLbl.Visible = false
+		pvLbl.ZIndex = 28
+		pvLbl.Parent = box
+		VP.HealthPvLabel = pvLbl
+
+		local nLbl = Instance.new("TextLabel")
+		nLbl.Name = "NameLabel"
+		nLbl.Size = UDim2.new(0, 200, 0, 16)
+		nLbl.AnchorPoint = Vector2.new(0.5, 0)
+		nLbl.Position = UDim2.new(0.5, 0, 0, -19)
+		nLbl.BackgroundTransparency = 1
+		nLbl.Text = tostring(LocalPlayer.Name)
+		nLbl.TextColor3 = Color3.fromRGB(255, 60, 60)
+		nLbl.TextStrokeTransparency = 0.2
+		nLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+		nLbl.Font = Enum.Font.GothamBold
+		nLbl.TextSize = 12
+		nLbl.Visible = false
+		nLbl.ZIndex = 28
+		nLbl.Parent = box
+		VP.NameLabel = nLbl
+
+		local lvLbl = Instance.new("TextLabel")
+		lvLbl.Name = "BFLevelLabel"
+		lvLbl.Size = UDim2.new(0, 160, 0, 14)
+		lvLbl.AnchorPoint = Vector2.new(0.5, 0)
+		lvLbl.Position = UDim2.new(0.5, 0, 0, -34)
+		lvLbl.BackgroundTransparency = 1
+		lvLbl.Text = "[Lv. 2550]"
+		lvLbl.TextColor3 = Color3.fromRGB(175, 110, 255)
+		lvLbl.TextStrokeTransparency = 0.2
+		lvLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+		lvLbl.Font = Enum.Font.GothamBold
+		lvLbl.TextSize = 11
+		lvLbl.Visible = false
+		lvLbl.ZIndex = 28
+		lvLbl.Parent = box
+		VP.BFLevelLabel = lvLbl
+
+		local frLbl = Instance.new("TextLabel")
+		frLbl.Name = "BFFruitLabel"
+		frLbl.Size = UDim2.new(0, 190, 0, 14)
+		frLbl.AnchorPoint = Vector2.new(0.5, 0)
+		frLbl.Position = UDim2.new(0.5, 0, 0, -49)
+		frLbl.BackgroundTransparency = 1
+		frLbl.RichText = true
+		frLbl.Text = '[Kitsune] <font color="rgb(255,50,50)">perm</font>'
+		frLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+		frLbl.TextStrokeTransparency = 0.2
+		frLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+		frLbl.Font = Enum.Font.GothamBold
+		frLbl.TextSize = 11
+		frLbl.Visible = false
+		frLbl.ZIndex = 28
+		frLbl.Parent = box
+		VP.BFFruitLabel = frLbl
+
+		local dLbl = Instance.new("TextLabel")
+		dLbl.Name = "DistLabel"
+		dLbl.Size = UDim2.new(0, 56, 0, 15)
+		dLbl.Position = UDim2.new(1, 6, 0, -1)
+		dLbl.BackgroundTransparency = 1
+		dLbl.Text = "14m"
+		dLbl.TextColor3 = Color3.fromRGB(210, 210, 225)
+		dLbl.TextStrokeTransparency = 0.2
+		dLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+		dLbl.Font = Enum.Font.GothamBold
+		dLbl.TextSize = 11
+		dLbl.TextXAlignment = Enum.TextXAlignment.Left
+		dLbl.Visible = false
+		dLbl.ZIndex = 28
+		dLbl.Parent = box
+		VP.DistLabel = dLbl
+
+		local wLbl = Instance.new("TextLabel")
+		wLbl.Name = "WeaponLabel"
+		wLbl.Size = UDim2.new(0, 200, 0, 15)
+		wLbl.AnchorPoint = Vector2.new(0.5, 0)
+		wLbl.Position = UDim2.new(0.5, 0, 1, 5)
+		wLbl.BackgroundTransparency = 1
+		wLbl.Text = "[Knife]"
+		wLbl.TextColor3 = Color3.fromRGB(180, 170, 255)
+		wLbl.TextStrokeTransparency = 0.2
+		wLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+		wLbl.Font = Enum.Font.GothamBold
+		wLbl.TextSize = 10
+		wLbl.Visible = false
+		wLbl.ZIndex = 28
+		wLbl.Parent = box
+		VP.WeaponLabel = wLbl
+
+		local drLbl = Instance.new("TextLabel")
+		drLbl.Name = "DroppedLabel"
+		drLbl.Size = UDim2.new(0, 90, 0, 15)
+		drLbl.AnchorPoint = Vector2.new(0.5, 1)
+		drLbl.Position = UDim2.new(0.82, 0, 0.83, -2)
+		drLbl.BackgroundTransparency = 1
+		drLbl.Text = "[Item]"
+		drLbl.TextColor3 = Color3.fromRGB(255, 215, 0)
+		drLbl.TextStrokeTransparency = 0.2
+		drLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+		drLbl.Font = Enum.Font.GothamBold
+		drLbl.TextSize = 10
+		drLbl.Visible = false
+		drLbl.ZIndex = 28
+		drLbl.Parent = overlay
+		VP.DroppedLabel = drLbl
+
+		local arr = Instance.new("ImageLabel")
+		arr.Name = "ArrowIndicator"
+		arr.Size = UDim2.new(0, 24, 0, 24)
+		arr.AnchorPoint = Vector2.new(0.5, 0.5)
+		arr.Position = UDim2.new(0.88, 0, 0.16, 0)
+		arr.Rotation = -135
+		arr.BackgroundTransparency = 1
+		arr.BorderSizePixel = 0
+		arr.Image = "rbxassetid://7734020942"
+		arr.ImageColor3 = Color3.fromRGB(255, 60, 60)
+		arr.Visible = false
+		arr.ZIndex = 28
+		arr.Parent = overlay
+		VP.ArrowIndicator = arr
+
+		local hDot = Instance.new("Frame")
+		hDot.Size = UDim2.new(0, 18, 0, 18)
+		hDot.AnchorPoint = Vector2.new(0.5, 0.5)
+		hDot.BackgroundTransparency = 1
+		hDot.Visible = false
+		hDot.ZIndex = 28
+		hDot.Parent = overlay
+		local hStroke = Instance.new("UIStroke")
+		hStroke.Thickness = 1.5
+		hStroke.Color = Color3.fromRGB(255, 60, 60)
+		hStroke.Parent = hDot
+		local hCorner = Instance.new("UICorner")
+		hCorner.CornerRadius = UDim.new(1, 0)
+		hCorner.Parent = hDot
+		VP.HeadDot = hDot
+		VP.HeadDotStroke = hStroke
+
+		local tLine = Instance.new("Frame")
+		tLine.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+		tLine.BorderSizePixel = 0
+		tLine.Visible = false
+		tLine.ZIndex = 25
+		tLine.AnchorPoint = Vector2.new(0.5, 0.5)
+		tLine.Parent = overlay
+		VP.TracerLine = tLine
+
+		VP.SkeletonLines = {}
+		for i = 1, 18 do
+			local line = Instance.new("Frame")
+			line.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+			line.BorderSizePixel = 0
+			line.Visible = false
+			line.ZIndex = 26
+			line.AnchorPoint = Vector2.new(0.5, 0.5)
+			line.Parent = overlay
+			table.insert(VP.SkeletonLines, line)
+		end
+
+		VP.JointDots = {}
+		for i = 1, 16 do
+			local dot = Instance.new("Frame")
+			dot.Size = UDim2.new(0, 4, 0, 4)
+			dot.AnchorPoint = Vector2.new(0.5, 0.5)
+			dot.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+			dot.BorderSizePixel = 0
+			dot.Visible = false
+			dot.ZIndex = 27
+			local dotCorner = Instance.new("UICorner")
+			dotCorner.CornerRadius = UDim.new(1, 0)
+			dotCorner.Parent = dot
+			dot.Parent = overlay
+			table.insert(VP.JointDots, dot)
+		end
+	end
+
+	VP.model = nil
+	VP.root = nil
+	VP.head = nil
+	VP.bodyParts = {}
+	VP.joints = {}
+	VP.glowParts = {}
+	VP.lastGlow = nil
+	VP.lastGlowCol = nil
+	VP.rot = 0
+	VP.baseY = 0
+	VP.dragging = false
+	VP.dragStart = 0
+	VP.initRot = 0
+	VP.active = false
+
+	local function projectToPreview(worldPos)
+		local vpSize = VP.VPF.AbsoluteSize
+		if vpSize.X <= 1 or vpSize.Y <= 1 then
+			return nil, false
+		end
+		local rel = VP.Camera.CFrame:PointToObjectSpace(worldPos)
+		local depth = -rel.Z
+		if depth <= 0.05 then
+			return nil, false
+		end
+		local halfH = depth * math.tan(math.rad(VP.Camera.FieldOfView) * 0.5)
+		local halfW = halfH * (vpSize.X / vpSize.Y)
+		local u = (rel.X / halfW) * 0.5 + 0.5
+		local v = 0.5 - (rel.Y / halfH) * 0.5
+		if u ~= u or v ~= v then
+			return nil, false
+		end
+		return Vector2.new(u, v), true
+	end
+
+	local function update2DLineUV(lineFrame, uv1, uv2, thickness, color, ovW, ovH)
+		local p1 = Vector2.new(uv1.X * ovW, uv1.Y * ovH)
+		local p2 = Vector2.new(uv2.X * ovW, uv2.Y * ovH)
+		local diff = p2 - p1
+		local dist = diff.Magnitude
+		if dist < 1 then
+			lineFrame.Visible = false
+			return
+		end
+		lineFrame.Size = UDim2.new(0, dist, 0, thickness or 1.5)
+		lineFrame.Position = UDim2.fromScale((uv1.X + uv2.X) * 0.5, (uv1.Y + uv2.Y) * 0.5)
+		lineFrame.Rotation = math.deg(math.atan2(diff.Y, diff.X))
+		lineFrame.BackgroundColor3 = color
+		lineFrame.Visible = true
+	end
+
+	local function getJointWorldPos(jointName, fallbackPartName)
+		local j = VP.joints[jointName]
+		if j and j.p0 and j.p0.Parent and j.motor then
+			return (j.p0.CFrame * j.motor.C0).Position
+		end
+		local fp = VP.model and VP.model:FindFirstChild(fallbackPartName)
+		return fp and fp.Position or nil
+	end
+
+	local function setupPreviewCharacter()
+		if VP.model then
+			pcall(function() VP.model:Destroy() end)
+			VP.model = nil
+			VP.root = nil
+			VP.head = nil
+			VP.bodyParts = {}
+			VP.joints = {}
+			VP.glowParts = {}
+			VP.lastGlow = nil
+			VP.lastGlowCol = nil
+		end
+
+		local char = LocalPlayer.Character
+		if not char then return end
+
+		pcall(function()
+			char.Archivable = true
+			for _, desc in ipairs(char:GetDescendants()) do
+				pcall(function() desc.Archivable = true end)
+			end
+		end)
+
+		local clone = nil
+		pcall(function() clone = char:Clone() end)
+		pcall(function() char.Archivable = false end)
+		if not clone then return end
+
+		for _, item in ipairs(clone:GetChildren()) do
+			if item:IsA("Tool") or item:IsA("HopperBin") then
+				pcall(function() item:Destroy() end)
+			end
+		end
+
+		local validLimbs = {
+			["HumanoidRootPart"] = true, ["Head"] = true, ["Torso"] = true,
+			["UpperTorso"] = true, ["LowerTorso"] = true,
+			["LeftUpperArm"] = true, ["LeftLowerArm"] = true, ["LeftHand"] = true,
+			["RightUpperArm"] = true, ["RightLowerArm"] = true, ["RightHand"] = true,
+			["LeftUpperLeg"] = true, ["LeftLowerLeg"] = true, ["LeftFoot"] = true,
+			["RightUpperLeg"] = true, ["RightLowerLeg"] = true, ["RightFoot"] = true,
+			["Left Arm"] = true, ["Right Arm"] = true, ["Left Leg"] = true, ["Right Leg"] = true
+		}
+
+		for _, item in ipairs(clone:GetChildren()) do
+			if item:IsA("BasePart") and not validLimbs[item.Name] and item.Name ~= "Handle" then
+				pcall(function() item:Destroy() end)
+			elseif item:IsA("Model") then
+				pcall(function() item:Destroy() end)
+			end
+		end
+
+		for _, item in ipairs(clone:GetDescendants()) do
+			if item:IsA("Accessory") then
+				local nm = item.Name:lower()
+				if string.find(nm, "sword") or string.find(nm, "blade") or string.find(nm, "weapon") or string.find(nm, "gun") or string.find(nm, "cutlass") or string.find(nm, "saber") or string.find(nm, "knife") or string.find(nm, "katana") or string.find(nm, "axe") or string.find(nm, "bow") or string.find(nm, "item") then
+					pcall(function() item:Destroy() end)
+				end
+			end
+		end
+
+		for _, desc in ipairs(clone:GetDescendants()) do
+			if desc:IsA("Script") or desc:IsA("LocalScript") or desc:IsA("Sound") or desc:IsA("BillboardGui") or desc:IsA("Animator") or desc:IsA("AnimationController") then
+				pcall(function() desc:Destroy() end)
+			end
+		end
+
+		local hrp = clone:FindFirstChild("HumanoidRootPart") or clone:FindFirstChild("Torso") or clone.PrimaryPart
+		if not hrp then return end
+		clone.PrimaryPart = hrp
+
+		local hum = clone:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum.PlatformStand = true
+			hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		end
+
+		pcall(function() clone:PivotTo(CFrame.new(0, 0, 0)) end)
+
+		local isR15Rig = clone:FindFirstChild("UpperTorso") ~= nil
+		local orderedJoints = isR15Rig and {
+			{"Root", "LowerTorso", CFrame.new()},
+			{"Waist", "UpperTorso", CFrame.new()},
+			{"Neck", "Head", CFrame.new()},
+			{"LeftShoulder", "LeftUpperArm", CFrame.Angles(0, 0, math.rad(-18))},
+			{"LeftElbow", "LeftLowerArm", CFrame.new()},
+			{"LeftWrist", "LeftHand", CFrame.new()},
+			{"RightShoulder", "RightUpperArm", CFrame.Angles(0, 0, math.rad(18))},
+			{"RightElbow", "RightLowerArm", CFrame.new()},
+			{"RightWrist", "RightHand", CFrame.new()},
+			{"LeftHip", "LeftUpperLeg", CFrame.new()},
+			{"LeftKnee", "LeftLowerLeg", CFrame.new()},
+			{"LeftAnkle", "LeftFoot", CFrame.new()},
+			{"RightHip", "RightUpperLeg", CFrame.new()},
+			{"RightKnee", "RightLowerLeg", CFrame.new()},
+			{"RightAnkle", "RightFoot", CFrame.new()}
+		} or {
+			{"RootJoint", "Torso", CFrame.new()},
+			{"Neck", "Head", CFrame.new()},
+			{"Left Shoulder", "Left Arm", CFrame.Angles(0, 0, math.rad(-14))},
+			{"Right Shoulder", "Right Arm", CFrame.Angles(0, 0, math.rad(14))},
+			{"Left Hip", "Left Leg", CFrame.new()},
+			{"Right Hip", "Right Leg", CFrame.new()}
+		}
+
+		VP.joints = {}
+		for _, step in ipairs(orderedJoints) do
+			local motorName = step[1]
+			local partName = step[2]
+			local tf = step[3]
+			local p1 = clone:FindFirstChild(partName)
+			local motor = p1 and p1:FindFirstChildOfClass("Motor6D")
+			if not motor then
+				for _, m in ipairs(clone:GetDescendants()) do
+					if m:IsA("Motor6D") and (m.Name == motorName or (m.Part1 and m.Part1.Name == partName)) then
+						motor = m
+						break
+					end
+				end
+			end
+			if motor and motor.Part0 and motor.Part1 then
+				local rp0 = motor.Part0:IsDescendantOf(clone) and motor.Part0 or clone:FindFirstChild(motor.Part0.Name)
+				local rp1 = motor.Part1:IsDescendantOf(clone) and motor.Part1 or clone:FindFirstChild(motor.Part1.Name)
+				if rp0 and rp1 then
+					pcall(function()
+						rp1.CFrame = rp0.CFrame * motor.C0 * tf * motor.C1:Inverse()
+					end)
+					VP.joints[motorName] = { motor = motor, p0 = rp0, p1 = rp1 }
+				end
+			end
+		end
+
+		for _, acc in ipairs(clone:GetDescendants()) do
+			if acc:IsA("Accessory") then
+				local handle = acc:FindFirstChild("Handle")
+				if handle then
+					local weld = handle:FindFirstChildOfClass("Weld") or handle:FindFirstChildOfClass("WeldConstraint")
+					if weld and weld.Part0 and weld.Part1 and weld:IsA("Weld") then
+						local wp0 = weld.Part0:IsDescendantOf(clone) and weld.Part0 or clone:FindFirstChild(weld.Part0.Name)
+						if wp0 then
+							pcall(function()
+								handle.CFrame = wp0.CFrame * weld.C0 * weld.C1:Inverse()
+							end)
+						end
+					end
+				end
+			end
+		end
+
+		local minY = 100000
+		for _, p in ipairs(clone:GetDescendants()) do
+			if p:IsA("BasePart") then
+				local bY = p.Position.Y - (p.Size.Y / 2)
+				if bY < minY then
+					minY = bY
+				end
+			end
+		end
+
+		local deltaY = -2.5 - minY
+		for _, p in ipairs(clone:GetDescendants()) do
+			if p:IsA("BasePart") then
+				p.CFrame = CFrame.new(0, deltaY, 0) * p.CFrame
+				p.CanCollide = false
+				p.Anchored = true
+			end
+		end
+
+		VP.bodyParts = {}
+		for _, part in ipairs(clone:GetChildren()) do
+			if part:IsA("BasePart") and validLimbs[part.Name] and part.Name ~= "HumanoidRootPart" and part.Transparency < 0.98 then
+				table.insert(VP.bodyParts, part)
+			end
+		end
+		if #VP.bodyParts == 0 then
+			for _, part in ipairs(clone:GetDescendants()) do
+				if part:IsA("BasePart") and part ~= hrp and part.Transparency < 0.98 then
+					table.insert(VP.bodyParts, part)
+				end
+			end
+		end
+
+		local glowFolder = Instance.new("Folder")
+		glowFolder.Name = "PreviewGlowShell"
+		glowFolder.Parent = clone
+		VP.glowParts = {}
+		for _, part in ipairs(VP.bodyParts) do
+			pcall(function()
+				local sp = part:Clone()
+				for _, ch in ipairs(sp:GetChildren()) do
+					if ch:IsA("SpecialMesh") then
+						pcall(function() ch.TextureId = "" end)
+					else
+						pcall(function() ch:Destroy() end)
+					end
+				end
+				sp.Name = "Glow_" .. part.Name
+				sp.Size = part.Size * 1.05
+				sp.CFrame = part.CFrame
+				sp.Material = Enum.Material.ForceField
+				sp.Color = Color3.fromRGB(255, 60, 60)
+				sp.Transparency = 1
+				sp.CanCollide = false
+				sp.Anchored = true
+				sp.CastShadow = false
+				pcall(function()
+					if sp:IsA("MeshPart") then
+						sp.TextureID = ""
+					end
+				end)
+				sp.Parent = glowFolder
+				table.insert(VP.glowParts, sp)
+			end)
+		end
+
+		VP.model = clone
+		VP.root = hrp
+		VP.head = clone:FindFirstChild("Head")
+		VP.baseY = deltaY
+		VP.lastGlow = nil
+		VP.lastGlowCol = nil
+
+		clone.Parent = VP.World
+		VP.Camera.CFrame = CFrame.new(Vector3.new(0, 0, 11.5), Vector3.new(0, 0, 0))
+	end
+
+	VP.VPF.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			VP.dragging = true
+			VP.dragStart = input.Position.X
+			VP.initRot = VP.rot
+		end
+	end)
+
+	UserInputService.InputChanged:Connect(function(input)
+		if VP.dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+			VP.rot = VP.initRot + ((input.Position.X - VP.dragStart) * 0.015)
+		end
+	end)
+
+	UserInputService.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			VP.dragging = false
+		end
+	end)
+
+	setVisualPreviewVisible = function(visible)
+		if VP.active == visible then return end
+		VP.active = visible
+		if visible then
+			setupPreviewCharacter()
+			VP.Window.Visible = true
+			VP.Window.Position = UDim2.new(1, -10, 0, 0)
+			VP.Scale.Scale = 0.88
+			CreateTween(VP.Window, {Position = UDim2.new(1, 14, 0, 0)}, 0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+			CreateTween(VP.Scale, {Scale = 1}, 0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+		else
+			local closeTween = CreateTween(VP.Window, {Position = UDim2.new(1, -10, 0, 0)}, 0.22, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+			CreateTween(VP.Scale, {Scale = 0.88}, 0.22)
+			closeTween.Completed:Connect(function()
+				if not VP.active then
+					VP.Window.Visible = false
+				end
+			end)
+		end
+	end
+
+	LocalPlayer.CharacterAdded:Connect(function()
+		if VP.active and VP.Window.Visible then
+			task.delay(0.5, function()
+				setupPreviewCharacter()
+			end)
+		end
+	end)
+
+	local function updatePreviewSkeleton(curColor, ovW, ovH)
+		local head = VP.head or VP.model:FindFirstChild("Head")
+		if head then
+			local uvHead, hOk = projectToPreview(head.Position)
+			local uvHTop, tOk = projectToPreview(head.Position + Vector3.new(0, head.Size.Y * 0.5, 0))
+			local uvHBot, bOk = projectToPreview(head.Position - Vector3.new(0, head.Size.Y * 0.5, 0))
+			if hOk then
+				local diam = (tOk and bOk) and math.clamp(math.abs(uvHBot.Y - uvHTop.Y) * ovH * 0.92, 12, 44) or 18
+				VP.HeadDot.Size = UDim2.new(0, diam, 0, diam)
+				VP.HeadDot.Position = UDim2.fromScale(uvHead.X, uvHead.Y)
+				VP.HeadDotStroke.Color = curColor
+				VP.HeadDotStroke.Thickness = V.ESPSkeletonThickness or 1.5
+				VP.HeadDot.Visible = true
+			else
+				VP.HeadDot.Visible = false
+			end
+		else
+			VP.HeadDot.Visible = false
+		end
+
+		local bonePts = {}
+		local dotPts = {}
+		if VP.model:FindFirstChild("UpperTorso") ~= nil then
+			local pts = {}
+			pts.head = head and head.Position
+			pts.neck = getJointWorldPos("Neck", "UpperTorso")
+			pts.waist = getJointWorldPos("Waist", "LowerTorso")
+			local lt = VP.model:FindFirstChild("LowerTorso")
+			pts.pelvis = (lt and lt.Position) or pts.waist
+			pts.lSh = getJointWorldPos("LeftShoulder", "LeftUpperArm")
+			pts.lEl = getJointWorldPos("LeftElbow", "LeftLowerArm")
+			local lh = VP.model:FindFirstChild("LeftHand")
+			pts.lHa = (lh and lh.Position) or getJointWorldPos("LeftWrist", "LeftHand")
+			pts.rSh = getJointWorldPos("RightShoulder", "RightUpperArm")
+			pts.rEl = getJointWorldPos("RightElbow", "RightLowerArm")
+			local rh = VP.model:FindFirstChild("RightHand")
+			pts.rHa = (rh and rh.Position) or getJointWorldPos("RightWrist", "RightHand")
+			pts.lHip = getJointWorldPos("LeftHip", "LeftUpperLeg")
+			pts.lKnee = getJointWorldPos("LeftKnee", "LeftLowerLeg")
+			local lf = VP.model:FindFirstChild("LeftFoot")
+			pts.lFoot = (lf and lf.Position) or getJointWorldPos("LeftAnkle", "LeftFoot")
+			pts.rHip = getJointWorldPos("RightHip", "RightUpperLeg")
+			pts.rKnee = getJointWorldPos("RightKnee", "RightLowerLeg")
+			local rf = VP.model:FindFirstChild("RightFoot")
+			pts.rFoot = (rf and rf.Position) or getJointWorldPos("RightAnkle", "RightFoot")
+
+			bonePts = {
+				{pts.head, pts.neck}, {pts.neck, pts.waist}, {pts.waist, pts.pelvis},
+				{pts.neck, pts.lSh}, {pts.lSh, pts.lEl}, {pts.lEl, pts.lHa},
+				{pts.neck, pts.rSh}, {pts.rSh, pts.rEl}, {pts.rEl, pts.rHa},
+				{pts.pelvis, pts.lHip}, {pts.lHip, pts.lKnee}, {pts.lKnee, pts.lFoot},
+				{pts.pelvis, pts.rHip}, {pts.rHip, pts.rKnee}, {pts.rKnee, pts.rFoot},
+			}
+			dotPts = {
+				pts.neck, pts.waist, pts.pelvis,
+				pts.lSh, pts.lEl, pts.lHa,
+				pts.rSh, pts.rEl, pts.rHa,
+				pts.lHip, pts.lKnee, pts.lFoot,
+				pts.rHip, pts.rKnee, pts.rFoot,
+			}
+		else
+			local torso = VP.model:FindFirstChild("Torso")
+			if torso then
+				local la = VP.model:FindFirstChild("Left Arm")
+				local ra = VP.model:FindFirstChild("Right Arm")
+				local ll = VP.model:FindFirstChild("Left Leg")
+				local rl = VP.model:FindFirstChild("Right Leg")
+				local pts = {
+					head = head and head.Position,
+					neck = (torso.CFrame * CFrame.new(0, torso.Size.Y * 0.45, 0)).Position,
+					pelvis = (torso.CFrame * CFrame.new(0, -torso.Size.Y * 0.45, 0)).Position,
+					lSh = la and (la.CFrame * CFrame.new(0, la.Size.Y * 0.35, 0)).Position,
+					lHa = la and (la.CFrame * CFrame.new(0, -la.Size.Y * 0.45, 0)).Position,
+					rSh = ra and (ra.CFrame * CFrame.new(0, ra.Size.Y * 0.35, 0)).Position,
+					rHa = ra and (ra.CFrame * CFrame.new(0, -ra.Size.Y * 0.45, 0)).Position,
+					lHip = ll and (ll.CFrame * CFrame.new(0, ll.Size.Y * 0.4, 0)).Position,
+					lFoot = ll and (ll.CFrame * CFrame.new(0, -ll.Size.Y * 0.45, 0)).Position,
+					rHip = rl and (rl.CFrame * CFrame.new(0, rl.Size.Y * 0.4, 0)).Position,
+					rFoot = rl and (rl.CFrame * CFrame.new(0, -rl.Size.Y * 0.45, 0)).Position,
+				}
+				bonePts = {
+					{pts.head, pts.neck}, {pts.neck, pts.pelvis},
+					{pts.neck, pts.lSh}, {pts.lSh, pts.lHa},
+					{pts.neck, pts.rSh}, {pts.rSh, pts.rHa},
+					{pts.pelvis, pts.lHip}, {pts.lHip, pts.lFoot},
+					{pts.pelvis, pts.rHip}, {pts.rHip, pts.rFoot},
+				}
+				dotPts = {pts.neck, pts.pelvis, pts.lSh, pts.lHa, pts.rSh, pts.rHa, pts.lHip, pts.lFoot, pts.rHip, pts.rFoot}
+			end
+		end
+
+		local lineIdx = 1
+		for _, pair in ipairs(bonePts) do
+			if pair[1] and pair[2] and lineIdx <= #VP.SkeletonLines then
+				local uv1, ok1 = projectToPreview(pair[1])
+				local uv2, ok2 = projectToPreview(pair[2])
+				if ok1 and ok2 then
+					update2DLineUV(VP.SkeletonLines[lineIdx], uv1, uv2, V.ESPSkeletonThickness or 1.5, curColor, ovW, ovH)
+					lineIdx = lineIdx + 1
+				end
+			end
+		end
+		for i = lineIdx, #VP.SkeletonLines do
+			VP.SkeletonLines[i].Visible = false
+		end
+
+		local dotIdx = 1
+		for _, dPos in ipairs(dotPts) do
+			if dPos and dotIdx <= #VP.JointDots then
+				local uvD, okD = projectToPreview(dPos)
+				if okD then
+					VP.JointDots[dotIdx].Position = UDim2.fromScale(uvD.X, uvD.Y)
+					VP.JointDots[dotIdx].BackgroundColor3 = curColor
+					VP.JointDots[dotIdx].Visible = true
+					dotIdx = dotIdx + 1
+				end
+			end
+		end
+		for i = dotIdx, #VP.JointDots do
+			VP.JointDots[i].Visible = false
+		end
+	end
+
+	RunService.RenderStepped:Connect(function()
+		if not VP.Window or not VP.Window.Parent then return end
+		if not VP.active or not VP.Window.Visible then return end
+		if not VP.model or not VP.root or not VP.model.Parent then
+			setupPreviewCharacter()
+			if not VP.model or not VP.root then return end
+		end
+
+		VP.model:PivotTo(CFrame.new(0, VP.baseY, 0) * CFrame.Angles(0, VP.rot, 0))
+
+		local totalScale = (PanelScale and PanelScale.Scale or 1) * (VP.Scale and VP.Scale.Scale or 1)
+		if totalScale < 0.01 then totalScale = 1 end
+		local ovW = VP.Overlay.AbsoluteSize.X / totalScale
+		local ovH = VP.Overlay.AbsoluteSize.Y / totalScale
+		if ovW <= 2 or ovH <= 2 then return end
+
+		local minU, maxU, minV, maxV = 1, 0, 1, 0
+		local hasBounds = false
+		for _, part in ipairs(VP.bodyParts) do
+			if part and part.Parent then
+				local cf = part.CFrame
+				local pos = cf.Position
+				local rx = cf.RightVector * (part.Size.X * 0.5)
+				local ry = cf.UpVector * (part.Size.Y * 0.5)
+				local rz = cf.LookVector * (part.Size.Z * 0.5)
+				for sx = -1, 1, 2 do
+					for sy = -1, 1, 2 do
+						for sz = -1, 1, 2 do
+							local uv, ok = projectToPreview(pos + rx * sx + ry * sy + rz * sz)
+							if ok then
+								if uv.X < minU then minU = uv.X end
+								if uv.X > maxU then maxU = uv.X end
+								if uv.Y < minV then minV = uv.Y end
+								if uv.Y > maxV then maxV = uv.Y end
+								hasBounds = true
+							end
+						end
+					end
+				end
+			end
+		end
+
+		if not hasBounds or maxU <= minU or maxV <= minV then
+			VP.BoxFrame.Visible = false
+			VP.GlowAura.Visible = false
+			VP.TracerLine.Visible = false
+			VP.HeadDot.Visible = false
+			VP.SonarRing.Visible = false
+			VP.DroppedLabel.Visible = false
+			VP.ArrowIndicator.Visible = false
+			for _, l in ipairs(VP.SkeletonLines) do l.Visible = false end
+			for _, d in ipairs(VP.JointDots) do d.Visible = false end
+			return
+		end
+
+		local floorV = math.clamp(maxV, 0.2, 0.95)
+		VP.GroundLine.Position = UDim2.new(0, 0, floorV, 0)
+
+		local bMinU = math.clamp(minU - 0.025, 0.04, 0.90)
+		local bMaxU = math.clamp(maxU + 0.025, bMinU + 0.08, 0.96)
+		local bMinV = math.clamp(minV - 0.014, 0.06, 0.90)
+		local bMaxV = math.clamp(maxV + 0.008, bMinV + 0.10, 0.96)
+		local bW = bMaxU - bMinU
+		local bH = bMaxV - bMinV
+		local centerU = (bMinU + bMaxU) * 0.5
+
+		local curColor = (V and V.ESPColor) or Colors.Accent or Color3.fromRGB(255, 60, 60)
+		local f = {
+			esp = (V and V.ESP) == true,
+			box = (V and V.ESPBox) == true,
+			corner = (V and V.ESPCornerBox) == true,
+			filled = (V and V.ESPFilled) == true,
+			glow = (V and V.ESPGlow) == true,
+			health = (V and V.ESPHealth) == true,
+			pv = (V and V.ESPPV == true) or (HealthPV_Enabled == true),
+			name = (V and V.ESPName) == true,
+			dist = (V and V.ESPDist) == true,
+			weapon = (V and V.ESPWeapon) == true,
+			tracer = (V and V.ESPTracer) == true,
+			skeleton = (V and V.ESPSkeleton) == true,
+			bfLevel = (V and V.ESPBloxFruitsLevel) == true,
+			bfFruit = (V and V.ESPBloxFruitsFruit) == true,
+			dropped = (V and V.ESPDropped) == true,
+			arrow = (V and V.ArrowESP) == true,
+			sonar = (V and V.SoundSonar) == true,
+		}
+
+		VP.StatusLabel.Text = f.esp and "ESP ON" or "ESP OFF"
+		VP.StatusLabel.TextColor3 = f.esp and Color3.fromRGB(80, 225, 125) or Color3.fromRGB(110, 110, 130)
+
+		local hasBoxEl = f.box or f.corner or f.filled or f.health or f.pv or f.name or f.dist or f.weapon or f.bfLevel or f.bfFruit
+		VP.BoxFrame.Visible = hasBoxEl
+		if hasBoxEl then
+			VP.BoxFrame.Position = UDim2.fromScale(bMinU, bMinV)
+			VP.BoxFrame.Size = UDim2.fromScale(bW, bH)
+
+			VP.BoxStroke.Enabled = f.box
+			VP.BoxStroke.Color = curColor
+
+			local cLen = math.clamp(math.floor(math.min(bW * ovW, bH * ovH) * 0.24), 8, 22)
+			for _, ch in ipairs(VP.CornerH) do ch.Size = UDim2.new(0, cLen, 0, 2) end
+			for _, cv in ipairs(VP.CornerV) do cv.Size = UDim2.new(0, 2, 0, cLen) end
+			for _, corner in ipairs(VP.AllCorners) do
+				corner.Visible = f.corner
+				corner.BackgroundColor3 = curColor
+			end
+
+			VP.BoxFrame.BackgroundColor3 = curColor
+			VP.BoxFrame.BackgroundTransparency = f.filled and 0.74 or 1
+
+			local realHum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+			local curHp = realHum and math.floor(realHum.Health + 0.5) or 100
+			local maxHp = realHum and math.max(realHum.MaxHealth, 1) or 100
+			local hpPct = math.clamp(curHp / maxHp, 0, 1)
+			local hpColor = Color3.fromRGB(math.floor(255 * (1 - hpPct)), math.floor(255 * hpPct), 65)
+
+			VP.HealthBarBg.Visible = f.health
+			if f.health then
+				VP.HealthBarFill.Size = UDim2.new(1, 0, hpPct, 0)
+				VP.HealthBarFill.Position = UDim2.new(0, 0, 1 - hpPct, 0)
+				VP.HealthBarFill.BackgroundColor3 = hpColor
+			end
+
+			VP.HealthPvLabel.Visible = f.pv
+			if f.pv then
+				VP.HealthPvLabel.Text = tostring(curHp) .. " PV"
+				VP.HealthPvLabel.TextColor3 = hpColor
+				if (bMinU * ovW) >= 56 then
+					VP.HealthPvLabel.Position = UDim2.new(0, f.health and -58 or -50, 0, -1)
+					VP.HealthPvLabel.TextXAlignment = Enum.TextXAlignment.Right
+				else
+					VP.HealthPvLabel.Position = UDim2.new(0, f.health and -8 or 0, 1, 4)
+					VP.HealthPvLabel.TextXAlignment = Enum.TextXAlignment.Left
+				end
+			end
+
+			VP.NameLabel.Visible = f.name
+			if f.name then
+				VP.NameLabel.Text = tostring(LocalPlayer.Name)
+				VP.NameLabel.TextColor3 = curColor
+				VP.NameLabel.Position = UDim2.new(0.5, 0, 0, -19)
+			end
+
+			local topStack = f.name and -34 or -19
+			VP.BFLevelLabel.Visible = f.bfLevel
+			if f.bfLevel then
+				VP.BFLevelLabel.Position = UDim2.new(0.5, 0, 0, topStack)
+				topStack = topStack - 15
+			end
+
+			VP.BFFruitLabel.Visible = f.bfFruit
+			if f.bfFruit then
+				VP.BFFruitLabel.Position = UDim2.new(0.5, 0, 0, topStack)
+			end
+
+			local distBelow = false
+			VP.DistLabel.Visible = f.dist
+			if f.dist then
+				VP.DistLabel.TextColor3 = curColor
+				if ((1 - bMaxU) * ovW) >= 44 then
+					VP.DistLabel.AnchorPoint = Vector2.new(0, 0)
+					VP.DistLabel.Position = UDim2.new(1, 6, 0, -1)
+					VP.DistLabel.TextXAlignment = Enum.TextXAlignment.Left
+				else
+					distBelow = true
+					VP.DistLabel.AnchorPoint = Vector2.new(0.5, 0)
+					VP.DistLabel.Position = UDim2.new(0.5, 0, 1, 4)
+					VP.DistLabel.TextXAlignment = Enum.TextXAlignment.Center
+				end
+			end
+
+			VP.WeaponLabel.Visible = f.weapon
+			if f.weapon then
+				local heldTool = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Tool")
+				VP.WeaponLabel.Text = heldTool and ("[" .. heldTool.Name .. "]") or "[Knife]"
+				VP.WeaponLabel.TextColor3 = curColor
+				VP.WeaponLabel.Position = UDim2.new(0.5, 0, 1, distBelow and 20 or 5)
+			end
+		end
+
+		VP.GlowAura.Visible = f.glow
+		if f.glow then
+			VP.GlowAura.Position = UDim2.fromScale(bMinU - 0.06, bMinV - 0.05)
+			VP.GlowAura.Size = UDim2.fromScale(bW + 0.12, bH + 0.10)
+			VP.GlowAura.ImageColor3 = curColor
+		end
+
+		if VP.lastGlow ~= f.glow or VP.lastGlowCol ~= curColor then
+			VP.lastGlow = f.glow
+			VP.lastGlowCol = curColor
+			for _, sp in ipairs(VP.glowParts) do
+				if sp and sp.Parent then
+					sp.Transparency = f.glow and 0 or 1
+					sp.Color = curColor
+					local sm = sp:FindFirstChildOfClass("SpecialMesh")
+					if sm then
+						sm.VertexColor = Vector3.new(curColor.R, curColor.G, curColor.B)
+					end
+				end
+			end
+		end
+
+		VP.DroppedLabel.Visible = f.dropped
+		if f.dropped then
+			VP.DroppedLabel.Position = UDim2.new(math.clamp(bMaxU + 0.07, 0.72, 0.88), 0, floorV, -3)
+		end
+
+		VP.ArrowIndicator.Visible = f.arrow
+		if f.arrow then
+			VP.ArrowIndicator.ImageColor3 = curColor
+		end
+
+		VP.SonarRing.Visible = f.sonar
+		if f.sonar then
+			local phase = (tick() % 1.1) / 1.1
+			VP.SonarRing.Position = UDim2.fromScale(centerU, floorV)
+			VP.SonarRing.Size = UDim2.fromScale(0.12 + phase * 0.62, 0.028 + phase * 0.11)
+			VP.SonarRingStroke.Color = curColor
+			VP.SonarRingStroke.Transparency = 0.15 + phase * 0.85
+		end
+
+		if f.tracer then
+			local originMode = (V and V.ESPTracerOrigin) or "Bottom"
+			local startUV = Vector2.new(0.5, 1.0)
+			if originMode == "Center" then
+				startUV = Vector2.new(0.5, 0.5)
+			elseif originMode == "Mouse" or originMode == "Top" then
+				local mouseOk = false
+				pcall(function()
+					local guiInset = PreviewGuiService:GetGuiInset()
+					local mPos = UserInputService:GetMouseLocation() - guiInset
+					local oPos = VP.Overlay.AbsolutePosition
+					local oSize = VP.Overlay.AbsoluteSize
+					if oSize.X > 1 and oSize.Y > 1 then
+						local mu = (mPos.X - oPos.X) / oSize.X
+						local mv = (mPos.Y - oPos.Y) / oSize.Y
+						if mu >= 0 and mu <= 1 and mv >= 0 and mv <= 1 then
+							startUV = Vector2.new(mu, mv)
+							mouseOk = true
+						end
+					end
+				end)
+				if not mouseOk then
+					startUV = Vector2.new(0.5, 0.02)
+				end
+			end
+			update2DLineUV(VP.TracerLine, startUV, Vector2.new(centerU, bMaxV), 1.8, curColor, ovW, ovH)
+		else
+			VP.TracerLine.Visible = false
+		end
+
+		if f.skeleton and VP.model then
+			updatePreviewSkeleton(curColor, ovW, ovH)
+		else
+			VP.HeadDot.Visible = false
+			for _, l in ipairs(VP.SkeletonLines) do l.Visible = false end
+			for _, d in ipairs(VP.JointDots) do d.Visible = false end
+		end
+	end)
+end
+initVisualPreview()
+end
+
+
+minimized = false
+panelPos = defaultWindowPos
+currentCategory = "Vehicle"
+railButtons = {}
+
+function switchCategory(key)
+	currentCategory = key
+	if SearchBox and SearchBox.Text ~= "" then
+		SearchBox.Text = ""
+		if ClearSearchBtn then ClearSearchBtn.Visible = false end
+		for _, item in ipairs(AllRegisteredCards) do
+			if item.card and item.origParent then
+				if item.card.Parent ~= item.origParent then
+					item.card.Parent = item.origParent
+				end
+				local restoredOrder = item.origOrder
+				if not restoredOrder or restoredOrder <= 0 then
+					pcall(function() restoredOrder = item.card:GetAttribute("NebulaOrigOrder") end)
+				end
+				item.card.LayoutOrder = restoredOrder or 1
+				item.card.Visible = true
+			end
+		end
+		if SearchPanel then SearchPanel.Visible = false end
+	end
+	for name, p in pairs(panels) do
+		if name == key then
+			p.Visible = true
+			p.Position = UDim2.new(0, 24, 0, 12)
+			CreateTween(p, {Position = UDim2.new(0, 12, 0, 12)}, 0.25, Enum.EasingStyle.Quart)
+			if key == "Joueur" and _G.refreshPlayerList then
+				pcall(_G.refreshPlayerList)
+			end
+		else
+			p.Visible = false
+		end
+	end
+	for _, cat in ipairs(categories) do
+		local data = railButtons[cat.key]
+		if data then
+			local isActive = (cat.key == key)
+			local btn = data.btn
+			local icon = btn:FindFirstChildOfClass("ImageLabel")
+			if isActive then
+				CreateTween(btn, {BackgroundColor3 = Colors.AccentDark, BackgroundTransparency = 0}, 0.2)
+				if icon then CreateTween(icon, {ImageColor3 = Colors.Accent, ImageTransparency = 0}, 0.2) end
+			else
+				CreateTween(btn, {BackgroundTransparency = 1}, 0.2)
+				if icon then CreateTween(icon, {ImageColor3 = Colors.Text, ImageTransparency = 0.15}, 0.2) end
+			end
+		end
+	end
+	PanelTitle.Text = key
+	if key == "ESP" then
+		setVisualPreviewVisible(true)
+	else
+		setVisualPreviewVisible(false)
+	end
+end
+
+function createCategoryButton(cat, index, parentContainer)
+	local btn = Instance.new("ImageButton")
+	btn.Name = cat.key
+	btn.Size = UDim2.new(0, 44, 0, 44)
+	btn.BackgroundColor3 = (cat.key == currentCategory) and Colors.AccentDark or Colors.Background
+	btn.BackgroundTransparency = (cat.key == currentCategory) and 0 or 1
+	btn.BorderSizePixel = 0
+	btn.AutoButtonColor = false
+	btn.LayoutOrder = index
+	btn.ZIndex = 8
+	btn.Parent = parentContainer
+
+	local btnCorner = Instance.new("UICorner")
+	btnCorner.CornerRadius = UDim.new(0, 12)
+	btnCorner.Parent = btn
+
+	local btnScale = Instance.new("UIScale")
+	btnScale.Scale = 1
+	btnScale.Parent = btn
+
+	local iconId = CategoryIcons[cat.key] or "rbxassetid://7733964719"
+	local icon = Instance.new("ImageLabel")
+	icon.Size = UDim2.new(0, 22, 0, 22)
+	icon.Position = UDim2.new(0.5, -11, 0.5, -11)
+	icon.BackgroundTransparency = 1
+	icon.Image = iconId
+	icon.ImageColor3 = (cat.key == currentCategory) and Colors.Accent or Colors.Text
+	icon.ImageTransparency = (cat.key == currentCategory) and 0 or 0.15
+	icon.ZIndex = 9
+	icon.Parent = btn
+
+	btn.MouseEnter:Connect(function()
+		if cat.key ~= currentCategory then
+			CreateTween(btnScale, {Scale = 1.06}, 0.15)
+			CreateTween(btn, {BackgroundTransparency = 0.7, BackgroundColor3 = Colors.Card}, 0.15)
+			CreateTween(icon, {ImageColor3 = Color3.fromRGB(255, 255, 255), ImageTransparency = 0}, 0.15)
+		end
+	end)
+	btn.MouseLeave:Connect(function()
+		if cat.key ~= currentCategory then
+			CreateTween(btnScale, {Scale = 1}, 0.15)
+			CreateTween(btn, {BackgroundTransparency = 1}, 0.15)
+			CreateTween(icon, {ImageColor3 = Colors.Text, ImageTransparency = 0.15}, 0.15)
+		end
+	end)
+	btn.MouseButton1Click:Connect(function()
+		playClick()
+		CreateTween(btnScale, {Scale = 0.88}, 0.1)
+		task.delay(0.1, function() CreateTween(btnScale, {Scale = 1}, 0.2, Enum.EasingStyle.Back) end)
+		switchCategory(cat.key)
+	end)
+
+	railButtons[cat.key] = { btn = btn, index = index }
+	return btn
+end
+
+for index, cat in ipairs(categories) do
+	createCategoryButton(cat, index, NavScroll)
+	createPanel(cat.key)
+end
+
+ContentFrames = {}
+for _, cat in ipairs(categories) do
+	ContentFrames[cat.key] = panels[cat.key]
+end
+
+activeNSlider = nil
+
+function createToggle(name, default, callback, parent, configKey)
+	local card = createCard(parent, 0, 46)
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(1, -75, 1, 0)
+	title.Position = UDim2.new(0, 14, 0, 0)
+	title.BackgroundTransparency = 1
+	title.RichText = true
+	title.Text = name
+	title.TextColor3 = Colors.Text
+	title.Font = Enum.Font.GothamMedium
+	title.TextSize = 12
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.ZIndex = 9
+	title.Parent = card
+
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0, 22, 0, 22)
+	btn.Position = UDim2.new(1, -36, 0.5, -11)
+	btn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+	btn.BorderSizePixel = 0
+	btn.Text = ""
+	btn.AutoButtonColor = false
+	btn.ZIndex = 10
+	btn.Parent = card
+
+	local btnScale = Instance.new("UIScale")
+	btnScale.Scale = 1
+	btnScale.Parent = btn
+
+	local bCorner = Instance.new("UICorner")
+	bCorner.CornerRadius = UDim.new(0, 6)
+	bCorner.Parent = btn
+
+	local bStroke = Instance.new("UIStroke")
+	bStroke.Color = Colors.Border
+	bStroke.Thickness = 1
+	bStroke.Parent = btn
+
+	local enabled = default or false
+	if configKey then
+		if V[configKey] ~= nil then
+			enabled = (V[configKey] == true)
+		else
+			V[configKey] = enabled
+		end
+	end
+
+	local function updateBoxVisual(val)
+		if val then
+			CreateTween(btn, {BackgroundColor3 = Colors.Accent}, 0.2)
+			CreateTween(bStroke, {Color = Colors.AccentLight}, 0.2)
+			CreateTween(title, {TextColor3 = Colors.Text}, 0.2)
+		else
+			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(24, 24, 28)}, 0.2)
+			CreateTween(bStroke, {Color = Colors.Border}, 0.2)
+			CreateTween(title, {TextColor3 = Colors.TextDim}, 0.2)
+		end
+	end
+
+	updateBoxVisual(enabled)
+
+	local function setToggleState(value)
+		enabled = (value == true)
+		if configKey then V[configKey] = enabled end
+		updateBoxVisual(enabled)
+		local ok, err = pcall(callback, enabled)
+		if _G.reportOptionResult then
+			_G.reportOptionResult(name, ok, err)
+		end
+	end
+
+	local function toggleState()
+		CreateTween(btnScale, {Scale = 0.78}, 0.08)
+		task.delay(0.08, function()
+			CreateTween(btnScale, {Scale = 1.12}, 0.12, Enum.EasingStyle.Back)
+			task.delay(0.12, function() CreateTween(btnScale, {Scale = 1.0}, 0.1) end)
+		end)
+		setToggleState(not enabled)
+	end
+
+	btn.MouseButton1Click:Connect(function()
+		pcall(function() GuiService.SelectedObject = nil end)
+		playClick()
+		toggleState()
+	end)
+
+	if configKey then
+		ConfigRegistry[configKey] = setToggleState
+	end
+
+	registerSearchCard(card, name, parent)
+	return card, setToggleState, toggleState
+end
+
+function createSlider(name, min, max, default, callback, parent, configKey)
+	local card = createCard(parent, 0, 52)
+
+	if configKey then
+		if V[configKey] ~= nil and type(V[configKey]) == "number" then
+			default = math.clamp(V[configKey], min, max)
+		else
+			V[configKey] = default
+		end
+	end
+	default = math.clamp(default, min, max)
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(0.6, -10, 0, 18)
+	title.Position = UDim2.new(0, 14, 0, 6)
+	title.BackgroundTransparency = 1
+	title.Text = name
+	title.TextColor3 = Colors.Text
+	title.Font = Enum.Font.GothamMedium
+	title.TextSize = 12
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.ZIndex = 8
+	title.Parent = card
+
+	local valBox = Instance.new("Frame")
+	valBox.Size = UDim2.new(0, 48, 0, 20)
+	valBox.Position = UDim2.new(1, -62, 0, 6)
+	valBox.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+	valBox.BorderSizePixel = 0
+	valBox.ZIndex = 8
+	valBox.Parent = card
+
+	local valCorner = Instance.new("UICorner")
+	valCorner.CornerRadius = UDim.new(0, 5)
+	valCorner.Parent = valBox
+
+	local valStroke = Instance.new("UIStroke")
+	valStroke.Color = Colors.Border
+	valStroke.Thickness = 1
+	valStroke.Parent = valBox
+
+	local valLbl = Instance.new("TextLabel")
+	valLbl.Size = UDim2.new(1, 0, 1, 0)
+	valLbl.BackgroundTransparency = 1
+	valLbl.Text = tostring(default)
+	valLbl.TextColor3 = Colors.Text
+	valLbl.Font = Enum.Font.GothamBold
+	valLbl.TextSize = 10
+	valLbl.ZIndex = 9
+	valLbl.Parent = valBox
+
+	local track = Instance.new("Frame")
+	track.Size = UDim2.new(1, -28, 0, 4)
+	track.Position = UDim2.new(0, 14, 0, 36)
+	track.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+	track.BorderSizePixel = 0
+	track.ZIndex = 8
+	track.Parent = card
+
+	local trkCorner = Instance.new("UICorner")
+	trkCorner.CornerRadius = UDim.new(1, 0)
+	trkCorner.Parent = track
+
+	local initPct = math.clamp((default - min) / (max - min), 0, 1)
+	local fill = Instance.new("Frame")
+	fill.Size = UDim2.new(initPct, 0, 1, 0)
+	fill.BackgroundColor3 = Colors.Accent
+	fill.BorderSizePixel = 0
+	fill.ZIndex = 9
+	fill.Parent = track
+
+	local fillCorner = Instance.new("UICorner")
+	fillCorner.CornerRadius = UDim.new(1, 0)
+	fillCorner.Parent = fill
+
+	local thumb = Instance.new("Frame")
+	thumb.Size = UDim2.new(0, 12, 0, 12)
+	thumb.Position = UDim2.new(1, -6, 0.5, -6)
+	thumb.BackgroundColor3 = Colors.Accent
+	thumb.BorderSizePixel = 0
+	thumb.ZIndex = 10
+	thumb.Parent = fill
+
+	local thumbScale = Instance.new("UIScale")
+	thumbScale.Scale = 1
+	thumbScale.Parent = thumb
+
+	local thumbCorner = Instance.new("UICorner")
+	thumbCorner.CornerRadius = UDim.new(1, 0)
+	thumbCorner.Parent = thumb
+
+	local thumbGlow = Instance.new("UIStroke")
+	thumbGlow.Color = Colors.AccentDark
+	thumbGlow.Thickness = 2
+	thumbGlow.Parent = thumb
+
+	local function updateFromX(x)
+		local trackPos = track.AbsolutePosition.X
+		local trackWidth = track.AbsoluteSize.X
+		if trackWidth <= 0 then return end
+		local pct = math.clamp((x - trackPos) / trackWidth, 0, 1)
+		local value = math.floor(min + pct * (max - min))
+		valLbl.Text = tostring(value)
+		fill.Size = UDim2.new(pct, 0, 1, 0)
+		if configKey then V[configKey] = value end
+		pcall(callback, value)
+	end
+
+	track.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			activeNSlider = updateFromX
+			CreateTween(thumbScale, {Scale = 1.3}, 0.15, Enum.EasingStyle.Back)
+			CreateTween(valStroke, {Color = Colors.Accent}, 0.2)
+			updateFromX(input.Position.X)
+		end
+	end)
+
+	registerSearchCard(card, name, parent)
+
+	local function setSliderValue(val)
+		local clamped = math.clamp(val, min, max)
+		local pct = math.clamp((clamped - min) / (max - min), 0, 1)
+		valLbl.Text = tostring(clamped)
+		fill.Size = UDim2.new(pct, 0, 1, 0)
+		if configKey then V[configKey] = clamped end
+		pcall(callback, clamped)
+	end
+
+	if configKey then
+		ConfigRegistry[configKey] = setSliderValue
+	end
+
+	return card, updateFromX, setSliderValue
+end
+
+function createButton(name, callback, parent, customBtnText, isDanger)
+	local card = createCard(parent, 0, 44)
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(1, -90, 1, 0)
+	title.Position = UDim2.new(0, 14, 0, 0)
+	title.BackgroundTransparency = 1
+	title.Text = name
+	title.TextColor3 = Colors.Text
+	title.Font = Enum.Font.GothamMedium
+	title.TextSize = 12
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.ZIndex = 8
+	title.Parent = card
+
+	local isUnload = isDanger or (string.find(string.lower(name), "unload") ~= nil) or (customBtnText and string.lower(customBtnText) == "unload")
+	local btnLabel = customBtnText or (isUnload and "Unload" or "Lancer")
+
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0, 72, 0, 26)
+	btn.Position = UDim2.new(1, -84, 0.5, -13)
+	btn.BackgroundColor3 = isUnload and Color3.fromRGB(42, 18, 22) or Color3.fromRGB(24, 24, 28)
+	btn.BorderSizePixel = 0
+	btn.Text = btnLabel
+	btn.TextColor3 = isUnload and Color3.fromRGB(255, 75, 75) or Colors.Text
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 10
+	btn.AutoButtonColor = false
+	btn.ZIndex = 9
+	btn.Parent = card
+
+	local btnScale = Instance.new("UIScale")
+	btnScale.Scale = 1
+	btnScale.Parent = btn
+
+	local bCorner = Instance.new("UICorner")
+	bCorner.CornerRadius = UDim.new(0, 7)
+	bCorner.Parent = btn
+
+	local bStroke = Instance.new("UIStroke")
+	bStroke.Color = isUnload and Color3.fromRGB(150, 35, 45) or Colors.Border
+	bStroke.Thickness = 1
+	bStroke.Parent = btn
+
+	btn.MouseEnter:Connect(function()
+		CreateTween(btnScale, {Scale = 1.04}, 0.15)
+		if isUnload then
+			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(215, 45, 55), TextColor3 = Color3.fromRGB(255, 255, 255)}, 0.15)
+		else
+			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(32, 32, 40)}, 0.15)
+			CreateTween(bStroke, {Color = Colors.BorderActive}, 0.15)
+		end
+	end)
+	btn.MouseLeave:Connect(function()
+		CreateTween(btnScale, {Scale = 1}, 0.15)
+		if isUnload then
+			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(42, 18, 22), TextColor3 = Color3.fromRGB(255, 75, 75)}, 0.15)
+		else
+			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(24, 24, 28)}, 0.15)
+			CreateTween(bStroke, {Color = Colors.Border}, 0.15)
+		end
+	end)
+	btn.MouseButton1Down:Connect(function()
+		CreateTween(btnScale, {Scale = 0.94}, 0.1)
+		CreateTween(btn, {BackgroundColor3 = Colors.AccentDark}, 0.1)
+	end)
+	btn.MouseButton1Up:Connect(function()
+		CreateTween(btnScale, {Scale = 1.04}, 0.15, Enum.EasingStyle.Back)
+		CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(32, 32, 40)}, 0.15)
+		pcall(function() GuiService.SelectedObject = nil end)
+		playClick()
+		if callback then
+			local ok, err = pcall(callback)
+			if _G.reportOptionResult then
+				_G.reportOptionResult(name, ok, err)
+			end
+		end
+	end)
+
+	registerSearchCard(card, name, parent)
+	return card, btn
+end
+
+function createLabel(text, parent)
+	local Label = Instance.new("TextLabel")
+	Label.Size = UDim2.new(1, 0, 0, 22)
+	Label.BackgroundTransparency = 1
+	Label.Text = text
+	Label.TextColor3 = Colors.TextMuted
+	Label.Font = Enum.Font.GothamBold
+	Label.TextSize = 10
+	Label.TextXAlignment = Enum.TextXAlignment.Left
+	local assignedOrder = getNextLayoutOrder(parent)
+	Label.LayoutOrder = assignedOrder
+	pcall(function() Label:SetAttribute("NebulaOrigOrder", assignedOrder) end)
+	Label.ZIndex = 8
+	Label.Parent = parent
+	return Label
+end
+
+nSliderMoveConn = UserInputService.InputChanged:Connect(function(input)
+	if activeNSlider and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		activeNSlider(input.Position.X)
+	end
+end)
+nSliderEndConn = UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		activeNSlider = nil
+	end
+end)
+
+menuOpen = true
+isTogglingMenu = false
+
+function toggleMenu(forceState)
+	if isTogglingMenu then return end
+	isTogglingMenu = true
+	task.delay(0.25, function() isTogglingMenu = false end)
+
+	if forceState ~= nil then
+		menuOpen = forceState
+	else
+		menuOpen = not menuOpen
+	end
+
+	if menuOpen then
+		Panel.Visible = true
+		if currentCategory == "ESP" then
+			setVisualPreviewVisible(true)
+		end
+		if BubblesContainer and V and V.BubblesEnabled then
+			BubblesContainer.Visible = true
+		end
+		if BackgroundDimmer then
+			if V and (V.DimmerEnabled ~= false) then
+				BackgroundDimmer.Visible = true
+				local targetTrans = 1 - ((V and V.DimmerOpacity or 80) / 100)
+				CreateTween(BackgroundDimmer, {BackgroundTransparency = targetTrans}, 0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+			else
+				BackgroundDimmer.Visible = false
+				BackgroundDimmer.BackgroundTransparency = 1
+			end
+		end
+		PanelScale.Scale = 0.72
+		Panel.Position = UDim2.new(
+			savedWindowPos.X.Scale,
+			savedWindowPos.X.Offset,
+			savedWindowPos.Y.Scale,
+			savedWindowPos.Y.Offset + 45
+		)
+		CreateTween(PanelScale, {Scale = 1}, 0.38, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+		CreateTween(Panel, {Position = savedWindowPos}, 0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+	else
+		setVisualPreviewVisible(false)
+		if BackgroundDimmer then
+			local tweenDim = CreateTween(BackgroundDimmer, {BackgroundTransparency = 1}, 0.22, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+			tweenDim.Completed:Connect(function()
+				if not menuOpen and BackgroundDimmer then
+					BackgroundDimmer.Visible = false
+					BackgroundDimmer.BackgroundTransparency = 1
+				end
+			end)
+		end
+		CreateTween(PanelScale, {Scale = 0.75}, 0.24, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+		local tweenPos = CreateTween(Panel, {
+			Position = UDim2.new(
+				savedWindowPos.X.Scale,
+				savedWindowPos.X.Offset,
+				savedWindowPos.Y.Scale,
+				savedWindowPos.Y.Offset + 40
+			)
+		}, 0.24, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+		tweenPos.Completed:Connect(function()
+			if not menuOpen then
+				Panel.Visible = false
+				if BubblesContainer then
+					BubblesContainer.Visible = false
+				end
+				if BackgroundDimmer then
+					BackgroundDimmer.Visible = false
+					BackgroundDimmer.BackgroundTransparency = 1
+				end
+			end
+		end)
+	end
+end
+_G.togglePearlMenu = toggleMenu
+
+UserInputService.InputBegan:Connect(function(input, gpe)
+	if input.KeyCode == Enum.KeyCode.Insert or (Keybinds and Keybinds.Menu and input.KeyCode == Keybinds.Menu) then
+		if not UserInputService:GetFocusedTextBox() then
+			toggleMenu()
+		end
+	end
+end)
+
+dragging = false
+dragInput, dragStart, startPos = nil, nil, nil
+
+function updateDrag(input)
+	local delta = input.Position - dragStart
+	savedWindowPos = UDim2.new(
+		startPos.X.Scale,
+		startPos.X.Offset + delta.X,
+		startPos.Y.Scale,
+		startPos.Y.Offset + delta.Y
+	)
+	Panel.Position = savedWindowPos
+end
+
+function enableDrag(frame)
+	frame.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = Panel.Position
+
+			input.Changed:Connect(function()
+				if input.UserInputState == Enum.UserInputState.End then
+					dragging = false
+				end
+			end)
+		end
+	end)
+
+	frame.InputChanged:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+			dragInput = input
+		end
+	end)
+end
+
+enableDrag(TopBar)
+enableDrag(Sidebar)
+
+dragConn = UserInputService.InputChanged:Connect(function(input)
+	if input == dragInput and dragging then
+		updateDrag(input)
+	end
+end)
+
+bubbleRenderConn = RunService.RenderStepped:Connect(function(dt)
+	if BubblesContainer and BubblesContainer.Visible then
+		local t = tick()
+		for _, b in ipairs(bubbles) do
+			b.y = b.y + b.speed * dt
+			if b.y > 1.05 then
+				b.y = -0.05
+				b.x = math.random()
+			end
+			local curX = b.x + math.sin(t * b.swaySpeed + b.offset) * b.swayAmp
+			b.frame.Position = UDim2.new(curX, 0, b.y, 0)
+		end
+	end
+end)
+
+function performFullUnload()
+    pcall(function() RunService:UnbindFromRenderStep("PearlAimlock") end)
+    pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
+    pcall(function() RunService:UnbindFromRenderStep("PearlFreecam") end)
+
+    if espPreviewConn then espPreviewConn:Disconnect(); espPreviewConn = nil end
+    _G.Aimlock_Enabled = false
+    _G.Aimlock_IsHeld = false
+    _G.Aimlock_ShowFOV = false
+    if _G.PearlAimlockConn then pcall(function() _G.PearlAimlockConn:Disconnect() _G.PearlAimlockConn = nil end) end
+    if _G.PearlAimlockInputBeganConn then pcall(function() _G.PearlAimlockInputBeganConn:Disconnect() _G.PearlAimlockInputBeganConn = nil end) end
+    if _G.PearlAimlockInputEndedConn then pcall(function() _G.PearlAimlockInputEndedConn:Disconnect() _G.PearlAimlockInputEndedConn = nil end) end
+    if SilentAimCircle then
+        pcall(function()
+            SilentAimCircle.Visible = false
+            if SilentAimCircle.Remove then SilentAimCircle:Remove()
+            elseif SilentAimCircle.Destroy then SilentAimCircle:Destroy() end
+            SilentAimCircle = nil
+        end)
+    end
+
+    pcall(function()
+        if V then
+            if V.Fly and stopFly then pcall(stopFly) end
+            if V.DesyncFly and stopDesyncFly then pcall(stopDesyncFly) end
+            if V.Noclip and stopNoclip then pcall(stopNoclip) end
+            if V.Invis and toggleInvisibility then pcall(function() toggleInvisibility(false) end) end
+            if V.NoAnim and disableNoAnim then pcall(disableNoAnim) end
+            if V.Flinging and stopFling then pcall(stopFling) end
+            if _G.stopAttach then pcall(_G.stopAttach) end
+            if _G.stopAttachBloxFruit then pcall(_G.stopAttachBloxFruit) end
+            if stopSpectate then pcall(stopSpectate) end
+            if _G.stopSpectate then pcall(_G.stopSpectate) end
+            if _G.destroySpectatorWindow then pcall(_G.destroySpectatorWindow) end
+            if V then V.SpectatorList = false end
+            if V.InfRange and toggleInfiniteRange then pcall(function() toggleInfiniteRange(false) end) end
+            if V.FPSBoost and toggleFPSBooster then pcall(function() toggleFPSBooster(false) end) end
+            if V.Fullbright and toggleFullbright then pcall(function() toggleFullbright(false) end) end
+            if V.ClickTP and toggleClickTP then pcall(function() toggleClickTP(false) end) end
+            if V.Godmode and toggleGodmode then pcall(function() toggleGodmode(false) end) end
+            if V.Ghost and toggleGhost then pcall(function() toggleGhost(false) end) end
+            if V.Freecam and SetFreecamToggle then pcall(function() SetFreecamToggle(false) end) end
+            V.Fly = false
+            V.DesyncFly = false
+            V.Noclip = false
+            V.Invis = false
+            V.NoAnim = false
+            V.Flinging = false
+            V.Spectate = false
+            V.InfRange = false
+            V.FPSBoost = false
+            V.Fullbright = false
+            V.ClickTP = false
+            V.Godmode = false
+            V.Ghost = false
+            V.Freecam = false
+            V.Force3rd = false
+            V.HitboxExtender = false
+            V.AutoBhop = false
+            V.InfiniteStamina = false
+            V.AntiVoid = false
+            V.AntiRagdoll = false
+V.AirWalk = false
+V.KillAll = false
+            V.AntiFling = false
+            V.SpeedEnabled = false
+            V.JumpEnabled = false
+            V.CFrameSpeed = false
+            V.VehicleFly = false
+            V.VehicleNoclip = false
+            if toggleMovementRecording and isMovementRecording then pcall(toggleMovementRecording) end
+            if toggleMovementReplaying and isMovementReplaying then pcall(function() toggleMovementReplaying(false) end) end
+        end
+    end)
+
+    pcall(function()
+        if godmodeCharConn then godmodeCharConn:Disconnect(); godmodeCharConn = nil end
+        if godmodeHealthConn then godmodeHealthConn:Disconnect(); godmodeHealthConn = nil end
+        if godmodeStateConn then godmodeStateConn:Disconnect(); godmodeStateConn = nil end
+        if V and V.GodmodeConn then V.GodmodeConn:Disconnect(); V.GodmodeConn = nil end
+        if V and V.GhostConn then V.GhostConn:Disconnect(); V.GhostConn = nil end
+        if V and V.SuperJumpConn then V.SuperJumpConn:Disconnect(); V.SuperJumpConn = nil end
+        if V and V.OffScreenConn then V.OffScreenConn:Disconnect(); V.OffScreenConn = nil end
+        if V and V.SitAirConn then V.SitAirConn:Disconnect(); V.SitAirConn = nil end
+        if V and V.GrappleTool then
+            if V.GrappleTool.Parent == LocalPlayer.Character or V.GrappleTool.Parent == LocalPlayer.Backpack then
+                V.GrappleTool:Destroy()
+            end
+            V.GrappleTool = nil
+        end
+        if cleanupOffScreenArrows then cleanupOffScreenArrows() end
+        if V and V.Force3rdConn then V.Force3rdConn:Disconnect(); V.Force3rdConn = nil end
+        if V and V.FlyNoclipConn then V.FlyNoclipConn:Disconnect(); V.FlyNoclipConn = nil end
+        if V and V.DesyncFlyNoclipConn then V.DesyncFlyNoclipConn:Disconnect(); V.DesyncFlyNoclipConn = nil end
+        if V and V.FreecamConn then V.FreecamConn:Disconnect(); V.FreecamConn = nil end
+        if V and V.FreecamInputConn then V.FreecamInputConn:Disconnect(); V.FreecamInputConn = nil end
+        if V and V.FreecamMenuConn then V.FreecamMenuConn:Disconnect(); V.FreecamMenuConn = nil end
+        if V and V.FreecamTeleportConn then V.FreecamTeleportConn:Disconnect(); V.FreecamTeleportConn = nil end
+        if V and V.FreecamTeleportConnEnd then V.FreecamTeleportConnEnd:Disconnect(); V.FreecamTeleportConnEnd = nil end
+        if V and V.InvisConn then V.InvisConn:Disconnect(); V.InvisConn = nil end
+        if V and V.NoAnimConn then V.NoAnimConn:Disconnect(); V.NoAnimConn = nil end
+        if V and V.SpecConn then V.SpecConn:Disconnect(); V.SpecConn = nil end
+        if V and V.FlingConn then V.FlingConn:Disconnect(); V.FlingConn = nil end
+        if V and V.AntiRagdollConn then V.AntiRagdollConn:Disconnect(); V.AntiRagdollConn = nil end
+        if V and V.AntiFlingConn then V.AntiFlingConn:Disconnect(); V.AntiFlingConn = nil end
+        if V and V.AntiVoidConn then V.AntiVoidConn:Disconnect(); V.AntiVoidConn = nil end
+        if setupInfiniteStamina then pcall(function() setupInfiniteStamina(false) end) end
+        if V and V.InfiniteStaminaConn then V.InfiniteStaminaConn:Disconnect(); V.InfiniteStaminaConn = nil end
+        if disconnectRobloxChat then pcall(disconnectRobloxChat) end
+        if V and V.HitboxConn then V.HitboxConn:Disconnect(); V.HitboxConn = nil end
+        if V and V.BhopConn then V.BhopConn:Disconnect(); V.BhopConn = nil end
+        if V and V.AttachConn then V.AttachConn:Disconnect(); V.AttachConn = nil end
+        if V and V.SpinConn then V.SpinConn:Disconnect(); V.SpinConn = nil end
+        if V and V.InfRangeConn then V.InfRangeConn:Disconnect(); V.InfRangeConn = nil end
+        if V and V.FPSConn then V.FPSConn:Disconnect(); V.FPSConn = nil end
+        if V and V.AutoRejoinConn then V.AutoRejoinConn:Disconnect(); V.AutoRejoinConn = nil end
+                if V and V.UnifiedInputConn then V.UnifiedInputConn:Disconnect(); V.UnifiedInputConn = nil end
+        if V and V.InspectorClickConn then V.InspectorClickConn:Disconnect(); V.InspectorClickConn = nil end
+        if V and V.VehicleBoostHoldConn then V.VehicleBoostHoldConn:Disconnect(); V.VehicleBoostHoldConn = nil end
+        if V and V.VehicleBoostEndConn then V.VehicleBoostEndConn:Disconnect(); V.VehicleBoostEndConn = nil end
+        if movementConn then movementConn:Disconnect(); movementConn = nil end
+        if antiAfkConn then antiAfkConn:Disconnect(); antiAfkConn = nil end
+        if bubbleRenderConn then bubbleRenderConn:Disconnect(); bubbleRenderConn = nil end
+        if dragConn then dragConn:Disconnect(); dragConn = nil end
+        if resizeChangedConn then resizeChangedConn:Disconnect(); resizeChangedConn = nil end
+        if resizeEndedConn then resizeEndedConn:Disconnect(); resizeEndedConn = nil end
+        if nSliderMoveConn then nSliderMoveConn:Disconnect(); nSliderMoveConn = nil end
+        if nSliderEndConn then nSliderEndConn:Disconnect(); nSliderEndConn = nil end
+
+        pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
+        if _G.PearlAimlockConn then _G.PearlAimlockConn:Disconnect(); _G.PearlAimlockConn = nil end
+        if _G.PearlAimlockInputBeganConn then _G.PearlAimlockInputBeganConn:Disconnect(); _G.PearlAimlockInputBeganConn = nil end
+        if _G.PearlAimlockInputEndedConn then _G.PearlAimlockInputEndedConn:Disconnect(); _G.PearlAimlockInputEndedConn = nil end
+        _G.Aimlock_Enabled = false
+        _G.Aimlock_IsHeld = false
+        if SilentAimCircle then
+            pcall(function()
+                SilentAimCircle.Visible = false
+                SilentAimCircle:Remove()
+            end)
+            SilentAimCircle = nil
+        end
+        if V then
+            V.Radar2D = false
+            V.ArrowESP = false
+            V.DangerWarning = false
+        end
+        if ArrowGui then pcall(function() ArrowGui:Destroy() end) end
+        if cleanupArrowESP then pcall(cleanupArrowESP) end
+        if _G.cleanupArrowESP then pcall(_G.cleanupArrowESP) end
+        if cleanupRadar2D then pcall(cleanupRadar2D) end
+        if _G.cleanupRadar2D then pcall(_G.cleanupRadar2D) end
+        if toggleDangerWarning then pcall(function() toggleDangerWarning(false) end) end
+        if cleanupSoundSonar then pcall(cleanupSoundSonar) end
+        if _G.cleanupSoundSonar then pcall(_G.cleanupSoundSonar) end
+
+        for _, conn in pairs(C and C.All or {}) do
+            pcall(function() conn:Disconnect() end)
+        end
+        if C then C.All = {} end
+        for _, conn in pairs(V and V.Connections or {}) do
+            pcall(function() conn:Disconnect() end)
+        end
+        if V then V.Connections = {} end
+    end)
+
+    pcall(function()
+        if V then V.ESP = false end
+        if clearESP then clearESP() end
+        if ClearESP then ClearESP() end
+        if ESPGui then ESPGui:Destroy() end
+        if VehicleESPGui then pcall(function() VehicleESPGui:Destroy() end) end
+    end)
+
+    pcall(function()
+        for _, p in pairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character then
+                local hrp = p.Character:FindFirstChild("HumanoidRootPart")
+                if hrp then
+                    hrp.Size = Vector3.new(2, 2, 1)
+                    hrp.Transparency = 1
+                    hrp.CanCollide = false
+                end
+                for _, desc in pairs(p.Character:GetDescendants()) do
+                    if desc:IsA("Highlight") or desc:IsA("SelectionBox") or desc:IsA("BoxHandleAdornment") then
+                        desc:Destroy()
+                    end
+                end
+            end
+        end
+    end)
+
+    pcall(function()
+        local char = LocalPlayer.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                hum.PlatformStand = false
+                hum.AutoRotate = true
+                hum.Sit = false
+                local normalSpeed = _OrigWalkSpeed or (getBaseWalkSpeed and getBaseWalkSpeed(hum)) or 16
+                hum.WalkSpeed = normalSpeed
+                local normalJump = (_OrigJumpPower and _OrigJumpPower >= 50) and _OrigJumpPower or 50
+                hum.JumpPower = normalJump
+                if _OrigJumpHeight and _OrigJumpHeight > 0 then hum.JumpHeight = _OrigJumpHeight end
+                if _OrigUseJumpPower ~= nil then hum.UseJumpPower = _OrigUseJumpPower end
+                hum.RequiresNeck = true
+                hum:SetStateEnabled(Enum.HumanoidStateType.Dead, true)
+                hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, true)
+                hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, true)
+                hum:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding, true)
+                hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+            end
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                hrp.Anchored = false
+                pcall(function()
+                    hrp.AssemblyLinearVelocity = Vector3.zero
+                    hrp.AssemblyAngularVelocity = Vector3.zero
+                end)
+                for _, obj in pairs(hrp:GetChildren()) do
+                    if obj:IsA("BodyGyro") or obj:IsA("BodyVelocity") or obj:IsA("BodyPosition") or obj:IsA("LinearVelocity") or obj:IsA("VectorForce") or obj:IsA("BodyAngularVelocity") then
+                        obj:Destroy()
+                    end
+                end
+            end
+            for _, part in pairs(char:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.LocalTransparencyModifier = 0
+                    if part.Name == "HumanoidRootPart" then
+                        part.Transparency = 1
+                        part.CanCollide = false
+                    end
+                end
+            end
+        end
+    end)
+
+    pcall(function()
+        workspace.Gravity = 196.2
+        local cam = workspace.CurrentCamera or Camera
+        if cam then
+            cam.FieldOfView = 70
+            cam.CameraType = Enum.CameraType.Custom
+            local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+            if hum then cam.CameraSubject = hum end
+        end
+        LocalPlayer.CameraMode = Enum.CameraMode.Classic
+        LocalPlayer.CameraMaxZoomDistance = 128
+        LocalPlayer.CameraMinZoomDistance = 0.5
+        UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+        UserInputService.MouseIconEnabled = true
+        pcall(function() GuiService.SelectedObject = nil end)
+    end)
+
+    pcall(function()
+        if _OrigLighting then
+            Lighting.GlobalShadows = _OrigLighting.GlobalShadows
+            Lighting.Brightness = _OrigLighting.Brightness
+            Lighting.Ambient = _OrigLighting.Ambient
+            Lighting.OutdoorAmbient = _OrigLighting.OutdoorAmbient
+            Lighting.FogEnd = _OrigLighting.FogEnd
+            Lighting.FogStart = _OrigLighting.FogStart
+            Lighting.ClockTime = _OrigLighting.ClockTime
+            Lighting.ExposureCompensation = _OrigLighting.ExposureCompensation
+        end
+    end)
+
+    pcall(function()
+        if ScreenGui then ScreenGui:Destroy() end
+    end)
+    pcall(function()
+        local searchRoots = {
+            parentTarget,
+            CoreGui,
+            LocalPlayer and (LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:FindFirstChild("PlayerGui"))
+        }
+        for _, root in ipairs(searchRoots) do
+            if root then
+                pcall(function()
+                    for _, child in ipairs(root:GetChildren()) do
+                        if child:IsA("ScreenGui") and (
+                            child.Name == "PearlTacticalRadar" or
+                            child.Name == "PearlDangerWarning" or
+                            child.Name == "PearlArrowGui" or
+                            child.Name == "PearlSpectatorListGui" or
+                            child.Name:find("Spectator") or
+                            child.Name:find("Radar") or
+                            child.Name == "PearlUpdateUI" or
+                            child.Name == "PearlKeySystemUI" or
+                            child.Name == "EternalFlick_GUI" or
+                            child.Name == "PearlFreecamMenu" or
+                            child.Name == "PearlFreecamCrosshair" or
+                            child.Name == "PearlPlayerInspector" or
+                            child.Name == "PearlESP" or
+                            child.Name == "PearlTPMiniGui"
+                        ) then
+                            child:Destroy()
+                        end
+                    end
+                end)
+            end
+        end
+    end)
+
+    getgenv().BloxFruitsUILoaded = false
+    _G.PearlLoaded = false
+    _G.togglePearlMenu = nil
+end
+unloadMenu = performFullUnload
+unloadPearl = performFullUnload
+
+KEY_WEBHOOK_URL = nil
+LOAD_WEBHOOK_URL = nil
+KEY_FILE = "Pearl_v2_" .. tostring(LocalPlayer.UserId) .. ".key"
+VERIFIED_KEY_FILE = "Pearl_v2_verified_" .. tostring(LocalPlayer.UserId) .. ".key"
+isKeyVerified = false
+savedKeyOnDisk = nil
+currentSessionToken = nil
+activeValidationKey = nil
+lastSentKey = nil
+isSendingWebhook = false
+lastKeyGenTimestamp = 0
+KEY_COOLDOWN_SECONDS = 300
+
+WHITELISTED_USERS = {
+    ["gims_93bandit"] = true,
+    ["myhackv2"] = true,
+    ["nuza1010"] = true
+}
+
+function isPlayerWhitelisted()
+    local uid = tostring(LocalPlayer.UserId)
+    local uName = string.lower(tostring(LocalPlayer.Name))
+    for entry, _ in pairs(WHITELISTED_USERS) do
+        local clean = string.lower(tostring(entry)):gsub("^@", ""):gsub("%s+", "")
+        if clean == uid or clean == uName then
+            return true
+        end
+    end
+    return false
+end
+
+function httpRelay(url, method, bodyStr)
+    method = method or "GET"
+    local req = (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
+    if req then
+        local ok, res = pcall(function()
+            return req({
+                Url = url,
+                Method = method,
+                Headers = {
+                    ["Content-Type"] = "application/json",
+                    ["Accept"] = "application/json"
+                },
+                Body = bodyStr
+            })
+        end)
+        if ok and res then
+            if type(res) == "table" then
+                return res.Body or res.body or ""
+            elseif type(res) == "string" then
+                return res
+            end
+        end
+    end
+    if method == "GET" and game and game.HttpGet then
+        local ok, body = pcall(function() return game:HttpGet(url) end)
+        if ok and body then return body end
+    end
+    return nil
+end
+
+local function GenerateRandomAESKey()
+    local charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    local function randChunk(len)
+        local res = ""
+        for _ = 1, len do
+            local idx = math.random(1, #charset)
+            res = res .. string.sub(charset, idx, idx)
+        end
+        return res
+    end
+
+    if crypt and crypt.generatekey then
+        local rawKey = ""
+        pcall(function()
+            rawKey = crypt.generatekey()
+        end)
+        if rawKey and rawKey ~= "" then
+            local hex = ""
+            for i = 1, math.min(#rawKey, 16) do
+                hex = hex .. string.format("%02X", string.byte(rawKey, i))
+            end
+            return "Pearl-AES256-" .. string.sub(hex, 1, 8) .. "-" .. string.sub(hex, 9, 16) .. "-" .. string.sub(hex, 17, 24)
+        end
+    end
+
+    math.randomseed(os.time() + LocalPlayer.UserId + math.random(100000, 999999))
+    return "Pearl-AES256-" .. randChunk(8) .. "-" .. randChunk(8) .. "-" .. randChunk(8)
+end
+
+function sendKeyWebhook(keyToSend)
+    
+end
+
+KeyGui = nil
+function createKeySystemUI()
+    if KeyGui then KeyGui:Destroy() end
+
+    local guiTarget = getSafeGuiParent()
+
+    for _, c in ipairs(guiTarget:GetChildren()) do
+        if c.Name == "PearlKeySystemUI" then
+            c:Destroy()
+        end
+    end
+
+    if not activeValidationKey then
+        if savedKeyOnDisk and savedKeyOnDisk ~= "" then
+            activeValidationKey = savedKeyOnDisk
+        else
+            activeValidationKey = GenerateRandomAESKey()
+            savedKeyOnDisk = activeValidationKey
+            pcall(function()
+                if writefile then
+                    writefile(KEY_FILE, activeValidationKey)
+                end
+            end)
+            task.spawn(function()
+                sendKeyWebhook(activeValidationKey)
+            end)
+        end
+    end
+
+    KeyGui = Instance.new("ScreenGui")
+    KeyGui.Name = "PearlKeySystemUI"
+    KeyGui.ResetOnSpawn = false
+    KeyGui.DisplayOrder = 100000
+    KeyGui.IgnoreGuiInset = true
+    pcall(function()
+        if syn and syn.protect_gui then
+            syn.protect_gui(KeyGui)
+        end
+    end)
+    KeyGui.Parent = guiTarget
+
+    local Dimmer = Instance.new("Frame")
+    Dimmer.Name = "Dimmer"
+    Dimmer.Size = UDim2.new(1, 0, 1, 0)
+    Dimmer.Position = UDim2.new(0, 0, 0, 0)
+    Dimmer.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Dimmer.BackgroundTransparency = 0.35
+    Dimmer.BorderSizePixel = 0
+    Dimmer.Active = true
+    Dimmer.Parent = KeyGui
+
+    local Card = Instance.new("Frame")
+    Card.Name = "Card"
+    Card.Size = UDim2.new(0, 460, 0, 410)
+    Card.Position = UDim2.new(0.5, -230, 0.5, -205)
+    Card.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
+    Card.BorderSizePixel = 0
+    Card.Active = true
+    Card.ClipsDescendants = true
+    Card.Parent = KeyGui
+    makeCorner(Card, 14)
+    makeStroke(Card, theme.border, 1.2, 0.2)
+
+    local CardScale = Instance.new("UIScale")
+    CardScale.Scale = 0.85
+    CardScale.Parent = Card
+    TweenService:Create(CardScale, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+
+    local cardDragging, cardDragStart, cardStartPos = false, nil, nil
+    Card.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            cardDragging = true
+            cardDragStart = input.Position
+            cardStartPos = Card.Position
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    cardDragging = false
+                end
+            end)
+        end
+    end)
+    UserInputService.InputChanged:Connect(function(input)
+        if cardDragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            local delta = input.Position - cardDragStart
+            Card.Position = UDim2.new(
+                cardStartPos.X.Scale, cardStartPos.X.Offset + delta.X,
+                cardStartPos.Y.Scale, cardStartPos.Y.Offset + delta.Y
+            )
+        end
+    end)
+
+    local Header = Instance.new("Frame")
+    Header.Size = UDim2.new(1, 0, 0, 50)
+    Header.Position = UDim2.new(0, 0, 0, 0)
+    Header.BackgroundTransparency = 1
+    Header.BorderSizePixel = 0
+    Header.Parent = Card
+
+    local AccentStripe = Instance.new("Frame")
+    AccentStripe.Size = UDim2.new(0, 3, 0, 24)
+    AccentStripe.Position = UDim2.new(0, 20, 0.5, -12)
+    AccentStripe.BackgroundColor3 = theme.accent
+    AccentStripe.BorderSizePixel = 0
+    AccentStripe.Parent = Header
+    makeCorner(AccentStripe, 2)
+
+    local TitleLabel = Instance.new("TextLabel")
+    TitleLabel.Size = UDim2.new(0, 180, 1, 0)
+    TitleLabel.Position = UDim2.new(0, 32, 0, 0)
+    TitleLabel.BackgroundTransparency = 1
+    TitleLabel.Text = "Pearl HUB"
+    TitleLabel.TextColor3 = theme.text
+    TitleLabel.Font = Enum.Font.GothamBold
+    TitleLabel.TextSize = 15
+    TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    TitleLabel.Parent = Header
+
+    local Badge = Instance.new("Frame")
+    Badge.Size = UDim2.new(0, 100, 0, 24)
+    Badge.Position = UDim2.new(1, -120, 0.5, -12)
+    Badge.BackgroundColor3 = Color3.fromRGB(22, 23, 34)
+    Badge.BorderSizePixel = 0
+    Badge.Parent = Header
+    makeCorner(Badge, 6)
+    makeStroke(Badge, theme.border, 1)
+
+    local BadgeLabel = Instance.new("TextLabel")
+    BadgeLabel.Size = UDim2.new(1, 0, 1, 0)
+    BadgeLabel.BackgroundTransparency = 1
+    BadgeLabel.Text = "KEY SYSTEM"
+    BadgeLabel.TextColor3 = theme.accent
+    BadgeLabel.Font = Enum.Font.GothamBold
+    BadgeLabel.TextSize = 9
+    BadgeLabel.Parent = Badge
+
+    local Divider = Instance.new("Frame")
+    Divider.Size = UDim2.new(1, -40, 0, 1)
+    Divider.Position = UDim2.new(0, 20, 0, 50)
+    Divider.BackgroundColor3 = Color3.fromRGB(28, 30, 42)
+    Divider.BorderSizePixel = 0
+    Divider.Parent = Card
+
+    local ProfileFrame = Instance.new("Frame")
+    ProfileFrame.Size = UDim2.new(1, -40, 0, 56)
+    ProfileFrame.Position = UDim2.new(0, 20, 0, 60)
+    ProfileFrame.BackgroundColor3 = Color3.fromRGB(18, 19, 28)
+    ProfileFrame.BorderSizePixel = 0
+    ProfileFrame.Parent = Card
+    makeCorner(ProfileFrame, 10)
+    makeStroke(ProfileFrame, theme.border, 1)
+
+    local AvatarImg = Instance.new("ImageLabel")
+    AvatarImg.Size = UDim2.new(0, 42, 0, 42)
+    AvatarImg.Position = UDim2.new(0, 8, 0.5, -21)
+    AvatarImg.BackgroundColor3 = Color3.fromRGB(24, 25, 36)
+    AvatarImg.BorderSizePixel = 0
+    AvatarImg.Parent = ProfileFrame
+    makeCorner(AvatarImg, 8)
+    makeStroke(AvatarImg, theme.accent, 1)
+
+    task.spawn(function()
+        local thumbUrl = nil
+        pcall(function()
+            thumbUrl = Players:GetUserThumbnailAsync(LocalPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+        end)
+        if thumbUrl and thumbUrl ~= "" then
+            AvatarImg.Image = thumbUrl
+        else
+            AvatarImg.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(LocalPlayer.UserId) .. "&w=150&h=150"
+        end
+    end)
+
+    local NameLabel = Instance.new("TextLabel")
+    NameLabel.Size = UDim2.new(1, -64, 0, 18)
+    NameLabel.Position = UDim2.new(0, 58, 0, 9)
+    NameLabel.BackgroundTransparency = 1
+    NameLabel.Text = tostring(LocalPlayer.DisplayName) .. " (@" .. tostring(LocalPlayer.Name) .. ")"
+    NameLabel.TextColor3 = theme.text
+    NameLabel.Font = Enum.Font.GothamBold
+    NameLabel.TextSize = 12
+    NameLabel.TextXAlignment = Enum.TextXAlignment.Left
+    NameLabel.TextTruncate = Enum.TextTruncate.AtEnd
+    NameLabel.Parent = ProfileFrame
+
+    local SubInfoLabel = Instance.new("TextLabel")
+    SubInfoLabel.Size = UDim2.new(1, -64, 0, 16)
+    SubInfoLabel.Position = UDim2.new(0, 58, 0, 28)
+    SubInfoLabel.BackgroundTransparency = 1
+    SubInfoLabel.Text = "UserId: " .. tostring(LocalPlayer.UserId) .. " | Statut: Verrouille"
+    SubInfoLabel.TextColor3 = theme.sub
+    SubInfoLabel.Font = Enum.Font.Code
+    SubInfoLabel.TextSize = 10
+    SubInfoLabel.TextXAlignment = Enum.TextXAlignment.Left
+    SubInfoLabel.Parent = ProfileFrame
+
+    local NoticeBox = Instance.new("Frame")
+    NoticeBox.Size = UDim2.new(1, -40, 0, 48)
+    NoticeBox.Position = UDim2.new(0, 20, 0, 126)
+    NoticeBox.BackgroundColor3 = Color3.fromRGB(20, 21, 30)
+    NoticeBox.BorderSizePixel = 0
+    NoticeBox.Parent = Card
+    makeCorner(NoticeBox, 8)
+    makeStroke(NoticeBox, theme.border, 1)
+
+    local NoticeText = Instance.new("TextLabel")
+    NoticeText.Size = UDim2.new(1, -20, 1, -8)
+    NoticeText.Position = UDim2.new(0, 10, 0, 4)
+    NoticeText.BackgroundTransparency = 1
+    NoticeText.Text = "Entrez votre cle de securite AES-256 recue pour deverrouiller Pearl Hub."
+    NoticeText.Font = Enum.Font.GothamMedium
+    NoticeText.TextSize = 10
+    NoticeText.TextWrapped = true
+    NoticeText.TextXAlignment = Enum.TextXAlignment.Left
+    NoticeText.Parent = NoticeBox
+
+    local InputContainer = Instance.new("Frame")
+    InputContainer.Size = UDim2.new(1, -40, 0, 44)
+    InputContainer.Position = UDim2.new(0, 20, 0, 184)
+    InputContainer.BackgroundColor3 = Color3.fromRGB(18, 19, 28)
+    InputContainer.BorderSizePixel = 0
+    InputContainer.Parent = Card
+    makeCorner(InputContainer, 8)
+    local inputStroke = makeStroke(InputContainer, theme.border, 1)
+
+    local KeyInput = Instance.new("TextBox")
+    KeyInput.Size = UDim2.new(1, -20, 1, 0)
+    KeyInput.Position = UDim2.new(0, 10, 0, 0)
+    KeyInput.BackgroundTransparency = 1
+    KeyInput.Text = ""
+    KeyInput.PlaceholderText = "Collez votre cle ici (Pearl-AES256-...)"
+    KeyInput.PlaceholderColor3 = Color3.fromRGB(90, 95, 115)
+    KeyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+    KeyInput.Font = Enum.Font.Code
+    KeyInput.TextSize = 12
+    KeyInput.ClearTextOnFocus = false
+    KeyInput.TextEditable = true
+    KeyInput.Active = true
+    KeyInput.Parent = InputContainer
+
+    KeyInput.Focused:Connect(function()
+        TweenService:Create(inputStroke, TweenInfo.new(0.2), { Color = theme.accent }):Play()
+    end)
+    KeyInput.FocusLost:Connect(function()
+        TweenService:Create(inputStroke, TweenInfo.new(0.2), { Color = theme.border }):Play()
+    end)
+
+    local StatusLabel = Instance.new("TextLabel")
+    StatusLabel.Size = UDim2.new(1, -40, 0, 18)
+    StatusLabel.Position = UDim2.new(0, 20, 0, 234)
+    StatusLabel.BackgroundTransparency = 1
+    StatusLabel.Text = ""
+    StatusLabel.TextColor3 = theme.danger
+    StatusLabel.Font = Enum.Font.GothamBold
+    StatusLabel.TextSize = 11
+    StatusLabel.Parent = Card
+
+    pcall(function()
+        if getclipboard then
+            local clip = getclipboard()
+            if clip and type(clip) == "string" then
+                local cleanClip = clip:gsub("%s+", "")
+                if #cleanClip >= 20 and string.sub(cleanClip, 1, 6) == "Pearl" then
+                    KeyInput.Text = cleanClip
+                    StatusLabel.TextColor3 = Color3.fromRGB(80, 200, 255)
+                    StatusLabel.Text = "Cle detectee dans le presse-papiers !"
+                end
+            end
+        end
+    end)
+
+    local SubmitBtn = Instance.new("TextButton")
+    SubmitBtn.Size = UDim2.new(1, -40, 0, 42)
+    SubmitBtn.Position = UDim2.new(0, 20, 0, 256)
+    SubmitBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+    SubmitBtn.BorderSizePixel = 0
+    SubmitBtn.Text = "LOGIN (DEVERROUILLER)"
+    SubmitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    SubmitBtn.Font = Enum.Font.GothamBold
+    SubmitBtn.TextSize = 12
+    SubmitBtn.Parent = Card
+    makeCorner(SubmitBtn, 8)
+
+    SubmitBtn.MouseEnter:Connect(function()
+        TweenService:Create(SubmitBtn, TweenInfo.new(0.2), { BackgroundColor3 = Color3.fromRGB(140, 60, 220) }):Play()
+    end)
+    SubmitBtn.MouseLeave:Connect(function()
+        TweenService:Create(SubmitBtn, TweenInfo.new(0.2), { BackgroundColor3 = Color3.fromRGB(45, 45, 55) }):Play()
+    end)
+
+    local ActionRow = Instance.new("Frame")
+    ActionRow.Size = UDim2.new(1, -40, 0, 36)
+    ActionRow.Position = UDim2.new(0, 20, 0, 308)
+    ActionRow.BackgroundTransparency = 1
+    ActionRow.Parent = Card
+
+    local AutoDropBtn = Instance.new("TextButton")
+    AutoDropBtn.Size = UDim2.new(0.31, 0, 1, 0)
+    AutoDropBtn.Position = UDim2.new(0, 0, 0, 0)
+    AutoDropBtn.BackgroundColor3 = Color3.fromRGB(36, 20, 26)
+    AutoDropBtn.BorderSizePixel = 0
+    AutoDropBtn.Text = "✕ Fermer"
+    AutoDropBtn.TextColor3 = Color3.fromRGB(240, 90, 90)
+    AutoDropBtn.Font = Enum.Font.GothamBold
+    AutoDropBtn.TextSize = 10
+    AutoDropBtn.Parent = ActionRow
+    makeCorner(AutoDropBtn, 7)
+    makeStroke(AutoDropBtn, Color3.fromRGB(90, 35, 45), 1)
+
+    local CopyIdBtn = Instance.new("TextButton")
+    CopyIdBtn.Size = UDim2.new(0.31, 0, 1, 0)
+    CopyIdBtn.Position = UDim2.new(0.345, 0, 0, 0)
+    CopyIdBtn.BackgroundColor3 = Color3.fromRGB(20, 21, 30)
+    CopyIdBtn.BorderSizePixel = 0
+    CopyIdBtn.Text = "Copier mon ID"
+    CopyIdBtn.TextColor3 = theme.text
+    CopyIdBtn.Font = Enum.Font.GothamBold
+    CopyIdBtn.TextSize = 10
+    CopyIdBtn.Parent = ActionRow
+    makeCorner(CopyIdBtn, 7)
+    makeStroke(CopyIdBtn, theme.border, 1)
+
+    local CopyUsernameBtn = Instance.new("TextButton")
+    CopyUsernameBtn.Size = UDim2.new(0.31, 0, 1, 0)
+    CopyUsernameBtn.Position = UDim2.new(0.69, 0, 0, 0)
+    CopyUsernameBtn.BackgroundColor3 = Color3.fromRGB(20, 21, 30)
+    CopyUsernameBtn.BorderSizePixel = 0
+    CopyUsernameBtn.Text = "Copier mon @"
+    CopyUsernameBtn.TextColor3 = theme.text
+    CopyUsernameBtn.Font = Enum.Font.GothamBold
+    CopyUsernameBtn.TextSize = 10
+    CopyUsernameBtn.Parent = ActionRow
+    makeCorner(CopyUsernameBtn, 7)
+    makeStroke(CopyUsernameBtn, theme.border, 1)
+
+    local function setupHover(btn)
+        btn.MouseEnter:Connect(function()
+            TweenService:Create(btn, TweenInfo.new(0.15), { BackgroundColor3 = theme.cardHover }):Play()
+        end)
+        btn.MouseLeave:Connect(function()
+            TweenService:Create(btn, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(20, 21, 30) }):Play()
+        end)
+    end
+    AutoDropBtn.MouseEnter:Connect(function()
+        TweenService:Create(AutoDropBtn, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(60, 26, 36) }):Play()
+    end)
+    AutoDropBtn.MouseLeave:Connect(function()
+        TweenService:Create(AutoDropBtn, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(36, 20, 26) }):Play()
+    end)
+    setupHover(CopyIdBtn)
+    setupHover(CopyUsernameBtn)
+
+    AutoDropBtn.MouseButton1Click:Connect(function()
+        TweenService:Create(CardScale, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.In), { Scale = 0.7 }):Play()
+        TweenService:Create(Dimmer, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+        task.delay(0.2, function()
+            if KeyGui then pcall(function() KeyGui:Destroy() end) KeyGui = nil end
+            if performFullUnload then pcall(performFullUnload) end
+        end)
+    end)
+
+    CopyIdBtn.MouseButton1Click:Connect(function()
+        pcall(function()
+            if setclipboard then
+                setclipboard(tostring(LocalPlayer.UserId))
+                StatusLabel.TextColor3 = Color3.fromRGB(80, 200, 255)
+                StatusLabel.Text = "UserId copie dans le presse-papier !"
+            end
+        end)
+    end)
+
+    CopyUsernameBtn.MouseButton1Click:Connect(function()
+        pcall(function()
+            if setclipboard then
+                setclipboard("@" .. tostring(LocalPlayer.Name))
+                StatusLabel.TextColor3 = Color3.fromRGB(80, 200, 255)
+                StatusLabel.Text = "@" .. tostring(LocalPlayer.Name) .. " copie dans le presse-papier !"
+            end
+        end)
+    end)
+
+    local function checkAndUnlock()
+        local entered = KeyInput.Text:gsub("%s+", "")
+        if not activeValidationKey or entered ~= activeValidationKey then
+            StatusLabel.TextColor3 = theme.danger
+            StatusLabel.Text = "Cle incorrecte ou invalide pour ce compte !"
+            TweenService:Create(inputStroke, TweenInfo.new(0.15), { Color = theme.danger }):Play()
+            task.delay(0.5, function()
+                TweenService:Create(inputStroke, TweenInfo.new(0.2), { Color = theme.border }):Play()
+            end)
+            return
+        end
+
+        isKeyVerified = true
+        _G.isKeyVerified = true
+        pcall(function()
+            if writefile and activeValidationKey then
+                writefile(KEY_FILE, activeValidationKey)
+                writefile(VERIFIED_KEY_FILE, activeValidationKey)
+            end
+        end)
+        
+        StatusLabel.TextColor3 = Color3.fromRGB(80, 220, 120)
+        StatusLabel.Text = "Whitelist validee ! Chargement..."
+        SubmitBtn.Text = "ACCES AUTORISE"
+        SubmitBtn.BackgroundColor3 = Color3.fromRGB(60, 180, 100)
+
+        task.delay(0.25, function()
+            TweenService:Create(CardScale, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.In), { Scale = 0.7 }):Play()
+            TweenService:Create(Dimmer, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+            task.delay(0.25, function()
+                if KeyGui then KeyGui:Destroy() KeyGui = nil end
+                menuOpen = true
+                Panel.Visible = true
+                if V and V.BubblesEnabled then
+                    BubblesContainer.Visible = true
+                    BubblesContainer.BackgroundTransparency = 1
+                else
+                    BubblesContainer.Visible = false
+                end
+                if V and V.DimmerEnabled then
+                    local targetTrans = 1 - ((V.DimmerOpacity or 80) / 100)
+                    BackgroundDimmer.Visible = true
+                    BackgroundDimmer.BackgroundTransparency = 1
+                    TweenService:Create(BackgroundDimmer, TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), { BackgroundTransparency = targetTrans }):Play()
+                else
+                    BackgroundDimmer.Visible = false
+                end
+                PanelScale.Scale = 0.88
+                Panel.Position = panelPos + UDim2.new(0, 0, 0, 16)
+                TweenService:Create(PanelScale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+                TweenService:Create(Panel, TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), { Position = panelPos }):Play()
+                switchCategory("Me")
+                notify("Pearl Hub", "Bienvenue @" .. tostring(LocalPlayer.Name) .. " !", Color3.fromRGB(80, 200, 120))
+            end)
+        end)
+    end
+
+    SubmitBtn.MouseButton1Click:Connect(checkAndUnlock)
+    KeyInput.FocusLost:Connect(function(enter)
+        if enter then checkAndUnlock() end
+    end)
+end
+
+task.delay(0.1, function()
+    if isKeyVerified or _G.isKeyVerified then
+        isKeyVerified = true
+        _G.isKeyVerified = true
+        if KeyGui then pcall(function() KeyGui:Destroy() end) KeyGui = nil end
+        
+        notify("Pearl Hub", "Cle validee (Sauvegardee) !", Color3.fromRGB(80, 200, 120))
+        menuOpen = true
+        Panel.Visible = true
+        if V and V.BubblesEnabled then
+            BubblesContainer.Visible = true
+            BubblesContainer.BackgroundTransparency = 1
+        else
+            BubblesContainer.Visible = false
+        end
+        if V and V.DimmerEnabled then
+            local targetTrans = 1 - ((V.DimmerOpacity or 80) / 100)
+            BackgroundDimmer.Visible = true
+            BackgroundDimmer.BackgroundTransparency = 1
+            TweenService:Create(BackgroundDimmer, TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundTransparency = targetTrans}):Play()
+        else
+            BackgroundDimmer.Visible = false
+        end
+        PanelScale.Scale = 0.88
+        Panel.Position = panelPos + UDim2.new(0, 0, 0, 16)
+        TweenService:Create(PanelScale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
+        TweenService:Create(Panel, TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = panelPos}):Play()
+        switchCategory("Me")
+        return
+    end
+    Panel.Visible = false
+    menuOpen = false
+    if BackgroundDimmer then
+        BackgroundDimmer.Visible = false
+        BackgroundDimmer.BackgroundTransparency = 1
+    end
+    if BubblesContainer then BubblesContainer.Visible = false end
+createKeySystemUI()
+end)
+
+ChatContent = nil
+local dummyUnusedFrame = Instance.new("Frame")
+dummyUnusedFrame.Name = "DummyUnusedContent"
+dummyUnusedFrame.Visible = false
+
+InformationContent = dummyUnusedFrame
+SpyContent = dummyUnusedFrame
+ProtectionContent = dummyUnusedFrame
+AimContent = dummyUnusedFrame
+TeleportContent = dummyUnusedFrame
+ServerContent = dummyUnusedFrame
+FunContent = dummyUnusedFrame
+ConfigContent = dummyUnusedFrame
+CodeContent = dummyUnusedFrame
+
+VehicleContent = ContentFrames["Vehicle"]
+AutoFarmContent = ContentFrames["AutoFarm"]
+MeContent = ContentFrames["Me"]
+MovementContent = ContentFrames["Me"]
+ESPContent = ContentFrames["ESP"]
+JoueurContent = ContentFrames["Joueur"]
+SettingsContent = ContentFrames["Settings"]
+
+initStep = "V defaults"
+V.KeyboardLayout = "AZERTY"
+V.MovementReplayNoclip = true
+V.MovementReplaySpeed = 100
+V.Speed = 16
+V.SpeedEnabled = false
+V.SpeedMethod = "Humanoid"
+V.Jump = 50
+V.JumpEnabled = false
+V.FlySpeed = 150
+V.DesyncFlySpeed = 150
+V.Fly = false
+V.Noclip = false
+V.InfJump = false
+V.DesyncFly = false
+V.CFrameSpeed = false
+V.WallClimb = false
+V.Invis = false
+V.InvisConn = nil
+V.Notif = true
+V.AntiAFK = false
+V.NoAnim = false
+V.Spin = false
+V.SpinSpeed = 100
+V.Watermark = true
+V.BubblesEnabled = true
+V.DimmerEnabled = true
+V.DimmerOpacity = 80
+V.AntiRagdoll = false
+V.InstInteract = false
+V.InfRange = false
+V.FPSBoost = false
+V.Fullbright = false
+V.XRay = false
+V.XRayTransparency = 65
+V.XRayKeepFloor = true
+V.XRayHideDecals = true
+V.XRayStyle = "Murs Propres"
+V.ESP = false
+V.ESPBox = false
+V.ESPCornerBox = false
+V.Radar2D = false
+V.SoundSonar = false
+V.ESPGlow = false
+V.ESPFilled = false
+V.ESPName = false
+V.ESPDist = false
+V.ESPSelf = false
+V.ESPNPC = false
+V.ESPTeamCheck = false
+V.StreamerMode = false
+V.AutoPanicStaff = false
+V.FreecamTPTargetMode = "Ground"
+V.FreecamCharVisible = false
+V.AntiFling = false
+V.RapidFire = false
+V.InfAmmo = false
+V.FastReload = false
+V.HitboxExtender = false
+V.HitboxSize = 25
+V.RightClickInspect = false
+V.ESPTracer = false
+V.ESPSkeleton = false
+V.ESPSkeletonThickness = 2
+V.ESPHealth = false
+V.VehicleESP = false
+V.VehicleESPBox3D = true
+V.VehicleESPName = true
+V.VehicleESPDist = true
+V.VehicleESPDriver = true
+V.VehicleESPColor = Color3.fromRGB(145, 120, 255)
+V.VehicleESPObjects = {}
+V.ESPPV = false
+V.ESPWeapon = false
+V.ESPDropped = false
+V.ESPTracerOrigin ="Bottom"
+V.AutoBhop = false
+V.AntiVoid = false
+V.Godmode = false
+V.Ghost = false
+V.GhostConn = nil
+V.WallClimb = false
+V.SuperJumpCharge = false
+V.SuperJumpConn = nil
+V.BulletTracers = false
+V.OffScreenArrows = false
+V.ArrowESPRadius = 180
+V.OffScreenConn = nil
+V.SitAir = false
+V.SitAirConn = nil
+V.GrappleHook = false
+V.GrappleTool = nil
+V.VehicleGhost = false
+V.VehicleNitroFlame = false
+V.VehicleExplodeEnabled = false
+V.VehicleRampKey = Enum.KeyCode.U
+V.VehicleSpeed = 1
+V.VehicleMaxSpeed = 0
+V.VehicleFly = false
+V.VehicleFlySpeed = 150
+V.VehicleNoclip = false
+V.VehicleBoostSpeed = 250
+V.VehicleBoostMode = "Camera"
+V.VehicleBoosting = false
+V.KeybindHUD = false
+V.UITransparency = 3
+V.AccentColor = Color3.fromRGB(60, 160, 255)
+V.ESPColor = Color3.fromRGB(145, 120, 255)
+V.ESPObjects = {}
+V.OrigAnim = nil
+V.SelPlayer = nil
+V.Spectate = false
+V.SpecConn = nil
+V.Attached = nil
+V.NoAnimConn = nil
+V.AttachConn = nil
+V.SpinConn = nil
+V.AntiRagdollConn = nil
+V.Inst1 = nil
+V.Inst2 = nil
+V.Inf1 = nil
+V.Inf2 = nil
+V.InfRangeConn = nil
+V.FPSBoost1 = nil
+V.FPSBoost2 = nil
+V.ToggleKeyConn = nil
+V.ClickTP = false
+V.ClickTPTool = nil
+V.Flinging = false
+V.FlingTarget = nil
+V.FlingConn = nil
+V.Freecam = false
+V.FreecamSpeed = 50
+V.FreecamConn = nil
+V.AutoRejoin = false
+V.AutoRejoinConn = nil
+V.LagSwitch = false
+V.LagSwitchConn = nil
+V.LagSwitchOrigin = nil
+V.Desync = false
+V.DesyncConn = nil
+V.DesyncOrigin = nil
+
+initStep = "connexions base"
+parentTarget = getSafeGuiParent()
+
+Debris = game:GetService("Debris")
+
+function addConnection(conn)
+    table.insert(C.All, conn)
+end
+
+
+currentFPS = 60
+frames = 0
+lastTime = os.clock()
+V.FPSConn = RunService.RenderStepped:Connect(function()
+    frames = frames + 1
+    local currentTime = os.clock()
+    if currentTime - lastTime >= 0.5 then
+        currentFPS = math.floor(frames / (currentTime - lastTime))
+        frames = 0
+        lastTime = currentTime
+    end
+    if V and V.CustomFOV and V.FOV and V.FOV ~= 70 then
+        if Camera.FieldOfView ~= V.FOV then
+            Camera.FieldOfView = V.FOV
+        end
+    end
+end)
+addConnection(V.FPSConn)
+
+
+
+initStep = "definitions fonctions"
+function toggleFlyAction(overrideState)
+    local target = (overrideState ~= nil) and overrideState or (not V.Fly)
+    if SetFlyToggle then
+        SetFlyToggle(target)
+    else
+        if target then startFly() else stopFly() end
+    end
+end
+
+function startFly()
+    if V.DesyncFly and SetDesyncToggle then SetDesyncToggle(false) end
+    V.Fly = true
+    pcall(function()
+        local char = getCharacter()
+        local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        if not root then return end
+
+        pcall(function()
+            LocalPlayer.DevCameraOcclusionMode = Enum.DevCameraOcclusionMode.Zoom
+        end)
+
+        if V.FlyNoclipConn then V.FlyNoclipConn:Disconnect() V.FlyNoclipConn = nil end
+        V.FlyNoclipConn = RunService.Stepped:Connect(function()
+            if not V.Fly then
+                if V.FlyNoclipConn then V.FlyNoclipConn:Disconnect() V.FlyNoclipConn = nil end
+                return
+            end
+            local currentChar = LocalPlayer.Character
+            if currentChar then
+                for _, part in pairs(currentChar:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = false
+                    end
+                end
+            end
+        end)
+        addConnection(V.FlyNoclipConn)
+
+        if humanoid then humanoid.PlatformStand = true end
+
+        local bodyGyro = Instance.new("BodyGyro")
+        bodyGyro.Name ="PearlFlyGyro"
+        bodyGyro.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+        bodyGyro.P = 9e4
+        bodyGyro.CFrame = Camera.CFrame
+        bodyGyro.Parent = root
+
+        local bodyVelocity = Instance.new("BodyVelocity")
+        bodyVelocity.Name ="PearlFlyVel"
+        bodyVelocity.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+        bodyVelocity.Velocity = Vector3.new(0, 0, 0)
+        bodyVelocity.Parent = root
+
+        local flyConn = RunService.RenderStepped:Connect(function()
+            if not V.Fly or not root or not root.Parent then
+                if bodyGyro then bodyGyro:Destroy() end
+                if bodyVelocity then bodyVelocity:Destroy() end
+                if humanoid then humanoid.PlatformStand = false end
+                if V.FlyNoclipConn then V.FlyNoclipConn:Disconnect() V.FlyNoclipConn = nil end
+                return
+            end
+
+            local camCF = Camera.CFrame
+            local moveVector = Vector3.new(0, 0, 0)
+            local speed = V.FlySpeed or 150
+
+            if UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up) then
+                moveVector = moveVector + camCF.LookVector
+            end
+            if UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left) then
+                moveVector = moveVector - camCF.RightVector
+            end
+            if UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down) then
+                moveVector = moveVector - camCF.LookVector
+            end
+            if UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right) then
+                moveVector = moveVector + camCF.RightVector
+            end
+            if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+                moveVector = moveVector + Vector3.new(0, 1, 0)
+            end
+            if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then
+                moveVector = moveVector - Vector3.new(0, 1, 0)
+            end
+
+            bodyGyro.CFrame = camCF
+
+            if moveVector.Magnitude > 0 then
+                bodyVelocity.Velocity = moveVector.Unit * speed
+            else
+                bodyVelocity.Velocity = Vector3.new(0, 0, 0)
+            end
+        end)
+        addConnection(flyConn)
+    end)
+end
+
+function stopFly()
+    V.Fly = false
+    if V.FlyNoclipConn then V.FlyNoclipConn:Disconnect() V.FlyNoclipConn = nil end
+    pcall(function()
+        local char = getCharacter()
+        local root = char:FindFirstChild("HumanoidRootPart")
+        for _, obj in pairs(root:GetChildren()) do
+            if obj:IsA("BodyGyro") or obj:IsA("BodyVelocity") then obj:Destroy() end
+        end
+        local humanoid = char:FindFirstChildOfClass("Humanoid")
+        humanoid.PlatformStand = false
+        humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+        if not V.Noclip then
+            for _, part in pairs(char:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    if part.Name == "HumanoidRootPart" then
+                        part.CanCollide = false
+                    else
+                        part.CanCollide = true
+                    end
+                end
+            end
+        end
+    end)
+end
+
+function startNoclip()
+    V.Noclip = true
+    local noclipConn = RunService.Stepped:Connect(function()
+        if not V.Noclip then noclipConn:Disconnect() return end
+        local char = getCharacter()
+        if char then
+            for _, part in pairs(char:GetDescendants()) do
+                if part:IsA("BasePart") then part.CanCollide = false end
+            end
+        end
+    end)
+    addConnection(noclipConn)
+end
+
+function stopNoclip()
+    V.Noclip = false
+    pcall(function()
+        local char = getCharacter()
+        if char and not V.Fly then
+            for _, part in pairs(char:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    if part.Name == "HumanoidRootPart" then
+                        part.CanCollide = false
+                    else
+                        part.CanCollide = true
+                    end
+                end
+            end
+        end
+    end)
+end
+
+invisSound = Instance.new("Sound")
+invisSound.SoundId = "rbxassetid://942127495"
+invisSound.Volume = 0.5
+invisSound.Parent = game:GetService("Workspace")
+
+local invisActive = false
+local INVIS_POSITION = Vector3.new(-25.95, 84, 3537.55)
+
+local function setInvisCharacterTransparency(character, transparency)
+    if not character then return end
+    for _, descendant in ipairs(character:GetDescendants()) do
+        if descendant:IsA("BasePart") then
+            if descendant.Name ~= "HumanoidRootPart" then
+                if transparency > 0 then
+                    if not descendant:GetAttribute("_InvisOrigTrans") then
+                        descendant:SetAttribute("_InvisOrigTrans", descendant.Transparency)
+                    end
+                    descendant.Transparency = 1
+                else
+                    descendant.Transparency = descendant:GetAttribute("_InvisOrigTrans") or 0
+                end
+            else
+                descendant.Transparency = 1
+            end
+        elseif descendant:IsA("Decal") or descendant:IsA("Texture") then
+            if transparency > 0 then
+                if not descendant:GetAttribute("_InvisOrigTrans") then
+                    descendant:SetAttribute("_InvisOrigTrans", descendant.Transparency)
+                end
+                descendant.Transparency = 1
+            else
+                descendant.Transparency = descendant:GetAttribute("_InvisOrigTrans") or 0
+            end
+        elseif descendant:IsA("ParticleEmitter") or descendant:IsA("Trail") or descendant:IsA("Beam") or descendant:IsA("Fire") or descendant:IsA("Smoke") or descendant:IsA("Sparkles") then
+            if transparency > 0 then
+                if not descendant:GetAttribute("_InvisOrigEnabled") then
+                    descendant:SetAttribute("_InvisOrigEnabled", descendant.Enabled)
+                end
+                descendant.Enabled = false
+            else
+                descendant.Enabled = descendant:GetAttribute("_InvisOrigEnabled") ~= false
+            end
+        elseif descendant:IsA("BillboardGui") or descendant:IsA("SurfaceGui") then
+            if transparency > 0 then
+                if not descendant:GetAttribute("_InvisOrigEnabled") then
+                    descendant:SetAttribute("_InvisOrigEnabled", descendant.Enabled)
+                end
+                descendant.Enabled = false
+            else
+                descendant.Enabled = descendant:GetAttribute("_InvisOrigEnabled") ~= false
+            end
+        end
+    end
+end
+
+function toggleInvisibility(enabled)
+    local targetState
+    if enabled ~= nil then
+        targetState = (enabled == true)
+    else
+        targetState = not invisActive
+    end
+
+    invisActive = targetState
+    V.Invis = targetState
+
+    task.spawn(function()
+        pcall(function()
+            local char = LocalPlayer.Character
+            if not char then return end
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if not hum or not hrp then return end
+
+            pcall(function() if invisSound then invisSound:Play() end end)
+
+            if invisActive then
+                local savedPosition = hrp.CFrame
+
+                
+                char:MoveTo(INVIS_POSITION)
+                task.wait(0.15)
+
+                
+                local oldChair = workspace:FindFirstChild("invischair")
+                if oldChair then pcall(function() oldChair:Destroy() end) end
+
+                
+                local seat = Instance.new("Seat")
+                seat.Name = "invischair"
+                seat.Size = Vector3.new(0.01, 0.01, 0.01)
+                seat.Anchored = false
+                seat.CanCollide = false
+                seat.Transparency = 1
+                seat.CastShadow = false
+                seat.Position = INVIS_POSITION
+                seat.Parent = workspace
+
+                
+                local torso = char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or hrp
+                local weld = Instance.new("Weld")
+                weld.Name = "InvisWeld"
+                weld.Part0 = seat
+                weld.Part1 = torso
+                weld.Parent = seat
+
+                task.wait(0.05)
+                seat.CFrame = savedPosition
+
+                
+                setInvisCharacterTransparency(char, 1)
+
+                notify("Invisibility", "Mode Invisible Actif (FE Seat Desync)", Color3.fromRGB(80, 200, 120))
+            else
+                
+                local invisChair = workspace:FindFirstChild("invischair")
+                if invisChair then
+                    pcall(function() invisChair:Destroy() end)
+                end
+
+                
+                if char then
+                    setInvisCharacterTransparency(char, 0)
+                end
+
+                notify("Invisibility", "Mode Invisible Desactive", Color3.fromRGB(255, 90, 90))
+            end
+        end)
+    end)
+end
+
+addConnection(LocalPlayer.CharacterAdded:Connect(function(char)
+    task.wait(0.4)
+    local invisChair = workspace:FindFirstChild("invischair")
+    if invisChair then pcall(function() invisChair:Destroy() end) end
+    if V and V.Invis then
+        toggleInvisibility(true)
+    end
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if hum then
+        if V and V.AntiRagdoll then
+            hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+            hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+            if hum.PlatformStand then hum.PlatformStand = false end
+        end
+    end
+    local animate = char:FindFirstChild("Animate")
+    if animate and not (V and V.NoAnim) then
+        animate.Disabled = false
+    end
+end))
+
+function startDesyncFly()
+    if V.Fly and SetFlyToggle then pcall(function() SetFlyToggle(false) end) end
+    if V.DesyncFlyConn then
+        pcall(function() V.DesyncFlyConn:Disconnect() end)
+        V.DesyncFlyConn = nil
+    end
+    if V.DesyncFlyNoclipConn then
+        pcall(function() V.DesyncFlyNoclipConn:Disconnect() end)
+        V.DesyncFlyNoclipConn = nil
+    end
+
+    V.DesyncFly = true
+    pcall(function()
+        local char = getCharacter()
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        local humanoid = char:FindFirstChildOfClass("Humanoid")
+        if not hrp or not humanoid then return end
+
+        humanoid.PlatformStand = true
+        hrp.Anchored = true
+        hrp.AssemblyLinearVelocity = Vector3.zero
+        hrp.AssemblyAngularVelocity = Vector3.zero
+
+        local flyPos = hrp.Position
+
+        V.DesyncFlyNoclipConn = RunService.Stepped:Connect(function()
+            if not V.DesyncFly then
+                if V.DesyncFlyNoclipConn then
+                    V.DesyncFlyNoclipConn:Disconnect()
+                    V.DesyncFlyNoclipConn = nil
+                end
+                return
+            end
+            local currentChar = LocalPlayer.Character
+            if currentChar then
+                for _, part in pairs(currentChar:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = false
+                    end
+                end
+            end
+        end)
+        addConnection(V.DesyncFlyNoclipConn)
+
+        V.DesyncFlyConn = RunService.Heartbeat:Connect(function(dt)
+            if not V.DesyncFly or not hrp or not hrp.Parent then
+                if V.DesyncFlyConn then
+                    V.DesyncFlyConn:Disconnect()
+                    V.DesyncFlyConn = nil
+                end
+                return
+            end
+
+            local cam = workspace.CurrentCamera
+            if not cam then return end
+
+            local moveDirection = Vector3.zero
+            local isFwd = UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+            local isLeft = UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left)
+            local isBack = UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down)
+            local isRight = UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right)
+
+            if isFwd then moveDirection = moveDirection + cam.CFrame.LookVector end
+            if isLeft then moveDirection = moveDirection - cam.CFrame.RightVector end
+            if isBack then moveDirection = moveDirection - cam.CFrame.LookVector end
+            if isRight then moveDirection = moveDirection + cam.CFrame.RightVector end
+            if UserInputService:IsKeyDown(Enum.KeyCode.Space) then moveDirection = moveDirection + Vector3.new(0, 1, 0) end
+            if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then moveDirection = moveDirection - Vector3.new(0, 1, 0) end
+
+            local currentSpeed = V.DesyncFlySpeed or 150
+            if moveDirection.Magnitude > 0 then
+                flyPos = flyPos + (moveDirection.Unit * currentSpeed * dt)
+                hrp.CFrame = CFrame.new(flyPos, flyPos + cam.CFrame.LookVector)
+            else
+                flyPos = hrp.Position
+            end
+        end)
+        addConnection(V.DesyncFlyConn)
+    end)
+end
+
+function stopDesyncFly()
+    V.DesyncFly = false
+    if V.DesyncFlyConn then
+        pcall(function() V.DesyncFlyConn:Disconnect() end)
+        V.DesyncFlyConn = nil
+    end
+    if V.DesyncFlyNoclipConn then
+        pcall(function() V.DesyncFlyNoclipConn:Disconnect() end)
+        V.DesyncFlyNoclipConn = nil
+    end
+    pcall(function()
+        local char = getCharacter()
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+        if hrp then
+            hrp.Anchored = false
+            hrp.AssemblyLinearVelocity = Vector3.zero
+            hrp.AssemblyAngularVelocity = Vector3.zero
+        end
+        if humanoid then
+            humanoid.PlatformStand = false
+            humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+        end
+        if char and not V.Noclip then
+            for _, part in pairs(char:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.CanCollide = true
+                end
+            end
+        end
+    end)
+end
+
+function enableNoAnim()
+    V.NoAnim = true
+    local char = getCharacter()
+    if not char then return end
+
+    local animate = char:FindFirstChild("Animate")
+    if animate then
+        if not V.OrigAnim then
+            V.OrigAnim = animate:Clone()
+        end
+        animate:Destroy()
+    end
+
+    if V.NoAnimConn then V.NoAnimConn:Disconnect() V.NoAnimConn = nil end
+    V.NoAnimConn = RunService.RenderStepped:Connect(function()
+        if not V.NoAnim then return end
+        local char = getCharacter()
+        if not char then return end
+        local humanoid = char:FindFirstChild("Humanoid")
+        if not humanoid then return end
+        local animator = humanoid:FindFirstChild("Animator")
+        if animator then
+            for _, track in pairs(animator:GetPlayingAnimationTracks()) do
+                track:Stop()
+            end
+        end
+    end)
+    addConnection(V.NoAnimConn)
+    notify("Me","No Animations ON", Color3.fromRGB(80, 200, 120))
+end
+
+function disableNoAnim()
+    V.NoAnim = false
+    if V.NoAnimConn then V.NoAnimConn:Disconnect() V.NoAnimConn = nil end
+
+    local char = LocalPlayer.Character or getCharacter()
+    if char then
+        local animate = char:FindFirstChild("Animate")
+        if not animate and V.OrigAnim then
+            local newAnimate = V.OrigAnim:Clone()
+            newAnimate.Parent = char
+            V.OrigAnim = nil
+        end
+    end
+    notify("Me","No Animations OFF", Color3.fromRGB(255, 90, 90))
+end
+
+function startSpectate(player)
+    if V.Spectate then stopSpectate() end
+    V.Spectate = true
+    V.SelPlayer = player
+    
+    if V.SpecConn then V.SpecConn:Disconnect() end
+    V.SpecConn = RunService.RenderStepped:Connect(function()
+        if not V.Spectate or not V.SelPlayer or not V.SelPlayer.Parent then
+            stopSpectate()
+            return
+        end
+        if V.SelPlayer.Character then
+            local hum = V.SelPlayer.Character:FindFirstChildOfClass("Humanoid")
+            if hum and Camera.CameraSubject ~= hum then
+                Camera.CameraSubject = hum
+            end
+        end
+    end)
+    addConnection(V.SpecConn)
+    notify("Spectate","Spectating".. player.Name, Color3.fromRGB(80, 200, 120))
+end
+
+function stopSpectate()
+    V.Spectate = false
+    V.SelPlayer = nil
+    if V.SpecConn then V.SpecConn:Disconnect() V.SpecConn = nil end
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local cam = workspace.CurrentCamera or Camera
+        if cam then
+            cam.CameraType = Enum.CameraType.Custom
+            if hum then
+                cam.CameraSubject = hum
+            end
+        end
+    end)
+    notify("Spectate","Spectate OFF", Color3.fromRGB(255, 90, 90))
+end
+_G.stopSpectate = stopSpectate
+
+function startFling(player)
+    if V.Flinging then return end
+    V.Flinging = true
+    V.FlingTarget = player
+    local char = getCharacter()
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+    if hrp and hum then
+        if hum.SeatPart or hum.Sit then
+            pcall(function()
+                hum.Sit = false
+                for _, d in ipairs(char:GetDescendants()) do
+                    if (d:IsA("Weld") or d:IsA("WeldConstraint") or d:IsA("Snap")) and d.Name == "SeatWeld" then
+                        pcall(function() d:Destroy() end)
+                    end
+                end
+            end)
+            task.wait(0.05)
+        end
+        hum.PlatformStand = true
+        local rotAngle = 0
+
+        V.FlingConn = RunService.Heartbeat:Connect(function()
+            if not V.Flinging or not V.FlingTarget or not V.FlingTarget.Character then
+                stopFling()
+                return
+            end
+            local tHrp = V.FlingTarget.Character:FindFirstChild("HumanoidRootPart") or V.FlingTarget.Character:FindFirstChild("Torso") or V.FlingTarget.Character:FindFirstChild("UpperTorso")
+            if tHrp and hrp then
+                pcall(function()
+                    rotAngle = rotAngle + 100
+                    
+                    local offset = Vector3.new(math.sin(rotAngle) * 1.5, (rotAngle % 3) - 1, math.cos(rotAngle) * 1.5)
+                    hrp.CFrame = tHrp.CFrame * CFrame.new(offset) * CFrame.Angles(math.rad(math.random(-180, 180)), math.rad(math.random(-180, 180)), math.rad(math.random(-180, 180)))
+                    hrp.AssemblyAngularVelocity = Vector3.new(500000, 500000, 500000)
+                    hrp.AssemblyLinearVelocity = Vector3.new(500000, 500000, 500000)
+
+                    for _, part in pairs(char:GetChildren()) do
+                        if part:IsA("BasePart") then
+                            part.CanCollide = false
+                        end
+                    end
+                end)
+            end
+        end)
+        addConnection(V.FlingConn)
+        notify("Troll","Fling 100% Max Power ->".. player.Name, Color3.fromRGB(255, 80, 80))
+    end
+end
+
+function stopFling()
+    V.Flinging = false
+    V.FlingTarget = nil
+    if V.FlingConn then V.FlingConn:Disconnect() V.FlingConn = nil end
+    pcall(function()
+        local char = getCharacter()
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if hum then hum.PlatformStand = false end
+        if hrp then
+            hrp.AssemblyAngularVelocity = Vector3.new(0,0,0)
+            hrp.AssemblyLinearVelocity = Vector3.new(0,0,0)
+        end
+        if char then
+            for _, part in pairs(char:GetChildren()) do
+                if part:IsA("BasePart") and part.Name ~="HumanoidRootPart"then
+                    part.CanCollide = true
+                end
+            end
+        end
+    end)
+    notify("Troll","Fling arrêté.", Color3.fromRGB(255, 80, 80))
+end
+
+
+movementConn = RunService.RenderStepped:Connect(function(dt)
+    pcall(function()
+        local char = LocalPlayer.Character
+        if not char then return end
+        local humanoid = char:FindFirstChildOfClass("Humanoid")
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not humanoid or not hrp or humanoid.Health <= 0 then return end
+        if humanoid.SeatPart or humanoid.Sit then return end
+
+        if V.Freecam then
+            humanoid.WalkSpeed = 0
+            if humanoid.UseJumpPower then
+                humanoid.JumpPower = 0
+            else
+                humanoid.JumpHeight = 0
+            end
+            hrp.AssemblyLinearVelocity = Vector3.zero
+            return
+        end
+
+        if not UserInputService:GetFocusedTextBox() and not V.Fly and not V.DesyncFly then
+            local isZ = UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+            local isS = UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down)
+            local isQ = UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left)
+            local isD = UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right)
+
+            if isZ or isS or isQ or isD then
+                local fwd = (isZ and -1 or 0) + (isS and 1 or 0)
+                local side = (isD and 1 or 0) + (isQ and -1 or 0)
+                local moveVec = Vector3.new(side, 0, fwd)
+                if moveVec.Magnitude > 0 then
+                    humanoid:Move(moveVec.Unit, true)
+                end
+            end
+        end
+
+        if V.JumpEnabled and V.Jump and V.Jump > 0 then
+            humanoid.UseJumpPower = true
+            humanoid.JumpPower = V.Jump
+        end
+
+        if V.SpeedEnabled and V.Speed and V.Speed > 16 then
+            local currentSpeed = V.Speed
+            local method = V.SpeedMethod or "Anti-TP CFrame (Recommandé)"
+
+            if humanoid.MoveDirection.Magnitude > 0.05 then
+                local moveVec = humanoid.MoveDirection.Unit
+                local yVel = hrp.AssemblyLinearVelocity.Y
+
+                if method == "Anti-TP CFrame (Recommandé)" or method == "Velocity" or method == "CFrame (Bypass)" or method == "CFrame" then
+                    hrp.AssemblyLinearVelocity = Vector3.new(moveVec.X * currentSpeed, yVel, moveVec.Z * currentSpeed)
+                    
+                    local baseWS = _OrigWalkSpeed or (getBaseWalkSpeed and getBaseWalkSpeed(humanoid)) or 16
+                    if humanoid.WalkSpeed ~= baseWS and not V.VelocitySpoof then
+                        humanoid.WalkSpeed = baseWS
+                    end
+                elseif method == "Humanoid" then
+                    humanoid.WalkSpeed = currentSpeed
+                elseif method == "VectorForce" then
+                    hrp.AssemblyLinearVelocity = moveVec * (currentSpeed * 1.5)
+                end
+            else
+                local yVel = hrp.AssemblyLinearVelocity.Y
+                hrp.AssemblyLinearVelocity = Vector3.new(0, yVel, 0)
+                local baseWS = _OrigWalkSpeed or (getBaseWalkSpeed and getBaseWalkSpeed(humanoid)) or 16
+                if method == "Humanoid" and not V.VelocitySpoof and humanoid.WalkSpeed ~= baseWS then
+                    humanoid.WalkSpeed = baseWS
+                end
+            end
+        end
+
+        local isClimbForward = UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+        local isClimbBackward = UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down)
+        local isClimbLeft = UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left)
+        local isClimbRight = UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right)
+
+        if V.WallClimb then
+            local rayParams = RaycastParams.new()
+            rayParams.FilterDescendantsInstances = {char}
+            rayParams.FilterType = Enum.RaycastFilterType.Exclude
+
+            local fwdLook = hrp.CFrame.LookVector
+            local checkOffsets = {Vector3.new(0, 0, 0), Vector3.new(0, 1.2, 0), Vector3.new(0, -1.2, 0)}
+            local hitWallNormal = nil
+
+            for _, offset in ipairs(checkOffsets) do
+                local res = workspace:Raycast(hrp.Position + offset, fwdLook * 2.8, rayParams)
+                if res and res.Instance and res.Instance.CanCollide and math.abs(res.Normal.Y) < 0.4 then
+                    hitWallNormal = res.Normal
+                    break
+                end
+            end
+
+            if hitWallNormal then
+                local _, currentYaw, _ = hrp.CFrame:ToOrientation()
+                hrp.CFrame = CFrame.new(hrp.Position) * CFrame.Angles(0, currentYaw, 0)
+
+                humanoid.PlatformStand = false
+                humanoid.Sit = false
+
+                local climbSpeed = (V.Speed and V.Speed > 16) and V.Speed or 32
+                local wallRight = Vector3.new(0, 1, 0):Cross(hitWallNormal).Unit
+
+                local climbVelY = 0
+                if isClimbForward then
+                    climbVelY = climbSpeed
+                elseif isClimbBackward then
+                    climbVelY = -climbSpeed
+                end
+
+                local climbVelX = 0
+                local climbVelZ = 0
+                if isClimbLeft then
+                    local sideMove = -wallRight * (climbSpeed * 0.8)
+                    climbVelX = climbVelX + sideMove.X
+                    climbVelZ = climbVelZ + sideMove.Z
+                elseif isClimbRight then
+                    local sideMove = wallRight * (climbSpeed * 0.8)
+                    climbVelX = climbVelX + sideMove.X
+                    climbVelZ = climbVelZ + sideMove.Z
+                end
+
+                local stickForce = -Vector3.new(hitWallNormal.X, 0, hitWallNormal.Z).Unit * 3.5
+
+                if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+                    hrp.AssemblyLinearVelocity = Vector3.new(hitWallNormal.X * 28, 55, hitWallNormal.Z * 28)
+                    humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+                else
+                    if climbVelY ~= 0 or climbVelX ~= 0 or climbVelZ ~= 0 then
+                        hrp.AssemblyLinearVelocity = Vector3.new(stickForce.X + climbVelX, climbVelY, stickForce.Z + climbVelZ)
+                        humanoid:ChangeState(Enum.HumanoidStateType.Climbing)
+                    else
+                        hrp.AssemblyLinearVelocity = Vector3.new(stickForce.X, 0.15, stickForce.Z)
+                        humanoid:ChangeState(Enum.HumanoidStateType.Climbing)
+                    end
+                end
+            else
+                if humanoid:GetState() == Enum.HumanoidStateType.Climbing then
+                    humanoid:ChangeState(Enum.HumanoidStateType.Running)
+                end
+                local _, cy, _ = hrp.CFrame:ToOrientation()
+                if math.abs(hrp.CFrame.LookVector.Y) > 0.15 or math.abs(hrp.CFrame.UpVector.Y - 1) > 0.05 then
+                    hrp.CFrame = CFrame.new(hrp.Position) * CFrame.Angles(0, cy, 0)
+                end
+            end
+        end
+    end)
+end)
+addConnection(movementConn)
+
+antiRagdollCharConn = nil
+antiRagdollStateConn = nil
+
+local function enforceAntiRagdollOnChar(char)
+    if not char then return end
+    pcall(function()
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hum then
+            hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+            hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+            if hum.PlatformStand and not (V.Fly or V.DesyncFly) then
+                hum.PlatformStand = false
+            end
+        end
+
+        for _, obj in ipairs(char:GetDescendants()) do
+            if obj:IsA("Motor6D") and not obj.Enabled then
+                obj.Enabled = true
+            elseif obj:IsA("BallSocketConstraint") and (obj.Name:lower():find("ragdoll") or obj.Name:lower():find("joint") or obj.Name:lower():find("fall")) then
+                pcall(function() obj:Destroy() end)
+            elseif obj:IsA("BoolValue") then
+                local n = obj.Name:lower()
+                if n:find("ragdoll") or n:find("stun") or n:find("knocked") or n:find("fall") or n:find("down") or n:find("rag") then
+                    if obj.Value == true then obj.Value = false end
+                end
+            end
+        end
+    end)
+end
+
+function toggleAntiRagdoll(enabled)
+    V.AntiRagdoll = enabled
+    pcall(function()
+        if V.AntiRagdollConn then V.AntiRagdollConn:Disconnect() V.AntiRagdollConn = nil end
+        if antiRagdollCharConn then antiRagdollCharConn:Disconnect() antiRagdollCharConn = nil end
+        if antiRagdollStateConn then antiRagdollStateConn:Disconnect() antiRagdollStateConn = nil end
+
+        if enabled then
+            local char = LocalPlayer.Character
+            enforceAntiRagdollOnChar(char)
+
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                antiRagdollStateConn = hum.StateChanged:Connect(function(oldState, newState)
+                    if not V.AntiRagdoll then return end
+                    if newState == Enum.HumanoidStateType.Ragdoll or newState == Enum.HumanoidStateType.FallingDown then
+                        pcall(function()
+                            hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+                        end)
+                    end
+                end)
+                addConnection(antiRagdollStateConn)
+            end
+
+            
+            local timer = 0
+            V.AntiRagdollConn = RunService.Heartbeat:Connect(function(dt)
+                if not V.AntiRagdoll then return end
+                timer = timer + dt
+                if timer < 0.2 then return end
+                timer = 0
+
+                pcall(function()
+                    local c = LocalPlayer.Character
+                    if not c then return end
+                    local h = c:FindFirstChildOfClass("Humanoid")
+                    if h then
+                        if h.PlatformStand and not (V.Fly or V.DesyncFly or V.SuperJumpCharge) then
+                            h.PlatformStand = false
+                            h:ChangeState(Enum.HumanoidStateType.GettingUp)
+                        end
+                        local st = h:GetState()
+                        if st == Enum.HumanoidStateType.Ragdoll or st == Enum.HumanoidStateType.FallingDown then
+                            h:ChangeState(Enum.HumanoidStateType.GettingUp)
+                        end
+                    end
+
+                    for _, child in ipairs(c:GetDescendants()) do
+                        if child:IsA("Motor6D") and not child.Enabled then
+                            child.Enabled = true
+                        elseif child:IsA("BallSocketConstraint") and (child.Name:lower():find("ragdoll") or child.Name:lower():find("joint") or child.Name:lower():find("fall")) then
+                            pcall(function() child:Destroy() end)
+                        elseif child:IsA("BoolValue") then
+                            local n = child.Name:lower()
+                            if n:find("ragdoll") or n:find("stun") or n:find("knocked") or n:find("down") or n:find("rag") then
+                                if child.Value == true then child.Value = false end
+                            end
+                        end
+                    end
+                end)
+            end)
+            addConnection(V.AntiRagdollConn)
+
+            antiRagdollCharConn = LocalPlayer.CharacterAdded:Connect(function(newChar)
+                if V.AntiRagdoll then
+                    task.wait(0.3)
+                    enforceAntiRagdollOnChar(newChar)
+                    local newHum = newChar:WaitForChild("Humanoid", 3) or newChar:FindFirstChildOfClass("Humanoid")
+                    if newHum then
+                        if antiRagdollStateConn then antiRagdollStateConn:Disconnect() end
+                        antiRagdollStateConn = newHum.StateChanged:Connect(function(oldState, newState)
+                            if not V.AntiRagdoll then return end
+                            if newState == Enum.HumanoidStateType.Ragdoll or newState == Enum.HumanoidStateType.FallingDown then
+                                pcall(function()
+                                    newHum:ChangeState(Enum.HumanoidStateType.GettingUp)
+                                end)
+                            end
+                        end)
+                        addConnection(antiRagdollStateConn)
+                    end
+                end
+            end)
+            addConnection(antiRagdollCharConn)
+
+            notify("Protection", "Anti-Ragdoll ON", Color3.fromRGB(80, 200, 120))
+        else
+            local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+            if hum then
+                pcall(function()
+                    hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, true)
+                    hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, true)
+                end)
+            end
+            notify("Protection", "Anti-Ragdoll OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end)
+end
+_G.toggleAntiRagdoll = toggleAntiRagdoll
+
+function applyInstant(prompt)
+    if V.InstInteract and prompt:IsA("ProximityPrompt") then
+        prompt.HoldDuration = 0
+    end
+end
+
+function toggleInstantInteract(enabled)
+    V.InstInteract = enabled
+    if enabled then
+        for _, obj in pairs(workspace:GetDescendants()) do
+            if obj:IsA("ProximityPrompt") then applyInstant(obj) end
+        end
+        V.Inst1 = workspace.DescendantAdded:Connect(function(obj) applyInstant(obj) end)
+        V.Inst2 = ProximityPromptService.PromptShown:Connect(function(prompt) applyInstant(prompt) end)
+        addConnection(V.Inst1)
+        addConnection(V.Inst2)
+        notify("Me","Instant Interact ON", Color3.fromRGB(80, 200, 120))
+    else
+        if V.Inst1 then V.Inst1:Disconnect() V.Inst1 = nil end
+        if V.Inst2 then V.Inst2:Disconnect() V.Inst2 = nil end
+        notify("Me","Instant Interact OFF (Rejoin to restore)", Color3.fromRGB(255, 90, 90))
+    end
+end
+
+function applyInfiniteRange(prompt)
+    if V.InfRange and prompt:IsA("ProximityPrompt") then
+        if not Cache.Distances[prompt] then
+            Cache.Distances[prompt] = {
+                MaxActivationDistance = prompt.MaxActivationDistance,
+                RequiresLineOfSight = prompt.RequiresLineOfSight
+            }
+        end
+        prompt.MaxActivationDistance = 99999
+        prompt.RequiresLineOfSight = false
+    end
+end
+
+function toggleInfiniteRange(enabled)
+    V.InfRange = enabled
+    if enabled then
+        for _, obj in pairs(workspace:GetDescendants()) do
+            if obj:IsA("ProximityPrompt") then applyInfiniteRange(obj) end
+        end
+        V.Inf1 = workspace.DescendantAdded:Connect(function(obj) applyInfiniteRange(obj) end)
+        V.Inf2 = ProximityPromptService.PromptShown:Connect(function(prompt) applyInfiniteRange(prompt) end)
+        V.InfRangeConn = RunService.RenderStepped:Connect(function()
+            for prompt, _ in pairs(Cache.Distances) do
+                if prompt and prompt.Parent then
+                    prompt.MaxActivationDistance = 99999
+                    prompt.RequiresLineOfSight = false
+                else
+                    Cache.Distances[prompt] = nil
+                end
+            end
+        end)
+        addConnection(V.Inf1)
+        addConnection(V.Inf2)
+        addConnection(V.InfRangeConn)
+        notify("Me","Infinite Interact Range ON", Color3.fromRGB(80, 200, 120))
+    else
+        if V.Inf1 then V.Inf1:Disconnect() V.Inf1 = nil end
+        if V.Inf2 then V.Inf2:Disconnect() V.Inf2 = nil end
+        if V.InfRangeConn then V.InfRangeConn:Disconnect() V.InfRangeConn = nil end
+        for prompt, data in pairs(Cache.Distances) do
+            if prompt and prompt.Parent then
+                prompt.MaxActivationDistance = data.MaxActivationDistance
+                prompt.RequiresLineOfSight = data.RequiresLineOfSight
+            end
+        end
+        Cache.Distances = {}
+        notify("Me","Infinite Interact Range OFF", Color3.fromRGB(255, 90, 90))
+    end
+end
+
+local _FPSBoostCache = {
+    Parts = {},
+    Decals = {},
+    Effects = {},
+    Lighting = {},
+    Terrain = {}
+}
+
+function applyFPSBoost(obj)
+    if not V.FPSBoost then return end
+    pcall(function()
+        if obj:IsA("BasePart") then
+            if not _FPSBoostCache.Parts[obj] then
+                _FPSBoostCache.Parts[obj] = {
+                    Material = obj.Material,
+                    Reflectance = obj.Reflectance,
+                    CastShadow = obj.CastShadow
+                }
+            end
+            obj.Material = Enum.Material.SmoothPlastic
+            obj.Reflectance = 0
+            obj.CastShadow = false
+        elseif obj:IsA("Decal") or obj:IsA("Texture") then
+            if not _FPSBoostCache.Decals[obj] then
+                _FPSBoostCache.Decals[obj] = obj.Transparency
+            end
+            obj.Transparency = 1
+        elseif obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam") or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") or obj:IsA("Explosion") or obj:IsA("Highlight") or obj:IsA("PostEffect") then
+            if not _FPSBoostCache.Effects[obj] then
+                _FPSBoostCache.Effects[obj] = obj.Enabled
+            end
+            obj.Enabled = false
+        end
+    end)
+end
+
+function toggleFPSBooster(enabled)
+    V.FPSBoost = enabled
+    if enabled then
+        
+        _FPSBoostCache.Lighting.GlobalShadows = Lighting.GlobalShadows
+        Lighting.GlobalShadows = false
+
+        
+        local terr = workspace:FindFirstChildOfClass("Terrain")
+        if terr then
+            _FPSBoostCache.Terrain = {
+                WaterWaveSize = terr.WaterWaveSize,
+                WaterWaveSpeed = terr.WaterWaveSpeed,
+                WaterReflectance = terr.WaterReflectance,
+                WaterTransparency = terr.WaterTransparency,
+                Decoration = terr.Decoration
+            }
+            pcall(function()
+                terr.WaterWaveSize = 0
+                terr.WaterWaveSpeed = 0
+                terr.WaterReflectance = 0
+                terr.WaterTransparency = 0
+                terr.Decoration = false
+            end)
+        end
+
+        
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            applyFPSBoost(obj)
+        end
+        for _, obj in ipairs(Lighting:GetChildren()) do
+            applyFPSBoost(obj)
+        end
+
+        
+        if V.FPSBoost1 then V.FPSBoost1:Disconnect() end
+        if V.FPSBoost2 then V.FPSBoost2:Disconnect() end
+        V.FPSBoost1 = workspace.DescendantAdded:Connect(function(obj)
+            applyFPSBoost(obj)
+        end)
+        V.FPSBoost2 = Lighting.ChildAdded:Connect(function(obj)
+            applyFPSBoost(obj)
+        end)
+
+        notify("Server", "FPS Booster Ultra ON (Distance intacte)", Color3.fromRGB(80, 200, 120))
+    else
+        
+        if V.FPSBoost1 then V.FPSBoost1:Disconnect() V.FPSBoost1 = nil end
+        if V.FPSBoost2 then V.FPSBoost2:Disconnect() V.FPSBoost2 = nil end
+
+        
+        for obj, data in pairs(_FPSBoostCache.Parts) do
+            if obj and obj.Parent then
+                pcall(function()
+                    obj.Material = data.Material
+                    obj.Reflectance = data.Reflectance
+                    obj.CastShadow = data.CastShadow
+                end)
+            end
+        end
+
+        
+        for obj, origTrans in pairs(_FPSBoostCache.Decals) do
+            if obj and obj.Parent then
+                pcall(function()
+                    obj.Transparency = origTrans
+                end)
+            end
+        end
+
+        
+        for obj, origEnabled in pairs(_FPSBoostCache.Effects) do
+            if obj and obj.Parent then
+                pcall(function()
+                    obj.Enabled = origEnabled
+                end)
+            end
+        end
+
+        
+        local terr = workspace:FindFirstChildOfClass("Terrain")
+        if terr and _FPSBoostCache.Terrain.Decoration ~= nil then
+            pcall(function()
+                terr.WaterWaveSize = _FPSBoostCache.Terrain.WaterWaveSize
+                terr.WaterWaveSpeed = _FPSBoostCache.Terrain.WaterWaveSpeed
+                terr.WaterReflectance = _FPSBoostCache.Terrain.WaterReflectance
+                terr.WaterTransparency = _FPSBoostCache.Terrain.WaterTransparency
+                terr.Decoration = _FPSBoostCache.Terrain.Decoration
+            end)
+        end
+
+        
+        if _FPSBoostCache.Lighting.GlobalShadows ~= nil then
+            Lighting.GlobalShadows = _FPSBoostCache.Lighting.GlobalShadows
+        else
+            Lighting.GlobalShadows = true
+        end
+
+        _FPSBoostCache.Parts = {}
+        _FPSBoostCache.Decals = {}
+        _FPSBoostCache.Effects = {}
+        _FPSBoostCache.Lighting = {}
+        _FPSBoostCache.Terrain = {}
+
+        notify("Server", "FPS Booster OFF (Monde restaure)", Color3.fromRGB(255, 90, 90))
+    end
+end
+
+function toggleFullbright(enabled)
+    V.Fullbright = enabled
+    if enabled then
+        Cache.Lighting = {
+            GlobalShadows = Lighting.GlobalShadows,
+            Brightness = Lighting.Brightness,
+            Ambient = Lighting.Ambient,
+            OutdoorAmbient = Lighting.OutdoorAmbient,
+            FogEnd = Lighting.FogEnd,
+            FogStart = Lighting.FogStart,
+            ClockTime = Lighting.ClockTime,
+            ExposureCompensation = Lighting.ExposureCompensation
+        }
+        Lighting.GlobalShadows = false
+        Lighting.Brightness = 3
+        Lighting.Ambient = Color3.fromRGB(255, 255, 255)
+        Lighting.OutdoorAmbient = Color3.fromRGB(255, 255, 255)
+        Lighting.FogEnd = 1e6
+        Lighting.FogStart = 0
+        Lighting.ClockTime = 14
+        Lighting.ExposureCompensation = 0
+
+        Cache.PostEffects = {}
+        for _, v in pairs(Lighting:GetChildren()) do
+            if v:IsA("PostEffect") or v:IsA("BloomEffect") or v:IsA("BlurEffect") or v:IsA("ColorCorrectionEffect") or v:IsA("SunRaysEffect") or v:IsA("DepthOfFieldEffect") then
+                Cache.PostEffects[v] = v.Enabled
+                v.Enabled = false
+            end
+        end
+        notify("Server","Fullbright ON", Color3.fromRGB(80, 200, 120))
+    else
+        if Cache.Lighting then
+            Lighting.GlobalShadows = Cache.Lighting.GlobalShadows
+            Lighting.Brightness = Cache.Lighting.Brightness
+            Lighting.Ambient = Cache.Lighting.Ambient
+            Lighting.OutdoorAmbient = Cache.Lighting.OutdoorAmbient
+            Lighting.FogEnd = Cache.Lighting.FogEnd
+            Lighting.FogStart = Cache.Lighting.FogStart
+            Lighting.ClockTime = Cache.Lighting.ClockTime
+            Lighting.ExposureCompensation = Cache.Lighting.ExposureCompensation
+        end
+
+        if Cache.PostEffects then
+            for effect, state in pairs(Cache.PostEffects) do
+                if effect and effect.Parent then
+                    effect.Enabled = state
+                end
+            end
+        end
+        Cache.Lighting = nil
+        Cache.PostEffects = nil
+        notify("Server","Fullbright OFF", Color3.fromRGB(255, 90, 90))
+    end
+end
+
+ESPGui = Instance.new("ScreenGui")
+ESPGui.Name = "PearlESP"
+ESPGui.ResetOnSpawn = false
+ESPGui.DisplayOrder = 100
+ESPGui.IgnoreGuiInset = true
+ESPGui.Enabled = false
+ESPGui.Parent = parentTarget
+
+if VehicleESPGui then pcall(function() VehicleESPGui:Destroy() end) end
+VehicleESPGui = Instance.new("ScreenGui")
+VehicleESPGui.Name = "PearlVehicleESP"
+VehicleESPGui.ResetOnSpawn = false
+VehicleESPGui.DisplayOrder = 99
+VehicleESPGui.IgnoreGuiInset = true
+VehicleESPGui.Enabled = false
+VehicleESPGui.Parent = parentTarget
+
+function clearESP()
+    for player, obj in pairs(V.ESPObjects) do
+        if obj.conn then obj.conn:Disconnect() end
+        if obj.box then obj.box:Destroy() end
+        if obj.nameLabel then obj.nameLabel:Destroy() end
+        if obj.distLabel then obj.distLabel:Destroy() end
+        if obj.highlight then obj.highlight:Destroy() end
+        if obj.healthBg then obj.healthBg:Destroy() end
+        if obj.healthPvText then obj.healthPvText:Destroy() end
+        if obj.weaponLabel then obj.weaponLabel:Destroy() end
+        if obj.skeletonFolder then obj.skeletonFolder:Destroy() end
+        if obj.skeletonHead then obj.skeletonHead:Destroy() end
+        if obj.tracerLine then obj.tracerLine:Destroy() end
+    end
+    V.ESPObjects = {}
+end
+
+function createESPForCharacter(charInstance, customName)
+    if not charInstance or V.ESPObjects[charInstance] then return end
+    if charInstance == LocalPlayer.Character and not V.ESPSelf then return end
+
+    local box = Instance.new("Frame")
+    box.Visible = false
+    box.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    box.BackgroundTransparency = 1
+    box.BorderSizePixel = 0
+    box.Parent = ESPGui
+
+    local boxStroke = Instance.new("UIStroke")
+    boxStroke.Thickness = 1.5
+    boxStroke.Parent = box
+
+    local corners = {}
+    for i = 1, 8 do
+        local cLine = Instance.new("Frame")
+        cLine.BorderSizePixel = 0
+        cLine.Visible = false
+        cLine.ZIndex = 5
+        cLine.Parent = box
+        table.insert(corners, cLine)
+    end
+
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Visible = false
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Font = Enum.Font.GothamMedium
+    nameLabel.TextSize = 13
+    nameLabel.TextStrokeTransparency = 0
+    nameLabel.TextColor3 = V.ESPColor
+    nameLabel.Parent = ESPGui
+
+    local distLabel = Instance.new("TextLabel")
+    distLabel.Visible = false
+    distLabel.BackgroundTransparency = 1
+    distLabel.Font = Enum.Font.GothamMedium
+    distLabel.TextSize = 12
+    distLabel.TextStrokeTransparency = 0
+    distLabel.TextColor3 = V.ESPColor
+    distLabel.Parent = ESPGui
+
+    local highlight = Instance.new("Highlight")
+    highlight.FillColor = V.ESPColor
+    highlight.OutlineColor = V.ESPColor
+    highlight.FillTransparency = 0.5
+    highlight.Enabled = false
+    highlight.Parent = nil
+
+    local healthBg = Instance.new("Frame")
+    healthBg.Visible = false
+    healthBg.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+    healthBg.BorderSizePixel = 0
+    healthBg.Parent = ESPGui
+
+    local healthBar = Instance.new("Frame")
+    healthBar.BorderSizePixel = 0
+    healthBar.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+    healthBar.Parent = healthBg
+
+    local healthPvText = Instance.new("TextLabel")
+    healthPvText.Visible = false
+    healthPvText.BackgroundTransparency = 1
+    healthPvText.Font = Enum.Font.GothamBold
+    healthPvText.TextSize = 10
+    healthPvText.TextStrokeTransparency = 0
+    healthPvText.TextColor3 = Color3.fromRGB(0, 230, 120)
+    healthPvText.Parent = ESPGui
+
+    local weaponLabel = Instance.new("TextLabel")
+    weaponLabel.Visible = false
+    weaponLabel.BackgroundTransparency = 1
+    weaponLabel.Font = Enum.Font.GothamMedium
+    weaponLabel.TextSize = 11
+    weaponLabel.TextStrokeTransparency = 0
+    weaponLabel.TextColor3 = Color3.fromRGB(255, 220, 100)
+    weaponLabel.Parent = ESPGui
+
+    local skeletonFolder = Instance.new("Folder")
+    skeletonFolder.Name = "SkeletonLines_" .. (customName or charInstance.Name)
+    skeletonFolder.Parent = ESPGui
+
+    local skeletonHead = Instance.new("Frame")
+    skeletonHead.Name = "SkeletonHead"
+    skeletonHead.AnchorPoint = Vector2.new(0.5, 0.5)
+    skeletonHead.BackgroundTransparency = 1
+    skeletonHead.BorderSizePixel = 0
+    skeletonHead.Visible = false
+    skeletonHead.Parent = ESPGui
+    local skeletonHeadStroke = Instance.new("UIStroke")
+    skeletonHeadStroke.Color = V.ESPColor
+    skeletonHeadStroke.Thickness = V.ESPSkeletonThickness or 1.5
+    skeletonHeadStroke.Parent = skeletonHead
+    local skeletonHeadCorner = Instance.new("UICorner")
+    skeletonHeadCorner.CornerRadius = UDim.new(1, 0)
+    skeletonHeadCorner.Parent = skeletonHead
+
+    local tracerLine = Instance.new("Frame")
+    tracerLine.Visible = false
+    tracerLine.BorderSizePixel = 0
+    tracerLine.BackgroundColor3 = V.ESPColor
+    tracerLine.AnchorPoint = Vector2.new(0.5, 0.5)
+    tracerLine.Parent = ESPGui
+
+    V.ESPObjects[charInstance] = {
+        box = box, boxStroke = boxStroke, nameLabel = nameLabel, distLabel = distLabel, highlight = highlight,
+        healthBg = healthBg, healthBar = healthBar, healthPvText = healthPvText, weaponLabel = weaponLabel,
+        skeletonFolder = skeletonFolder, skeletonHead = skeletonHead, skeletonHeadStroke = skeletonHeadStroke, tracerLine = tracerLine
+    }
+
+    local conn = RunService.RenderStepped:Connect(function()
+        local char = charInstance
+        if not char or not char.Parent or not V.ESP then
+            box.Visible = false
+            nameLabel.Visible = false
+            distLabel.Visible = false
+            highlight.Parent = nil
+            healthBg.Visible = false
+            healthPvText.Visible = false
+            weaponLabel.Visible = false
+            skeletonFolder:ClearAllChildren()
+            skeletonHead.Visible = false
+            tracerLine.Visible = false
+            return
+        end
+        local hrp = char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Head")
+        local head = char:FindFirstChild("Head") or hrp
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        local localChar = LocalPlayer.Character
+        local localRoot = localChar and (localChar:FindFirstChild("HumanoidRootPart") or localChar:FindFirstChildWhichIsA("BasePart"))
+        local targetRoot = hrp or char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Head") or char:FindFirstChildWhichIsA("BasePart")
+        if not targetRoot or not localRoot then
+            box.Visible = false
+            nameLabel.Visible = false
+            distLabel.Visible = false
+            highlight.Parent = nil
+            healthBg.Visible = false
+            healthPvText.Visible = false
+            weaponLabel.Visible = false
+            skeletonFolder:ClearAllChildren()
+            skeletonHead.Visible = false
+            tracerLine.Visible = false
+            return
+        end
+
+        local rootPart = hrp or char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Head") or char:FindFirstChildWhichIsA("BasePart")
+        local resolvedPos = (hrp and hrp.Position) or (rootPart and rootPart.Position) or Vector3.zero
+        local resolvedHeadPos = (head and head.Position) or (resolvedPos + Vector3.new(0, 1.5, 0))
+
+
+
+        local localHrp = localChar.HumanoidRootPart
+        local dist = (localHrp.Position - resolvedPos).Magnitude
+
+        local screenPos, onScreen = Camera:WorldToViewportPoint(resolvedPos)
+        if not onScreen or screenPos.Z <= 0.5 then
+            box.Visible = false
+            for _, c in ipairs(corners) do c.Visible = false end
+            nameLabel.Visible = false
+            distLabel.Visible = false
+            highlight.Parent = nil
+            healthBg.Visible = false
+            healthPvText.Visible = false
+            weaponLabel.Visible = false
+            if skeletonFolder then
+                for _, child in ipairs(skeletonFolder:GetChildren()) do
+                    child.Visible = false
+                end
+            end
+            if skeletonHead then skeletonHead.Visible = false end
+            tracerLine.Visible = false
+            return
+        end
+
+        local vp = Camera.ViewportSize
+        local depth = math.max(screenPos.Z, 1)
+        local fovRad = math.rad(math.clamp(Camera.FieldOfView, 10, 120))
+        local projectedHeight = (5.8 / (2 * depth * math.tan(fovRad / 2))) * vp.Y
+
+        local headPos = Camera:WorldToViewportPoint(resolvedHeadPos + Vector3.new(0, 0.5, 0))
+        local legPos = Camera:WorldToViewportPoint(resolvedPos - Vector3.new(0, 3, 0))
+        
+        local rawHeight
+        if headPos.Z > 0.5 and legPos.Z > 0.5 then
+            rawHeight = math.abs(headPos.Y - legPos.Y)
+            if rawHeight > projectedHeight * 2.2 or rawHeight < projectedHeight * 0.4 then
+                rawHeight = projectedHeight
+            end
+        else
+            rawHeight = projectedHeight
+        end
+
+        local maxHeight = math.floor(vp.Y * 0.75)
+        local height = math.clamp(rawHeight, 14, maxHeight)
+        local width = math.clamp(height / 2.2, 8, math.floor(vp.X * 0.55))
+
+        local boxVisible = V.ESPBox or V.ESPFilled or V.ESPCornerBox
+        if boxVisible then
+            box.Visible = true
+            box.Size = UDim2.new(0, width, 0, height)
+            box.Position = UDim2.new(0, screenPos.X - width/2, 0, screenPos.Y - height/2)
+            boxStroke.Color = V.ESPColor
+            boxStroke.Thickness = V.ESPBox and 1.5 or 0
+            if V.ESPFilled then
+                box.BackgroundColor3 = V.ESPColor
+                box.BackgroundTransparency = 0.75
+            else
+                box.BackgroundTransparency = 1
+            end
+
+            if V.ESPCornerBox then
+                local cLen = math.clamp(math.floor(width * 0.28), 4, 18)
+                corners[1].Size = UDim2.new(0, cLen, 0, 1.5)
+                corners[1].Position = UDim2.new(0, 0, 0, 0)
+                corners[2].Size = UDim2.new(0, 1.5, 0, cLen)
+                corners[2].Position = UDim2.new(0, 0, 0, 0)
+
+                corners[3].Size = UDim2.new(0, cLen, 0, 1.5)
+                corners[3].Position = UDim2.new(1, -cLen, 0, 0)
+                corners[4].Size = UDim2.new(0, 1.5, 0, cLen)
+                corners[4].Position = UDim2.new(1, -1.5, 0, 0)
+
+                corners[5].Size = UDim2.new(0, cLen, 0, 1.5)
+                corners[5].Position = UDim2.new(0, 0, 1, -1.5)
+                corners[6].Size = UDim2.new(0, 1.5, 0, cLen)
+                corners[6].Position = UDim2.new(0, 0, 1, -cLen)
+
+                corners[7].Size = UDim2.new(0, cLen, 0, 1.5)
+                corners[7].Position = UDim2.new(1, -cLen, 1, -1.5)
+                corners[8].Size = UDim2.new(0, 1.5, 0, cLen)
+                corners[8].Position = UDim2.new(1, -1.5, 1, -cLen)
+
+                for _, c in ipairs(corners) do
+                    c.BackgroundColor3 = V.ESPColor
+                    c.Visible = true
+                end
+            else
+                for _, c in ipairs(corners) do c.Visible = false end
+            end
+        else
+            box.Visible = false
+            for _, c in ipairs(corners) do c.Visible = false end
+        end
+
+        if V.ESPGlow then
+            highlight.Parent = char
+            highlight.FillColor = V.ESPColor
+            highlight.OutlineColor = V.ESPColor
+            highlight.Enabled = true
+        else
+            highlight.Parent = nil
+        end
+
+        if V.ESPName then
+            nameLabel.Visible = true
+            nameLabel.Text = customName or char.Name
+            nameLabel.TextColor3 = V.ESPColor
+            nameLabel.Size = UDim2.new(0, 200, 0, 20)
+            nameLabel.Position = UDim2.new(0, screenPos.X - 100, 0, screenPos.Y - height/2 - 18)
+        else
+            nameLabel.Visible = false
+        end
+
+        if V.ESPDist then
+            distLabel.Visible = true
+            distLabel.Text = math.floor(dist) .."m"
+            distLabel.TextColor3 = V.ESPColor
+            distLabel.Size = UDim2.new(0, 200, 0, 20)
+            distLabel.Position = UDim2.new(0, screenPos.X - 100, 0, screenPos.Y + height/2 + 2)
+        else
+            distLabel.Visible = false
+        end
+
+        if V.ESPHealth and hum then
+            healthBg.Visible = true
+            local barWidth = 4
+            healthBg.Size = UDim2.new(0, barWidth, 0, height)
+            healthBg.Position = UDim2.new(0, screenPos.X - width/2 - 7, 0, screenPos.Y - height/2)
+            
+            local healthPct = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
+            healthBar.Size = UDim2.new(1, 0, healthPct, 0)
+            healthBar.Position = UDim2.new(0, 0, 1 - healthPct, 0)
+            healthBar.BackgroundColor3 = Color3.fromRGB(math.floor(255 * (1 - healthPct)), math.floor(255 * healthPct), 50)
+        else
+            healthBg.Visible = false
+        end
+
+        if V.ESPPV and hum then
+            healthPvText.Visible = true
+            local curHp = math.floor(hum.Health + 0.5)
+            local maxHp = math.max(hum.MaxHealth, 1)
+            local hpRatio = math.clamp(curHp / maxHp, 0, 1)
+            healthPvText.Text = tostring(curHp) .. " PV"
+            healthPvText.Size = UDim2.new(0, 48, 0, 14)
+            healthPvText.Position = UDim2.new(0, screenPos.X - width/2 - 28, 0, screenPos.Y + height/2 + 2)
+            healthPvText.TextColor3 = Color3.fromRGB(math.floor(255 * (1 - hpRatio)), math.floor(255 * hpRatio), 60)
+        else
+            healthPvText.Visible = false
+        end
+
+        if (V.ESPPV or HealthPV_Enabled) and hum and (V.ESPHealth or V.ESP) then
+            healthPvText.Visible = true
+            local curHp = math.max(0, math.floor(hum.Health))
+            healthPvText.Text = curHp .. " PV"
+            healthPvText.Size = UDim2.new(0, 48, 0, 14)
+            healthPvText.Position = UDim2.new(0, screenPos.X - width/2 - 28, 0, screenPos.Y + height/2 + 2)
+            local hpRatio = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
+            healthPvText.TextColor3 = Color3.fromRGB(math.floor(255 * (1 - hpRatio)), math.floor(255 * hpRatio), 60)
+        else
+            healthPvText.Visible = false
+        end
+
+        if V.ESPWeapon then
+            local tool = char:FindFirstChildOfClass("Tool")
+            if tool then
+                weaponLabel.Visible = true
+                weaponLabel.Text ="[".. tool.Name .."]"
+                weaponLabel.Size = UDim2.new(0, 200, 0, 16)
+                weaponLabel.Position = UDim2.new(0, screenPos.X - 100, 0, screenPos.Y + height/2 + (V.ESPDist and 22 or 2))
+            else
+                weaponLabel.Visible = false
+            end
+        else
+            weaponLabel.Visible = false
+        end
+
+        if V.ESPSkeleton and hum and onScreen and screenPos.Z > 0 then
+            local isR15 = (hum.RigType == Enum.HumanoidRigType.R15)
+            local joints = isR15 and {
+                {"Head","UpperTorso"}, {"UpperTorso","LowerTorso"},
+                {"UpperTorso","LeftUpperArm"}, {"LeftUpperArm","LeftLowerArm"}, {"LeftLowerArm","LeftHand"},
+                {"UpperTorso","RightUpperArm"}, {"RightUpperArm","RightLowerArm"}, {"RightLowerArm","RightHand"},
+                {"LowerTorso","LeftUpperLeg"}, {"LeftUpperLeg","LeftLowerLeg"}, {"LeftLowerLeg","LeftFoot"},
+                {"LowerTorso","RightUpperLeg"}, {"RightUpperLeg","RightLowerLeg"}, {"RightLowerLeg","RightFoot"}
+            } or {
+                {"Head","Torso"},
+                {"Torso","Left Arm"}, {"Torso","Right Arm"},
+                {"Torso","Left Leg"}, {"Torso","Right Leg"}
+            }
+
+            local existingLines = skeletonFolder:GetChildren()
+            local lineIdx = 0
+            local vp = Camera.ViewportSize
+            
+            for _, pair in ipairs(joints) do
+                local p1Part = char:FindFirstChild(pair[1])
+                local p2Part = char:FindFirstChild(pair[2])
+                if p1Part and p2Part then
+                    local p1Pos, onScreen1 = Camera:WorldToViewportPoint(p1Part.Position)
+                    local p2Pos, onScreen2 = Camera:WorldToViewportPoint(p2Part.Position)
+                    if onScreen1 and onScreen2 and p1Pos.Z > 0 and p2Pos.Z > 0 then
+                        if p1Pos.X >= 0 and p1Pos.X <= vp.X and p1Pos.Y >= 0 and p1Pos.Y <= vp.Y and
+                           p2Pos.X >= 0 and p2Pos.X <= vp.X and p2Pos.Y >= 0 and p2Pos.Y <= vp.Y then
+                            lineIdx = lineIdx + 1
+                            local line = existingLines[lineIdx]
+                            if not line then
+                                line = Instance.new("Frame")
+                                line.BorderSizePixel = 0
+                                line.AnchorPoint = Vector2.new(0.5, 0.5)
+                                line.Parent = skeletonFolder
+                            end
+                            local distance = (Vector2.new(p2Pos.X, p2Pos.Y) - Vector2.new(p1Pos.X, p1Pos.Y)).Magnitude
+                            local angle = math.atan2(p2Pos.Y - p1Pos.Y, p2Pos.X - p1Pos.X)
+                            line.BackgroundColor3 = V.ESPColor
+                            line.Size = UDim2.new(0, distance, 0, V.ESPSkeletonThickness or 1.5)
+                            line.Position = UDim2.new(0, (p1Pos.X + p2Pos.X) / 2, 0, (p1Pos.Y + p2Pos.Y) / 2)
+                            line.Rotation = math.deg(angle)
+                            line.Visible = true
+                        end
+                    end
+                end
+            end
+            
+            for i = lineIdx + 1, #existingLines do
+                existingLines[i].Visible = false
+            end
+            local headPart = char:FindFirstChild("Head")
+            if headPart then
+                local headPos, hOnScreen = Camera:WorldToViewportPoint(headPart.Position)
+                if hOnScreen and headPos.Z > 0 and headPos.X >= 0 and headPos.X <= vp.X and headPos.Y >= 0 and headPos.Y <= vp.Y then
+                    local topPos = Camera:WorldToViewportPoint(headPart.Position + Vector3.new(0, headPart.Size.Y * 0.5, 0))
+                    local botPos = Camera:WorldToViewportPoint(headPart.Position - Vector3.new(0, headPart.Size.Y * 0.5, 0))
+                    local diam = math.clamp(math.abs(botPos.Y - topPos.Y) * 1.15, 6, 60)
+                    skeletonHead.Size = UDim2.new(0, diam, 0, diam)
+                    skeletonHead.Position = UDim2.new(0, headPos.X, 0, headPos.Y)
+                    skeletonHeadStroke.Color = V.ESPColor
+                    skeletonHeadStroke.Thickness = V.ESPSkeletonThickness or 1.5
+                    skeletonHead.Visible = true
+                else
+                    skeletonHead.Visible = false
+                end
+            else
+                skeletonHead.Visible = false
+            end
+        else
+            for _, child in ipairs(skeletonFolder:GetChildren()) do
+                child.Visible = false
+            end
+            skeletonHead.Visible = false
+        end
+
+        if V.ESPTracer and onScreen and screenPos.Z > 0 then
+            local vp = Camera.ViewportSize
+            local originPos = Vector2.new(vp.X / 2, vp.Y)
+            if V.ESPTracerOrigin =="Center"then
+                originPos = Vector2.new(vp.X / 2, vp.Y / 2)
+            elseif V.ESPTracerOrigin =="Mouse"then
+                originPos = UserInputService:GetMouseLocation()
+            end
+            local targetPos = Vector2.new(screenPos.X, screenPos.Y)
+            if targetPos.X >= 0 and targetPos.X <= vp.X and targetPos.Y >= 0 and targetPos.Y <= vp.Y then
+                local distance = (targetPos - originPos).Magnitude
+                local angle = math.atan2(targetPos.Y - originPos.Y, targetPos.X - originPos.X)
+                tracerLine.Visible = true
+                tracerLine.Size = UDim2.new(0, distance, 0, 1.5)
+                tracerLine.Position = UDim2.new(0, (originPos.X + targetPos.X) / 2, 0, (originPos.Y + targetPos.Y) / 2)
+                tracerLine.Rotation = math.deg(angle)
+                tracerLine.BackgroundColor3 = V.ESPColor
+            else
+                tracerLine.Visible = false
+            end
+        else
+            tracerLine.Visible = false
+        end
+    end)
+    V.ESPObjects[charInstance].conn = conn
+end
+
+function createESPForPlayer(player)
+    if V.ESPObjects[player] then return end
+    if player == LocalPlayer and not V.ESPSelf then return end
+
+    local box = Instance.new("Frame")
+    box.Visible = false
+    box.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    box.BackgroundTransparency = 1
+    box.BorderSizePixel = 0
+    box.Parent = ESPGui
+
+    local boxStroke = Instance.new("UIStroke")
+    boxStroke.Thickness = 1.5
+    boxStroke.Parent = box
+
+    local corners = {}
+    for i = 1, 8 do
+        local cLine = Instance.new("Frame")
+        cLine.BorderSizePixel = 0
+        cLine.Visible = false
+        cLine.ZIndex = 5
+        cLine.Parent = box
+        table.insert(corners, cLine)
+    end
+
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Visible = false
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Font = Enum.Font.GothamMedium
+    nameLabel.TextSize = 13
+    nameLabel.TextStrokeTransparency = 0
+    nameLabel.TextColor3 = V.ESPColor
+    nameLabel.Parent = ESPGui
+
+    local distLabel = Instance.new("TextLabel")
+    distLabel.Visible = false
+    distLabel.BackgroundTransparency = 1
+    distLabel.Font = Enum.Font.GothamMedium
+    distLabel.TextSize = 12
+    distLabel.TextStrokeTransparency = 0
+    distLabel.TextColor3 = V.ESPColor
+    distLabel.Parent = ESPGui
+
+    local highlight = Instance.new("Highlight")
+    highlight.FillColor = V.ESPColor
+    highlight.OutlineColor = V.ESPColor
+    highlight.FillTransparency = 0.5
+    highlight.Enabled = false
+    highlight.Parent = nil
+
+    local healthBg = Instance.new("Frame")
+    healthBg.Visible = false
+    healthBg.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+    healthBg.BorderSizePixel = 0
+    healthBg.Parent = ESPGui
+
+    local healthBar = Instance.new("Frame")
+    healthBar.BorderSizePixel = 0
+    healthBar.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+    healthBar.Parent = healthBg
+
+    local healthPvText = Instance.new("TextLabel")
+    healthPvText.Visible = false
+    healthPvText.BackgroundTransparency = 1
+    healthPvText.Font = Enum.Font.GothamBold
+    healthPvText.TextSize = 10
+    healthPvText.TextStrokeTransparency = 0
+    healthPvText.TextColor3 = Color3.fromRGB(0, 230, 120)
+    healthPvText.Parent = ESPGui
+
+    local weaponLabel = Instance.new("TextLabel")
+    weaponLabel.Visible = false
+    weaponLabel.BackgroundTransparency = 1
+    weaponLabel.Font = Enum.Font.GothamMedium
+    weaponLabel.TextSize = 11
+    weaponLabel.TextStrokeTransparency = 0
+    weaponLabel.TextColor3 = Color3.fromRGB(255, 220, 100)
+    weaponLabel.Parent = ESPGui
+
+    local skeletonFolder = Instance.new("Folder")
+    skeletonFolder.Name ="SkeletonLines_".. player.Name
+    skeletonFolder.Parent = ESPGui
+
+    local skeletonHead = Instance.new("Frame")
+    skeletonHead.Name = "SkeletonHead"
+    skeletonHead.AnchorPoint = Vector2.new(0.5, 0.5)
+    skeletonHead.BackgroundTransparency = 1
+    skeletonHead.BorderSizePixel = 0
+    skeletonHead.Visible = false
+    skeletonHead.Parent = ESPGui
+    local skeletonHeadStroke = Instance.new("UIStroke")
+    skeletonHeadStroke.Color = V.ESPColor
+    skeletonHeadStroke.Thickness = V.ESPSkeletonThickness or 1.5
+    skeletonHeadStroke.Parent = skeletonHead
+    local skeletonHeadCorner = Instance.new("UICorner")
+    skeletonHeadCorner.CornerRadius = UDim.new(1, 0)
+    skeletonHeadCorner.Parent = skeletonHead
+
+    local tracerLine = Instance.new("Frame")
+    tracerLine.Visible = false
+    tracerLine.BorderSizePixel = 0
+    tracerLine.BackgroundColor3 = V.ESPColor
+    tracerLine.AnchorPoint = Vector2.new(0.5, 0.5)
+    tracerLine.Parent = ESPGui
+
+    V.ESPObjects[player] = {
+        box = box, boxStroke = boxStroke, nameLabel = nameLabel, distLabel = distLabel, highlight = highlight,
+        healthBg = healthBg, healthBar = healthBar, healthPvText = healthPvText, weaponLabel = weaponLabel,
+        skeletonFolder = skeletonFolder, skeletonHead = skeletonHead, skeletonHeadStroke = skeletonHeadStroke, tracerLine = tracerLine
+    }
+
+    local conn = RunService.RenderStepped:Connect(function()
+        local char = player.Character
+        local isTeam = false
+        if V.ESPTeamCheck and player ~= LocalPlayer then
+            if player.Team and LocalPlayer.Team and player.Team == LocalPlayer.Team then
+                isTeam = true
+            elseif player.TeamColor and LocalPlayer.TeamColor and player.TeamColor == LocalPlayer.TeamColor then
+                isTeam = true
+            end
+        end
+        if not char or not V.ESP or isTeam then
+            box.Visible = false
+            nameLabel.Visible = false
+            distLabel.Visible = false
+            highlight.Parent = nil
+            healthBg.Visible = false
+            if healthPvText then healthPvText.Visible = false end
+            weaponLabel.Visible = false
+            if skeletonFolder then
+                for _, child in ipairs(skeletonFolder:GetChildren()) do
+                    child.Visible = false
+                end
+            end
+            if skeletonHead then skeletonHead.Visible = false end
+            if tracerLine then tracerLine.Visible = false end
+            return
+        end
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        local head = char:FindFirstChild("Head")
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        local localChar = LocalPlayer.Character
+        local localRoot = localChar and (localChar:FindFirstChild("HumanoidRootPart") or localChar:FindFirstChildWhichIsA("BasePart"))
+        local targetRoot = hrp or char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Head") or char:FindFirstChildWhichIsA("BasePart")
+        if not targetRoot or not localRoot then
+            box.Visible = false
+            nameLabel.Visible = false
+            distLabel.Visible = false
+            highlight.Parent = nil
+            healthBg.Visible = false
+            if healthPvText then healthPvText.Visible = false end
+            weaponLabel.Visible = false
+            if skeletonFolder then
+                for _, child in ipairs(skeletonFolder:GetChildren()) do
+                    child.Visible = false
+                end
+            end
+            if skeletonHead then skeletonHead.Visible = false end
+            if tracerLine then tracerLine.Visible = false end
+            return
+        end
+
+        local rootPart = hrp or char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Head") or char:FindFirstChildWhichIsA("BasePart")
+        local resolvedPos = (hrp and hrp.Position) or (rootPart and rootPart.Position) or Vector3.zero
+        local resolvedHeadPos = (head and head.Position) or (resolvedPos + Vector3.new(0, 1.5, 0))
+
+
+
+        local localHrp = localChar.HumanoidRootPart
+        local dist = (localHrp.Position - resolvedPos).Magnitude
+
+        local screenPos, onScreen = Camera:WorldToViewportPoint(resolvedPos)
+        if not onScreen or screenPos.Z <= 0.5 then
+            box.Visible = false
+            for _, c in ipairs(corners) do c.Visible = false end
+            nameLabel.Visible = false
+            distLabel.Visible = false
+            highlight.Parent = nil
+            healthBg.Visible = false
+            if healthPvText then healthPvText.Visible = false end
+            weaponLabel.Visible = false
+            if skeletonFolder then
+                for _, child in ipairs(skeletonFolder:GetChildren()) do
+                    child.Visible = false
+                end
+            end
+            if skeletonHead then skeletonHead.Visible = false end
+            tracerLine.Visible = false
+            return
+        end
+
+        local vp = Camera.ViewportSize
+        local depth = math.max(screenPos.Z, 1)
+        local fovRad = math.rad(math.clamp(Camera.FieldOfView, 10, 120))
+        local projectedHeight = (5.8 / (2 * depth * math.tan(fovRad / 2))) * vp.Y
+
+        local headPos = Camera:WorldToViewportPoint(resolvedHeadPos + Vector3.new(0, 0.5, 0))
+        local legPos = Camera:WorldToViewportPoint(resolvedPos - Vector3.new(0, 3, 0))
+        
+        local rawHeight
+        if headPos.Z > 0.5 and legPos.Z > 0.5 then
+            rawHeight = math.abs(headPos.Y - legPos.Y)
+            if rawHeight > projectedHeight * 2.2 or rawHeight < projectedHeight * 0.4 then
+                rawHeight = projectedHeight
+            end
+        else
+            rawHeight = projectedHeight
+        end
+
+        local maxHeight = math.floor(vp.Y * 0.75)
+        local height = math.clamp(rawHeight, 14, maxHeight)
+        local width = math.clamp(height / 2.2, 8, math.floor(vp.X * 0.55))
+
+        local boxVisible = V.ESPBox or V.ESPFilled or V.ESPCornerBox
+        if boxVisible then
+            box.Visible = true
+            box.Size = UDim2.new(0, width, 0, height)
+            box.Position = UDim2.new(0, screenPos.X - width/2, 0, screenPos.Y - height/2)
+            boxStroke.Color = V.ESPColor
+            boxStroke.Thickness = V.ESPBox and 1.5 or 0
+            if V.ESPFilled then
+                box.BackgroundColor3 = V.ESPColor
+                box.BackgroundTransparency = 0.75
+            else
+                box.BackgroundTransparency = 1
+            end
+
+            if V.ESPCornerBox then
+                local cLen = math.clamp(math.floor(width * 0.28), 4, 18)
+                corners[1].Size = UDim2.new(0, cLen, 0, 1.5)
+                corners[1].Position = UDim2.new(0, 0, 0, 0)
+                corners[2].Size = UDim2.new(0, 1.5, 0, cLen)
+                corners[2].Position = UDim2.new(0, 0, 0, 0)
+
+                corners[3].Size = UDim2.new(0, cLen, 0, 1.5)
+                corners[3].Position = UDim2.new(1, -cLen, 0, 0)
+                corners[4].Size = UDim2.new(0, 1.5, 0, cLen)
+                corners[4].Position = UDim2.new(1, -1.5, 0, 0)
+
+                corners[5].Size = UDim2.new(0, cLen, 0, 1.5)
+                corners[5].Position = UDim2.new(0, 0, 1, -1.5)
+                corners[6].Size = UDim2.new(0, 1.5, 0, cLen)
+                corners[6].Position = UDim2.new(0, 0, 1, -cLen)
+
+                corners[7].Size = UDim2.new(0, cLen, 0, 1.5)
+                corners[7].Position = UDim2.new(1, -cLen, 1, -1.5)
+                corners[8].Size = UDim2.new(0, 1.5, 0, cLen)
+                corners[8].Position = UDim2.new(1, -1.5, 1, -cLen)
+
+                for _, c in ipairs(corners) do
+                    c.BackgroundColor3 = V.ESPColor
+                    c.Visible = true
+                end
+            else
+                for _, c in ipairs(corners) do c.Visible = false end
+            end
+        else
+            box.Visible = false
+            for _, c in ipairs(corners) do c.Visible = false end
+        end
+
+        if V.ESPGlow then
+            highlight.Parent = char
+            highlight.FillColor = V.ESPColor
+            highlight.OutlineColor = V.ESPColor
+            highlight.Enabled = true
+        else
+            highlight.Parent = nil
+        end
+
+        if V.ESPName then
+            nameLabel.Visible = true
+            nameLabel.Text = player.Name
+            nameLabel.TextColor3 = V.ESPColor
+            nameLabel.Size = UDim2.new(0, 200, 0, 20)
+            nameLabel.Position = UDim2.new(0, screenPos.X - 100, 0, screenPos.Y - height/2 - 18)
+        else
+            nameLabel.Visible = false
+        end
+
+        if V.ESPDist then
+            distLabel.Visible = true
+            distLabel.Text = math.floor(dist) .."m"
+            distLabel.TextColor3 = V.ESPColor
+            distLabel.Size = UDim2.new(0, 200, 0, 20)
+            distLabel.Position = UDim2.new(0, screenPos.X - 100, 0, screenPos.Y + height/2 + 2)
+        else
+            distLabel.Visible = false
+        end
+
+        if V.ESPHealth then
+            healthBg.Visible = true
+            local barWidth = 4
+            healthBg.Size = UDim2.new(0, barWidth, 0, height)
+            healthBg.Position = UDim2.new(0, screenPos.X - width/2 - 7, 0, screenPos.Y - height/2)
+            
+            local healthPct = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
+            healthBar.Size = UDim2.new(1, 0, healthPct, 0)
+            healthBar.Position = UDim2.new(0, 0, 1 - healthPct, 0)
+            healthBar.BackgroundColor3 = Color3.fromRGB(math.floor(255 * (1 - healthPct)), math.floor(255 * healthPct), 50)
+        else
+            healthBg.Visible = false
+        end
+
+        if (V.ESPPV or HealthPV_Enabled) and hum then
+            healthPvText.Visible = true
+            local curHp = math.floor(hum.Health + 0.5)
+            local maxHp = math.max(hum.MaxHealth, 1)
+            local hpRatio = math.clamp(curHp / maxHp, 0, 1)
+            healthPvText.Text = tostring(curHp) .. " PV"
+            healthPvText.Size = UDim2.new(0, 48, 0, 14)
+            healthPvText.Position = UDim2.new(0, screenPos.X - width/2 - 28, 0, screenPos.Y + height/2 + 2)
+            healthPvText.TextColor3 = Color3.fromRGB(math.floor(255 * (1 - hpRatio)), math.floor(255 * hpRatio), 60)
+        else
+            healthPvText.Visible = false
+        end
+
+        if V.ESPWeapon then
+            local tool = char:FindFirstChildOfClass("Tool")
+            if tool then
+                weaponLabel.Visible = true
+                weaponLabel.Text ="[".. tool.Name .."]"
+                weaponLabel.Size = UDim2.new(0, 200, 0, 16)
+                weaponLabel.Position = UDim2.new(0, screenPos.X - 100, 0, screenPos.Y + height/2 + (V.ESPDist and 22 or 2))
+            else
+                weaponLabel.Visible = false
+            end
+        else
+            weaponLabel.Visible = false
+        end
+
+        if V.ESPSkeleton and hum and onScreen and screenPos.Z > 0 then
+            local isR15 = (hum.RigType == Enum.HumanoidRigType.R15)
+            local joints = isR15 and {
+                {"Head","UpperTorso"}, {"UpperTorso","LowerTorso"},
+                {"UpperTorso","LeftUpperArm"}, {"LeftUpperArm","LeftLowerArm"}, {"LeftLowerArm","LeftHand"},
+                {"UpperTorso","RightUpperArm"}, {"RightUpperArm","RightLowerArm"}, {"RightLowerArm","RightHand"},
+                {"LowerTorso","LeftUpperLeg"}, {"LeftUpperLeg","LeftLowerLeg"}, {"LeftLowerLeg","LeftFoot"},
+                {"LowerTorso","RightUpperLeg"}, {"RightUpperLeg","RightLowerLeg"}, {"RightLowerLeg","RightFoot"}
+            } or {
+                {"Head","Torso"},
+                {"Torso","Left Arm"}, {"Torso","Right Arm"},
+                {"Torso","Left Leg"}, {"Torso","Right Leg"}
+            }
+
+            local existingLines = skeletonFolder:GetChildren()
+            local lineIdx = 0
+            local vp = Camera.ViewportSize
+            
+            for _, pair in ipairs(joints) do
+                local p1Part = char:FindFirstChild(pair[1])
+                local p2Part = char:FindFirstChild(pair[2])
+                if p1Part and p2Part then
+                    local p1Pos, onScreen1 = Camera:WorldToViewportPoint(p1Part.Position)
+                    local p2Pos, onScreen2 = Camera:WorldToViewportPoint(p2Part.Position)
+                    if onScreen1 and onScreen2 and p1Pos.Z > 0 and p2Pos.Z > 0 then
+                        if p1Pos.X >= 0 and p1Pos.X <= vp.X and p1Pos.Y >= 0 and p1Pos.Y <= vp.Y and
+                           p2Pos.X >= 0 and p2Pos.X <= vp.X and p2Pos.Y >= 0 and p2Pos.Y <= vp.Y then
+                            lineIdx = lineIdx + 1
+                            local line = existingLines[lineIdx]
+                            if not line then
+                                line = Instance.new("Frame")
+                                line.BorderSizePixel = 0
+                                line.AnchorPoint = Vector2.new(0.5, 0.5)
+                                line.Parent = skeletonFolder
+                            end
+                            local distance = (Vector2.new(p2Pos.X, p2Pos.Y) - Vector2.new(p1Pos.X, p1Pos.Y)).Magnitude
+                            local angle = math.atan2(p2Pos.Y - p1Pos.Y, p2Pos.X - p1Pos.X)
+                            line.BackgroundColor3 = V.ESPColor
+                            line.Size = UDim2.new(0, distance, 0, V.ESPSkeletonThickness or 1.5)
+                            line.Position = UDim2.new(0, (p1Pos.X + p2Pos.X) / 2, 0, (p1Pos.Y + p2Pos.Y) / 2)
+                            line.Rotation = math.deg(angle)
+                            line.Visible = true
+                        end
+                    end
+                end
+            end
+            
+            for i = lineIdx + 1, #existingLines do
+                existingLines[i].Visible = false
+            end
+            local headPart = char:FindFirstChild("Head")
+            if headPart then
+                local headPos, hOnScreen = Camera:WorldToViewportPoint(headPart.Position)
+                if hOnScreen and headPos.Z > 0 and headPos.X >= 0 and headPos.X <= vp.X and headPos.Y >= 0 and headPos.Y <= vp.Y then
+                    local topPos = Camera:WorldToViewportPoint(headPart.Position + Vector3.new(0, headPart.Size.Y * 0.5, 0))
+                    local botPos = Camera:WorldToViewportPoint(headPart.Position - Vector3.new(0, headPart.Size.Y * 0.5, 0))
+                    local diam = math.clamp(math.abs(botPos.Y - topPos.Y) * 1.15, 6, 60)
+                    skeletonHead.Size = UDim2.new(0, diam, 0, diam)
+                    skeletonHead.Position = UDim2.new(0, headPos.X, 0, headPos.Y)
+                    skeletonHeadStroke.Color = V.ESPColor
+                    skeletonHeadStroke.Thickness = V.ESPSkeletonThickness or 1.5
+                    skeletonHead.Visible = true
+                else
+                    skeletonHead.Visible = false
+                end
+            else
+                skeletonHead.Visible = false
+            end
+        else
+            for _, child in ipairs(skeletonFolder:GetChildren()) do
+                child.Visible = false
+            end
+            skeletonHead.Visible = false
+        end
+
+        if V.ESPTracer and onScreen and screenPos.Z > 0 then
+            local vp = Camera.ViewportSize
+            local originPos = Vector2.new(vp.X / 2, vp.Y)
+            if V.ESPTracerOrigin =="Center"then
+                originPos = Vector2.new(vp.X / 2, vp.Y / 2)
+            elseif V.ESPTracerOrigin =="Mouse"then
+                originPos = UserInputService:GetMouseLocation()
+            end
+            local targetPos = Vector2.new(screenPos.X, screenPos.Y)
+            if targetPos.X >= 0 and targetPos.X <= vp.X and targetPos.Y >= 0 and targetPos.Y <= vp.Y then
+                local distance = (targetPos - originPos).Magnitude
+                local angle = math.atan2(targetPos.Y - originPos.Y, targetPos.X - originPos.X)
+                tracerLine.Visible = true
+                tracerLine.Size = UDim2.new(0, distance, 0, 1.5)
+                tracerLine.Position = UDim2.new(0, (originPos.X + targetPos.X) / 2, 0, (originPos.Y + targetPos.Y) / 2)
+                tracerLine.Rotation = math.deg(angle)
+                tracerLine.BackgroundColor3 = V.ESPColor
+            else
+                tracerLine.Visible = false
+            end
+        else
+            tracerLine.Visible = false
+        end
+    end)
+    V.ESPObjects[player].conn = conn
+end
+
+function isNPCModel(model)
+    if not model or not model:IsA("Model") then return false end
+    if Players:GetPlayerFromCharacter(model) then return false end
+    local hum = model:FindFirstChildOfClass("Humanoid")
+    local root = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Torso") or model:FindFirstChild("Head")
+    return (hum ~= nil and root ~= nil and hum.Health > 0)
+end
+
+function refreshESP()
+    clearESP()
+    if not V.ESP then return end
+    for _, player in pairs(Players:GetPlayers()) do createESPForPlayer(player) end
+    if V.ESPNPC then
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if isNPCModel(obj) then
+                createESPForCharacter(obj, "[NPC] " .. obj.Name)
+            end
+        end
+    end
+end
+
+
+
+
+V.VehicleESPObjects = V.VehicleESPObjects or {}
+
+local VEHICLE_EDGE_PAIRS = {
+    {1, 2}, {2, 3}, {3, 4}, {4, 1},
+    {5, 6}, {6, 7}, {7, 8}, {8, 5},
+    {1, 5}, {2, 6}, {3, 7}, {4, 8}
+}
+
+local function clearVehicleESP()
+    if V.VehicleESPObjects then
+        for veh, obj in pairs(V.VehicleESPObjects) do
+            if obj.conn then pcall(function() obj.conn:Disconnect() end) end
+            if obj.linesFolder then pcall(function() obj.linesFolder:Destroy() end) end
+            if obj.topContainer then pcall(function() obj.topContainer:Destroy() end) end
+        end
+    end
+    V.VehicleESPObjects = {}
+    if VehicleESPGui then
+        VehicleESPGui:ClearAllChildren()
+    end
+end
+_G.clearVehicleESP = clearVehicleESP
+
+local knownVehicleSeats = {}
+
+local function registerKnownSeat(seat)
+    if seat and seat:IsA("VehicleSeat") and not knownVehicleSeats[seat] then
+        knownVehicleSeats[seat] = true
+        seat.AncestryChanged:Connect(function(_, parent)
+            if not parent then
+                knownVehicleSeats[seat] = nil
+            end
+        end)
+        if V.VehicleESP then
+            local veh = seat:FindFirstAncestorWhichIsA("Model") or seat
+            if veh and not (V.VehicleESPObjects and V.VehicleESPObjects[veh]) then
+                createESPForVehicle(veh, seat)
+            end
+        end
+    end
+end
+
+pcall(function()
+    workspace.DescendantAdded:Connect(function(obj)
+        if obj:IsA("VehicleSeat") then
+            registerKnownSeat(obj)
+        end
+    end)
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        if obj:IsA("VehicleSeat") then
+            registerKnownSeat(obj)
+        end
+    end
+end)
+
+local function getAvailableVehicleSeats(onlyFree)
+    local seats = {}
+    for seat, _ in pairs(knownVehicleSeats) do
+        if seat and seat.Parent and seat:IsA("VehicleSeat") then
+            if not onlyFree or (seat.Occupant == nil) then
+                table.insert(seats, seat)
+            end
+        end
+    end
+    if #seats == 0 then
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("VehicleSeat") then
+                registerKnownSeat(obj)
+                if not onlyFree or (obj.Occupant == nil) then
+                    table.insert(seats, obj)
+                end
+            end
+        end
+    end
+    return seats
+end
+_G.getAvailableVehicleSeats = getAvailableVehicleSeats
+
+local function createESPForVehicle(veh, seat)
+    if not veh or not seat or (V.VehicleESPObjects and V.VehicleESPObjects[veh]) then return end
+    V.VehicleESPObjects = V.VehicleESPObjects or {}
+
+    local targetParent = VehicleESPGui or parentTarget
+    local linesFolder = Instance.new("Folder")
+    linesFolder.Name = "Veh3DBox_" .. tostring(veh.Name)
+    linesFolder.Parent = targetParent
+
+    local lines = {}
+    for i = 1, 12 do
+        local line = Instance.new("Frame")
+        line.Name = "Edge_" .. i
+        line.BorderSizePixel = 0
+        line.AnchorPoint = Vector2.new(0.5, 0.5)
+        line.BackgroundColor3 = V.VehicleESPColor or Color3.fromRGB(145, 120, 255)
+        line.Visible = false
+        line.ZIndex = 8
+        line.Parent = linesFolder
+        table.insert(lines, line)
+    end
+
+    local topContainer = Instance.new("Frame")
+    topContainer.Name = "VehTopInfo_" .. tostring(veh.Name)
+    topContainer.AnchorPoint = Vector2.new(0.5, 1)
+    topContainer.Size = UDim2.new(0, 160, 0, 48)
+    topContainer.BackgroundTransparency = 1
+    topContainer.BorderSizePixel = 0
+    topContainer.Visible = false
+    topContainer.ZIndex = 9
+    topContainer.Parent = targetParent
+
+    local topLayout = Instance.new("UIListLayout")
+    topLayout.FillDirection = Enum.FillDirection.Vertical
+    topLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+    topLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+    topLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    topLayout.Padding = UDim.new(0, 1)
+    topLayout.Parent = topContainer
+
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Name = "NameLabel"
+    nameLabel.Size = UDim2.new(1, 0, 0, 14)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Font = Enum.Font.GothamBold
+    nameLabel.Text = tostring(veh.Name)
+    nameLabel.TextColor3 = V.VehicleESPColor or Color3.fromRGB(145, 120, 255)
+    nameLabel.TextStrokeTransparency = 0.4
+    nameLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    nameLabel.TextSize = 11.5
+    nameLabel.LayoutOrder = 1
+    nameLabel.Parent = topContainer
+
+    local driverLabel = Instance.new("TextLabel")
+    driverLabel.Name = "DriverLabel"
+    driverLabel.Size = UDim2.new(1, 0, 0, 13)
+    driverLabel.BackgroundTransparency = 1
+    driverLabel.Font = Enum.Font.GothamMedium
+    driverLabel.Text = "[Vide]"
+    driverLabel.TextColor3 = Color3.fromRGB(160, 165, 180)
+    driverLabel.TextStrokeTransparency = 0.4
+    driverLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    driverLabel.TextSize = 10.5
+    driverLabel.LayoutOrder = 2
+    driverLabel.Parent = topContainer
+
+    local distLabel = Instance.new("TextLabel")
+    distLabel.Name = "DistLabel"
+    distLabel.Size = UDim2.new(1, 0, 0, 12)
+    distLabel.BackgroundTransparency = 1
+    distLabel.Font = Enum.Font.Gotham
+    distLabel.Text = "[0m]"
+    distLabel.TextColor3 = Color3.fromRGB(220, 220, 230)
+    distLabel.TextStrokeTransparency = 0.4
+    distLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    distLabel.TextSize = 10
+    distLabel.LayoutOrder = 3
+    distLabel.Parent = topContainer
+
+    local cachedExtents = Vector3.new(10, 5, 16)
+    pcall(function()
+        if veh:IsA("Model") then
+            local _, s = veh:GetBoundingBox()
+            if s and s.Magnitude > 1 then cachedExtents = s end
+        else
+            cachedExtents = seat.Size
+        end
+    end)
+    local sx = math.max(cachedExtents.X / 2, 2.5)
+    local sy = math.max(cachedExtents.Y / 2, 1.5)
+    local sz = math.max(cachedExtents.Z / 2, 3.5)
+
+    local primary = (veh:IsA("Model") and (veh.PrimaryPart or veh:FindFirstChild("Body") or seat)) or seat
+
+    local lastInfoTick = 0
+    local cachedDistStr = ""
+    local cachedDriverStr = "[Vide]"
+    local cachedDriverColor = Color3.fromRGB(160, 165, 180)
+
+    local conn
+    conn = RunService.RenderStepped:Connect(function()
+        if not V.VehicleESP or not veh or not veh.Parent or not seat or not seat.Parent then
+            if conn then conn:Disconnect() end
+            if linesFolder then linesFolder:Destroy() end
+            if topContainer then topContainer:Destroy() end
+            if V.VehicleESPObjects then V.VehicleESPObjects[veh] = nil end
+            return
+        end
+
+        local rootPart = (primary and primary.Parent and primary) or seat
+        local cf = rootPart.CFrame
+        local rootPos = cf.Position
+
+        local camPos = Camera.CFrame.Position
+        local dist = (rootPos - camPos).Magnitude
+        if dist > 1600 then
+            if topContainer.Visible then topContainer.Visible = false end
+            for i = 1, 12 do
+                if lines[i].Visible then lines[i].Visible = false end
+            end
+            return
+        end
+
+        local centerScreen, centerOn = Camera:WorldToViewportPoint(rootPos)
+        if centerScreen.Z <= 0 then
+            if topContainer.Visible then topContainer.Visible = false end
+            for i = 1, 12 do
+                if lines[i].Visible then lines[i].Visible = false end
+            end
+            return
+        end
+
+        local boxColor = V.VehicleESPColor or Color3.fromRGB(145, 120, 255)
+
+        if V.VehicleESPBox3D then
+            local c1 = cf:PointToWorldSpace(Vector3.new( sx,  sy,  sz))
+            local c2 = cf:PointToWorldSpace(Vector3.new(-sx,  sy,  sz))
+            local c3 = cf:PointToWorldSpace(Vector3.new(-sx, -sy,  sz))
+            local c4 = cf:PointToWorldSpace(Vector3.new( sx, -sy,  sz))
+            local c5 = cf:PointToWorldSpace(Vector3.new( sx,  sy, -sz))
+            local c6 = cf:PointToWorldSpace(Vector3.new(-sx,  sy, -sz))
+            local c7 = cf:PointToWorldSpace(Vector3.new(-sx, -sy, -sz))
+            local c8 = cf:PointToWorldSpace(Vector3.new( sx, -sy, -sz))
+            local cornerPts = {c1, c2, c3, c4, c5, c6, c7, c8}
+
+            local screenCorners = {}
+            local anyOnScreen = false
+            for idxCorner = 1, 8 do
+                local sp, onScreen = Camera:WorldToViewportPoint(cornerPts[idxCorner])
+                screenCorners[idxCorner] = { x = sp.X, y = sp.Y, z = sp.Z, on = onScreen }
+                if onScreen and sp.Z > 0 then anyOnScreen = true end
+            end
+
+            if anyOnScreen then
+                for idxEdge, pair in ipairs(VEHICLE_EDGE_PAIRS) do
+                    local p1 = screenCorners[pair[1]]
+                    local p2 = screenCorners[pair[2]]
+                    local lineFrame = lines[idxEdge]
+                    if p1 and p2 and p1.z > 0 and p2.z > 0 and (p1.on or p2.on) then
+                        local dx = p2.x - p1.x
+                        local dy = p2.y - p1.y
+                        local len = math.sqrt(dx * dx + dy * dy)
+                        local angle = math.atan2(dy, dx)
+                        lineFrame.Size = UDim2.new(0, len, 0, 1.5)
+                        lineFrame.Position = UDim2.new(0, (p1.x + p2.x) / 2, 0, (p1.y + p2.y) / 2)
+                        lineFrame.Rotation = math.deg(angle)
+                        lineFrame.BackgroundColor3 = boxColor
+                        lineFrame.Visible = true
+                    else
+                        if lineFrame.Visible then lineFrame.Visible = false end
+                    end
+                end
+            else
+                for i = 1, 12 do
+                    if lines[i].Visible then lines[i].Visible = false end
+                end
+            end
+        else
+            for i = 1, 12 do
+                if lines[i].Visible then lines[i].Visible = false end
+            end
+        end
+
+        local topPos = rootPos + Vector3.new(0, sy + 0.8, 0)
+        local topScreen, topOn = Camera:WorldToViewportPoint(topPos)
+        if topOn and topScreen.Z > 0 then
+            local now = os.clock()
+            if now - lastInfoTick >= 0.15 then
+                lastInfoTick = now
+                if V.VehicleESPName then
+                    nameLabel.Text = tostring(veh.Name)
+                    nameLabel.TextColor3 = boxColor
+                end
+                if V.VehicleESPDist then
+                    cachedDistStr = "[" .. math.floor(dist) .. "m]"
+                    distLabel.Text = cachedDistStr
+                end
+                if V.VehicleESPDriver then
+                    local occ = seat.Occupant
+                    if occ and occ.Parent then
+                        local p = Players:GetPlayerFromCharacter(occ.Parent)
+                        cachedDriverStr = "Conducteur: " .. (p and ("@" .. p.Name) or occ.Parent.Name)
+                        cachedDriverColor = Color3.fromRGB(46, 204, 113)
+                    else
+                        cachedDriverStr = "[Vide]"
+                        cachedDriverColor = Color3.fromRGB(160, 165, 180)
+                    end
+                    driverLabel.Text = cachedDriverStr
+                    driverLabel.TextColor3 = cachedDriverColor
+                end
+            end
+
+            nameLabel.Visible = (V.VehicleESPName == true)
+            distLabel.Visible = (V.VehicleESPDist == true)
+            driverLabel.Visible = (V.VehicleESPDriver == true)
+
+            topContainer.Position = UDim2.new(0, topScreen.X, 0, topScreen.Y)
+            topContainer.Visible = (V.VehicleESPName or V.VehicleESPDist or V.VehicleESPDriver)
+        else
+            topContainer.Visible = false
+        end
+    end)
+
+    V.VehicleESPObjects[veh] = {
+        conn = conn,
+        linesFolder = linesFolder,
+        topContainer = topContainer
+    }
+end
+
+local function scanAndCreateVehicleESP()
+    for seat, _ in pairs(knownVehicleSeats) do
+        if seat and seat.Parent then
+            local veh = seat:FindFirstAncestorWhichIsA("Model") or seat
+            if veh and not (V.VehicleESPObjects and V.VehicleESPObjects[veh]) then
+                createESPForVehicle(veh, seat)
+            end
+        else
+            knownVehicleSeats[seat] = nil
+        end
+    end
+end
+_G.scanAndCreateVehicleESP = scanAndCreateVehicleESP
+
+task.spawn(function()
+    while true do
+        task.wait(1.5)
+        if V.VehicleESP then
+            scanAndCreateVehicleESP()
+        end
+        if V.ESP then
+            for _, player in pairs(Players:GetPlayers()) do
+                if not V.ESPObjects[player] then createESPForPlayer(player) end
+            end
+            if V.ESPNPC then
+                for _, obj in ipairs(workspace:GetDescendants()) do
+                    if isNPCModel(obj) and not V.ESPObjects[obj] then
+                        createESPForCharacter(obj, "[NPC] " .. obj.Name)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+Players.PlayerAdded:Connect(function(p)
+    if _G.refreshPlayerList then _G.refreshPlayerList() end
+    if V.ESP then
+        task.wait(0.5)
+        createESPForPlayer(p)
+    end
+end)
+Players.PlayerRemoving:Connect(function(p)
+    if _G.refreshPlayerList then _G.refreshPlayerList() end
+    if V.SelPlayer == p then
+        stopSpectate()
+    end
+    if V.ESPObjects[p] then
+        if V.ESPObjects[p].conn then V.ESPObjects[p].conn:Disconnect() end
+        if V.ESPObjects[p].box then V.ESPObjects[p].box:Destroy() end
+        if V.ESPObjects[p].nameLabel then V.ESPObjects[p].nameLabel:Destroy() end
+        if V.ESPObjects[p].distLabel then V.ESPObjects[p].distLabel:Destroy() end
+        if V.ESPObjects[p].highlight then V.ESPObjects[p].highlight:Destroy() end
+        if V.ESPObjects[p].healthBg then V.ESPObjects[p].healthBg:Destroy() end
+        if V.ESPObjects[p].healthPvText then V.ESPObjects[p].healthPvText:Destroy() end
+        if V.ESPObjects[p].weaponLabel then V.ESPObjects[p].weaponLabel:Destroy() end
+        if V.ESPObjects[p].skeletonFolder then V.ESPObjects[p].skeletonFolder:Destroy() end
+        if V.ESPObjects[p].skeletonHead then V.ESPObjects[p].skeletonHead:Destroy() end
+        if V.ESPObjects[p].tracerLine then V.ESPObjects[p].tracerLine:Destroy() end
+        V.ESPObjects[p] = nil
+    end
+end)
+
+function toggleClickTP(enabled)
+    V.ClickTP = enabled
+    if enabled then
+        if V.ClickTPTool then V.ClickTPTool:Destroy() end
+        V.ClickTPTool = Instance.new("Tool")
+        V.ClickTPTool.Name ="Click TP Épée"
+        V.ClickTPTool.RequiresHandle = true
+        local handle = Instance.new("Part")
+        handle.Name ="Handle"
+        handle.Size = Vector3.new(1, 1, 3)
+        handle.CanCollide = false
+        handle.Transparency = 1
+        handle.Parent = V.ClickTPTool
+        
+        V.ClickTPTool.Activated:Connect(function()
+            local mouse = LocalPlayer:GetMouse()
+            local char = getCharacter()
+            local hrp = char and char:FindFirstChild("HumanoidRootPart")
+            if hrp and mouse.Hit then
+                hrp.CFrame = CFrame.new(mouse.Hit.Position + Vector3.new(0, 3, 0))
+            end
+        end)
+        V.ClickTPTool.Parent = LocalPlayer.Backpack
+        notify("Fun","Épée Click TP ajoutée !", Color3.fromRGB(80, 200, 120))
+    else
+        if V.ClickTPTool then
+            if V.ClickTPTool.Parent == LocalPlayer.Character then
+                V.ClickTPTool:Destroy()
+            elseif V.ClickTPTool.Parent == LocalPlayer.Backpack then
+                V.ClickTPTool:Destroy()
+            end
+            V.ClickTPTool = nil
+        end
+        notify("Fun","Épée Click TP retirée.", Color3.fromRGB(255, 90, 90))
+    end
+end
+initStep = "cablage Movement"
+
+V.KeyboardLayout = "AZERTY" 
+createLabel("SPEED & JUMP", MovementContent)
+_, _, ToggleSpeed = createToggle("Enable Walk Speed", false, function(enabled)
+    V.SpeedEnabled = enabled
+    if not enabled then
+        pcall(function()
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local hrp = char and char:FindFirstChild("HumanoidRootPart")
+            if hum and not V.VelocitySpoof then local restoreSpeed = _OrigWalkSpeed or (getBaseWalkSpeed and getBaseWalkSpeed(hum)) or 16; hum.WalkSpeed = restoreSpeed end
+            if hrp then
+                local yVel = hrp.AssemblyLinearVelocity.Y
+                hrp.AssemblyLinearVelocity = Vector3.new(0, yVel, 0)
+            end
+        end)
+    end
+    notify("Movement","Walk Speed ".. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, MovementContent,"SpeedEnabled")
+createSlider("Walk Speed", 16, 1000, 16, function(val) V.Speed = val end, MovementContent,"Speed")
+
+function createValueButton(parent, title, valueText, onChange, configKey)
+    local card = createCard(parent, 0, 42)
+
+    local titleLabel = Instance.new("TextLabel")
+    titleLabel.Size = UDim2.new(0.55, -10, 0, 16)
+    titleLabel.Position = UDim2.new(0, 12, 0, 13)
+    titleLabel.BackgroundTransparency = 1
+    titleLabel.Text = title
+    titleLabel.TextColor3 = theme.text
+    titleLabel.Font = Enum.Font.GothamMedium
+    titleLabel.TextSize = 11
+    titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    titleLabel.Parent = card
+
+    local valueLabel = Instance.new("TextLabel")
+    valueLabel.Size = UDim2.new(0.4, -10, 0, 16)
+    valueLabel.Position = UDim2.new(0.55, 2, 0, 13)
+    valueLabel.BackgroundTransparency = 1
+    valueLabel.Text = valueText
+    valueLabel.TextColor3 = theme.accent2
+    valueLabel.Font = Enum.Font.GothamBold
+    valueLabel.TextSize = 10
+    valueLabel.TextXAlignment = Enum.TextXAlignment.Left
+    valueLabel.Parent = card
+
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 64, 0, 24)
+    btn.Position = UDim2.new(1, -74, 0.5, -12)
+    btn.BackgroundColor3 = theme.cardHover
+    btn.BorderSizePixel = 0
+    btn.Text = "Changer"
+    btn.TextColor3 = theme.text
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 9
+    btn.Parent = card
+    makeCorner(btn, 7)
+    makeStroke(btn, theme.border, 1)
+    btn.MouseButton1Click:Connect(function()
+        playClick()
+        if onChange then
+            local newValue = onChange()
+            if newValue then
+                valueLabel.Text = tostring(newValue)
+            end
+        end
+    end)
+
+    if configKey then
+        ConfigRegistry[configKey] = function(val)
+            if val ~= nil then
+                V[configKey] = val
+                valueLabel.Text = tostring(val)
+            end
+        end
+    end
+
+    registerSearchCard(card, title, parent)
+
+    return card, btn, valueLabel
+end
+
+speedMethodsList = {"Anti-TP CFrame (Recommandé)", "Humanoid", "Velocity", "VectorForce"}
+currentSpeedMethodIdx = 1
+speedMethodFrame, speedMethodBtnObj, speedMethodValue = createValueButton(MovementContent, "Speed Method", V.SpeedMethod, function()
+    local foundIdx = table.find(speedMethodsList, V.SpeedMethod)
+    if foundIdx then currentSpeedMethodIdx = foundIdx end
+    currentSpeedMethodIdx = (currentSpeedMethodIdx % #speedMethodsList) + 1
+    V.SpeedMethod = speedMethodsList[currentSpeedMethodIdx]
+    notify("Movement","Méthode de vitesse : ".. V.SpeedMethod, Color3.fromRGB(80, 200, 120))
+    return V.SpeedMethod
+end, "SpeedMethod")
+
+createToggle("Enable Jump Power", false, function(enabled)
+    V.JumpEnabled = enabled
+    if not enabled then
+        pcall(function()
+            local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+            if hum then
+                if _OrigUseJumpPower ~= nil then
+                    hum.UseJumpPower = _OrigUseJumpPower
+                end
+                if _OrigJumpPower then
+                    hum.JumpPower = _OrigJumpPower
+                else
+                    hum.JumpPower = 50
+                end
+                if _OrigJumpHeight then
+                    hum.JumpHeight = _OrigJumpHeight
+                end
+            end
+        end)
+    end
+    notify("Movement","Jump Power ".. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, MovementContent,"JumpEnabled")
+createSlider("Jump Power", 50, 300, 50, function(val) V.Jump = val end, MovementContent,"Jump")
+
+createToggle("Wall Climb (Spider)", false, function(enabled)
+    V.WallClimb = enabled
+    if not enabled then
+        pcall(function()
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local hrp = char and char:FindFirstChild("HumanoidRootPart")
+            if hum and hrp then
+                hum.PlatformStand = false
+                hum.Sit = false
+                local _, ry, _ = hrp.CFrame:ToOrientation()
+                hrp.CFrame = CFrame.new(hrp.Position) * CFrame.Angles(0, ry, 0)
+                if hum:GetState() == Enum.HumanoidStateType.Climbing then
+                    hum:ChangeState(Enum.HumanoidStateType.Running)
+                end
+            end
+        end)
+    end
+    notify("Movement","Wall Climb ".. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, MovementContent,"WallClimb")
+
+function setupInfiniteStamina(enabled)
+    V.InfiniteStamina = enabled
+    if V.InfiniteStaminaConn then
+        V.InfiniteStaminaConn:Disconnect()
+        V.InfiniteStaminaConn = nil
+    end
+    if V.InfiniteStaminaTask then
+        task.cancel(V.InfiniteStaminaTask)
+        V.InfiniteStaminaTask = nil
+    end
+    if V.InfiniteStaminaSubConns then
+        for _, conn in ipairs(V.InfiniteStaminaSubConns) do
+            pcall(function() conn:Disconnect() end)
+        end
+        V.InfiniteStaminaSubConns = nil
+    end
+
+    if enabled then
+        V.InfiniteStaminaSubConns = {}
+        local staminaKeywords = {
+            "stamina", "energy", "sprint", "sprintenergy", "staminabar",
+            "sprintvalue", "dashstamina", "runenergy", "endurance", "fatigue",
+            "sprintstamina", "playerstamina"
+        }
+
+        local function isStaminaName(str)
+            local s = string.lower(tostring(str))
+            for _, kw in ipairs(staminaKeywords) do
+                if string.find(s, kw, 1, true) then return true end
+            end
+            return false
+        end
+
+        local function lockObject(obj)
+            if not obj then return end
+            if obj:IsA("NumberValue") or obj:IsA("IntValue") then
+                if isStaminaName(obj.Name) then
+                    local maxVal = obj:FindFirstChild("MaxValue") or obj:FindFirstChild("Max")
+                    local target = (maxVal and maxVal.Value) or 100
+                    pcall(function() obj.Value = target end)
+                    local c = obj.Changed:Connect(function(newVal)
+                        if not V.InfiniteStamina then return end
+                        if newVal < target then
+                            task.defer(function()
+                                if V.InfiniteStamina and obj and obj.Parent then
+                                    pcall(function() obj.Value = target end)
+                                end
+                            end)
+                        end
+                    end)
+                    table.insert(V.InfiniteStaminaSubConns, c)
+                end
+            elseif obj:IsA("BoolValue") then
+                local lowerName = string.lower(obj.Name)
+                if lowerName == "exhausted" or lowerName == "tired" or lowerName == "outofbreath" then
+                    pcall(function() obj.Value = false end)
+                    local c = obj.Changed:Connect(function(newVal)
+                        if not V.InfiniteStamina then return end
+                        if newVal == true then
+                            task.defer(function()
+                                if V.InfiniteStamina and obj and obj.Parent then
+                                    pcall(function() obj.Value = false end)
+                                end
+                            end)
+                        end
+                    end)
+                    table.insert(V.InfiniteStaminaSubConns, c)
+                end
+            end
+        end
+
+        local function bindCharacter(char)
+            if not char then return end
+            pcall(function()
+                local attrs = char:GetAttributes()
+                for attrName, val in pairs(attrs) do
+                    if isStaminaName(attrName) then
+                        if type(val) == "number" then
+                            char:SetAttribute(attrName, 100)
+                        elseif type(val) == "boolean" and (string.find(string.lower(attrName), "tired") or string.find(string.lower(attrName), "exhaust")) then
+                            char:SetAttribute(attrName, false)
+                        end
+                    end
+                end
+            end)
+
+            local attrConn = char.AttributeChanged:Connect(function(attrName)
+                if not V.InfiniteStamina then return end
+                if isStaminaName(attrName) then
+                    local cur = char:GetAttribute(attrName)
+                    if type(cur) == "number" and cur < 100 then
+                        char:SetAttribute(attrName, 100)
+                    elseif type(cur) == "boolean" and cur == true and (string.find(string.lower(attrName), "tired") or string.find(string.lower(attrName), "exhaust")) then
+                        char:SetAttribute(attrName, false)
+                    end
+                end
+            end)
+            table.insert(V.InfiniteStaminaSubConns, attrConn)
+
+            for _, child in ipairs(char:GetChildren()) do
+                lockObject(child)
+                if child:IsA("Folder") or child:IsA("Configuration") or child.Name == "Stats" or child.Name == "Values" then
+                    for _, sub in ipairs(child:GetChildren()) do
+                        lockObject(sub)
+                    end
+                end
+            end
+
+            local childConn = char.ChildAdded:Connect(function(child)
+                if not V.InfiniteStamina then return end
+                lockObject(child)
+                if child:IsA("Folder") or child:IsA("Configuration") then
+                    for _, sub in ipairs(child:GetChildren()) do
+                        lockObject(sub)
+                    end
+                end
+            end)
+            table.insert(V.InfiniteStaminaSubConns, childConn)
+        end
+
+        local char = LocalPlayer.Character
+        if char then bindCharacter(char) end
+
+        local charAddedConn = LocalPlayer.CharacterAdded:Connect(function(newChar)
+            task.wait(0.3)
+            if V.InfiniteStamina then
+                bindCharacter(newChar)
+            end
+        end)
+        table.insert(V.InfiniteStaminaSubConns, charAddedConn)
+
+        V.InfiniteStaminaTask = task.spawn(function()
+            while V.InfiniteStamina do
+                pcall(function()
+                    local c = LocalPlayer.Character
+                    if c then
+                        for attr, val in pairs(c:GetAttributes()) do
+                            if isStaminaName(attr) and type(val) == "number" and val < 100 then
+                                c:SetAttribute(attr, 100)
+                            end
+                        end
+                        for _, desc in ipairs(c:GetDescendants()) do
+                            if (desc:IsA("NumberValue") or desc:IsA("IntValue")) and isStaminaName(desc.Name) then
+                                local maxVal = desc:FindFirstChild("MaxValue") or desc:FindFirstChild("Max")
+                                local target = (maxVal and maxVal.Value) or 100
+                                if desc.Value < target then desc.Value = target end
+                            elseif desc:IsA("BoolValue") and (desc.Name == "Exhausted" or desc.Name == "Tired") then
+                                desc.Value = false
+                            end
+                        end
+                    end
+                    for attr, val in pairs(LocalPlayer:GetAttributes()) do
+                        if isStaminaName(attr) and type(val) == "number" and val < 100 then
+                            LocalPlayer:SetAttribute(attr, 100)
+                        end
+                    end
+                    local pg = LocalPlayer:FindFirstChild("PlayerGui")
+                    if pg then
+                        for _, desc in ipairs(pg:GetDescendants()) do
+                            if (desc:IsA("NumberValue") or desc:IsA("IntValue")) and isStaminaName(desc.Name) then
+                                local maxVal = desc:FindFirstChild("MaxValue") or desc:FindFirstChild("Max")
+                                local target = (maxVal and maxVal.Value) or 100
+                                if desc.Value < target then desc.Value = target end
+                            end
+                        end
+                    end
+                end)
+                task.wait(0.15)
+            end
+        end)
+
+        notify("Movement", "Infinite Stamina ACTIVÉ (0 Lag)", Color3.fromRGB(80, 200, 120))
+    else
+        notify("Movement", "Infinite Stamina DÉSACTIVÉ", Color3.fromRGB(255, 90, 90))
+    end
+end
+_G.setupInfiniteStamina = setupInfiniteStamina
+
+createToggle("Infinite Stamina (Sprint Infini)", false, function(enabled)
+    setupInfiniteStamina(enabled)
+end, MovementContent, "InfiniteStamina")
+
+superJumpPressTime = nil
+superJumpChargeTask = nil
+superJumpChargeRing = nil
+
+function createChargeEffect(char)
+    if not char then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    pcall(function()
+        local a = Instance.new("Attachment")
+        a.Name = "PearlChargeAtt"
+        a.Parent = hrp
+        local p = Instance.new("ParticleEmitter")
+        p.Name = "PearlChargeParticles"
+        p.Texture = "rbxassetid://29712167"
+        p.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 100, 50)),
+            ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 220, 0)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 200, 255))
+        })
+        p.Size = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0.4),
+            NumberSequenceKeypoint.new(1, 2)
+        })
+        p.Transparency = NumberSequence.new(0.2, 0.8)
+        p.Lifetime = NumberRange.new(0.3, 0.6)
+        p.Rate = 50
+        p.Speed = NumberRange.new(5, 15)
+        p.SpreadAngle = Vector2.new(180, 180)
+        p.Parent = a
+    end)
+end
+
+function removeChargeEffect(char)
+    if not char then return end
+    pcall(function()
+        for _, desc in pairs(char:GetDescendants()) do
+            if desc.Name == "PearlChargeAtt" or desc.Name == "PearlChargeParticles" then
+                desc:Destroy()
+            end
+        end
+    end)
+end
+
+superJumpAnimTrack = nil
+superJumpAnimObject = nil
+
+function playChargeAnimation(hum)
+    if not hum then return end
+    pcall(function()
+        if superJumpAnimTrack then
+            superJumpAnimTrack:Stop()
+            superJumpAnimTrack:Destroy()
+            superJumpAnimTrack = nil
+        end
+        local anim = Instance.new("Animation")
+        anim.AnimationId = (hum.RigType == Enum.RigType.R15) and "rbxassetid://282574440" or "rbxassetid://182436935"
+        superJumpAnimObject = anim
+        superJumpAnimTrack = hum:LoadAnimation(anim)
+        if superJumpAnimTrack then
+            superJumpAnimTrack.Priority = Enum.AnimationPriority.Action4
+            superJumpAnimTrack.Looped = true
+            superJumpAnimTrack:Play(0.15)
+            superJumpAnimTrack:AdjustSpeed(0.5)
+        end
+    end)
+end
+
+function stopChargeAnimation()
+    pcall(function()
+        if superJumpAnimTrack then
+            superJumpAnimTrack:Stop(0.1)
+            superJumpAnimTrack:Destroy()
+            superJumpAnimTrack = nil
+        end
+        if superJumpAnimObject then
+            superJumpAnimObject:Destroy()
+            superJumpAnimObject = nil
+        end
+    end)
+end
+
+function toggleSuperJumpCharge(enabled)
+    V.SuperJumpCharge = enabled
+    if V.SuperJumpConn then V.SuperJumpConn:Disconnect() V.SuperJumpConn = nil end
+    if V.SuperJumpEndConn then V.SuperJumpEndConn:Disconnect() V.SuperJumpEndConn = nil end
+    if superJumpChargeTask then task.cancel(superJumpChargeTask) superJumpChargeTask = nil end
+    local char = LocalPlayer.Character
+    removeChargeEffect(char)
+    stopChargeAnimation()
+
+    if enabled then
+        V.SuperJumpConn = UserInputService.InputBegan:Connect(function(input, gpe)
+            if gpe then return end
+            if input.KeyCode == Enum.KeyCode.Space then
+                local c = LocalPlayer.Character
+                local hum = c and c:FindFirstChildOfClass("Humanoid")
+                local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                if not hum or not hrp then return end
+                
+                superJumpPressTime = tick()
+                createChargeEffect(c)
+                playChargeAnimation(hum)
+                
+                hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
+                
+                if superJumpChargeTask then task.cancel(superJumpChargeTask) end
+                superJumpChargeTask = task.spawn(function()
+                    local origWalk = hum.WalkSpeed
+                    while UserInputService:IsKeyDown(Enum.KeyCode.Space) and V.SuperJumpCharge do
+                        hum.WalkSpeed = math.max(4, origWalk * 0.35)
+                        task.wait(0.05)
+                    end
+                    hum.WalkSpeed = origWalk
+                end)
+            end
+        end)
+        addConnection(V.SuperJumpConn)
+
+        V.SuperJumpEndConn = UserInputService.InputEnded:Connect(function(input, gpe)
+            if input.KeyCode == Enum.KeyCode.Space and superJumpPressTime then
+                local c = LocalPlayer.Character
+                local hum = c and c:FindFirstChildOfClass("Humanoid")
+                local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                local chargeTime = math.min(tick() - superJumpPressTime, 3)
+                superJumpPressTime = nil
+                removeChargeEffect(c)
+                stopChargeAnimation()
+
+                if hum then
+                    hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+                end
+
+                if chargeTime >= 0.15 and hrp and hum then
+                    local chargeRatio = math.clamp(chargeTime / 2.5, 0.1, 1)
+                    local launchVelocity = 160 + (chargeRatio * 420)
+                    
+                    local bv = Instance.new("BodyVelocity")
+                    bv.Name = "SuperJumpLaunch"
+                    bv.MaxForce = Vector3.new(1e8, 1e8, 1e8)
+                    bv.Velocity = Vector3.new(hrp.AssemblyLinearVelocity.X, launchVelocity, hrp.AssemblyLinearVelocity.Z)
+                    bv.Parent = hrp
+                    Debris:AddItem(bv, 0.45)
+                    
+                    hum:ChangeState(Enum.HumanoidStateType.Jumping)
+                    notify("Movement", string.format("🚀 SAUT CATAPULTE ! (%d%% Puissance)", math.floor(chargeRatio * 100)), Color3.fromRGB(80, 200, 120))
+                end
+            end
+        end)
+        addConnection(V.SuperJumpEndConn)
+        notify("Movement", "Super Jump Charge ACTIVÉ (Maintiens ESPACE)", Color3.fromRGB(80, 200, 120))
+    else
+        local c = LocalPlayer.Character
+        local hum = c and c:FindFirstChildOfClass("Humanoid")
+        if hum then hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true) end
+        stopChargeAnimation()
+        notify("Movement", "Super Jump Charge DÉSACTIVÉ", Color3.fromRGB(255, 90, 90))
+    end
+end
+_G.toggleSuperJumpCharge = toggleSuperJumpCharge
+
+createToggle("Super Jump Charge (Saut Catapulte)", false, function(enabled)
+    toggleSuperJumpCharge(enabled)
+end, MovementContent, "SuperJumpCharge")
+
+createToggle("Auto-Bhop (Bunny Hop)", false, function(enabled)
+    V.AutoBhop = enabled
+    if V.BhopConn then V.BhopConn:Disconnect() V.BhopConn = nil end
+    if enabled then
+        V.BhopConn = RunService.Heartbeat:Connect(function()
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                if hum then
+                    local state = hum:GetState()
+                    local moving = hum.MoveDirection.Magnitude > 0
+                    if moving and (state == Enum.HumanoidStateType.Running or (hum.FloorMaterial ~= Enum.Material.Air and state == Enum.HumanoidStateType.Landed)) then
+                        hum:ChangeState(Enum.HumanoidStateType.Jumping)
+                    end
+                end
+            end)
+        end)
+        addConnection(V.BhopConn)
+    end
+    notify("Movement","Auto-Bhop".. (enabled and"ON"or"OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, MovementContent,"AutoBhop")
+
+
+
+function cleanAndResetAllBodies()
+    pcall(function()
+        for _, player in pairs(Players:GetPlayers()) do
+            if player ~= LocalPlayer and player.Character then
+                local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+                if hrp and not V.HitboxExtender then
+                    hrp.Size = Vector3.new(2, 2, 1)
+                    hrp.Transparency = 1
+                    hrp.Material = Enum.Material.Plastic
+                    hrp.CanCollide = false
+                end
+                local head = player.Character:FindFirstChild("Head")
+                if head then
+                    local orig = head:FindFirstChild("OriginalSize")
+                    if orig and orig:IsA("Vector3Value") then
+                        head.Size = orig.Value
+                    elseif head:IsA("MeshPart") and head.MeshSize and head.MeshSize.Magnitude > 0 then
+                        head.Size = head.MeshSize
+                    else
+                        local hum = player.Character:FindFirstChildOfClass("Humanoid")
+                        if hum and hum.RigType == Enum.HumanoidRigType.R15 then
+                            head.Size = Vector3.new(1.2, 1.2, 1.2)
+                        end
+                    end
+                end
+            end
+        end
+    end)
+end
+
+cleanAndResetAllBodies()
+
+if V.HitboxConn then V.HitboxConn:Disconnect() end
+V.HitboxConn = RunService.RenderStepped:Connect(function()
+    if V.HitboxExtender then
+        pcall(function()
+            local size = V.HitboxSize or 15
+            for _, player in pairs(Players:GetPlayers()) do
+                if player ~= LocalPlayer and player.Character then
+                    local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+                    if hrp then
+                        hrp.Size = Vector3.new(size, size, size)
+                        hrp.Transparency = 0.65
+                        hrp.Color = Color3.fromRGB(0, 145, 255)
+                        hrp.Material = Enum.Material.Neon
+                        hrp.CanCollide = false
+                    end
+                end
+            end
+        end)
+    else
+        pcall(function()
+            for _, player in pairs(Players:GetPlayers()) do
+                if player ~= LocalPlayer and player.Character then
+                    local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+                    if hrp and (hrp.Size ~= Vector3.new(2, 2, 1) or hrp.Transparency ~= 1) then
+                        hrp.Size = Vector3.new(2, 2, 1)
+                        hrp.Transparency = 1
+                        hrp.Material = Enum.Material.Plastic
+                        hrp.CanCollide = false
+                    end
+                end
+            end
+        end)
+    end
+end)
+
+createLabel("GRAVITY", MovementContent)
+createSlider("Gravity", 0, 200, 196, function(val) workspace.Gravity = val end, MovementContent)
+
+createLabel("FLIGHT", MovementContent)
+_, SetFlyToggle, ToggleFly = createToggle("Fly (Normal)", false, function(enabled)
+    if enabled then startFly() else stopFly() end
+    notify("Movement","Fly".. (enabled and"ON"or"OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, MovementContent,"Fly")
+createSlider("Fly Speed (Vitesse 50-2000)", 50, 2000, 300, function(val) V.FlySpeed = val end, MovementContent,"FlySpeed")
+_, SetDesyncToggle, ToggleDesync = createToggle("Fly (Desynch)", false, function(enabled)
+    if enabled then startDesyncFly() else stopDesyncFly() end
+    notify("Movement","Desync Fly".. (enabled and"ON"or"OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, MovementContent,"DesyncFly")
+createSlider("Fly Speed (Desync 50-2000)", 50, 2000, 300, function(val) V.DesyncFlySpeed = val end, MovementContent,"DesyncFlySpeed")
+
+initStep = "cablage Me"
+createLabel("HITBOX", MeContent)
+createToggle("Hitbox Extender", false, function(enabled)
+    V.HitboxExtender = enabled
+    if not enabled then
+        cleanAndResetAllBodies()
+    end
+    notify("Combat","Hitbox Extender".. (enabled and"ON"or"OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, MeContent,"HitboxExtender")
+createSlider("Hitbox Size (Taille)", 1, 50, 25, function(val) V.HitboxSize = val end, MeContent,"HitboxSize")
+
+
+do
+    local fakeDeadActive = false
+    local fakeDeadConn = nil
+
+    local function toggleFakeDead(forceState)
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hum or not hrp then return end
+
+        local newState = (forceState ~= nil) and forceState or not fakeDeadActive
+        fakeDeadActive = newState
+
+        if newState then
+            
+            pcall(function()
+                local sound = Instance.new("Sound")
+                sound.Name = "FakeDeadOofSound"
+                sound.SoundId = "rbxasset://sounds/uuhhh.mp3"
+                sound.Volume = 2.0
+                sound.Parent = hrp
+                sound:Play()
+                game:GetService("Debris"):AddItem(sound, 3)
+            end)
+
+            
+            pcall(function()
+                hum.PlatformStand = true
+                hum:ChangeState(Enum.HumanoidStateType.FallingDown)
+
+                
+                local rayParams = RaycastParams.new()
+                rayParams.FilterDescendantsInstances = { char }
+                rayParams.FilterType = Enum.RaycastFilterType.Exclude
+                local groundRay = workspace:Raycast(hrp.Position, Vector3.new(0, -15, 0), rayParams)
+                local groundY = groundRay and groundRay.Position.Y or (hrp.Position.Y - 2.5)
+
+                
+                hrp.AssemblyLinearVelocity = Vector3.zero
+                hrp.AssemblyAngularVelocity = Vector3.zero
+                hrp.CFrame = CFrame.new(hrp.Position.X, groundY + 1.2, hrp.Position.Z) * CFrame.Angles(math.rad(-90), hrp.CFrame.Rotation.Y, 0)
+            end)
+            notify("Me", "Fausse Mort ACTIVE (Espace ou Avancer pour te relever)", Color3.fromRGB(255, 165, 0))
+
+            if fakeDeadConn then fakeDeadConn:Disconnect() end
+            fakeDeadConn = UserInputService.InputBegan:Connect(function(input, gpe)
+                if gpe then return end
+                if not fakeDeadActive then return end
+                local kc = input.KeyCode
+                if kc == Enum.KeyCode.Space or kc == Enum.KeyCode.W or kc == Enum.KeyCode.A or kc == Enum.KeyCode.S or kc == Enum.KeyCode.D or kc == Enum.KeyCode.Z or kc == Enum.KeyCode.Q then
+                    toggleFakeDead(false)
+                end
+            end)
+        else
+            pcall(function()
+                hum.PlatformStand = false
+                hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+            end)
+            if fakeDeadConn then
+                fakeDeadConn:Disconnect()
+                fakeDeadConn = nil
+            end
+            notify("Me", "Tu t'es relevé !", Color3.fromRGB(80, 200, 120))
+        end
+    end
+    _G.toggleFakeDead = toggleFakeDead
+
+    createToggle("Fausse Mort (Fake Dead)", false, function(enabled)
+        toggleFakeDead(enabled)
+    end, MeContent, "FakeDead")
+end
+
+initStep = "freecam"
+function createFreecamCrosshair()
+    if FreecamCrosshair then FreecamCrosshair:Destroy() end
+FreecamCrosshair = Instance.new("ScreenGui")
+FreecamCrosshair.Name ="PearlFreecamCrosshair"
+FreecamCrosshair.ResetOnSpawn = false
+FreecamCrosshair.DisplayOrder = 100
+FreecamCrosshair.Enabled = false
+    FreecamCrosshair.Parent = parentTarget
+
+    local Dot = Instance.new("Frame")
+    Dot.Size = UDim2.new(0, 6, 0, 6)
+    Dot.Position = UDim2.new(0.5, -3, 0.5, -3)
+    Dot.BackgroundColor3 = Color3.fromRGB(255, 30, 30)
+    Dot.BorderSizePixel = 0
+    Dot.Parent = FreecamCrosshair
+    
+    local DCorner = Instance.new("UICorner")
+    DCorner.CornerRadius = UDim.new(1, 0)
+    DCorner.Parent = Dot
+
+    local DS = Instance.new("UIStroke")
+    DS.Color = Color3.fromRGB(0, 0, 0)
+    DS.Thickness = 1.5
+    DS.Parent = Dot
+end
+createFreecamCrosshair()
+
+function teleportPlayerFromFreecam(mode, exitFreecam)
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if not hrp or not hum then return end
+
+        local ghostPart = V.FreecamGhostPart or workspace:FindFirstChild("SeGhost")
+        local targetCF = nil
+        local refPos = ghostPart and ghostPart.Position or Camera.CFrame.Position
+        local refCF = ghostPart and ghostPart.CFrame or Camera.CFrame
+
+        if mode == "Ground" then
+            local rayOrigin = refPos
+            local rayDirection = Camera.CFrame.LookVector * 1500
+            local params = RaycastParams.new()
+            params.FilterType = Enum.RaycastFilterType.Exclude
+            params.FilterDescendantsInstances = {char, ghostPart}
+            local result = workspace:Raycast(rayOrigin, rayDirection, params)
+            if result then
+                targetCF = CFrame.new(result.Position + Vector3.new(0, 3.5, 0), result.Position + Vector3.new(0, 3.5, 0) + Camera.CFrame.LookVector * Vector3.new(1, 0, 1))
+            else
+                local downRay = workspace:Raycast(rayOrigin, Vector3.new(0, -2000, 0), params)
+                if downRay then
+                    targetCF = CFrame.new(downRay.Position + Vector3.new(0, 3.5, 0))
+                else
+                    targetCF = refCF
+                end
+            end
+        else
+            targetCF = refCF
+        end
+
+        V.FreecamOriginalCharCF = nil
+        hrp.CFrame = targetCF + Vector3.new(0, 1.5, 0)
+        hrp.Anchored = false
+        pcall(function()
+            hrp.AssemblyLinearVelocity = Vector3.zero
+            hrp.AssemblyAngularVelocity = Vector3.zero
+        end)
+
+        Camera.CameraType = Enum.CameraType.Custom
+        Camera.CameraSubject = hum
+
+        if hum then
+            if V.SpeedEnabled and V.Speed then
+                hum.WalkSpeed = V.Speed
+            else
+                local restoredSpeed = V._FreecamPreWalkSpeed or (_OrigWalkSpeed and _OrigWalkSpeed >= 16 and _OrigWalkSpeed) or 16
+                hum.WalkSpeed = restoredSpeed
+            end
+
+            if V.JumpEnabled and V.Jump then
+                hum.UseJumpPower = true
+                hum.JumpPower = V.Jump
+            else
+                if V._FreecamPreUseJumpPower ~= nil then
+                    hum.UseJumpPower = V._FreecamPreUseJumpPower
+                end
+                local restoredJump = V._FreecamPreJumpPower or (_OrigJumpPower and _OrigJumpPower > 0 and _OrigJumpPower) or 50
+                hum.JumpPower = restoredJump
+
+                local restoredJumpHeight = V._FreecamPreJumpHeight or (_OrigJumpHeight and _OrigJumpHeight > 0 and _OrigJumpHeight) or 7.2
+                hum.JumpHeight = restoredJumpHeight
+            end
+
+            hum.AutoRotate = true
+            hum.PlatformStand = false
+            hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+            hum:SetStateEnabled(Enum.HumanoidStateType.Freefall, true)
+            hum:SetStateEnabled(Enum.HumanoidStateType.Running, true)
+            hum:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+            hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+
+            task.delay(0.08, function()
+                pcall(function()
+                    if hum and hum.Parent then
+                        hum:ChangeState(Enum.HumanoidStateType.Running)
+                    end
+                end)
+            end)
+        end
+
+        V.FreecamCharVisible = true
+        for _, part in pairs(char:GetDescendants()) do
+            if part:IsA("BasePart") then
+                if part.Name == "HumanoidRootPart" then
+                    part.CanCollide = false
+                else
+                    part.CanCollide = true
+                end
+                part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
+                part.LocalTransparencyModifier = 0
+            elseif part:IsA("Decal") or part:IsA("Texture") then
+                part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
+            end
+        end
+
+        if exitFreecam then
+            V._FreecamExplicitTP = true
+            V.FreecamOriginalCharCF = nil
+            if ghostPart then pcall(function() ghostPart:Destroy() end) V.FreecamGhostPart = nil end
+            if SetFreecamToggle then SetFreecamToggle(false) else V.Freecam = false end
+            notify("Freecam", "Teleporte (" .. (mode == "Ground" and "Sol" or "Ghost") .. ") - Freecam Fermee", Color3.fromRGB(80, 200, 120))
+        else
+            V.FreecamOriginalCharCF = hrp.CFrame
+            notify("Freecam", "Teleporte (" .. (mode == "Ground" and "Sol" or "Ghost") .. ") - Perso Visible", Color3.fromRGB(80, 200, 120))
+        end
+    end)
+end
+
+FreecamOptionsList = {
+    {Name = "TP Perso -> Sol Vise (Safe)", Action = function()
+        teleportPlayerFromFreecam("Ground", false)
+    end},
+    {Name = "TP Perso -> Position Camera", Action = function()
+        teleportPlayerFromFreecam("Cam", false)
+    end},
+    {Name = "TP & Quitter Freecam", Action = function()
+        teleportPlayerFromFreecam(V.FreecamTPTargetMode or "Ground", true)
+    end},
+    {Name = "Fermer Menu (Garder Freecam)", Action = function()
+        if FreecamMenu then FreecamMenu.Enabled = false end
+        notify("Freecam", "Menu masque. Appuie sur X pour quitter la Freecam.", Color3.fromRGB(180, 180, 195))
+    end}
+}
+
+function updateFreecamMenuVisuals(hoverIndex)
+    local activeIndex = hoverIndex or FreecamSelectedIndex
+    for i, btn in ipairs(FreecamMenuLabels) do
+        local stroke = btn:FindFirstChildOfClass("UIStroke")
+        if i == activeIndex then
+            btn.BackgroundColor3 = theme.accent
+            btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            btn.Text = "  > " .. FreecamOptionsList[i].Name
+            if stroke then stroke.Color = theme.accent end
+        else
+            btn.BackgroundColor3 = theme.card
+            btn.TextColor3 = theme.text
+            btn.Text = "    " .. FreecamOptionsList[i].Name
+            if stroke then stroke.Color = theme.border end
+        end
+    end
+end
+
+function createFreecamMenu()
+    if FreecamMenu then FreecamMenu:Destroy() end
+    FreecamMenu = Instance.new("ScreenGui")
+    FreecamMenu.Name = "PearlFreecamMenu"
+    FreecamMenu.ResetOnSpawn = false
+    FreecamMenu.DisplayOrder = 999
+    FreecamMenu.Enabled = false
+    FreecamMenu.Parent = parentTarget
+
+    local MainFrame = Instance.new("Frame")
+    MainFrame.Size = UDim2.new(0, 310, 0, 215)
+    MainFrame.Position = UDim2.new(0, 30, 0.5, -107)
+    MainFrame.BackgroundColor3 = theme.panel
+    MainFrame.BorderSizePixel = 0
+    MainFrame.Active = true
+    MainFrame.Parent = FreecamMenu
+
+    makeCorner(MainFrame, 12)
+    makeStroke(MainFrame, theme.border, 1.2)
+
+    local TopAccent = Instance.new("Frame")
+    TopAccent.Size = UDim2.new(1, -24, 0, 2)
+    TopAccent.Position = UDim2.new(0, 12, 0, 0)
+    TopAccent.BackgroundColor3 = theme.accent
+    TopAccent.BorderSizePixel = 0
+    TopAccent.Parent = MainFrame
+    makeCorner(TopAccent, 2)
+
+    local TitleBar = Instance.new("Frame")
+    TitleBar.Size = UDim2.new(1, -16, 0, 42)
+    TitleBar.Position = UDim2.new(0, 8, 0, 8)
+    TitleBar.BackgroundColor3 = theme.panel2
+    TitleBar.BorderSizePixel = 0
+    TitleBar.Parent = MainFrame
+    makeCorner(TitleBar, 8)
+    makeStroke(TitleBar, theme.border, 1)
+
+    local Title = Instance.new("TextLabel")
+    Title.Size = UDim2.new(1, -16, 0, 18)
+    Title.Position = UDim2.new(0, 10, 0, 5)
+    Title.BackgroundTransparency = 1
+    Title.Text = "FREECAM"
+    Title.TextColor3 = theme.accent
+    Title.Font = Enum.Font.GothamBold
+    Title.TextSize = 12
+    Title.TextXAlignment = Enum.TextXAlignment.Left
+    Title.Parent = TitleBar
+
+    local SubTitle = Instance.new("TextLabel")
+    SubTitle.Size = UDim2.new(1, -16, 0, 14)
+    SubTitle.Position = UDim2.new(0, 10, 0, 23)
+    SubTitle.BackgroundTransparency = 1
+    SubTitle.Text = "ZQSD: Voler  •  Entree / T: TP"
+    SubTitle.TextColor3 = theme.sub
+    SubTitle.Font = Enum.Font.GothamMedium
+    SubTitle.TextSize = 10
+    SubTitle.TextXAlignment = Enum.TextXAlignment.Left
+    SubTitle.Parent = TitleBar
+
+    local ListFrame = Instance.new("Frame")
+    ListFrame.Name = "List"
+    ListFrame.Size = UDim2.new(1, -16, 1, -60)
+    ListFrame.Position = UDim2.new(0, 8, 0, 56)
+    ListFrame.BackgroundTransparency = 1
+    ListFrame.Parent = MainFrame
+
+    local Layout = Instance.new("UIListLayout")
+    Layout.Padding = UDim.new(0, 6)
+    Layout.SortOrder = Enum.SortOrder.LayoutOrder
+    Layout.Parent = ListFrame
+
+    FreecamMenuLabels = {}
+    for i, opt in ipairs(FreecamOptionsList) do
+        local btn = Instance.new("TextButton")
+        btn.LayoutOrder = i
+        btn.Size = UDim2.new(1, 0, 0, 32)
+        btn.BackgroundColor3 = theme.card
+        btn.AutoButtonColor = false
+        btn.Text = "    " .. opt.Name
+        btn.TextColor3 = theme.text
+        btn.Font = Enum.Font.GothamMedium
+        btn.TextSize = 11
+        btn.TextXAlignment = Enum.TextXAlignment.Left
+        btn.BorderSizePixel = 0
+        btn.Parent = ListFrame
+
+        makeCorner(btn, 8)
+        makeStroke(btn, theme.border, 1)
+
+        btn.MouseEnter:Connect(function()
+            updateFreecamMenuVisuals(i)
+        end)
+        btn.MouseLeave:Connect(function()
+            updateFreecamMenuVisuals(nil)
+        end)
+        btn.MouseButton1Click:Connect(function()
+            pcall(function() GuiService.SelectedObject = nil end)
+            FreecamSelectedIndex = i
+            opt.Action()
+        end)
+
+        table.insert(FreecamMenuLabels, btn)
+    end
+
+    updateFreecamMenuVisuals(nil)
+end
+
+createFreecamMenu()
+
+
+_, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(enabled)
+    V.Freecam = enabled
+    pcall(function() GuiService.SelectedObject = nil end)
+    if enabled then
+        local char = LocalPlayer.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if not hrp or not hum then return end
+
+        V.FreecamOriginalCharCF = hrp.CFrame
+
+        
+        if hum.WalkSpeed and hum.WalkSpeed > 0 then
+            V._FreecamPreWalkSpeed = hum.WalkSpeed
+        end
+        if hum.JumpPower and hum.JumpPower > 0 then
+            V._FreecamPreJumpPower = hum.JumpPower
+        end
+        if hum.JumpHeight and hum.JumpHeight > 0 then
+            V._FreecamPreJumpHeight = hum.JumpHeight
+        end
+        V._FreecamPreUseJumpPower = hum.UseJumpPower
+
+        
+        local oldGhost = workspace:FindFirstChild("SeGhost") or V.FreecamGhostPart
+        if oldGhost then pcall(function() oldGhost:Destroy() end) V.FreecamGhostPart = nil end
+
+        
+        local invisPart = Instance.new("Part")
+        invisPart.Name = "SeGhost"
+        invisPart.Size = Vector3.new(4, 5, 4)
+        invisPart.Color = Color3.fromRGB(0, 255, 255)
+        invisPart.Material = Enum.Material.Neon
+        invisPart.Transparency = 0.6
+        invisPart.Anchored = true
+        invisPart.CanCollide = false
+        invisPart.CFrame = hrp.CFrame
+        invisPart.Parent = workspace
+
+        local hl = Instance.new("Highlight")
+        hl.Name = "SeGhostHighlight"
+        hl.FillColor = Color3.fromRGB(0, 255, 255)
+        hl.FillTransparency = 0.5
+        hl.OutlineColor = Color3.fromRGB(0, 255, 255)
+        hl.OutlineTransparency = 0
+        hl.Adornee = invisPart
+        hl.Parent = invisPart
+
+        V.FreecamGhostPart = invisPart
+
+        
+        hrp.Anchored = true
+        pcall(function()
+            hrp.AssemblyLinearVelocity = Vector3.zero
+            hrp.AssemblyAngularVelocity = Vector3.zero
+        end)
+
+        hum.WalkSpeed = 0
+        hum.JumpPower = 0
+        hum.JumpHeight = 0
+        hum.AutoRotate = false
+
+        for _, part in pairs(char:GetDescendants()) do
+            if part:IsA("BasePart") then
+                if not part:GetAttribute("_FreecamOrigTrans") then
+                    part:SetAttribute("_FreecamOrigTrans", part.Transparency)
+                end
+                part.Transparency = 1
+                part.CanCollide = false
+            elseif part:IsA("Decal") or part:IsA("Texture") then
+                if not part:GetAttribute("_FreecamOrigTrans") then
+                    part:SetAttribute("_FreecamOrigTrans", part.Transparency)
+                end
+                part.Transparency = 1
+            end
+        end
+
+        
+        Camera.CameraType = Enum.CameraType.Custom
+        Camera.CameraSubject = invisPart
+        UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+        UserInputService.MouseIconEnabled = true
+        if FreecamCrosshair then FreecamCrosshair.Enabled = false end
+
+        
+        if V.FreecamConn then V.FreecamConn:Disconnect() end
+        V.FreecamConn = RunService.RenderStepped:Connect(function(dt)
+            if not V.Freecam or not V.FreecamGhostPart or not V.FreecamGhostPart.Parent then return end
+            workspace.CurrentCamera.CameraSubject = V.FreecamGhostPart
+
+            local cam = workspace.CurrentCamera
+            local move = Vector3.zero
+            local isFwd = UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+            local isLeft = UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left)
+            local isBack = UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down)
+            local isRight = UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right)
+
+            if isFwd then move = move + cam.CFrame.LookVector end
+            if isBack then move = move - cam.CFrame.LookVector end
+            if isLeft then move = move - cam.CFrame.RightVector end
+            if isRight then move = move + cam.CFrame.RightVector end
+            if UserInputService:IsKeyDown(Enum.KeyCode.Space) then move = move + Vector3.new(0, 1, 0) end
+            if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then move = move - Vector3.new(0, 1, 0) end
+
+            local ghostSpeed = V.FreecamSpeed or 60
+            if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.RightShift) then
+                ghostSpeed = ghostSpeed * 2.2
+            end
+
+            if move.Magnitude > 0 then
+                local direction = move.Unit
+                V.FreecamGhostPart.CFrame = V.FreecamGhostPart.CFrame + (direction * ghostSpeed * dt)
+            end
+        end)
+        addConnection(V.FreecamConn)
+
+        if FreecamMenu then
+            FreecamMenu.Enabled = true
+            FreecamSelectedIndex = 1
+            updateFreecamMenuVisuals(nil)
+        end
+
+        if V.FreecamMenuConn then V.FreecamMenuConn:Disconnect() end
+        V.FreecamMenuConn = UserInputService.InputBegan:Connect(function(input, gameProcessed)
+            if FreecamMenu and FreecamMenu.Enabled then
+                local key = input.KeyCode
+                if key == Enum.KeyCode.Down then
+                    if FreecamSelectedIndex < #FreecamOptionsList then
+                        FreecamSelectedIndex = FreecamSelectedIndex + 1
+                    else
+                        FreecamSelectedIndex = 1
+                    end
+                    updateFreecamMenuVisuals(nil)
+                elseif key == Enum.KeyCode.Up then
+                    if FreecamSelectedIndex > 1 then
+                        FreecamSelectedIndex = FreecamSelectedIndex - 1
+                    else
+                        FreecamSelectedIndex = #FreecamOptionsList
+                    end
+                    updateFreecamMenuVisuals(nil)
+                elseif key == Enum.KeyCode.Return or key == Enum.KeyCode.KeypadEnter or key == Enum.KeyCode.Right or key == Enum.KeyCode.T then
+                    pcall(function() GuiService.SelectedObject = nil end)
+                    if FreecamOptionsList[FreecamSelectedIndex] and FreecamOptionsList[FreecamSelectedIndex].Action then
+                        FreecamOptionsList[FreecamSelectedIndex].Action()
+                    end
+                end
+            end
+        end)
+        addConnection(V.FreecamMenuConn)
+
+        notify("Me", "Freecam Ghost ON (ZQSD pour voler, Espace/Ctrl = Haut/Bas, Entree/T = TP)", Color3.fromRGB(0, 255, 255))
+    else
+        if V.FreecamConn then V.FreecamConn:Disconnect() V.FreecamConn = nil end
+        if V.FreecamMenuConn then V.FreecamMenuConn:Disconnect() V.FreecamMenuConn = nil end
+
+        local char = LocalPlayer.Character
+        if char then
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            local ghostPart = V.FreecamGhostPart or workspace:FindFirstChild("SeGhost")
+
+            if hrp then
+                if V._FreecamExplicitTP then
+                    V._FreecamExplicitTP = nil
+                else
+                    
+                    if V.FreecamOriginalCharCF then
+                        hrp.CFrame = V.FreecamOriginalCharCF
+                    end
+                end
+                V.FreecamOriginalCharCF = nil
+                hrp.Anchored = false
+                pcall(function()
+                    hrp.AssemblyLinearVelocity = Vector3.zero
+                    hrp.AssemblyAngularVelocity = Vector3.zero
+                end)
+            end
+
+            if hum then
+                Camera.CameraSubject = hum
+                Camera.CameraType = Enum.CameraType.Custom
+
+                
+                if V.SpeedEnabled and V.Speed then
+                    hum.WalkSpeed = V.Speed
+                else
+                    local restoredSpeed = V._FreecamPreWalkSpeed or (_OrigWalkSpeed and _OrigWalkSpeed >= 16 and _OrigWalkSpeed) or 16
+                    hum.WalkSpeed = restoredSpeed
+                end
+
+                
+                if V.JumpEnabled and V.Jump then
+                    hum.UseJumpPower = true
+                    hum.JumpPower = V.Jump
+                else
+                    if V._FreecamPreUseJumpPower ~= nil then
+                        hum.UseJumpPower = V._FreecamPreUseJumpPower
+                    end
+                    local restoredJump = V._FreecamPreJumpPower or (_OrigJumpPower and _OrigJumpPower > 0 and _OrigJumpPower) or 50
+                    hum.JumpPower = restoredJump
+
+                    local restoredJumpHeight = V._FreecamPreJumpHeight or (_OrigJumpHeight and _OrigJumpHeight > 0 and _OrigJumpHeight) or 7.2
+                    hum.JumpHeight = restoredJumpHeight
+                end
+
+                hum.AutoRotate = true
+                hum.PlatformStand = false
+                hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+                hum:SetStateEnabled(Enum.HumanoidStateType.Freefall, true)
+                hum:SetStateEnabled(Enum.HumanoidStateType.Running, true)
+                hum:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+                hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+
+                task.delay(0.08, function()
+                    pcall(function()
+                        if hum and hum.Parent then
+                            hum:ChangeState(Enum.HumanoidStateType.Running)
+                        end
+                    end)
+                end)
+            end
+
+            
+            for _, part in pairs(char:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    if part.Name == "HumanoidRootPart" then
+                        part.CanCollide = false
+                    else
+                        part.CanCollide = true
+                    end
+                    part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
+                    part.LocalTransparencyModifier = 0
+                elseif part:IsA("Decal") or part:IsA("Texture") then
+                    part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
+                end
+            end
+        end
+
+        local gPart = V.FreecamGhostPart or workspace:FindFirstChild("SeGhost")
+        if gPart then
+            pcall(function() gPart:Destroy() end)
+            V.FreecamGhostPart = nil
+        end
+
+        Camera.CameraType = Enum.CameraType.Custom
+        if FreecamMenu then FreecamMenu.Enabled = false end
+        if FreecamCrosshair then FreecamCrosshair.Enabled = false end
+
+        notify("Me", "Freecam OFF (Camera Replacee)", Color3.fromRGB(255, 90, 90))
+    end
+end, MeContent, "Freecam")
+createSlider("Freecam Speed", 10, 500, 50, function(val) V.FreecamSpeed = val end, MeContent,"FreecamSpeed")
+createToggle("Freecam Cible TP : Sol (ON) / Caméra (OFF)", true, function(enabled)
+    V.FreecamTPTargetMode = enabled and "Ground" or "Cam"
+    notify("Freecam", "Cible TP Freecam : " .. (enabled and "Sol visé" or "Position Caméra"), Color3.fromRGB(80, 200, 120))
+end, MeContent, "FreecamTPMode")
+
+createLabel("GHOST DESYNC / FAKE-LAG", MeContent)
+createToggle("Ghost Desync (Fake-Lag Positionnel)", false, function(enabled)
+    V.GhostDesync = enabled
+    if enabled then
+        local char = LocalPlayer.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hrp then
+            notify("Me", "Personnage introuvable !", Color3.fromRGB(255, 90, 90))
+            V.GhostDesync = false
+            return
+        end
+        V._GhostDesyncRealCF = hrp.CFrame
+        V._GhostDesyncTick = 0
+        V._GhostDesyncConn = RunService.Heartbeat:Connect(function(dt)
+            if not V.GhostDesync then return end
+            local c = LocalPlayer.Character
+            local r = c and c:FindFirstChild("HumanoidRootPart")
+            if not r then return end
+            V._GhostDesyncTick = V._GhostDesyncTick + dt
+            if V._GhostDesyncTick < 0.25 then
+                pcall(function() r.Anchored = true end)
+            else
+                pcall(function() r.Anchored = false end)
+                if V._GhostDesyncTick >= 0.30 then
+                    V._GhostDesyncTick = 0
+                end
+            end
+        end)
+        notify("Me", "Ghost Desync ACTIVÉ — buffer d'interpolation saturé", Color3.fromRGB(80, 200, 120))
+    else
+        if V._GhostDesyncConn then
+            pcall(function() V._GhostDesyncConn:Disconnect() end)
+            V._GhostDesyncConn = nil
+        end
+        pcall(function()
+            local c = LocalPlayer.Character
+            local r = c and c:FindFirstChild("HumanoidRootPart")
+            if r then r.Anchored = false end
+        end)
+        notify("Me", "Ghost Desync DÉSACTIVÉ", Color3.fromRGB(255, 90, 90))
+    end
+end, MeContent, "GhostDesync")
+
+
+createLabel("ACTIONS", MeContent)
+
+V.KillAll = false
+createToggle('kill all <font color="rgb(175,110,255)">(weapons games)</font>', false, function(enabled)
+    V.KillAll = enabled
+    if enabled then
+        notify("Me", "Kill All (weapons games) ACTIVÉ", Color3.fromRGB(80, 200, 120))
+        task.spawn(function()
+            while V.KillAll do
+                local myChar = LocalPlayer.Character
+                local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+                local myHrp = myChar and (myChar:FindFirstChild("HumanoidRootPart") or myChar:FindFirstChild("Torso"))
+                
+                if not myChar or not myHum or not myHrp or myHum.Health <= 0 then
+                    task.wait(0.25)
+                    continue
+                end
+                
+                local foundEnemy = false
+                local playersList = Players:GetPlayers()
+                
+                for _, p in ipairs(playersList) do
+                    if not V.KillAll then break end
+                    if p == LocalPlayer then continue end
+                    
+                    
+                    local isAlly = false
+                    if LocalPlayer.Team and p.Team and LocalPlayer.Team == p.Team then
+                        isAlly = true
+                    elseif LocalPlayer.TeamColor and p.TeamColor and LocalPlayer.TeamColor == p.TeamColor then
+                        isAlly = true
+                    end
+                    if isAlly then continue end
+                    
+                    local targetChar = p.Character
+                    if not targetChar then continue end
+                    local targetHum = targetChar:FindFirstChildOfClass("Humanoid")
+                    local targetHrp = targetChar:FindFirstChild("HumanoidRootPart") or targetChar:FindFirstChild("Torso") or targetChar:FindFirstChild("UpperTorso")
+                    
+                    if not targetHum or not targetHrp or targetHum.Health <= 0 then continue end
+                    if targetChar:FindFirstChildOfClass("ForceField") then continue end
+                    
+                    foundEnemy = true
+                    
+                    
+                    local tool = myChar:FindFirstChildOfClass("Tool")
+                    if not tool then
+                        local backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
+                        if backpack then
+                            local bpTool = backpack:FindFirstChildOfClass("Tool")
+                            if bpTool then
+                                pcall(function() myHum:EquipTool(bpTool) end)
+                                task.wait(0.04)
+                                tool = myChar:FindFirstChildOfClass("Tool") or bpTool
+                            end
+                        end
+                    end
+                    
+                    
+                    while V.KillAll and targetHum and targetHum.Health > 0 and targetChar.Parent and p.Parent do
+                        if targetChar:FindFirstChildOfClass("ForceField") then break end
+                        
+                        myChar = LocalPlayer.Character
+                        myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+                        myHrp = myChar and (myChar:FindFirstChild("HumanoidRootPart") or myChar:FindFirstChild("Torso"))
+                        if not myChar or not myHum or not myHrp or myHum.Health <= 0 then break end
+                        
+                        
+                        local lookVec = targetHrp.CFrame.LookVector
+                        local behindPos = targetHrp.Position - (lookVec * 1.1) + Vector3.new(0, 0.1, 0)
+                        
+                        pcall(function()
+                            myHrp.AssemblyLinearVelocity = Vector3.zero
+                            myHrp.AssemblyAngularVelocity = Vector3.zero
+                            myHrp.CFrame = CFrame.lookAt(behindPos, targetHrp.Position)
+                            
+                            
+                            local cam = workspace.CurrentCamera or Camera
+                            if cam then
+                                local targetAim = targetChar:FindFirstChild("Head") or targetHrp
+                                cam.CFrame = CFrame.lookAt(cam.CFrame.Position, targetAim.Position)
+                            end
+                        end)
+                        
+                        
+                        if tool and tool.Parent == myChar then
+                            pcall(function() tool:Activate() end)
+                        else
+                            local backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
+                            if backpack then
+                                local bpTool = backpack:FindFirstChildOfClass("Tool")
+                                if bpTool then
+                                    pcall(function() myHum:EquipTool(bpTool) end)
+                                    tool = myChar:FindFirstChildOfClass("Tool") or bpTool
+                                end
+                            end
+                            if tool then
+                                pcall(function() tool:Activate() end)
+                            end
+                        end
+                        
+                        task.wait(0.09)
+                    end
+                    
+                    task.wait(0.05)
+                end
+                
+                if not foundEnemy then
+                    task.wait(0.25)
+                end
+            end
+        end)
+    else
+        notify("Me", "Kill All (weapons games) DÉSACTIVÉ", Color3.fromRGB(255, 90, 90))
+    end
+end, MeContent, "KillAll")
+
+createButton("Outfit Random (Vêtements Aléatoires)", function()
+    local ok, err = pcall(function()
+        local char = LocalPlayer.Character
+        if not char then
+            notify("Me","Attends ton personnage...", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        local shirts = {77851408, 59892631, 126099294, 152424424, 18301669, 26417861}
+        local pants = {77851404, 59892641, 126099290, 152424416, 18301671, 26417863}
+        local graphics = {65409772, 58556241, 71530370, 70601087, 70570051, 70570039}
+        local hats = {1028619, 1662548, 1875633, 1048849, 1092204, 13928240, 13928249, 13928253, 13928256}
+        local function randomColor()
+            return Color3.fromHSV(math.random(), math.random() * 0.4 + 0.6, math.random() * 0.4 + 0.6)
+        end
+        local shirt = char:FindFirstChildOfClass("Shirt")
+        if not shirt then
+            shirt = Instance.new("Shirt")
+            shirt.Parent = char
+        end
+        pcall(function()
+            shirt.ShirtTemplate = "http://www.roblox.com/asset/?id=" .. shirts[math.random(#shirts)]
+        end)
+        local pantsInst = char:FindFirstChildOfClass("Pants")
+        if not pantsInst then
+            pantsInst = Instance.new("Pants")
+            pantsInst.Parent = char
+        end
+        pcall(function()
+            pantsInst.PantsTemplate = "http://www.roblox.com/asset/?id=" .. pants[math.random(#pants)]
+        end)
+        local graphic = char:FindFirstChildOfClass("ShirtGraphic")
+        if not graphic then
+            graphic = Instance.new("ShirtGraphic")
+            graphic.Parent = char
+        end
+        pcall(function()
+            graphic.Graphic = "http://www.roblox.com/asset/?id=" .. graphics[math.random(#graphics)]
+        end)
+        local bodyColors = char:FindFirstChildOfClass("BodyColors")
+        if bodyColors then
+            bodyColors.HeadColor3 = randomColor()
+            bodyColors.TorsoColor3 = randomColor()
+            bodyColors.LeftArmColor3 = randomColor()
+            bodyColors.RightArmColor3 = randomColor()
+            bodyColors.LeftLegColor3 = randomColor()
+            bodyColors.RightLegColor3 = randomColor()
+        end
+        for _, child in pairs(char:GetChildren()) do
+            if child:IsA("Accessory") then
+                child:Destroy()
+            end
+        end
+        local newAcc = Instance.new("Accessory")
+        newAcc.Name = "RandomHat"
+        local handle = Instance.new("Part")
+        handle.Name = "Handle"
+        handle.Size = Vector3.new(1, 1, 1)
+        handle.Parent = newAcc
+        local hatId = hats[math.random(#hats)]
+        pcall(function()
+            handle.MeshId = "http://www.roblox.com/asset/?id=" .. hatId
+            handle.TextureID = "http://www.roblox.com/asset/?id=" .. hatId
+        end)
+        newAcc.Parent = char
+        notify("Me","Outfit random appliqué ! (vêtements + couleurs + chapeau)", Color3.fromRGB(80, 200, 120))
+    end)
+    if not ok then
+        notify("Me","Erreur Outfit : " .. tostring(err), Color3.fromRGB(255, 90, 90))
+    end
+end, MeContent)
+
+
+
+
+
+createButton("Reset Health (Full Vie)", function()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum then
+            hum.Health = hum.MaxHealth
+            notify("Me", "Sante restauree au maximum !", Color3.fromRGB(80, 200, 120))
+        else
+            notify("Me", "Humanoid introuvable !", Color3.fromRGB(255, 90, 90))
+        end
+    end)
+end, MeContent)
+
+function respawnPlayer()
+    notify("Me","Instant Respawn...", Color3.fromRGB(255, 165, 0))
+    pcall(function()
+        local char = LocalPlayer.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                hum.BreakJointsOnDeath = true
+                hum.Health = 0
+            end
+            
+            local head = char:FindFirstChild("Head")
+            local torso = char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart")
+            if head and torso then
+                local neck = head:FindFirstChild("Neck") or torso:FindFirstChild("Neck")
+                if neck then
+                    neck:Destroy()
+                else
+                    char:BreakJoints()
+                end
+            else
+                char:BreakJoints()
+            end
+            
+            task.spawn(function()
+                task.wait(0.05)
+                pcall(function() LocalPlayer:LoadCharacter() end)
+            end)
+        else
+            pcall(function() LocalPlayer:LoadCharacter() end)
+        end
+    end)
+end
+
+createButton("Instant Respawn", function()
+    notify("Me","Respawn Instantané...", Color3.fromRGB(255, 165, 0))
+    pcall(function()
+        local char = LocalPlayer.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                hum.BreakJointsOnDeath = true
+                hum.Health = 0
+            end
+            
+            local head = char:FindFirstChild("Head")
+            local torso = char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart")
+            if head and torso then
+                local neck = head:FindFirstChild("Neck") or torso:FindFirstChild("Neck")
+                if neck then
+                    neck:Destroy()
+                else
+                    char:BreakJoints()
+                end
+            else
+                char:BreakJoints()
+            end
+            
+            task.spawn(function()
+                task.wait(0.05)
+                pcall(function() LocalPlayer:LoadCharacter() end)
+            end)
+        else
+            pcall(function() LocalPlayer:LoadCharacter() end)
+        end
+    end)
+end, MeContent)
+
+
+
+
+MeKeybindButtons = MeKeybindButtons or {}
+
+local isMovementRecording = false
+local isMovementReplaying = false
+local movementRecordData = {}
+local movementRecordConn = nil
+local movementReplayConn = nil
+local movementNoclipConn = nil
+local movementRecordStartTime = 0
+local movementDuration = 0
+local movementReplayLastIdx = 1
+
+local recActionBtn, repActionBtn, recKeyBtn, repKeyBtn, statusLbl
+local recActionStroke, repActionStroke, recKeyStroke, repKeyStroke
+
+local function updateMovementUI()
+    local count = #movementRecordData
+    local dur = (count > 0 and movementRecordData[count].t) or movementDuration or 0
+
+    if recActionBtn then
+        if isMovementRecording then
+            recActionBtn.Text = "ARRÊTER"
+            recActionBtn.BackgroundColor3 = Color3.fromRGB(215, 45, 55)
+            recActionBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            if recActionStroke then recActionStroke.Color = Color3.fromRGB(255, 80, 80) end
+        else
+            recActionBtn.Text = "Démarrer"
+            recActionBtn.BackgroundColor3 = theme.cardHover
+            recActionBtn.TextColor3 = theme.text
+            if recActionStroke then recActionStroke.Color = theme.border end
+        end
+    end
+
+    if repActionBtn then
+        if isMovementReplaying then
+            repActionBtn.Text = "ARRÊTER"
+            repActionBtn.BackgroundColor3 = Color3.fromRGB(45, 175, 95)
+            repActionBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            if repActionStroke then repActionStroke.Color = Color3.fromRGB(80, 220, 130) end
+        else
+            repActionBtn.Text = "Rejouer"
+            repActionBtn.BackgroundColor3 = theme.cardHover
+            repActionBtn.TextColor3 = theme.text
+            if repActionStroke then repActionStroke.Color = theme.border end
+        end
+    end
+
+    if statusLbl then
+        if isMovementRecording then
+            local liveElapsed = tick() - movementRecordStartTime
+            statusLbl.Text = string.format("Points : %d  |  Enregistrement... (%.1fs)", count, liveElapsed)
+            statusLbl.TextColor3 = Color3.fromRGB(255, 110, 110)
+        elseif isMovementReplaying then
+            statusLbl.Text = string.format("Points : %d  |  Rejeu en boucle (%.1fs)", count, dur)
+            statusLbl.TextColor3 = Color3.fromRGB(110, 235, 150)
+        else
+            if count > 0 then
+                statusLbl.Text = string.format("Points : %d  |  Durée : %.1fs  |  Prêt", count, dur)
+                statusLbl.TextColor3 = theme.text
+            else
+                statusLbl.Text = "Points : 0  |  Durée : 0.0s  |  Statut : Inactif"
+                statusLbl.TextColor3 = theme.sub
+            end
+        end
+    end
+
+    if recKeyBtn and not (KeybindSystem and KeybindSystem.Binding and KeybindSystem.BindingName == "RecordMovement") then
+        recKeyBtn.Text = (Keybinds and Keybinds.RecordMovement and Keybinds.RecordMovement.Name) or "Y"
+    end
+    if repKeyBtn and not (KeybindSystem and KeybindSystem.Binding and KeybindSystem.BindingName == "ReplayMovement") then
+        repKeyBtn.Text = (Keybinds and Keybinds.ReplayMovement and Keybinds.ReplayMovement.Name) or "O"
+    end
+end
+
+function toggleMovementRecording()
+    if isMovementRecording then
+        isMovementRecording = false
+        if movementRecordConn then
+            pcall(function() movementRecordConn:Disconnect() end)
+            movementRecordConn = nil
+        end
+        local count = #movementRecordData
+        local dur = (count > 0 and movementRecordData[count].t) or 0
+        movementDuration = dur
+        notify("Me", "Enregistrement arrêté (" .. count .. " points, " .. string.format("%.1f", dur) .. "s)", Color3.fromRGB(255, 165, 0))
+        updateMovementUI()
+    else
+        if isMovementReplaying then
+            toggleMovementReplaying(false)
+        end
+
+        local char = LocalPlayer.Character
+        local root = char and (char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Torso") or char.PrimaryPart)
+        if not char or not root then
+            notify("Me", "Personnage introuvable pour enregistrer !", Color3.fromRGB(255, 90, 90))
+            return
+        end
+
+        movementRecordData = {}
+        movementRecordStartTime = tick()
+        isMovementRecording = true
+
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        table.insert(movementRecordData, {
+            t = 0,
+            cf = root.CFrame,
+            vel = root.AssemblyLinearVelocity or root.Velocity or Vector3.zero,
+            jumping = (hum and hum:GetState() == Enum.HumanoidStateType.Jumping)
+        })
+
+        if movementRecordConn then
+            pcall(function() movementRecordConn:Disconnect() end)
+            movementRecordConn = nil
+        end
+
+        local lastUiTick = tick()
+        movementRecordConn = RunService.Heartbeat:Connect(function()
+            if not isMovementRecording then return end
+            local c = LocalPlayer.Character
+            local r = c and (c:FindFirstChild("HumanoidRootPart") or c:FindFirstChild("Torso") or c.PrimaryPart)
+            if not r then return end
+
+            local curT = tick() - movementRecordStartTime
+            local count = #movementRecordData
+            if count == 0 or (curT - movementRecordData[count].t) >= 0.015 then
+                local h = c:FindFirstChildOfClass("Humanoid")
+                table.insert(movementRecordData, {
+                    t = curT,
+                    cf = r.CFrame,
+                    vel = r.AssemblyLinearVelocity or r.Velocity or Vector3.zero,
+                    jumping = (h and h:GetState() == Enum.HumanoidStateType.Jumping)
+                })
+            end
+
+            if tick() - lastUiTick >= 0.25 then
+                lastUiTick = tick()
+                if statusLbl and isMovementRecording then
+                    statusLbl.Text = string.format("Points : %d  |  Enregistrement... (%.1fs)", #movementRecordData, curT)
+                end
+            end
+        end)
+        addConnection(movementRecordConn)
+
+        notify("Me", "Enregistrement du mouvement DÉMARRÉ", Color3.fromRGB(80, 200, 120))
+        updateMovementUI()
+    end
+end
+
+function toggleMovementReplaying(forceState)
+    local targetState = forceState
+    if targetState == nil then
+        targetState = not isMovementReplaying
+    end
+
+    if not targetState then
+        if isMovementReplaying then
+            isMovementReplaying = false
+            if movementReplayConn then
+                pcall(function() movementReplayConn:Disconnect() end)
+                movementReplayConn = nil
+            end
+            if movementNoclipConn then
+                pcall(function() movementNoclipConn:Disconnect() end)
+                movementNoclipConn = nil
+            end
+            local char = LocalPlayer.Character
+            local root = char and (char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Torso") or char.PrimaryPart)
+            if root then
+                pcall(function()
+                    root.AssemblyLinearVelocity = Vector3.zero
+                    root.AssemblyAngularVelocity = Vector3.zero
+                end)
+            end
+            notify("Me", "Rejeu en boucle ARRÊTÉ", Color3.fromRGB(255, 90, 90))
+            updateMovementUI()
+        end
+    else
+        if isMovementRecording then
+            toggleMovementRecording()
+        end
+
+        local count = #movementRecordData
+        if count < 2 then
+            notify("Me", "Aucun mouvement enregistré ! Enregistrez d'abord un parcours.", Color3.fromRGB(255, 90, 90))
+            return
+        end
+
+        local totalDuration = movementRecordData[count].t
+        if totalDuration <= 0.05 then
+            notify("Me", "Parcours enregistré trop court !", Color3.fromRGB(255, 90, 90))
+            return
+        end
+
+        local char = LocalPlayer.Character
+        local root = char and (char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Torso") or char.PrimaryPart)
+        if not char or not root then
+            notify("Me", "Personnage introuvable pour rejouer !", Color3.fromRGB(255, 90, 90))
+            return
+        end
+
+        isMovementReplaying = true
+        movementReplayLastIdx = 1
+        local replayStartTime = tick()
+
+        if movementReplayConn then
+            pcall(function() movementReplayConn:Disconnect() end)
+            movementReplayConn = nil
+        end
+        if movementNoclipConn then
+            pcall(function() movementNoclipConn:Disconnect() end)
+            movementNoclipConn = nil
+        end
+
+        movementNoclipConn = RunService.Stepped:Connect(function()
+            if not isMovementReplaying then return end
+            if V.MovementReplayNoclip ~= false then
+                local c = LocalPlayer.Character
+                if c then
+                    for _, part in ipairs(c:GetDescendants()) do
+                        if part:IsA("BasePart") and part.CanCollide then
+                            part.CanCollide = false
+                        end
+                    end
+                end
+            end
+        end)
+        addConnection(movementNoclipConn)
+
+        local lastUiTick = tick()
+        movementReplayConn = RunService.Heartbeat:Connect(function()
+            if not isMovementReplaying then return end
+            local c = LocalPlayer.Character
+            if not c then return end
+            local h = c:FindFirstChildOfClass("Humanoid")
+            if h and h.Health <= 0 then return end
+            local r = c:FindFirstChild("HumanoidRootPart") or c:FindFirstChild("Torso") or c.PrimaryPart
+            if not r then return end
+
+            local ptsCount = #movementRecordData
+            if ptsCount < 2 then return end
+            local totTime = movementRecordData[ptsCount].t
+            if totTime <= 0.01 then return end
+
+            local rawSpeed = V.MovementReplaySpeed or 100
+            local speed = (rawSpeed > 10) and (rawSpeed / 100) or rawSpeed
+            if speed <= 0 then speed = 1 end
+
+            local elapsed = ((tick() - replayStartTime) * speed) % totTime
+
+            if movementReplayLastIdx > ptsCount or movementRecordData[movementReplayLastIdx].t > elapsed then
+                movementReplayLastIdx = 1
+            end
+
+            while movementReplayLastIdx < ptsCount and movementRecordData[movementReplayLastIdx + 1].t <= elapsed do
+                movementReplayLastIdx = movementReplayLastIdx + 1
+            end
+
+            local p1 = movementRecordData[movementReplayLastIdx]
+            local p2 = movementRecordData[movementReplayLastIdx + 1]
+
+            if p1 and p2 then
+                local span = p2.t - p1.t
+                local alpha = (span > 0.0001) and math.clamp((elapsed - p1.t) / span, 0, 1) or 0
+                r.CFrame = p1.cf:Lerp(p2.cf, alpha)
+                pcall(function()
+                    r.AssemblyLinearVelocity = p1.vel or Vector3.zero
+                    r.AssemblyAngularVelocity = Vector3.zero
+                end)
+            elseif p1 then
+                r.CFrame = p1.cf
+                pcall(function()
+                    r.AssemblyLinearVelocity = Vector3.zero
+                    r.AssemblyAngularVelocity = Vector3.zero
+                end)
+            end
+
+            if tick() - lastUiTick >= 0.25 then
+                lastUiTick = tick()
+                if statusLbl and isMovementReplaying then
+                    statusLbl.Text = string.format("Points : %d  |  Rejeu en boucle (%.1f / %.1fs)", ptsCount, elapsed, totTime)
+                end
+            end
+        end)
+        addConnection(movementReplayConn)
+
+        notify("Me", "Rejeu en boucle DÉMARRÉ (" .. string.format("%.1f", totalDuration) .. "s)", Color3.fromRGB(80, 200, 120))
+        updateMovementUI()
+    end
+end
+
+KeybindCallbacks["RecordMovement"] = function() toggleMovementRecording() end
+KeybindCallbacks["ReplayMovement"] = function() toggleMovementReplaying() end
+
+createLabel("ENREGISTREUR DE MOUVEMENTS (MACRO)", MeContent)
+
+do
+    local recCard = createCard(MeContent, 0, 50)
+
+    local titleLbl = Instance.new("TextLabel")
+    titleLbl.Size = UDim2.new(1, -155, 0, 16)
+    titleLbl.Position = UDim2.new(0, 12, 0, 8)
+    titleLbl.BackgroundTransparency = 1
+    titleLbl.Text = "Enregistrer Mouvement"
+    titleLbl.TextColor3 = theme.text
+    titleLbl.Font = Enum.Font.GothamMedium
+    titleLbl.TextSize = 11
+    titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+    titleLbl.ZIndex = 8
+    titleLbl.Parent = recCard
+
+    local subLbl = Instance.new("TextLabel")
+    subLbl.Size = UDim2.new(1, -155, 0, 14)
+    subLbl.Position = UDim2.new(0, 12, 0, 26)
+    subLbl.BackgroundTransparency = 1
+    subLbl.Text = "Enregistre tous tes déplacements (Toggle)"
+    subLbl.TextColor3 = theme.sub
+    subLbl.Font = Enum.Font.Gotham
+    subLbl.TextSize = 9
+    subLbl.TextXAlignment = Enum.TextXAlignment.Left
+    subLbl.ZIndex = 8
+    subLbl.Parent = recCard
+
+    recKeyBtn = Instance.new("TextButton")
+    recKeyBtn.Size = UDim2.new(0, 56, 0, 26)
+    recKeyBtn.Position = UDim2.new(1, -150, 0.5, -13)
+    recKeyBtn.BackgroundColor3 = theme.cardHover
+    recKeyBtn.BorderSizePixel = 0
+    recKeyBtn.Text = (Keybinds and Keybinds.RecordMovement and Keybinds.RecordMovement.Name) or "Y"
+    recKeyBtn.TextColor3 = theme.accent
+    recKeyBtn.Font = Enum.Font.GothamBold
+    recKeyBtn.TextSize = 10
+    recKeyBtn.ZIndex = 9
+    recKeyBtn.Parent = recCard
+    makeCorner(recKeyBtn, 6)
+    recKeyStroke = makeStroke(recKeyBtn, theme.border, 1)
+
+    MeKeybindButtons["RecordMovement"] = recKeyBtn
+
+    recKeyBtn.MouseEnter:Connect(function()
+        if not (KeybindSystem and KeybindSystem.Binding and KeybindSystem.BindingName == "RecordMovement") then
+            recKeyStroke.Color = theme.accent
+        end
+    end)
+    recKeyBtn.MouseLeave:Connect(function()
+        if not (KeybindSystem and KeybindSystem.Binding and KeybindSystem.BindingName == "RecordMovement") then
+            recKeyStroke.Color = theme.border
+        end
+    end)
+    recKeyBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        playClick()
+        KeybindSystem.Binding = true
+        KeybindSystem.BindingName = "RecordMovement"
+        KeybindSystem.BindingBtn = recKeyBtn
+        recKeyBtn.Text = "Press..."
+        recKeyBtn.BackgroundColor3 = theme.accent
+        recKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        recKeyStroke.Color = theme.accent
+    end)
+
+    recActionBtn = Instance.new("TextButton")
+    recActionBtn.Size = UDim2.new(0, 80, 0, 26)
+    recActionBtn.Position = UDim2.new(1, -88, 0.5, -13)
+    recActionBtn.BackgroundColor3 = theme.cardHover
+    recActionBtn.BorderSizePixel = 0
+    recActionBtn.Text = "Démarrer"
+    recActionBtn.TextColor3 = theme.text
+    recActionBtn.Font = Enum.Font.GothamBold
+    recActionBtn.TextSize = 10
+    recActionBtn.ZIndex = 9
+    recActionBtn.Parent = recCard
+    makeCorner(recActionBtn, 6)
+    recActionStroke = makeStroke(recActionBtn, theme.border, 1)
+
+    recActionBtn.MouseEnter:Connect(function()
+        if not isMovementRecording then
+            TweenService:Create(recActionBtn, TweenInfo.new(0.15), {BackgroundColor3 = theme.accent, TextColor3 = Color3.fromRGB(255, 255, 255)}):Play()
+        end
+    end)
+    recActionBtn.MouseLeave:Connect(function()
+        if not isMovementRecording then
+            TweenService:Create(recActionBtn, TweenInfo.new(0.15), {BackgroundColor3 = theme.cardHover, TextColor3 = theme.text}):Play()
+        end
+    end)
+    recActionBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        playClick()
+        toggleMovementRecording()
+    end)
+
+    registerSearchCard(recCard, "Enregistrer Mouvement Record Macro", MeContent)
+end
+
+do
+    local repCard = createCard(MeContent, 0, 50)
+
+    local titleLbl = Instance.new("TextLabel")
+    titleLbl.Size = UDim2.new(1, -155, 0, 16)
+    titleLbl.Position = UDim2.new(0, 12, 0, 8)
+    titleLbl.BackgroundTransparency = 1
+    titleLbl.Text = "Rejouer en Boucle"
+    titleLbl.TextColor3 = theme.text
+    titleLbl.Font = Enum.Font.GothamMedium
+    titleLbl.TextSize = 11
+    titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+    titleLbl.ZIndex = 8
+    titleLbl.Parent = repCard
+
+    local subLbl = Instance.new("TextLabel")
+    subLbl.Size = UDim2.new(1, -155, 0, 14)
+    subLbl.Position = UDim2.new(0, 12, 0, 26)
+    subLbl.BackgroundTransparency = 1
+    subLbl.Text = "Répète le parcours enregistré en boucle"
+    subLbl.TextColor3 = theme.sub
+    subLbl.Font = Enum.Font.Gotham
+    subLbl.TextSize = 9
+    subLbl.TextXAlignment = Enum.TextXAlignment.Left
+    subLbl.ZIndex = 8
+    subLbl.Parent = repCard
+
+    repKeyBtn = Instance.new("TextButton")
+    repKeyBtn.Size = UDim2.new(0, 56, 0, 26)
+    repKeyBtn.Position = UDim2.new(1, -150, 0.5, -13)
+    repKeyBtn.BackgroundColor3 = theme.cardHover
+    repKeyBtn.BorderSizePixel = 0
+    repKeyBtn.Text = (Keybinds and Keybinds.ReplayMovement and Keybinds.ReplayMovement.Name) or "O"
+    repKeyBtn.TextColor3 = theme.accent
+    repKeyBtn.Font = Enum.Font.GothamBold
+    repKeyBtn.TextSize = 10
+    repKeyBtn.ZIndex = 9
+    repKeyBtn.Parent = repCard
+    makeCorner(repKeyBtn, 6)
+    repKeyStroke = makeStroke(repKeyBtn, theme.border, 1)
+
+    MeKeybindButtons["ReplayMovement"] = repKeyBtn
+
+    repKeyBtn.MouseEnter:Connect(function()
+        if not (KeybindSystem and KeybindSystem.Binding and KeybindSystem.BindingName == "ReplayMovement") then
+            repKeyStroke.Color = theme.accent
+        end
+    end)
+    repKeyBtn.MouseLeave:Connect(function()
+        if not (KeybindSystem and KeybindSystem.Binding and KeybindSystem.BindingName == "ReplayMovement") then
+            repKeyStroke.Color = theme.border
+        end
+    end)
+    repKeyBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        playClick()
+        KeybindSystem.Binding = true
+        KeybindSystem.BindingName = "ReplayMovement"
+        KeybindSystem.BindingBtn = repKeyBtn
+        repKeyBtn.Text = "Press..."
+        repKeyBtn.BackgroundColor3 = theme.accent
+        repKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        repKeyStroke.Color = theme.accent
+    end)
+
+    repActionBtn = Instance.new("TextButton")
+    repActionBtn.Size = UDim2.new(0, 80, 0, 26)
+    repActionBtn.Position = UDim2.new(1, -88, 0.5, -13)
+    repActionBtn.BackgroundColor3 = theme.cardHover
+    repActionBtn.BorderSizePixel = 0
+    repActionBtn.Text = "Rejouer"
+    repActionBtn.TextColor3 = theme.text
+    repActionBtn.Font = Enum.Font.GothamBold
+    repActionBtn.TextSize = 10
+    repActionBtn.ZIndex = 9
+    repActionBtn.Parent = repCard
+    makeCorner(repActionBtn, 6)
+    repActionStroke = makeStroke(repActionBtn, theme.border, 1)
+
+    repActionBtn.MouseEnter:Connect(function()
+        if not isMovementReplaying then
+            TweenService:Create(repActionBtn, TweenInfo.new(0.15), {BackgroundColor3 = theme.accent, TextColor3 = Color3.fromRGB(255, 255, 255)}):Play()
+        end
+    end)
+    repActionBtn.MouseLeave:Connect(function()
+        if not isMovementReplaying then
+            TweenService:Create(repActionBtn, TweenInfo.new(0.15), {BackgroundColor3 = theme.cardHover, TextColor3 = theme.text}):Play()
+        end
+    end)
+    repActionBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        playClick()
+        toggleMovementReplaying()
+    end)
+
+    registerSearchCard(repCard, "Rejouer en Boucle Replay Macro", MeContent)
+end
+
+do
+    local statusCard = createCard(MeContent, 0, 44)
+
+    statusLbl = Instance.new("TextLabel")
+    statusLbl.Size = UDim2.new(1, -95, 1, 0)
+    statusLbl.Position = UDim2.new(0, 12, 0, 0)
+    statusLbl.BackgroundTransparency = 1
+    statusLbl.Text = "Points : 0  |  Durée : 0.0s  |  Statut : Inactif"
+    statusLbl.TextColor3 = theme.sub
+    statusLbl.Font = Enum.Font.Code
+    statusLbl.TextSize = 10
+    statusLbl.TextXAlignment = Enum.TextXAlignment.Left
+    statusLbl.ZIndex = 8
+    statusLbl.Parent = statusCard
+
+    local clearBtn = Instance.new("TextButton")
+    clearBtn.Size = UDim2.new(0, 75, 0, 26)
+    clearBtn.Position = UDim2.new(1, -85, 0.5, -13)
+    clearBtn.BackgroundColor3 = theme.cardHover
+    clearBtn.BorderSizePixel = 0
+    clearBtn.Text = "Effacer"
+    clearBtn.TextColor3 = Color3.fromRGB(255, 90, 90)
+    clearBtn.Font = Enum.Font.GothamBold
+    clearBtn.TextSize = 10
+    clearBtn.ZIndex = 9
+    clearBtn.Parent = statusCard
+    makeCorner(clearBtn, 6)
+    makeStroke(clearBtn, theme.border, 1)
+
+    clearBtn.MouseEnter:Connect(function()
+        TweenService:Create(clearBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(215, 45, 55), TextColor3 = Color3.fromRGB(255, 255, 255)}):Play()
+    end)
+    clearBtn.MouseLeave:Connect(function()
+        TweenService:Create(clearBtn, TweenInfo.new(0.15), {BackgroundColor3 = theme.cardHover, TextColor3 = Color3.fromRGB(255, 90, 90)}):Play()
+    end)
+    clearBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        playClick()
+        if isMovementRecording then toggleMovementRecording() end
+        if isMovementReplaying then toggleMovementReplaying(false) end
+        movementRecordData = {}
+        movementDuration = 0
+        updateMovementUI()
+        notify("Me", "Enregistrement de mouvement effacé !", Color3.fromRGB(255, 165, 0))
+    end)
+
+    registerSearchCard(statusCard, "Statut Mouvement Macro", MeContent)
+end
+
+createToggle("Noclip pendant le Rejeu", true, function(enabled)
+    V.MovementReplayNoclip = enabled
+end, MeContent, "MovementReplayNoclip")
+
+createSlider("Vitesse du Rejeu (%)", 25, 300, 100, function(val)
+    V.MovementReplaySpeed = val
+end, MeContent, "MovementReplaySpeed")
+
+initStep = "cablage ESP"
+
+origXRayTransparencies = origXRayTransparencies or {}
+origMaterials = origMaterials or {}
+origDecalTransparencies = origDecalTransparencies or {}
+xrayConn = nil
+
+local function isPlayerOrCharPart(part)
+    if not part then return false end
+    for _, p in ipairs(Players:GetPlayers()) do
+        local c = p.Character
+        if c and part:IsDescendantOf(c) then
+            return true
+        end
+    end
+    local m = part:FindFirstAncestorOfClass("Model")
+    if m and m:FindFirstChildOfClass("Humanoid") then
+        return true
+    end
+    return false
+end
+
+local function isFloorOrGround(part)
+    if not part or not part:IsA("BasePart") then return false end
+    if part:IsA("Terrain") then return true end
+    local name = string.lower(part.Name)
+    if string.find(name, "floor") or string.find(name, "ground") or string.find(name, "sol") or string.find(name, "baseplate")
+        or string.find(name, "road") or string.find(name, "street") or string.find(name, "route") or string.find(name, "pavement")
+        or string.find(name, "grass") or string.find(name, "terrain") or string.find(name, "stairs") or string.find(name, "escalier")
+        or string.find(name, "sidewalk") or string.find(name, "path") or string.find(name, "trottoir") then
+        return true
+    end
+    local sz = part.Size
+    if sz.Y <= 4 and (sz.X >= 18 or sz.Z >= 18) then
+        return true
+    end
+    return false
+end
+
+function restoreXRay()
+    if xrayConn then
+        xrayConn:Disconnect()
+        xrayConn = nil
+    end
+    if origXRayTransparencies then
+        for part, orig in pairs(origXRayTransparencies) do
+            if part and part.Parent then
+                pcall(function() part.Transparency = orig end)
+            end
+        end
+        origXRayTransparencies = {}
+    end
+    if origMaterials then
+        for part, mat in pairs(origMaterials) do
+            if part and part.Parent then
+                pcall(function() part.Material = mat end)
+            end
+        end
+        origMaterials = {}
+    end
+    if origDecalTransparencies then
+        for dec, orig in pairs(origDecalTransparencies) do
+            if dec and dec.Parent then
+                pcall(function() dec.Transparency = orig end)
+            end
+        end
+        origDecalTransparencies = {}
+    end
+end
+
+local function applyPartXRay(obj, targetTrans, style, effKeepFloor, hideDecals)
+    if not obj or not obj.Parent then return end
+    if obj:IsA("BasePart") then
+        if isPlayerOrCharPart(obj) then return end
+        if effKeepFloor and isFloorOrGround(obj) then return end
+
+        if origXRayTransparencies[obj] == nil then
+            origXRayTransparencies[obj] = obj.Transparency
+        end
+        if origMaterials[obj] == nil then
+            origMaterials[obj] = obj.Material
+        end
+
+        pcall(function()
+            if origXRayTransparencies[obj] < targetTrans then
+                obj.Transparency = targetTrans
+            end
+            if style == "Verre Lisse" then
+                obj.Material = Enum.Material.SmoothPlastic
+            elseif style == "ForceField" then
+                obj.Material = Enum.Material.ForceField
+            end
+        end)
+    elseif hideDecals and (obj:IsA("Decal") or obj:IsA("Texture")) then
+        local p = obj.Parent
+        if p and p:IsA("BasePart") and not isPlayerOrCharPart(p) then
+            if not effKeepFloor or not isFloorOrGround(p) then
+                if origDecalTransparencies[obj] == nil then
+                    origDecalTransparencies[obj] = obj.Transparency
+                end
+                pcall(function() obj.Transparency = 1 end)
+            end
+        end
+    end
+end
+
+function updateXRay()
+    if not V.XRay then return end
+    local targetTrans = (V.XRayTransparency or 65) / 100
+    local style = V.XRayStyle or "Murs Propres"
+    local keepFloor = (V.XRayKeepFloor ~= false)
+    local effKeepFloor = keepFloor and (style ~= "Total X-Ray")
+    local hideDecals = (V.XRayHideDecals ~= false)
+
+    for part, orig in pairs(origXRayTransparencies) do
+        if part and part.Parent and not isPlayerOrCharPart(part) then
+            if effKeepFloor and isFloorOrGround(part) then
+                pcall(function()
+                    part.Transparency = orig
+                    if origMaterials[part] then part.Material = origMaterials[part] end
+                end)
+            else
+                pcall(function()
+                    if orig < targetTrans then
+                        part.Transparency = targetTrans
+                    else
+                        part.Transparency = orig
+                    end
+                    if style == "Verre Lisse" then
+                        part.Material = Enum.Material.SmoothPlastic
+                    elseif style == "ForceField" then
+                        part.Material = Enum.Material.ForceField
+                    elseif origMaterials[part] then
+                        part.Material = origMaterials[part]
+                    end
+                end)
+            end
+        end
+    end
+
+    if hideDecals then
+        for dec, orig in pairs(origDecalTransparencies) do
+            if dec and dec.Parent then
+                local p = dec.Parent
+                if p and p:IsA("BasePart") and effKeepFloor and isFloorOrGround(p) then
+                    pcall(function() dec.Transparency = orig end)
+                else
+                    pcall(function() dec.Transparency = 1 end)
+                end
+            end
+        end
+    else
+        for dec, orig in pairs(origDecalTransparencies) do
+            if dec and dec.Parent then
+                pcall(function() dec.Transparency = orig end)
+            end
+        end
+    end
+end
+
+function toggleXRay(enabled)
+    V.XRay = enabled
+    local targetTrans = (V.XRayTransparency or 65) / 100
+    local style = V.XRayStyle or "Murs Propres"
+    local keepFloor = (V.XRayKeepFloor ~= false)
+    local effKeepFloor = keepFloor and (style ~= "Total X-Ray")
+    local hideDecals = (V.XRayHideDecals ~= false)
+
+    if enabled then
+        task.spawn(function()
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if not V.XRay then break end
+                applyPartXRay(obj, targetTrans, style, effKeepFloor, hideDecals)
+            end
+        end)
+
+        if xrayConn then xrayConn:Disconnect() end
+        xrayConn = workspace.DescendantAdded:Connect(function(obj)
+            if not V.XRay then return end
+            task.wait()
+            if not V.XRay then return end
+            local curStyle = V.XRayStyle or "Murs Propres"
+            local curKeep = (V.XRayKeepFloor ~= false)
+            local curEff = curKeep and (curStyle ~= "Total X-Ray")
+            applyPartXRay(obj, (V.XRayTransparency or 65) / 100, curStyle, curEff, V.XRayHideDecals ~= false)
+        end)
+        notify("ESP", "X-Ray PRO ACTIVÉ (" .. tostring(V.XRayTransparency or 65) .. "% - " .. tostring(style) .. ")", Color3.fromRGB(80, 200, 120))
+    else
+        restoreXRay()
+        notify("ESP", "X-Ray DÉSACTIVÉ", Color3.fromRGB(255, 90, 90))
+    end
+end
+
+createLabel("ESP OPTIONS", ESPContent)
+_, SetESPToggle, ToggleESP = createToggle("Enable ESP", false, function(enabled)
+    V.ESP = enabled
+    if ESPGui then ESPGui.Enabled = enabled end
+    refreshESP()
+end, ESPContent,"ESP")
+createToggle("Team Check (Masquer Alliés)", false, function(enabled)
+    V.ESPTeamCheck = enabled
+    refreshESP()
+end, ESPContent, "ESPTeamCheck")
+createToggle("Box", false, function(enabled) V.ESPBox = enabled end, ESPContent,"ESPBox")
+createToggle("Corner Box", false, function(enabled) V.ESPCornerBox = enabled end, ESPContent, "ESPCornerBox")
+createToggle("Glow ESP", false, function(enabled) V.ESPGlow = enabled end, ESPContent,"ESPGlow")
+createToggle("Filled Box", false, function(enabled) V.ESPFilled = enabled end, ESPContent,"ESPFilled")
+createToggle("Name", false, function(enabled) V.ESPName = enabled end, ESPContent,"ESPName")
+
+do
+    local specGui = nil
+    local specListFrame = nil
+    local specContainer = nil
+    local specCountLbl = nil
+    local specItems = {}
+    local specConn = nil
+
+    local function createSpectatorWindow()
+        if specGui and specGui.Parent then return end
+        specGui = Instance.new("ScreenGui")
+        specGui.Name = "PearlSpectatorListGui"
+        specGui.ResetOnSpawn = false
+        specGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+        pcall(function()
+            if syn and syn.protect_gui then syn.protect_gui(specGui) end
+        end)
+        specGui.Parent = CoreGui or LocalPlayer:WaitForChild("PlayerGui")
+
+        local win = Instance.new("Frame")
+        win.Name = "SpecWindow"
+        win.Size = UDim2.new(0, 210, 0, 140)
+        win.Position = UDim2.new(0.02, 0, 0.42, 0)
+        win.BackgroundColor3 = Color3.fromRGB(16, 16, 24)
+        win.BorderSizePixel = 0
+        win.Active = true
+        win.Draggable = true
+        win.Parent = specGui
+        makeCorner(win, 8)
+        makeStroke(win, Color3.fromRGB(48, 42, 70), 1.2)
+
+        local header = Instance.new("Frame")
+        header.Name = "Header"
+        header.Size = UDim2.new(1, 0, 0, 28)
+        header.BackgroundColor3 = Color3.fromRGB(22, 20, 32)
+        header.BorderSizePixel = 0
+        header.Parent = win
+        makeCorner(header, 8)
+
+        local hTitle = Instance.new("TextLabel")
+        hTitle.Size = UDim2.new(0.65, 0, 1, 0)
+        hTitle.Position = UDim2.new(0, 10, 0, 0)
+        hTitle.BackgroundTransparency = 1
+        hTitle.Text = "SPECTATEURS"
+        hTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+        hTitle.Font = Enum.Font.GothamBold
+        hTitle.TextSize = 11
+        hTitle.TextXAlignment = Enum.TextXAlignment.Left
+        hTitle.Parent = header
+
+        specCountLbl = Instance.new("TextLabel")
+        specCountLbl.Size = UDim2.new(0, 32, 0, 18)
+        specCountLbl.Position = UDim2.new(1, -40, 0.5, -9)
+        specCountLbl.BackgroundColor3 = Color3.fromRGB(34, 26, 52)
+        specCountLbl.Text = "0"
+        specCountLbl.TextColor3 = Color3.fromRGB(180, 145, 255)
+        specCountLbl.Font = Enum.Font.GothamBold
+        specCountLbl.TextSize = 10
+        specCountLbl.Parent = header
+        makeCorner(specCountLbl, 9)
+        makeStroke(specCountLbl, Color3.fromRGB(80, 60, 130), 1)
+
+        specContainer = Instance.new("ScrollingFrame")
+        specContainer.Name = "Container"
+        specContainer.Size = UDim2.new(1, -12, 1, -36)
+        specContainer.Position = UDim2.new(0, 6, 0, 32)
+        specContainer.BackgroundTransparency = 1
+        specContainer.BorderSizePixel = 0
+        specContainer.ScrollBarThickness = 2
+        specContainer.ScrollBarImageColor3 = Color3.fromRGB(140, 75, 255)
+        specContainer.CanvasSize = UDim2.new(0, 0, 0, 0)
+        specContainer.AutomaticCanvasSize = Enum.AutomaticSize.Y
+        specContainer.Parent = win
+
+        local pad = Instance.new("UIPadding")
+        pad.PaddingLeft = UDim.new(0, 2)
+        pad.PaddingRight = UDim.new(0, 4)
+        pad.PaddingTop = UDim.new(0, 2)
+        pad.PaddingBottom = UDim.new(0, 4)
+        pad.Parent = specContainer
+
+        local layout = Instance.new("UIListLayout")
+        layout.Padding = UDim.new(0, 4)
+        layout.SortOrder = Enum.SortOrder.LayoutOrder
+        layout.Parent = specContainer
+
+        specListFrame = win
+    end
+
+    local function destroySpectatorWindow()
+        if specConn then specConn:Disconnect(); specConn = nil end
+        if specGui then specGui:Destroy(); specGui = nil end
+        specListFrame = nil
+        specContainer = nil
+        specCountLbl = nil
+        specItems = {}
+    end
+    _G.destroySpectatorWindow = destroySpectatorWindow
+
+    local lastSpecCheck = 0
+    local function updateSpectators()
+        if not V.SpectatorList or not specContainer then return end
+        local now = tick()
+        if now - lastSpecCheck < 0.25 then return end
+        lastSpecCheck = now
+
+        local myChar = LocalPlayer.Character
+        local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+        if not myHrp then return end
+
+        local currentSpectators = {}
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer then
+                local isSpectatingMe = false
+
+                
+                pcall(function()
+                    local spectatingAttr = p:GetAttribute("Spectating") or p:GetAttribute("SpectateTarget") or p:GetAttribute("Target") or p:GetAttribute("Watching")
+                    if spectatingAttr and (tostring(spectatingAttr) == LocalPlayer.Name or tostring(spectatingAttr) == tostring(LocalPlayer.UserId)) then
+                        isSpectatingMe = true
+                    end
+                end)
+
+                
+                if not isSpectatingMe then
+                    pcall(function()
+                        local specVal = p:FindFirstChild("Spectating") or p:FindFirstChild("Spectate") or p:FindFirstChild("SpectateTarget") or p:FindFirstChild("CameraSubject")
+                        if specVal then
+                            if specVal:IsA("ObjectValue") and (specVal.Value == LocalPlayer or specVal.Value == myChar) then
+                                isSpectatingMe = true
+                            elseif specVal:IsA("StringValue") and (specVal.Value == LocalPlayer.Name) then
+                                isSpectatingMe = true
+                            end
+                        end
+                    end)
+                end
+
+                
+                if not isSpectatingMe then
+                    pcall(function()
+                        local tChar = p.Character
+                        local tHum = tChar and tChar:FindFirstChildOfClass("Humanoid")
+                        local isDead = (not tChar) or (not tHum) or (tHum.Health <= 0)
+                        if isDead then
+                            local cam = workspace.CurrentCamera
+                            if cam and cam.CameraSubject and (cam.CameraSubject == myChar or cam.CameraSubject == myHrp) then
+                                isSpectatingMe = true
+                            end
+                        end
+                    end)
+                end
+
+                
+                if not isSpectatingMe and V._ActiveSpectators and V._ActiveSpectators[p] then
+                    isSpectatingMe = true
+                end
+
+                if isSpectatingMe then
+                    table.insert(currentSpectators, p)
+                end
+            end
+        end
+
+        specCountLbl.Text = tostring(#currentSpectators)
+
+        
+        for _, item in pairs(specContainer:GetChildren()) do
+            if item:IsA("Frame") or item:IsA("TextLabel") then
+                item:Destroy()
+            end
+        end
+
+        if #currentSpectators == 0 then
+            local noneLbl = Instance.new("TextLabel")
+            noneLbl.Size = UDim2.new(1, 0, 0, 30)
+            noneLbl.BackgroundTransparency = 1
+            noneLbl.Text = "Aucun spectateur"
+            noneLbl.TextColor3 = Color3.fromRGB(130, 130, 150)
+            noneLbl.Font = Enum.Font.GothamMedium
+            noneLbl.TextSize = 10
+            noneLbl.Parent = specContainer
+        else
+            for _, p in ipairs(currentSpectators) do
+                local row = Instance.new("Frame")
+                row.Size = UDim2.new(1, 0, 0, 30)
+                row.BackgroundColor3 = Color3.fromRGB(22, 22, 32)
+                row.BorderSizePixel = 0
+                row.Parent = specContainer
+                makeCorner(row, 6)
+                makeStroke(row, Color3.fromRGB(44, 44, 60), 1)
+
+                local av = Instance.new("ImageLabel")
+                av.Size = UDim2.new(0, 22, 0, 22)
+                av.Position = UDim2.new(0, 4, 0.5, -11)
+                av.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+                av.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(p.UserId) .. "&w=100&h=100"
+                av.BorderSizePixel = 0
+                av.Parent = row
+                makeCorner(av, 11)
+
+                local nLbl = Instance.new("TextLabel")
+                nLbl.Size = UDim2.new(1, -34, 1, 0)
+                nLbl.Position = UDim2.new(0, 30, 0, 0)
+                nLbl.BackgroundTransparency = 1
+                nLbl.Text = p.DisplayName .. " (@" .. p.Name .. ")"
+                nLbl.TextColor3 = Color3.fromRGB(240, 240, 250)
+                nLbl.Font = Enum.Font.GothamBold
+                nLbl.TextSize = 10
+                nLbl.TextXAlignment = Enum.TextXAlignment.Left
+                nLbl.TextTruncate = Enum.TextTruncate.AtEnd
+                nLbl.Parent = row
+            end
+        end
+    end
+
+    createToggle("Spectator List (Qui me regarde)", false, function(enabled)
+        V.SpectatorList = enabled
+        if enabled then
+            createSpectatorWindow()
+            if not specConn then
+                specConn = RunService.RenderStepped:Connect(updateSpectators)
+            end
+            notify("ESP", "Spectator List AFFICHÉE", Color3.fromRGB(80, 200, 120))
+        else
+            destroySpectatorWindow()
+            notify("ESP", "Spectator List MASQUÉE", Color3.fromRGB(255, 90, 90))
+        end
+    end, ESPContent, "SpectatorList")
+end
+
+createToggle("Distance", false, function(enabled) V.ESPDist = enabled end, ESPContent,"ESPDist")
+createToggle("Tracers ESP", false, function(enabled) V.ESPTracer = enabled end, ESPContent,"ESPTracer")
+createToggle("Skeleton ESP", false, function(enabled) V.ESPSkeleton = enabled end, ESPContent,"ESPSkeleton")
+createSlider("Épaisseur Skeleton (Thickness)", 1, 10, 2, function(val)
+    V.ESPSkeletonThickness = val
+    if VP and VP.HeadDotStroke then
+        VP.HeadDotStroke.Thickness = val
+    end
+end, ESPContent, "ESPSkeletonThickness")
+createToggle("Health Bar ESP", false, function(enabled) V.ESPHealth = enabled end, ESPContent,"ESPHealth")
+createToggle("Afficher PV", false, function(enabled)
+    V.ESPPV = enabled
+    HealthPV_Enabled = enabled
+    if HealthPVTrack and HealthPVThumb then
+        AnimateToggle(HealthPVTrack, HealthPVThumb, enabled)
+    end
+end, ESPContent, "ESPPV")
+createToggle("Weapon / Held Item ESP", false, function(enabled) V.ESPWeapon = enabled end, ESPContent,"ESPWeapon")
+createToggle("NPCs ESP (Entités / PNJ)", false, function(enabled)
+    V.ESPNPC = enabled
+    refreshESP()
+end, ESPContent, "ESPNPC")
+
+createToggle("X-Ray (Vision murs optimisée)", false, function(enabled)
+    toggleXRay(enabled)
+end, ESPContent, "XRay")
+createToggle("Garder le Sol Solide (Anti-Vertige)", true, function(enabled)
+    V.XRayKeepFloor = enabled
+    if V.XRay and updateXRay then updateXRay() end
+end, ESPContent, "XRayKeepFloor")
+createToggle("Masquer Textures Flottantes (Clean)", true, function(enabled)
+    V.XRayHideDecals = enabled
+    if V.XRay and updateXRay then updateXRay() end
+end, ESPContent, "XRayHideDecals")
+
+local xrayStyles = {"Murs Propres", "Verre Lisse", "ForceField", "Total X-Ray"}
+local styleCard, styleBtn
+styleCard, styleBtn = createButton("Style Visuel X-Ray", function()
+    local cur = V.XRayStyle or "Murs Propres"
+    local idx = 1
+    for i, s in ipairs(xrayStyles) do
+        if s == cur then idx = i break end
+    end
+    idx = (idx % #xrayStyles) + 1
+    local nextStyle = xrayStyles[idx]
+    V.XRayStyle = nextStyle
+    if styleBtn then styleBtn.Text = nextStyle end
+    if V.XRay and updateXRay then updateXRay() end
+    notify("X-Ray", "Style : " .. nextStyle, Color3.fromRGB(130, 100, 255))
+end, ESPContent, V.XRayStyle or "Murs Propres")
+if styleBtn then
+    styleBtn.Size = UDim2.new(0, 95, 0, 24)
+    styleBtn.Position = UDim2.new(1, -105, 0.5, -12)
+end
+
+ConfigRegistry["XRayStyle"] = function(val)
+    if val and table.find(xrayStyles, val) then
+        V.XRayStyle = val
+        if styleBtn then styleBtn.Text = val end
+        if V.XRay and updateXRay then updateXRay() end
+    end
+end
+
+createSlider("X-Ray Transparence", 10, 95, 65, function(val)
+    V.XRayTransparency = val
+    if V.XRay and updateXRay then updateXRay() end
+end, ESPContent, "XRayTransparency")
+
+droppedItemsFolder = nil
+function toggleDroppedItemsESP(enabled)
+    V.ESPDropped = enabled
+    if droppedItemsFolder then
+        droppedItemsFolder:Destroy()
+        droppedItemsFolder = nil
+    end
+    if enabled then
+        droppedItemsFolder = Instance.new("Folder")
+        droppedItemsFolder.Name ="PearlDroppedItemsESP"
+        droppedItemsFolder.Parent = ESPGui
+
+        task.spawn(function()
+            while V.ESPDropped do
+                task.wait(1.5)
+                if not droppedItemsFolder then break end
+                droppedItemsFolder:ClearAllChildren()
+                for _, obj in pairs(workspace:GetChildren()) do
+                    if obj:IsA("Tool") or (obj:IsA("Part") and obj.Name:lower():find("item")) then
+                        local handle = obj:FindFirstChild("Handle") or obj
+                        if handle and handle:IsA("BasePart") then
+                            local billboard = Instance.new("BillboardGui")
+                            billboard.Size = UDim2.new(0, 100, 0, 20)
+                            billboard.AlwaysOnTop = true
+                            billboard.Adornee = handle
+                            billboard.Parent = droppedItemsFolder
+                            
+                            local label = Instance.new("TextLabel")
+                            label.Size = UDim2.new(1, 0, 1, 0)
+                            label.BackgroundTransparency = 1
+                            label.Text ="".. obj.Name
+                            label.TextColor3 = Color3.fromRGB(255, 215, 0)
+                            label.TextSize = 11
+                            label.Font = Enum.Font.GothamBold
+                            label.Parent = billboard
+                        end
+                    end
+                end
+            end
+        end)
+    end
+end
+createToggle("Dropped Items ESP", false, function(enabled) toggleDroppedItemsESP(enabled) end, ESPContent,"ESPDropped")
+
+do
+    local RadarGui = nil
+    local RadarFrame = nil
+    local radarBlipPool = {}
+    local radarConn = nil
+    local radarEnemyBadge = nil
+    local radarRangeLbl = nil
+    local radarCompassLabels = {}
+
+    local function getOrCreateBlip(idx)
+        if radarBlipPool[idx] then return radarBlipPool[idx] end
+
+        local blipContainer = Instance.new("Frame")
+        blipContainer.Name = "Blip_" .. idx
+        blipContainer.Size = UDim2.new(0, 16, 0, 16)
+        blipContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+        blipContainer.BackgroundTransparency = 1
+        blipContainer.BorderSizePixel = 0
+        blipContainer.ZIndex = 15
+        blipContainer.Visible = false
+        blipContainer.Parent = RadarFrame
+
+        
+        local glow = Instance.new("Frame")
+        glow.Name = "Glow"
+        glow.Size = UDim2.new(0, 12, 0, 12)
+        glow.AnchorPoint = Vector2.new(0.5, 0.5)
+        glow.Position = UDim2.new(0.5, 0, 0.5, 0)
+        glow.BackgroundColor3 = Color3.fromRGB(255, 55, 75)
+        glow.BackgroundTransparency = 0.72
+        glow.BorderSizePixel = 0
+        glow.ZIndex = 15
+        glow.Parent = blipContainer
+        makeCorner(glow, 6)
+
+        
+        local dot = Instance.new("Frame")
+        dot.Name = "Dot"
+        dot.Size = UDim2.new(0, 6, 0, 6)
+        dot.AnchorPoint = Vector2.new(0.5, 0.5)
+        dot.Position = UDim2.new(0.5, 0, 0.5, 0)
+        dot.BorderSizePixel = 0
+        dot.BackgroundColor3 = Color3.fromRGB(255, 55, 75)
+        dot.ZIndex = 17
+        dot.Parent = blipContainer
+        makeCorner(dot, 3)
+        local dotStroke = makeStroke(dot, Color3.fromRGB(255, 255, 255), 1)
+
+        
+        local dirLine = Instance.new("Frame")
+        dirLine.Name = "DirLine"
+        dirLine.Size = UDim2.new(0, 2, 0, 5)
+        dirLine.AnchorPoint = Vector2.new(0.5, 0.5)
+        dirLine.Position = UDim2.new(0.5, 0, 0.5, -5)
+        dirLine.BorderSizePixel = 0
+        dirLine.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        dirLine.ZIndex = 16
+        dirLine.Parent = blipContainer
+        makeCorner(dirLine, 1)
+
+        
+        local elevLbl = Instance.new("TextLabel")
+        elevLbl.Name = "ElevLbl"
+        elevLbl.Size = UDim2.new(0, 12, 0, 8)
+        elevLbl.AnchorPoint = Vector2.new(0.5, 0.5)
+        elevLbl.Position = UDim2.new(0.5, 0, 0.5, -10)
+        elevLbl.BackgroundTransparency = 1
+        elevLbl.Font = Enum.Font.GothamBold
+        elevLbl.TextSize = 7
+        elevLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+        elevLbl.Text = ""
+        elevLbl.ZIndex = 18
+        elevLbl.Parent = blipContainer
+
+        radarBlipPool[idx] = {
+            container = blipContainer,
+            glow = glow,
+            dot = dot,
+            dotStroke = dotStroke,
+            dirLine = dirLine,
+            elevLbl = elevLbl
+        }
+        return radarBlipPool[idx]
+    end
+
+    local function createRadar2D()
+        if RadarGui then RadarGui:Destroy() end
+        RadarGui = Instance.new("ScreenGui")
+        RadarGui.Name = "PearlTacticalRadar"
+        RadarGui.ResetOnSpawn = false
+        RadarGui.DisplayOrder = 998
+        RadarGui.Parent = getSafeGuiParent()
+
+        local radarDiameter = V.RadarSize or 180
+        local radius = radarDiameter / 2
+
+        
+        local HeaderPill = Instance.new("Frame")
+        HeaderPill.Name = "RadarHeader"
+        HeaderPill.Size = UDim2.new(0, radarDiameter, 0, 24)
+        HeaderPill.Position = UDim2.new(1, -(radarDiameter + 25), 0, 46)
+        HeaderPill.BackgroundColor3 = Color3.fromRGB(13, 12, 20)
+        HeaderPill.BackgroundTransparency = 0.12
+        HeaderPill.BorderSizePixel = 0
+        HeaderPill.Parent = RadarGui
+        makeCorner(HeaderPill, 7)
+        makeStroke(HeaderPill, Color3.fromRGB(58, 48, 88), 1)
+
+        local pulseDot = Instance.new("Frame")
+        pulseDot.Size = UDim2.new(0, 6, 0, 6)
+        pulseDot.AnchorPoint = Vector2.new(0, 0.5)
+        pulseDot.Position = UDim2.new(0, 8, 0.5, 0)
+        pulseDot.BackgroundColor3 = Color3.fromRGB(155, 90, 255)
+        pulseDot.BorderSizePixel = 0
+        pulseDot.Parent = HeaderPill
+        makeCorner(pulseDot, 3)
+
+        local titleLbl = Instance.new("TextLabel")
+        titleLbl.Size = UDim2.new(0, 58, 1, 0)
+        titleLbl.Position = UDim2.new(0, 18, 0, 0)
+        titleLbl.BackgroundTransparency = 1
+        titleLbl.Text = "RADAR 2D"
+        titleLbl.TextColor3 = Color3.fromRGB(245, 245, 255)
+        titleLbl.Font = Enum.Font.GothamBold
+        titleLbl.TextSize = 9
+        titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+        titleLbl.Parent = HeaderPill
+
+        radarRangeLbl = Instance.new("TextLabel")
+        radarRangeLbl.Size = UDim2.new(0, 34, 1, 0)
+        radarRangeLbl.AnchorPoint = Vector2.new(0.5, 0)
+        radarRangeLbl.Position = UDim2.new(0.46, 0, 0, 0)
+        radarRangeLbl.BackgroundTransparency = 1
+        radarRangeLbl.Text = tostring(V.RadarRange or 200) .. "m"
+        radarRangeLbl.TextColor3 = Color3.fromRGB(165, 155, 195)
+        radarRangeLbl.Font = Enum.Font.GothamMedium
+        radarRangeLbl.TextSize = 9
+        radarRangeLbl.Parent = HeaderPill
+
+        radarEnemyBadge = Instance.new("TextLabel")
+        radarEnemyBadge.Size = UDim2.new(0, 68, 0, 16)
+        radarEnemyBadge.AnchorPoint = Vector2.new(1, 0.5)
+        radarEnemyBadge.Position = UDim2.new(1, -5, 0.5, 0)
+        radarEnemyBadge.BackgroundColor3 = Color3.fromRGB(22, 28, 24)
+        radarEnemyBadge.Text = "0 ENNEMI"
+        radarEnemyBadge.TextColor3 = Color3.fromRGB(80, 225, 125)
+        radarEnemyBadge.Font = Enum.Font.GothamBold
+        radarEnemyBadge.TextSize = 8
+        radarEnemyBadge.Parent = HeaderPill
+        makeCorner(radarEnemyBadge, 4)
+        makeStroke(radarEnemyBadge, Color3.fromRGB(52, 44, 76), 1)
+
+        
+        local Container = Instance.new("Frame")
+        Container.Name = "RadarContainer"
+        Container.Size = UDim2.new(0, radarDiameter, 0, radarDiameter)
+        Container.Position = UDim2.new(1, -(radarDiameter + 25), 0, 75)
+        Container.BackgroundColor3 = Color3.fromRGB(11, 10, 18)
+        Container.BackgroundTransparency = 0.14
+        Container.BorderSizePixel = 0
+        Container.Active = true
+        Container.Draggable = true
+        Container.ClipsDescendants = true
+        Container.Parent = RadarGui
+        makeCorner(Container, radius)
+        makeStroke(Container, Color3.fromRGB(140, 82, 255), 1.6)
+
+        
+        local innerRim = Instance.new("Frame")
+        innerRim.Size = UDim2.new(1, -6, 1, -6)
+        innerRim.AnchorPoint = Vector2.new(0.5, 0.5)
+        innerRim.Position = UDim2.new(0.5, 0, 0.5, 0)
+        innerRim.BackgroundTransparency = 1
+        innerRim.Parent = Container
+        makeCorner(innerRim, radius - 3)
+        makeStroke(innerRim, Color3.fromRGB(36, 32, 54), 1)
+
+        
+        Container:GetPropertyChangedSignal("Position"):Connect(function()
+            HeaderPill.Position = UDim2.new(Container.Position.X.Scale, Container.Position.X.Offset, Container.Position.Y.Scale, Container.Position.Y.Offset - 29)
+        end)
+
+        
+        local ring1 = Instance.new("Frame")
+        ring1.Size = UDim2.new(0.33, 0, 0.33, 0)
+        ring1.AnchorPoint = Vector2.new(0.5, 0.5)
+        ring1.Position = UDim2.new(0.5, 0, 0.5, 0)
+        ring1.BackgroundTransparency = 1
+        ring1.Parent = Container
+        makeCorner(ring1, math.floor(radius * 0.33))
+        makeStroke(ring1, Color3.fromRGB(44, 38, 64), 1)
+
+        local ring2 = Instance.new("Frame")
+        ring2.Size = UDim2.new(0.66, 0, 0.66, 0)
+        ring2.AnchorPoint = Vector2.new(0.5, 0.5)
+        ring2.Position = UDim2.new(0.5, 0, 0.5, 0)
+        ring2.BackgroundTransparency = 1
+        ring2.Parent = Container
+        makeCorner(ring2, math.floor(radius * 0.66))
+        makeStroke(ring2, Color3.fromRGB(44, 38, 64), 1)
+
+        
+        local hLine = Instance.new("Frame")
+        hLine.Size = UDim2.new(1, -12, 0, 1)
+        hLine.AnchorPoint = Vector2.new(0.5, 0.5)
+        hLine.Position = UDim2.new(0.5, 0, 0.5, 0)
+        hLine.BackgroundColor3 = Color3.fromRGB(38, 34, 56)
+        hLine.BorderSizePixel = 0
+        hLine.Parent = Container
+
+        local vLine = Instance.new("Frame")
+        vLine.Size = UDim2.new(0, 1, 1, -12)
+        vLine.AnchorPoint = Vector2.new(0.5, 0.5)
+        vLine.Position = UDim2.new(0.5, 0, 0.5, 0)
+        vLine.BackgroundColor3 = Color3.fromRGB(38, 34, 56)
+        vLine.BorderSizePixel = 0
+        vLine.Parent = Container
+
+
+        
+        radarCompassLabels = {}
+        local cardinals = {
+            { txt = "N", dir = Vector3.new(0, 0, -1), col = Color3.fromRGB(255, 80, 95) },
+            { txt = "E", dir = Vector3.new(1, 0, 0),  col = Color3.fromRGB(150, 145, 180) },
+            { txt = "S", dir = Vector3.new(0, 0, 1),  col = Color3.fromRGB(150, 145, 180) },
+            { txt = "W", dir = Vector3.new(-1, 0, 0), col = Color3.fromRGB(150, 145, 180) }
+        }
+        for _, cInfo in ipairs(cardinals) do
+            local cLbl = Instance.new("TextLabel")
+            cLbl.Size = UDim2.new(0, 14, 0, 14)
+            cLbl.AnchorPoint = Vector2.new(0.5, 0.5)
+            cLbl.Position = UDim2.new(0.5, 0, 0.5, 0)
+            cLbl.BackgroundTransparency = 1
+            cLbl.Text = cInfo.txt
+            cLbl.TextColor3 = cInfo.col
+            cLbl.Font = Enum.Font.GothamBold
+            cLbl.TextSize = 8
+            cLbl.ZIndex = 12
+            cLbl.Parent = Container
+            table.insert(radarCompassLabels, { lbl = cLbl, dir = cInfo.dir })
+        end
+
+        
+        local centerHalo = Instance.new("Frame")
+        centerHalo.Size = UDim2.new(0, 14, 0, 14)
+        centerHalo.AnchorPoint = Vector2.new(0.5, 0.5)
+        centerHalo.Position = UDim2.new(0.5, 0, 0.5, 0)
+        centerHalo.BackgroundColor3 = Color3.fromRGB(0, 225, 255)
+        centerHalo.BackgroundTransparency = 0.78
+        centerHalo.BorderSizePixel = 0
+        centerHalo.ZIndex = 19
+        centerHalo.Parent = Container
+        makeCorner(centerHalo, 7)
+
+        local centerOuter = Instance.new("Frame")
+        centerOuter.Size = UDim2.new(0, 7, 0, 7)
+        centerOuter.AnchorPoint = Vector2.new(0.5, 0.5)
+        centerOuter.Position = UDim2.new(0.5, 0, 0.5, 0)
+        centerOuter.BackgroundColor3 = Color3.fromRGB(0, 230, 255)
+        centerOuter.BorderSizePixel = 0
+        centerOuter.Rotation = 45
+        centerOuter.ZIndex = 20
+        centerOuter.Parent = Container
+        makeCorner(centerOuter, 2)
+        makeStroke(centerOuter, Color3.fromRGB(255, 255, 255), 1)
+
+        RadarFrame = Container
+    end
+
+    local function cleanupRadar2D()
+        if radarConn then pcall(function() radarConn:Disconnect() end) radarConn = nil end
+        if RadarGui and RadarGui.Parent then pcall(function() RadarGui:Destroy() end) end
+        RadarGui = nil
+        RadarFrame = nil
+        radarEnemyBadge = nil
+        radarRangeLbl = nil
+        radarCompassLabels = {}
+        table.clear(radarBlipPool)
+    end
+    _G.cleanupRadar2D = cleanupRadar2D
+    _G.toggleRadar2D = toggleRadar2D
+
+    function toggleRadar2D(enabled)
+        V.Radar2D = enabled
+        cleanupRadar2D()
+        if enabled then
+            createRadar2D()
+            radarConn = RunService.RenderStepped:Connect(function()
+                if not V.Radar2D or not RadarFrame or not RadarFrame.Parent then return end
+                local char = LocalPlayer.Character
+                local myRoot = char and char:FindFirstChild("HumanoidRootPart")
+                local cam = workspace.CurrentCamera or Camera
+                if not myRoot or not cam then
+                    for _, b in pairs(radarBlipPool) do b.container.Visible = false end
+                    return
+                end
+
+                local maxRange = V.RadarRange or 200
+                if radarRangeLbl then
+                    radarRangeLbl.Text = tostring(maxRange) .. "m"
+                end
+
+                local radarDiameter = V.RadarSize or 180
+                local halfRadius = (radarDiameter * 0.5) - 12
+                local compassRadius = (radarDiameter * 0.5) - 10
+                local blipIndex = 0
+                local enemyCount = 0
+                local camCFrame = cam.CFrame
+
+                
+                for _, cItem in ipairs(radarCompassLabels) do
+                    local relDir = camCFrame:VectorToObjectSpace(cItem.dir)
+                    local cAngle = math.atan2(relDir.X, -relDir.Z)
+                    local cX = math.sin(cAngle) * compassRadius
+                    local cY = -math.cos(cAngle) * compassRadius
+                    cItem.lbl.Position = UDim2.new(0.5, cX, 0.5, cY)
+                end
+
+                for _, p in ipairs(Players:GetPlayers()) do
+                    if p ~= LocalPlayer and p.Character then
+                        local eChar = p.Character
+                        local eRoot = eChar:FindFirstChild("HumanoidRootPart")
+                        local eHum = eChar:FindFirstChildOfClass("Humanoid")
+                        if eRoot and eHum and eHum.Health > 0 then
+                            
+                            local worldDiff = eRoot.Position - myRoot.Position
+                            local camRel = camCFrame:VectorToObjectSpace(worldDiff)
+                            local hDist = math.sqrt(camRel.X * camRel.X + camRel.Z * camRel.Z)
+                            local relY = worldDiff.Y
+
+                            local isTeam = isPlayerTeamMate and isPlayerTeamMate(p)
+                            if not isTeam then
+                                enemyCount = enemyCount + 1
+                            end
+
+                            if hDist <= maxRange * 1.4 then
+                                blipIndex = blipIndex + 1
+                                local item = getOrCreateBlip(blipIndex)
+
+                                
+                                local angle = math.atan2(camRel.X, -camRel.Z)
+                                local clampedDist = math.clamp(hDist / maxRange, 0, 1)
+                                local rDist = clampedDist * halfRadius
+                                local dx = math.sin(angle) * rDist
+                                local dy = -math.cos(angle) * rDist
+
+                                item.container.Position = UDim2.new(0.5, dx, 0.5, dy)
+
+                                
+                                local eLookRel = camCFrame:VectorToObjectSpace(eRoot.CFrame.LookVector)
+                                local lookRad = math.atan2(eLookRel.X, -eLookRel.Z)
+                                local tipX = math.sin(lookRad) * 5
+                                local tipY = -math.cos(lookRad) * 5
+                                item.dirLine.Position = UDim2.new(0.5, tipX, 0.5, tipY)
+                                item.dirLine.Rotation = math.deg(lookRad)
+
+                                
+                                if relY > 7 then
+                                    item.elevLbl.Text = "▲"
+                                    item.elevLbl.Position = UDim2.new(0.5, 0, 0.5, -10)
+                                    item.elevLbl.TextColor3 = Color3.fromRGB(120, 210, 255)
+                                    item.elevLbl.Visible = true
+                                elseif relY < -7 then
+                                    item.elevLbl.Text = "▼"
+                                    item.elevLbl.Position = UDim2.new(0.5, 0, 0.5, 10)
+                                    item.elevLbl.TextColor3 = Color3.fromRGB(255, 130, 130)
+                                    item.elevLbl.Visible = true
+                                else
+                                    item.elevLbl.Visible = false
+                                end
+
+                                
+                                local isSel = (V.SelectedJoueurPlayer and V.SelectedJoueurPlayer == p)
+                                local isVis = isPlayerVisible and isPlayerVisible(p)
+                                local mainCol, strokeCol
+
+                                if isSel then
+                                    mainCol = Color3.fromRGB(255, 215, 0)
+                                    strokeCol = Color3.fromRGB(255, 255, 255)
+                                elseif isTeam then
+                                    mainCol = Color3.fromRGB(50, 230, 120)
+                                    strokeCol = Color3.fromRGB(165, 255, 195)
+                                elseif isVis then
+                                    mainCol = Color3.fromRGB(255, 45, 65)
+                                    strokeCol = Color3.fromRGB(255, 175, 180)
+                                else
+                                    mainCol = Color3.fromRGB(175, 95, 255)
+                                    strokeCol = Color3.fromRGB(225, 190, 255)
+                                end
+
+                                item.dot.BackgroundColor3 = mainCol
+                                item.glow.BackgroundColor3 = mainCol
+                                item.dotStroke.Color = strokeCol
+                                item.dirLine.BackgroundColor3 = strokeCol
+
+                                if hDist > maxRange then
+                                    item.dot.BackgroundTransparency = 0.35
+                                    item.glow.BackgroundTransparency = 0.88
+                                    item.dirLine.BackgroundTransparency = 0.45
+                                else
+                                    item.dot.BackgroundTransparency = 0
+                                    item.glow.BackgroundTransparency = 0.72
+                                    item.dirLine.BackgroundTransparency = 0
+                                end
+
+                                item.container.Visible = true
+                            end
+                        end
+                    end
+                end
+
+                for idx = blipIndex + 1, #radarBlipPool do
+                    radarBlipPool[idx].container.Visible = false
+                end
+
+                if radarEnemyBadge then
+                    if enemyCount > 0 then
+                        radarEnemyBadge.Text = tostring(enemyCount) .. " ENNEMI" .. (enemyCount > 1 and "S" or "")
+                        radarEnemyBadge.TextColor3 = Color3.fromRGB(255, 80, 95)
+                        radarEnemyBadge.BackgroundColor3 = Color3.fromRGB(40, 16, 24)
+                    else
+                        radarEnemyBadge.Text = "0 ENNEMI"
+                        radarEnemyBadge.TextColor3 = Color3.fromRGB(80, 225, 125)
+                        radarEnemyBadge.BackgroundColor3 = Color3.fromRGB(18, 30, 24)
+                    end
+                end
+            end)
+            addConnection(radarConn)
+            notify("ESP", "Radar 2D Tactique ACTIF", Color3.fromRGB(80, 200, 120))
+        else
+            cleanupRadar2D()
+            notify("ESP", "Radar 2D DÉSACTIVÉ", Color3.fromRGB(255, 90, 90))
+        end
+    end
+    local DangerGui = nil
+    local DangerBanner = nil
+    local DangerLabel = nil
+    local dangerConn = nil
+
+    local function createDangerHUD()
+        if DangerGui then DangerGui:Destroy() end
+        DangerGui = Instance.new("ScreenGui")
+        DangerGui.Name = "PearlDangerWarning"
+        DangerGui.ResetOnSpawn = false
+        DangerGui.DisplayOrder = 999
+        DangerGui.Parent = getSafeGuiParent()
+
+        local Banner = Instance.new("Frame")
+        Banner.Name = "DangerBanner"
+        Banner.Size = UDim2.new(0, 310, 0, 34)
+        Banner.Position = UDim2.new(0.5, -155, 0.16, 0)
+        Banner.BackgroundColor3 = Color3.fromRGB(26, 12, 14)
+        Banner.BackgroundTransparency = 0.2
+        Banner.BorderSizePixel = 0
+        Banner.Visible = false
+        Banner.Parent = DangerGui
+        makeCorner(Banner, 8)
+        makeStroke(Banner, Color3.fromRGB(255, 60, 75), 1.5)
+
+        local Label = Instance.new("TextLabel")
+        Label.Size = UDim2.new(1, 0, 1, 0)
+        Label.BackgroundTransparency = 1
+        Label.Text = "ATTENTION : VISE PAR UN ENNEMI"
+        Label.TextColor3 = Color3.fromRGB(255, 80, 90)
+        Label.Font = Enum.Font.GothamBold
+        Label.TextSize = 11.5
+        Label.Parent = Banner
+
+        DangerBanner = Banner
+        DangerLabel = Label
+    end
+
+    function toggleDangerWarning(enabled)
+        V.DangerWarning = enabled
+        if dangerConn then dangerConn:Disconnect() dangerConn = nil end
+        if enabled then
+            createDangerHUD()
+            dangerConn = RunService.RenderStepped:Connect(function()
+                if not V.DangerWarning or not DangerBanner or not DangerBanner.Parent then return end
+                local char = LocalPlayer.Character
+                local myHead = char and (char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart"))
+                if not myHead then
+                    DangerBanner.Visible = false
+                    return
+                end
+
+                local closestThreat = nil
+                local closestDist = 250
+
+                for _, p in ipairs(Players:GetPlayers()) do
+                    if p ~= LocalPlayer and p.Character then
+                        local isTeam = isPlayerTeamMate and isPlayerTeamMate(p)
+                        if not isTeam then
+                            local eChar = p.Character
+                            local eHead = eChar:FindFirstChild("Head") or eChar:FindFirstChild("HumanoidRootPart")
+                            local eHum = eChar:FindFirstChildOfClass("Humanoid")
+                            if eHead and eHum and eHum.Health > 0 then
+                                local toMe = (myHead.Position - eHead.Position)
+                                local dist = toMe.Magnitude
+                                if dist < closestDist and dist > 2 then
+                                    local dirToMe = toMe.Unit
+                                    local look = eHead.CFrame.LookVector
+                                    local dot = look:Dot(dirToMe)
+                                    if dot > 0.93 then
+                                        closestThreat = p
+                                        closestDist = dist
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+
+                if closestThreat then
+                    DangerBanner.Visible = true
+                    DangerLabel.Text = "VISE PAR " .. closestThreat.DisplayName:upper() .. " (" .. math.floor(closestDist) .. " STUDS)"
+                else
+                    DangerBanner.Visible = false
+                end
+            end)
+            addConnection(dangerConn)
+            notify("ESP", "Alerte de Danger ACTIF", Color3.fromRGB(80, 200, 120))
+        else
+            if DangerGui then DangerGui:Destroy() DangerGui = nil end
+            notify("ESP", "Alerte de Danger DESACTIVE", Color3.fromRGB(255, 90, 90))
+        end
+    end
+end
+
+createLabel("COULEUR ESP JOUEUR", ESPContent)
+do
+    local PaletteCard = createCard(ESPContent, 0, 48)
+    local cardTitle = Instance.new("TextLabel")
+    cardTitle.Size = UDim2.new(0, 110, 1, 0)
+    cardTitle.Position = UDim2.new(0, 14, 0, 0)
+    cardTitle.BackgroundTransparency = 1
+    cardTitle.Text = "Couleur Joueurs"
+    cardTitle.TextColor3 = Colors.Text
+    cardTitle.Font = Enum.Font.GothamMedium
+    cardTitle.TextSize = 12
+    cardTitle.TextXAlignment = Enum.TextXAlignment.Left
+    cardTitle.ZIndex = 9
+    cardTitle.Parent = PaletteCard
+
+    local PaletteFrame = Instance.new("Frame")
+    PaletteFrame.Size = UDim2.new(0, 220, 1, 0)
+    PaletteFrame.Position = UDim2.new(1, -225, 0, 0)
+    PaletteFrame.BackgroundTransparency = 1
+    PaletteFrame.ZIndex = 9
+    PaletteFrame.Parent = PaletteCard
+
+    local PaletteLayout = Instance.new("UIListLayout")
+    PaletteLayout.FillDirection = Enum.FillDirection.Horizontal
+    PaletteLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+    PaletteLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+    PaletteLayout.Padding = UDim.new(0, 6)
+    PaletteLayout.Parent = PaletteFrame
+
+    local function createPaletteColor(color)
+        local btn = Instance.new("TextButton")
+        btn.Size = UDim2.new(0, 24, 0, 24)
+        btn.BackgroundColor3 = color
+        btn.BorderSizePixel = 0
+        btn.Text = ""
+        btn.ZIndex = 10
+        btn.Parent = PaletteFrame
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, 5)
+        corner.Parent = btn
+        local stroke = Instance.new("UIStroke")
+        stroke.Thickness = 1
+        stroke.Color = Color3.fromRGB(80, 80, 90)
+        stroke.Transparency = 0.5
+        stroke.Parent = btn
+        btn.MouseButton1Click:Connect(function()
+            V.ESPColor = color
+            notify("ESP", "Couleur Joueur changée", color)
+        end)
+    end
+
+    createPaletteColor(Color3.fromRGB(255, 60, 60))
+    createPaletteColor(Color3.fromRGB(60, 120, 255))
+    createPaletteColor(Color3.fromRGB(60, 255, 100))
+    createPaletteColor(Color3.fromRGB(255, 255, 255))
+    createPaletteColor(Color3.fromRGB(180, 60, 255))
+    createPaletteColor(Color3.fromRGB(145, 120, 255))
+    createPaletteColor(Color3.fromRGB(255, 180, 60))
+end
+
+createLabel("RADAR 2D & ALERTES TACTIQUES", ESPContent)
+createToggle("Radar 2D Tactique", false, function(enabled)
+    toggleRadar2D(enabled)
+end, ESPContent, "Radar2D")
+createSlider("Portée Radar (50m - 400m)", 50, 400, 200, function(val)
+    V.RadarRange = val
+    if radarRangeLbl then radarRangeLbl.Text = val .. "m" end
+end, ESPContent, "RadarRange")
+createSlider("Taille Radar (140 - 240)", 140, 240, 180, function(val)
+    V.RadarSize = val
+    if V.Radar2D then
+        toggleRadar2D(true)
+    end
+end, ESPContent, "RadarSize")
+
+createToggle("Alerte Danger (Vise par un Ennemi)", false, function(enabled)
+    toggleDangerWarning(enabled)
+end, ESPContent, "DangerWarning")
+
+bloxFruitsLevelFolder = nil
+function toggleBloxFruitsLevelESP(enabled)
+    V.ESPBloxFruitsLevel = enabled
+    if bloxFruitsLevelFolder then
+        bloxFruitsLevelFolder:Destroy()
+        bloxFruitsLevelFolder = nil
+    end
+    if enabled then
+        bloxFruitsLevelFolder = Instance.new("Folder")
+        bloxFruitsLevelFolder.Name = "PearlBloxFruitsLevelESP"
+        bloxFruitsLevelFolder.Parent = ESPGui or parentTarget
+
+        task.spawn(function()
+            while V.ESPBloxFruitsLevel do
+                if not bloxFruitsLevelFolder then break end
+                for _, player in pairs(Players:GetPlayers()) do
+                    if player ~= LocalPlayer and player.Character then
+                        local char = player.Character
+                        local head = char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart")
+                        if head then
+                            local bb = bloxFruitsLevelFolder:FindFirstChild("BFLevel_" .. player.Name)
+                            local levelText = "?"
+                            local data = player:FindFirstChild("Data")
+                            if data and data:FindFirstChild("Level") then
+                                levelText = tostring(data.Level.Value)
+                            else
+                                local ls = player:FindFirstChild("leaderstats")
+                                if ls and ls:FindFirstChild("Level") then
+                                    levelText = tostring(ls.Level.Value)
+                                else
+                                    for _, desc in pairs(char:GetDescendants()) do
+                                        if desc:IsA("TextLabel") and string.find(desc.Text, "Lv%s*%.?%s*%d+") then
+                                            local lv = string.match(desc.Text, "Lv%s*%.?%s*(%d+)")
+                                            if lv then levelText = lv break end
+                                        end
+                                    end
+                                end
+                            end
+
+                            if not bb then
+                                bb = Instance.new("BillboardGui")
+                                bb.Name = "BFLevel_" .. player.Name
+                                bb.Size = UDim2.new(0, 120, 0, 22)
+                                bb.StudsOffset = Vector3.new(0, 3.2, 0)
+                                bb.AlwaysOnTop = true
+                                bb.Adornee = head
+                                bb.Parent = bloxFruitsLevelFolder
+
+                                local lbl = Instance.new("TextLabel")
+                                lbl.Name = "LevelLabel"
+                                lbl.Size = UDim2.new(1, 0, 1, 0)
+                                lbl.BackgroundTransparency = 1
+                                lbl.Text = "[Lv. " .. levelText .. "]"
+                                lbl.TextColor3 = Color3.fromRGB(175, 110, 255)
+                                lbl.TextSize = 12
+                                lbl.Font = Enum.Font.GothamBold
+                                lbl.TextStrokeTransparency = 0.2
+                                lbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+                                lbl.Parent = bb
+                            else
+                                bb.Adornee = head
+                                local lbl = bb:FindFirstChild("LevelLabel")
+                                if lbl then
+                                    lbl.Text = "[Lv. " .. levelText .. "]"
+                                end
+                            end
+                        end
+                    end
+                end
+                task.wait(1)
+            end
+        end)
+    end
+end
+createToggle('Esp level (<font color="rgb(175,110,255)">Bloxfruit</font>)', false, function(enabled)
+    toggleBloxFruitsLevelESP(enabled)
+end, ESPContent, "ESPBloxFruitsLevel")
+
+_G.getPlayerBloxFruit = function(player)
+    local fruitName = nil
+    local isPerm = false
+    local invFruitList = {}
+    if not player then return "Aucun", false, invFruitList end
+    local data = player:FindFirstChild("Data")
+    if data then
+        local df = data:FindFirstChild("DevilFruit") or data:FindFirstChild("Fruit") or data:FindFirstChild("DevilFruitName")
+        if df and df.Value and df.Value ~= "" and df.Value ~= "None" then
+            fruitName = tostring(df.Value)
+        end
+        local permFolder = data:FindFirstChild("PermFruits") or data:FindFirstChild("PermanentFruits") or data:FindFirstChild("Perm") or data:FindFirstChild("Permanent") or data:FindFirstChild("OwnedFruits") or data:FindFirstChild("Perms")
+        if permFolder and fruitName then
+            local clean = string.gsub(string.gsub(fruitName, "%-.*$", ""), "%s*[Ff]ruit$", "")
+            for _, ch in ipairs(permFolder:GetChildren()) do
+                if string.find(string.lower(ch.Name), string.lower(clean)) or ch.Name == fruitName then
+                    isPerm = true
+                    break
+                end
+            end
+        end
+        if fruitName and data:GetAttribute("Perm" .. fruitName) == true then
+            isPerm = true
+        end
+    end
+    if player:GetAttribute("DevilFruit") then
+        local dfAttr = tostring(player:GetAttribute("DevilFruit"))
+        if dfAttr ~= "" and dfAttr ~= "None" then
+            fruitName = fruitName or dfAttr
+        end
+    end
+    if fruitName and (player:GetAttribute("IsPerm") == true or player:GetAttribute("Perm") == true or player:GetAttribute("Permanent") == true) then
+        isPerm = true
+    end
+    local scanList = {}
+    if player.Character then table.insert(scanList, player.Character) end
+    local bp = player:FindFirstChild("Backpack")
+    if bp then table.insert(scanList, bp) end
+    for _, container in ipairs(scanList) do
+        for _, item in ipairs(container:GetChildren()) do
+            if item:IsA("Tool") then
+                local rawItemName = item.Name
+                local lowerItemName = string.lower(rawItemName)
+                local isToolFruit = false
+                local itemIsPerm = false
+                if string.find(lowerItemName, "perm") or string.find(lowerItemName, "permanent") then
+                    itemIsPerm = true
+                    isToolFruit = true
+                end
+                if string.find(lowerItemName, "fruit") or string.find(lowerItemName, "devil") then
+                    isToolFruit = true
+                end
+                if item:GetAttribute("Permanent") == true or item:GetAttribute("IsPermanent") == true or item:GetAttribute("Perm") == true or item:GetAttribute("IsPerm") == true then
+                    itemIsPerm = true
+                    isToolFruit = true
+                end
+                if item:FindFirstChild("Permanent") or item:FindFirstChild("Perm") or item:FindFirstChild("IsPermanent") then
+                    itemIsPerm = true
+                    isToolFruit = true
+                end
+                local tip = item.ToolTip
+                if tip and (string.find(string.lower(tip), "fruit") or string.find(string.lower(tip), "perm")) then
+                    isToolFruit = true
+                    if string.find(string.lower(tip), "perm") then
+                        itemIsPerm = true
+                    end
+                end
+                if isToolFruit then
+                    table.insert(invFruitList, {
+                        name = rawItemName,
+                        isPerm = itemIsPerm
+                    })
+                    if not fruitName then
+                        fruitName = rawItemName
+                        if itemIsPerm then isPerm = true end
+                    elseif itemIsPerm and not isPerm then
+                        local cleanEq = string.gsub(fruitName, "%-.*$", "")
+                        if string.find(lowerItemName, string.lower(cleanEq)) then
+                            isPerm = true
+                        end
+                    end
+                end
+            end
+        end
+    end
+    if player == LocalPlayer and (not fruitName or not isPerm) then
+        pcall(function()
+            local rs = game:GetService("ReplicatedStorage")
+            local rem = rs:FindFirstChild("Remotes")
+            local comm = rem and rem:FindFirstChild("CommF_")
+            if comm then
+                local inv = comm:InvokeServer("getInventory")
+                if type(inv) == "table" then
+                    for _, it in pairs(inv) do
+                        if type(it) == "table" then
+                            local iname = tostring(it.Name or it.id or "")
+                            local itype = tostring(it.Type or "")
+                            local iperm = (itype == "Perm" or itype == "Permanent" or it.Permanent == true or string.find(string.lower(iname), "perm"))
+                            if iperm and fruitName and string.find(string.lower(fruitName), string.lower(string.gsub(iname, "%-.*$", ""))) then
+                                isPerm = true
+                            end
+                        end
+                    end
+                end
+            end
+        end)
+    end
+    local cleanName = "Aucun"
+    if fruitName and fruitName ~= "" and fruitName ~= "None" then
+        cleanName = fruitName
+        local p1, p2 = string.match(fruitName, "^([%w]+)%-([%w]+)$")
+        if p1 and string.lower(p1) == string.lower(p2) then
+            cleanName = p1
+        else
+            cleanName = string.gsub(cleanName, "%s*[Ff]ruit$", "")
+            cleanName = string.gsub(cleanName, "^[Ff]ruit%s*%-?%s*", "")
+        end
+    end
+    return cleanName, isPerm, invFruitList
+end
+local getPlayerBloxFruit = _G.getPlayerBloxFruit
+
+bloxFruitsFruitFolder = nil
+function toggleBloxFruitsFruitESP(enabled)
+    V.ESPBloxFruitsFruit = enabled
+    if bloxFruitsFruitFolder then
+        bloxFruitsFruitFolder:Destroy()
+        bloxFruitsFruitFolder = nil
+    end
+    if enabled then
+        bloxFruitsFruitFolder = Instance.new("Folder")
+        bloxFruitsFruitFolder.Name = "PearlBloxFruitsFruitESP"
+        bloxFruitsFruitFolder.Parent = ESPGui or parentTarget
+
+        task.spawn(function()
+            local notifiedFruits = {}
+            while V.ESPBloxFruitsFruit do
+                if not bloxFruitsFruitFolder then break end
+                local activeKeys = {}
+
+                for _, player in pairs(Players:GetPlayers()) do
+                    if player ~= LocalPlayer and player.Character then
+                        local char = player.Character
+                        local head = char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart")
+                        if head then
+                            local playerKey = "BFPlFruit_" .. player.Name
+                            activeKeys[playerKey] = true
+                            local fruitName, isPerm, invList = getPlayerBloxFruit(player)
+                            local dist = 0
+                            if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                                dist = math.floor((LocalPlayer.Character.HumanoidRootPart.Position - head.Position).Magnitude)
+                            end
+
+                            local displayText = ""
+                            if fruitName ~= "Aucun" then
+                                if isPerm then
+                                    displayText = '[' .. fruitName .. '] <font color="rgb(255,50,50)">perm</font>'
+                                else
+                                    displayText = '[' .. fruitName .. '] <font color="rgb(160,160,175)">[Physique]</font>'
+                                end
+                            elseif #invList > 0 then
+                                local firstFruit = invList[1]
+                                if firstFruit.isPerm then
+                                    displayText = '[' .. firstFruit.name .. '] <font color="rgb(255,50,50)">perm</font>'
+                                else
+                                    displayText = '[' .. firstFruit.name .. '] <font color="rgb(160,160,175)">[Physique]</font>'
+                                end
+                            else
+                                displayText = '<font color="rgb(150,150,165)">[Sans Fruit]</font>'
+                            end
+
+                            local extraInvText = ""
+                            if #invList > 0 and fruitName ~= "Aucun" then
+                                local listNames = {}
+                                for _, itm in ipairs(invList) do
+                                    if itm.isPerm then
+                                        table.insert(listNames, itm.name .. ' <font color="rgb(255,50,50)">perm</font>')
+                                    else
+                                        table.insert(listNames, itm.name)
+                                    end
+                                end
+                                extraInvText = "Sac: " .. table.concat(listNames, ", ")
+                            end
+
+                            local bb = bloxFruitsFruitFolder:FindFirstChild(playerKey)
+                            if not bb then
+                                bb = Instance.new("BillboardGui")
+                                bb.Name = playerKey
+                                bb.Size = UDim2.new(0, 190, 0, 42)
+                                bb.StudsOffset = Vector3.new(0, 4.4, 0)
+                                bb.AlwaysOnTop = true
+                                bb.Adornee = head
+                                bb.Parent = bloxFruitsFruitFolder
+
+                                local titleLbl = Instance.new("TextLabel")
+                                titleLbl.Name = "FruitTitle"
+                                titleLbl.Size = UDim2.new(1, 0, 0, 18)
+                                titleLbl.Position = UDim2.new(0, 0, 0, 0)
+                                titleLbl.BackgroundTransparency = 1
+                                titleLbl.RichText = true
+                                titleLbl.Text = displayText
+                                titleLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+                                titleLbl.TextSize = 12
+                                titleLbl.Font = Enum.Font.GothamBold
+                                titleLbl.TextStrokeTransparency = 0.2
+                                titleLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+                                titleLbl.Parent = bb
+
+                                local distLbl = Instance.new("TextLabel")
+                                distLbl.Name = "FruitDist"
+                                distLbl.Size = UDim2.new(1, 0, 0, 14)
+                                distLbl.Position = UDim2.new(0, 0, 0, 18)
+                                distLbl.BackgroundTransparency = 1
+                                distLbl.RichText = true
+                                distLbl.Text = "[" .. tostring(dist) .. " studs]" .. (extraInvText ~= "" and (" | " .. extraInvText) or "")
+                                distLbl.TextColor3 = Color3.fromRGB(220, 220, 230)
+                                distLbl.TextSize = 10
+                                distLbl.Font = Enum.Font.GothamMedium
+                                distLbl.TextStrokeTransparency = 0.2
+                                distLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+                                distLbl.Parent = bb
+                            else
+                                bb.Adornee = head
+                                local titleLbl = bb:FindFirstChild("FruitTitle")
+                                if titleLbl then
+                                    titleLbl.Text = displayText
+                                end
+                                local distLbl = bb:FindFirstChild("FruitDist")
+                                if distLbl then
+                                    distLbl.Text = "[" .. tostring(dist) .. " studs]" .. (extraInvText ~= "" and (" | " .. extraInvText) or "")
+                                end
+                            end
+                        end
+                    end
+                end
+
+                local function checkGroundFruit(obj)
+                    if not obj then return end
+                    local isFruit = false
+                    local fruitName = obj.Name
+                    if obj:IsA("Tool") and (string.find(string.lower(fruitName), "fruit") or string.find(string.lower(fruitName), "devil")) then
+                        isFruit = true
+                    elseif obj:IsA("Model") and (string.find(string.lower(fruitName), "fruit") or string.find(string.lower(fruitName), "devil")) then
+                        isFruit = true
+                    elseif obj:IsA("BasePart") and (string.find(string.lower(fruitName), "fruit") or string.find(string.lower(fruitName), "devil")) then
+                        isFruit = true
+                    end
+                    if isFruit then
+                        local handle = obj:IsA("BasePart") and obj or (obj:FindFirstChild("Handle") or obj:FindFirstChildWhichIsA("BasePart"))
+                        if handle then
+                            local groundKey = "BFGndFruit_" .. (obj:GetDebugId() or (fruitName .. "_" .. tostring(handle.Position.X)))
+                            activeKeys[groundKey] = true
+                            if not notifiedFruits[groundKey] then
+                                notifiedFruits[groundKey] = true
+                                notify("Blox Fruits", "Fruit detecte au sol : " .. fruitName, Color3.fromRGB(175, 110, 255))
+                            end
+                            local dist = 0
+                            if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                                dist = math.floor((LocalPlayer.Character.HumanoidRootPart.Position - handle.Position).Magnitude)
+                            end
+                            local bb = bloxFruitsFruitFolder:FindFirstChild(groundKey)
+                            if not bb then
+                                bb = Instance.new("BillboardGui")
+                                bb.Name = groundKey
+                                bb.Size = UDim2.new(0, 160, 0, 36)
+                                bb.StudsOffset = Vector3.new(0, 2.5, 0)
+                                bb.AlwaysOnTop = true
+                                bb.Adornee = handle
+                                bb.Parent = bloxFruitsFruitFolder
+
+                                local titleLbl = Instance.new("TextLabel")
+                                titleLbl.Name = "FruitTitle"
+                                titleLbl.Size = UDim2.new(1, 0, 0, 18)
+                                titleLbl.Position = UDim2.new(0, 0, 0, 0)
+                                titleLbl.BackgroundTransparency = 1
+                                titleLbl.RichText = true
+                                titleLbl.Text = '<font color="rgb(255,215,0)">[Sol] ' .. fruitName .. '</font>'
+                                titleLbl.TextColor3 = Color3.fromRGB(255, 215, 0)
+                                titleLbl.TextSize = 12
+                                titleLbl.Font = Enum.Font.GothamBold
+                                titleLbl.TextStrokeTransparency = 0.2
+                                titleLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+                                titleLbl.Parent = bb
+
+                                local distLbl = Instance.new("TextLabel")
+                                distLbl.Name = "FruitDist"
+                                distLbl.Size = UDim2.new(1, 0, 0, 14)
+                                distLbl.Position = UDim2.new(0, 0, 0, 18)
+                                distLbl.BackgroundTransparency = 1
+                                distLbl.Text = "[" .. tostring(dist) .. " studs]"
+                                distLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+                                distLbl.TextSize = 10
+                                distLbl.Font = Enum.Font.GothamMedium
+                                distLbl.TextStrokeTransparency = 0.2
+                                distLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+                                distLbl.Parent = bb
+
+                                local hl = Instance.new("Highlight")
+                                hl.Name = "FruitHighlight"
+                                hl.Adornee = obj
+                                hl.FillColor = Color3.fromRGB(175, 110, 255)
+                                hl.FillTransparency = 0.5
+                                hl.OutlineColor = Color3.fromRGB(255, 255, 255)
+                                hl.OutlineTransparency = 0.2
+                                hl.Parent = bb
+                            else
+                                bb.Adornee = handle
+                                local distLbl = bb:FindFirstChild("FruitDist")
+                                if distLbl then
+                                    distLbl.Text = "[" .. tostring(dist) .. " studs]"
+                                end
+                            end
+                        end
+                    end
+                end
+
+                for _, obj in pairs(workspace:GetChildren()) do
+                    checkGroundFruit(obj)
+                end
+                local map = workspace:FindFirstChild("Map")
+                if map then
+                    for _, obj in pairs(map:GetChildren()) do
+                        checkGroundFruit(obj)
+                    end
+                end
+
+                for _, child in pairs(bloxFruitsFruitFolder:GetChildren()) do
+                    if not activeKeys[child.Name] then
+                        child:Destroy()
+                    end
+                end
+
+                task.wait(1.2)
+            end
+        end)
+    end
+end
+createToggle('Esp Fruit (<font color="rgb(175,110,255)">Bloxfruit</font>)', false, function(enabled)
+    toggleBloxFruitsFruitESP(enabled)
+end, ESPContent, "ESPBloxFruitsFruit")
+
+arrowESPList = {}
+ArrowGui = Instance.new("ScreenGui")
+ArrowGui.Name = "PearlArrowGui"
+ArrowGui.ResetOnSpawn = false
+ArrowGui.DisplayOrder = 9999
+ArrowGui.IgnoreGuiInset = true
+ArrowGui.Enabled = true
+ArrowGui.Parent = parentTarget
+
+function cleanupArrowESP()
+    for _, arrow in pairs(arrowESPList) do
+        pcall(function() arrow:Destroy() end)
+    end
+    arrowESPList = {}
+end
+_G.cleanupArrowESP = cleanupArrowESP
+
+function toggleArrowESP(enabled)
+    V.ArrowESP = enabled
+    if V.ArrowESPConn then V.ArrowESPConn:Disconnect() V.ArrowESPConn = nil end
+    cleanupArrowESP()
+
+    if enabled then
+        V.ArrowESPConn = RunService.RenderStepped:Connect(function()
+            if not V.ArrowESP then return end
+            local myChar = LocalPlayer.Character
+            local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+            if not myHrp then
+                for _, a in pairs(arrowESPList) do a.Visible = false end
+                return
+            end
+
+            local vp = Camera.ViewportSize
+            local screenCenter = Vector2.new(vp.X / 2, vp.Y / 2)
+            local radius = V.ArrowESPRadius or 180
+            local curColor = V.ESPColor or Color3.fromRGB(255, 50, 75)
+
+            for _, player in ipairs(Players:GetPlayers()) do
+                if player ~= LocalPlayer and player.Character then
+                    local pHrp = player.Character:FindFirstChild("HumanoidRootPart")
+                    local pHum = player.Character:FindFirstChildOfClass("Humanoid")
+                    if pHrp and pHum and pHum.Health > 0 then
+                        local screenPos, onScreen = Camera:WorldToViewportPoint(pHrp.Position)
+                        local isOffScreen = (not onScreen) or (screenPos.Z < 0) or (screenPos.X < 25 or screenPos.X > vp.X - 25 or screenPos.Y < 25 or screenPos.Y > vp.Y - 25)
+
+                        if isOffScreen then
+                            local arrow = arrowESPList[player]
+                            if not arrow then
+                                arrow = Instance.new("ImageLabel")
+                                arrow.Name = "ArrowESP_" .. player.Name
+                                arrow.Size = UDim2.new(0, 26, 0, 26)
+                                arrow.AnchorPoint = Vector2.new(0.5, 0.5)
+                                arrow.BackgroundTransparency = 1
+                                arrow.BorderSizePixel = 0
+                                arrow.Image = "rbxassetid://7734020942"
+                                arrow.ImageColor3 = curColor
+                                arrow.ZIndex = 50
+                                arrow.Parent = ArrowGui
+
+                                arrowESPList[player] = arrow
+                            end
+
+                            arrow.ImageColor3 = curColor
+
+                            local targetScreenPos
+                            if screenPos.Z < 0 then
+                                targetScreenPos = Vector2.new(vp.X - screenPos.X, vp.Y - screenPos.Y)
+                            else
+                                targetScreenPos = Vector2.new(screenPos.X, screenPos.Y)
+                            end
+
+                            local diff = targetScreenPos - screenCenter
+                            local dir = diff.Magnitude > 0 and diff.Unit or Vector2.new(0, -1)
+                            local rot = math.deg(math.atan2(dir.Y, dir.X)) + 90
+
+                            arrow.Position = UDim2.new(0, screenCenter.X + (dir.X * radius), 0, screenCenter.Y + (dir.Y * radius))
+                            arrow.Rotation = rot
+                            arrow.Visible = true
+                        else
+                            if arrowESPList[player] then
+                                arrowESPList[player].Visible = false
+                            end
+                        end
+                    else
+                        if arrowESPList[player] then
+                            arrowESPList[player].Visible = false
+                        end
+                    end
+                end
+            end
+        end)
+        addConnection(V.ArrowESPConn)
+        notify("ESP", "Arrow ESP (Fleches Off-Screen) ACTIVE", Color3.fromRGB(80, 200, 120))
+    else
+        notify("ESP", "Arrow ESP DESACTIVE", Color3.fromRGB(255, 90, 90))
+    end
+end
+_G.toggleArrowESP = toggleArrowESP
+
+createToggle("Arrow ESP (Fleches Ennemis)", false, function(enabled)
+    toggleArrowESP(enabled)
+end, ESPContent, "ArrowESP")
+createSlider("Distance Arrow ESP (Centre)", 50, 500, 180, function(val)
+    V.ArrowESPRadius = val
+end, ESPContent, "ArrowESPRadius")
+
+
+
+
+
+soundSonarConn = nil
+sonarCooldowns = {}
+
+function cleanupSoundSonar()
+    if soundSonarConn then pcall(function() soundSonarConn:Disconnect() end) soundSonarConn = nil end
+    sonarCooldowns = {}
+end
+_G.cleanupSoundSonar = cleanupSoundSonar
+
+local function spawnSonarPulse(position, playerColor)
+    local terrain = workspace.Terrain
+    if not terrain then return end
+
+    local ring = Instance.new("CylinderHandleAdornment")
+    ring.Name = "SonarRing"
+    ring.Height = 0.15
+    ring.Radius = 1.8
+    ring.InnerRadius = 1.3
+    ring.Color3 = playerColor or V.ESPColor or Color3.fromRGB(100, 210, 255)
+    ring.Transparency = 0.2
+    ring.AlwaysOnTop = true
+    ring.CFrame = CFrame.new(position) * CFrame.Angles(math.rad(90), 0, 0)
+    ring.Adornee = terrain
+    ring.Parent = terrain
+
+    task.spawn(function()
+        local duration = 0.75
+        local steps = 24
+        local dt = duration / steps
+        for i = 1, steps do
+            task.wait(dt)
+            if not ring or not ring.Parent then break end
+            local alpha = i / steps
+            ring.Radius = 1.8 + (alpha * 12)
+            ring.InnerRadius = math.max(0.5, ring.Radius - 0.7)
+            ring.Transparency = 0.2 + (alpha * 0.8)
+        end
+        if ring and ring.Parent then
+            ring:Destroy()
+        end
+    end)
+end
+
+function toggleSoundSonar(enabled)
+    V.SoundSonar = enabled
+    cleanupSoundSonar()
+
+    if enabled then
+        soundSonarConn = RunService.Heartbeat:Connect(function()
+            if not V.SoundSonar then return end
+            local myChar = LocalPlayer.Character
+            local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+            if not myHrp then return end
+
+            local now = tick()
+
+            for _, player in ipairs(Players:GetPlayers()) do
+                if player ~= LocalPlayer and player.Character then
+                    local pHrp = player.Character:FindFirstChild("HumanoidRootPart")
+                    local pHum = player.Character:FindFirstChildOfClass("Humanoid")
+                    if pHrp and pHum and pHum.Health > 0 then
+                        local isTeammate = V.ESPTeamCheck and player.Team and LocalPlayer.Team and (player.Team == LocalPlayer.Team)
+                        local dist = (pHrp.Position - myHrp.Position).Magnitude
+
+                        local vel = pHrp.AssemblyLinearVelocity
+                        local isMoving = (vel.Magnitude > 10) or (pHum.MoveDirection.Magnitude > 0.1)
+
+                        if isMoving and dist <= 90 and not isTeammate then
+                            local lastPulse = sonarCooldowns[player] or 0
+                            if now - lastPulse >= 0.38 then
+                                sonarCooldowns[player] = now
+                                local footPos = pHrp.Position - Vector3.new(0, 2.5, 0)
+                                spawnSonarPulse(footPos, V.ESPColor)
+                            end
+                        end
+                    end
+                end
+            end
+        end)
+        addConnection(soundSonarConn)
+        notify("ESP", "Sound Sonar (Footstep Rings) ACTIVÉ", Color3.fromRGB(80, 200, 120))
+    else
+        notify("ESP", "Sound Sonar DÉSACTIVÉ", Color3.fromRGB(255, 90, 90))
+    end
+end
+_G.toggleSoundSonar = toggleSoundSonar
+
+createToggle("Sound Sonar (Footstep Rings)", false, function(enabled)
+    toggleSoundSonar(enabled)
+end, ESPContent, "SoundSonar")
+
+
+tracerOriginsList = {"Bottom","Center","Mouse"}
+currentOriginIdx = 1
+tracerOriginFrame, tracerBtnObj, tracerOriginValue = createValueButton(ESPContent, "Tracer Origin", V.ESPTracerOrigin, function()
+    currentOriginIdx = (currentOriginIdx % #tracerOriginsList) + 1
+    V.ESPTracerOrigin = tracerOriginsList[currentOriginIdx]
+    notify("ESP","Origine des Tracers : ".. V.ESPTracerOrigin, Color3.fromRGB(80, 200, 120))
+    return V.ESPTracerOrigin
+end)
+
+
+createLabel("VEHICLE ESP", ESPContent)
+
+createToggle("Enable Vehicle ESP", false, function(enabled)
+    V.VehicleESP = enabled
+    if VehicleESPGui then
+        VehicleESPGui.Enabled = enabled
+    end
+    if not enabled and clearVehicleESP then
+        clearVehicleESP()
+    elseif enabled and scanAndCreateVehicleESP then
+        scanAndCreateVehicleESP()
+    end
+    notify("ESP", "Vehicle ESP " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, ESPContent, "VehicleESP")
+
+createToggle("Box 3D (Véhicule)", true, function(enabled)
+    V.VehicleESPBox3D = enabled
+end, ESPContent, "VehicleESPBox3D")
+
+createToggle("Nom du Véhicule (Name)", true, function(enabled)
+    V.VehicleESPName = enabled
+end, ESPContent, "VehicleESPName")
+
+createToggle("Distance Véhicule", true, function(enabled)
+    V.VehicleESPDist = enabled
+end, ESPContent, "VehicleESPDist")
+
+createToggle("Indicateur Conducteur (Driver)", true, function(enabled)
+    V.VehicleESPDriver = enabled
+end, ESPContent, "VehicleESPDriver")
+
+createLabel("COULEUR ESP VÉHICULE", ESPContent)
+do
+    local VehPaletteCard = createCard(ESPContent, 0, 48)
+    local cardTitle = Instance.new("TextLabel")
+    cardTitle.Size = UDim2.new(0, 110, 1, 0)
+    cardTitle.Position = UDim2.new(0, 14, 0, 0)
+    cardTitle.BackgroundTransparency = 1
+    cardTitle.Text = "Couleur Véhicules"
+    cardTitle.TextColor3 = Colors.Text
+    cardTitle.Font = Enum.Font.GothamMedium
+    cardTitle.TextSize = 12
+    cardTitle.TextXAlignment = Enum.TextXAlignment.Left
+    cardTitle.ZIndex = 9
+    cardTitle.Parent = VehPaletteCard
+
+    local VehPaletteFrame = Instance.new("Frame")
+    VehPaletteFrame.Size = UDim2.new(0, 220, 1, 0)
+    VehPaletteFrame.Position = UDim2.new(1, -225, 0, 0)
+    VehPaletteFrame.BackgroundTransparency = 1
+    VehPaletteFrame.ZIndex = 9
+    VehPaletteFrame.Parent = VehPaletteCard
+
+    local vpl = Instance.new("UIListLayout")
+    vpl.FillDirection = Enum.FillDirection.Horizontal
+    vpl.VerticalAlignment = Enum.VerticalAlignment.Center
+    vpl.HorizontalAlignment = Enum.HorizontalAlignment.Right
+    vpl.Padding = UDim.new(0, 6)
+    vpl.Parent = VehPaletteFrame
+
+    local function createVehPaletteColor(col)
+        local btn = Instance.new("TextButton")
+        btn.Size = UDim2.new(0, 24, 0, 24)
+        btn.BackgroundColor3 = col
+        btn.BorderSizePixel = 0
+        btn.Text = ""
+        btn.ZIndex = 10
+        btn.Parent = VehPaletteFrame
+        local c = Instance.new("UICorner")
+        c.CornerRadius = UDim.new(0, 5)
+        c.Parent = btn
+        local s = Instance.new("UIStroke")
+        s.Thickness = 1
+        s.Color = Color3.fromRGB(80, 80, 90)
+        s.Transparency = 0.5
+        s.Parent = btn
+        btn.MouseButton1Click:Connect(function()
+            V.VehicleESPColor = col
+            notify("ESP", "Couleur Véhicule changée", col)
+        end)
+    end
+
+    createVehPaletteColor(Color3.fromRGB(145, 120, 255))
+    createVehPaletteColor(Color3.fromRGB(255, 170, 0))
+    createVehPaletteColor(Color3.fromRGB(255, 60, 60))
+    createVehPaletteColor(Color3.fromRGB(60, 180, 255))
+    createVehPaletteColor(Color3.fromRGB(46, 204, 113))
+    createVehPaletteColor(Color3.fromRGB(255, 255, 255))
+    createVehPaletteColor(Color3.fromRGB(255, 80, 180))
+end
+
+
+
+local function _unsitLocalPlayer()
+    local myChar = LocalPlayer.Character
+    local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+    if myHum and (myHum.SeatPart or myHum.Sit) then
+        pcall(function()
+            myHum.Sit = false
+            myHum.PlatformStand = false
+            for _, d in ipairs(myChar:GetDescendants()) do
+                if (d:IsA("Weld") or d:IsA("WeldConstraint") or d:IsA("Snap")) and (d.Name == "SeatWeld" or (d.Part0 and (d.Part0:IsA("Seat") or d.Part0:IsA("VehicleSeat"))) or (d.Part1 and (d.Part1:IsA("Seat") or d.Part1:IsA("VehicleSeat")))) then
+                    pcall(function() d:Destroy() end)
+                end
+            end
+        end)
+        task.wait(0.05)
+    end
+end
+
+_G.teleportToPlayer = function(targetPlayer)
+    if not targetPlayer then
+        notify("Teleport", "Joueur introuvable !", Color3.fromRGB(255, 90, 90))
+        return
+    end
+    pcall(function()
+        local myChar = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+        local tChar = targetPlayer.Character
+        if not myChar or not tChar then
+            notify("Teleport", "Personnage de " .. targetPlayer.DisplayName .. " introuvable !", Color3.fromRGB(255, 90, 90))
+            return
+        end
+        local myRoot = myChar:FindFirstChild("HumanoidRootPart") or myChar.PrimaryPart
+        local tRoot = tChar:FindFirstChild("HumanoidRootPart") or tChar.PrimaryPart
+        if myRoot and tRoot then
+            _unsitLocalPlayer()
+            local tHum = tChar:FindFirstChildOfClass("Humanoid")
+            local offset = (tHum and tHum.SeatPart) and CFrame.new(0, 4, 3) or CFrame.new(0, 2, 2)
+            myRoot.AssemblyLinearVelocity = Vector3.zero
+            myRoot.AssemblyAngularVelocity = Vector3.zero
+            myRoot.CFrame = tRoot.CFrame * offset
+            notify("Teleport", "Téléporté à " .. targetPlayer.DisplayName, Color3.fromRGB(80, 200, 120))
+        else
+            notify("Teleport", "HumanoidRootPart introuvable !", Color3.fromRGB(255, 90, 90))
+        end
+    end)
+end
+local teleportToPlayer = _G.teleportToPlayer
+
+_G.stopAttach = function()
+    V.Attached = nil
+    if V.AttachConn then
+        pcall(function() V.AttachConn:Disconnect() end)
+        V.AttachConn = nil
+    end
+    notify("Player", "Détaché du joueur", Color3.fromRGB(255, 90, 90))
+end
+local stopAttach = _G.stopAttach
+
+_G.startAttach = function(player)
+    if not player then return end
+    if V.AttachedBloxFruit and _G.stopAttachBloxFruit then
+        pcall(_G.stopAttachBloxFruit)
+    end
+    if V.Attached then
+        stopAttach()
+    end
+    _unsitLocalPlayer()
+    V.Attached = player
+    V.AttachConn = RunService.RenderStepped:Connect(function()
+        pcall(function()
+            if not V.Attached or not V.Attached.Parent then
+                stopAttach()
+                return
+            end
+            local myChar = LocalPlayer.Character
+            local tChar = V.Attached.Character
+            if myChar and tChar then
+                local myRoot = myChar:FindFirstChild("HumanoidRootPart")
+                local tRoot = tChar:FindFirstChild("HumanoidRootPart")
+                if myRoot and tRoot then
+                    myRoot.AssemblyLinearVelocity = Vector3.zero
+                    myRoot.CFrame = tRoot.CFrame * CFrame.new(0, 0, 1.2)
+                end
+            end
+        end)
+    end)
+    addConnection(V.AttachConn)
+    notify("Player", "Attaché à " .. player.DisplayName, Color3.fromRGB(80, 200, 120))
+end
+local startAttach = _G.startAttach
+
+_G.toggleAttach = function(player)
+    if V.Attached and (V.Attached == player or player == nil) then
+        stopAttach()
+    else
+        startAttach(player)
+    end
+end
+
+_G.stopAttachBloxFruit = function()
+    V.AttachedBloxFruit = nil
+    if V.AttachBloxFruitConn then
+        pcall(function() V.AttachBloxFruitConn:Disconnect() end)
+        V.AttachBloxFruitConn = nil
+    end
+    if V.AttachBloxFruitNoclip then
+        pcall(function() V.AttachBloxFruitNoclip:Disconnect() end)
+        V.AttachBloxFruitNoclip = nil
+    end
+    pcall(function()
+        local myChar = LocalPlayer.Character
+        local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+        if myHum then
+            myHum.PlatformStand = false
+        end
+    end)
+    notify("Player", "Détaché (BloxFruit)", Color3.fromRGB(255, 90, 90))
+end
+local stopAttachBloxFruit = _G.stopAttachBloxFruit
+
+_G.startAttachBloxFruit = function(targetPlayer)
+    if not targetPlayer then return end
+    if V.AttachedBloxFruit then
+        stopAttachBloxFruit()
+    end
+    if V.Attached then
+        stopAttach()
+    end
+    _unsitLocalPlayer()
+    V.AttachedBloxFruit = targetPlayer
+
+    V.AttachBloxFruitNoclip = RunService.Stepped:Connect(function()
+        if not V.AttachedBloxFruit then
+            if V.AttachBloxFruitNoclip then
+                pcall(function() V.AttachBloxFruitNoclip:Disconnect() end)
+                V.AttachBloxFruitNoclip = nil
+            end
+            return
+        end
+        local myChar = LocalPlayer.Character
+        if myChar then
+            for _, part in ipairs(myChar:GetDescendants()) do
+                if part:IsA("BasePart") and part.CanCollide then
+                    part.CanCollide = false
+                end
+            end
+        end
+    end)
+    addConnection(V.AttachBloxFruitNoclip)
+
+    V.AttachBloxFruitConn = RunService.Heartbeat:Connect(function(dt)
+        pcall(function()
+            if not V.AttachedBloxFruit or not V.AttachedBloxFruit.Parent then
+                stopAttachBloxFruit()
+                return
+            end
+            local myChar = LocalPlayer.Character
+            local tChar = V.AttachedBloxFruit.Character
+            if not myChar or not tChar then return end
+
+            local myRoot = myChar:FindFirstChild("HumanoidRootPart") or myChar.PrimaryPart
+            local myHum = myChar:FindFirstChildOfClass("Humanoid")
+            local tRoot = tChar:FindFirstChild("HumanoidRootPart") or tChar.PrimaryPart
+            local tHum = tChar:FindFirstChildOfClass("Humanoid")
+
+            if not myRoot or not tRoot or (tHum and tHum.Health <= 0) then
+                stopAttachBloxFruit()
+                return
+            end
+
+            if myHum then
+                myHum.PlatformStand = true
+            end
+
+            local targetCF = tRoot.CFrame * CFrame.new(0, 3, 2)
+            local targetPos = targetCF.Position
+            local diff = targetPos - myRoot.Position
+            local dist = diff.Magnitude
+            local flySpeed = 230
+
+            if dist > 3 then
+                local step = math.min(flySpeed * dt, dist)
+                local dir = diff.Unit
+                local newPos = myRoot.Position + dir * step
+                myRoot.CFrame = CFrame.new(newPos, targetPos)
+            else
+                myRoot.CFrame = targetCF
+            end
+
+            if myRoot:IsA("BasePart") then
+                myRoot.AssemblyLinearVelocity = Vector3.zero
+                myRoot.AssemblyAngularVelocity = Vector3.zero
+            end
+        end)
+    end)
+    addConnection(V.AttachBloxFruitConn)
+
+    notify("Player", "Glisse (230) vers " .. targetPlayer.DisplayName .. "...", Color3.fromRGB(175, 110, 255))
+end
+local startAttachBloxFruit = _G.startAttachBloxFruit
+
+_G.sitInSeat = function(hum, hrp, seat)
+    if not hum or not hrp or not seat then return false end
+    pcall(function()
+        hum.Sit = false
+        hum.PlatformStand = false
+        local myChar = hum.Parent
+        if myChar then
+            for _, v in ipairs(myChar:GetDescendants()) do
+                if v:IsA("Weld") or v:IsA("WeldConstraint") or v:IsA("Snap") then
+                    if v.Name == "SeatWeld" or (v.Part0 and (v.Part0:IsA("Seat") or v.Part0:IsA("VehicleSeat"))) or (v.Part1 and (v.Part1:IsA("Seat") or v.Part1:IsA("VehicleSeat"))) then
+                        pcall(function() v:Destroy() end)
+                    end
+                end
+            end
+        end
+        if seat:FindFirstChild("SeatWeld") then
+            pcall(function() seat.SeatWeld:Destroy() end)
+        end
+    end)
+    hrp.CFrame = seat.CFrame
+    task.wait(0.01)
+    pcall(function() seat:Sit(hum) end)
+    task.wait(0.02)
+    if hum.SeatPart ~= seat then
+        pcall(function() seat:Sit(hum) end)
+    end
+    return hum.SeatPart == seat
+end
+local sitInSeat = _G.sitInSeat
+
+_G.isSeatFree = function(seat)
+    if not seat or not seat:IsA("BasePart") then return false end
+    local occ = seat.Occupant
+    if occ and occ.Parent and occ.Parent ~= LocalPlayer.Character then
+        return false
+    end
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character then
+            local hum = p.Character:FindFirstChildOfClass("Humanoid")
+            if hum and hum.SeatPart == seat then
+                return false
+            end
+        end
+    end
+    return true
+end
+local isSeatFree = _G.isSeatFree
+
+_G.warpToPlayerCar = function(targetPlayer)
+    local success, err = pcall(function()
+        if not targetPlayer then
+            notify("Player", "Joueur introuvable !", Color3.fromRGB(255, 90, 90))
+            return
+        end
+
+        local tChar = targetPlayer.Character
+        if not tChar then
+            notify("Player", targetPlayer.DisplayName .. " n'a pas de personnage !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+
+        local tHum = tChar:FindFirstChildOfClass("Humanoid")
+        local tRoot = tChar:FindFirstChild("HumanoidRootPart") or tChar.PrimaryPart
+        if not tHum or not tRoot then
+            notify("Player", "Personnage de " .. targetPlayer.DisplayName .. " incomplet !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+
+        local tSeat = tHum.SeatPart
+        if not tSeat then
+            for _, child in ipairs(tChar:GetDescendants()) do
+                if child:IsA("Weld") or child:IsA("WeldConstraint") then
+                    local part0 = child.Part0
+                    local part1 = child.Part1
+                    if part0 and (part0:IsA("VehicleSeat") or part0:IsA("Seat")) then
+                        tSeat = part0
+                        break
+                    elseif part1 and (part1:IsA("VehicleSeat") or part1:IsA("Seat")) then
+                        tSeat = part1
+                        break
+                    end
+                end
+            end
+        end
+
+        if not tSeat then
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("VehicleSeat") or obj:IsA("Seat") then
+                    if obj.Occupant == tHum then
+                        tSeat = obj
+                        break
+                    elseif (obj.Position - tRoot.Position).Magnitude < 5 then
+                        tSeat = obj
+                        break
+                    end
+                end
+            end
+        end
+
+        if not tSeat then
+            notify("Player", targetPlayer.DisplayName .. " n'est pas dans un véhicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+
+        local veh = tSeat:FindFirstAncestorWhichIsA("Model") or tSeat.Parent
+        if not veh then
+            notify("Player", "Modèle de véhicule introuvable !", Color3.fromRGB(255, 90, 90))
+            return
+        end
+
+        local myChar = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+        local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+        local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+        if not myHum or not myHrp then return end
+
+        local freeSeat = nil
+        for _, obj in ipairs(veh:GetDescendants()) do
+            if (obj:IsA("VehicleSeat") or obj:IsA("Seat")) and obj ~= tSeat then
+                if isSeatFree(obj) then
+                    freeSeat = obj
+                    break
+                end
+            end
+        end
+
+        if freeSeat then
+            sitInSeat(myHum, myHrp, freeSeat)
+            notify("Player", "TP dans la voiture de " .. targetPlayer.DisplayName .. " !", Color3.fromRGB(80, 200, 120))
+        else
+            local seatCF = tSeat.CFrame
+            _unsitLocalPlayer()
+            myHrp.CFrame = seatCF * CFrame.new(0, 4, 0)
+            notify("Player", "Voiture de " .. targetPlayer.DisplayName .. " (1 place/Pleine) ! TP sur le véhicule.", Color3.fromRGB(255, 165, 0))
+        end
+    end)
+
+    if not success then
+        warn("[Pearl] Erreur WarpCar: " .. tostring(err))
+        notify("Player", "Erreur lors du TP Voiture !", Color3.fromRGB(255, 90, 90))
+    end
+end
+local warpToPlayerCar = _G.warpToPlayerCar
+
+function tpToAimVehicleSeat(forced)
+    if not forced and not V.VehicleSeatTP then return end
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hum or not hrp then return end
+
+        local targetSeat = nil
+        local mouse = LocalPlayer:GetMouse()
+        local hit = mouse and mouse.Target
+        if hit then
+            if hit:IsA("VehicleSeat") or hit:IsA("Seat") then
+                targetSeat = hit
+            else
+                local curr = hit
+                while curr and curr ~= workspace do
+                    if curr:IsA("Model") then
+                        for _, child in pairs(curr:GetDescendants()) do
+                            if child:IsA("VehicleSeat") or child:IsA("Seat") then
+                                targetSeat = child
+                                break
+                            end
+                        end
+                    end
+                    if targetSeat then break end
+                    curr = curr.Parent
+                end
+            end
+        end
+
+        if not targetSeat then
+            local closestDist = 70
+            for _, obj in pairs(workspace:GetDescendants()) do
+                if obj:IsA("VehicleSeat") or obj:IsA("Seat") then
+                    local dist = (obj.Position - hrp.Position).Magnitude
+                    if dist < closestDist then
+                        closestDist = dist
+                        targetSeat = obj
+                    end
+                end
+            end
+        end
+
+        if not targetSeat then
+            notify("Vehicle", "Vise un véhicule ou approche-toi d'un siège !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+
+        sitInSeat(hum, hrp, targetSeat)
+        notify("Vehicle", "TP Réussi dans le siège !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.tpToAimVehicleSeat = tpToAimVehicleSeat
+
+do
+
+
+
+JoueurContent.ScrollBarThickness = 0
+JoueurContent.ScrollBarImageTransparency = 1
+JoueurContent.VerticalScrollBarInset = Enum.ScrollBarInset.None
+JoueurContent.ScrollingEnabled = false
+JoueurContent.CanvasSize = UDim2.new(0, 0, 0, 0)
+JoueurContent.AutomaticCanvasSize = Enum.AutomaticSize.None
+JoueurContent.ClipsDescendants = true
+
+local existingLayout = JoueurContent:FindFirstChildOfClass("UIListLayout")
+if existingLayout then existingLayout:Destroy() end
+local existingPad = JoueurContent:FindFirstChildOfClass("UIPadding")
+if existingPad then existingPad:Destroy() end
+
+local PlayerTabRoot = Instance.new("Frame")
+PlayerTabRoot.Name = "PlayerTabRoot"
+PlayerTabRoot.Size = UDim2.new(1, 0, 1, 0)
+PlayerTabRoot.BackgroundTransparency = 1
+PlayerTabRoot.BorderSizePixel = 0
+PlayerTabRoot.ClipsDescendants = true
+PlayerTabRoot.Parent = JoueurContent
+
+local rootPad = Instance.new("UIPadding")
+rootPad.PaddingTop = UDim.new(0, 8)
+rootPad.PaddingBottom = UDim.new(0, 10)
+rootPad.PaddingLeft = UDim.new(0, 12)
+rootPad.PaddingRight = UDim.new(0, 12)
+rootPad.Parent = PlayerTabRoot
+
+
+local LeftCol = Instance.new("Frame")
+LeftCol.Name = "LeftCol"
+LeftCol.Size = UDim2.new(0.5, -7, 1, 0)
+LeftCol.Position = UDim2.new(0, 0, 0, 0)
+LeftCol.BackgroundTransparency = 1
+LeftCol.BorderSizePixel = 0
+LeftCol.ClipsDescendants = true
+LeftCol.Parent = PlayerTabRoot
+
+
+local LeftHeader = Instance.new("Frame")
+LeftHeader.Name = "LeftHeader"
+LeftHeader.Size = UDim2.new(1, -12, 0, 24)
+LeftHeader.Position = UDim2.new(0, 4, 0, 0)
+LeftHeader.BackgroundTransparency = 1
+LeftHeader.Parent = LeftCol
+
+local LeftTitle = Instance.new("TextLabel")
+LeftTitle.Name = "LeftTitle"
+LeftTitle.Size = UDim2.new(0.65, 0, 1, 0)
+LeftTitle.Position = UDim2.new(0, 0, 0, 0)
+LeftTitle.BackgroundTransparency = 1
+LeftTitle.Text = "Player List"
+LeftTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+LeftTitle.Font = Enum.Font.GothamBold
+LeftTitle.TextSize = 14
+LeftTitle.TextXAlignment = Enum.TextXAlignment.Left
+LeftTitle.Parent = LeftHeader
+
+local PlayerCountBadge = Instance.new("TextLabel")
+PlayerCountBadge.Name = "PlayerCountBadge"
+PlayerCountBadge.Size = UDim2.new(0, 75, 0, 20)
+PlayerCountBadge.Position = UDim2.new(1, -75, 0.5, -10)
+PlayerCountBadge.BackgroundColor3 = Color3.fromRGB(24, 24, 34)
+PlayerCountBadge.Text = "0 joueurs"
+PlayerCountBadge.TextColor3 = Color3.fromRGB(215, 215, 230)
+PlayerCountBadge.Font = Enum.Font.GothamBold
+PlayerCountBadge.TextSize = 10
+PlayerCountBadge.Parent = LeftHeader
+makeCorner(PlayerCountBadge, 10)
+makeStroke(PlayerCountBadge, Color3.fromRGB(50, 50, 68), 1)
+
+
+local FilterContainer = Instance.new("Frame")
+FilterContainer.Name = "FilterContainer"
+FilterContainer.Size = UDim2.new(1, -12, 0, 32)
+FilterContainer.Position = UDim2.new(0, 4, 0, 28)
+FilterContainer.BackgroundColor3 = Color3.fromRGB(15, 15, 22)
+FilterContainer.BorderSizePixel = 0
+FilterContainer.Parent = LeftCol
+makeCorner(FilterContainer, 8)
+local filterStroke = makeStroke(FilterContainer, Color3.fromRGB(34, 34, 48), 1)
+
+local FilterBox = Instance.new("TextBox")
+FilterBox.Name = "FilterBox"
+FilterBox.Size = UDim2.new(1, -20, 1, 0)
+FilterBox.Position = UDim2.new(0, 10, 0, 0)
+FilterBox.BackgroundTransparency = 1
+FilterBox.PlaceholderText = "Filtrer un joueur ou ID..."
+FilterBox.PlaceholderColor3 = Color3.fromRGB(110, 110, 130)
+FilterBox.Text = ""
+FilterBox.TextColor3 = Color3.fromRGB(240, 240, 250)
+FilterBox.Font = Enum.Font.GothamMedium
+FilterBox.TextSize = 11
+FilterBox.TextXAlignment = Enum.TextXAlignment.Left
+FilterBox.ClearTextOnFocus = false
+FilterBox.Parent = FilterContainer
+
+FilterBox.Focused:Connect(function()
+    filterStroke.Color = Color3.fromRGB(140, 75, 255)
+end)
+FilterBox.FocusLost:Connect(function()
+    filterStroke.Color = Color3.fromRGB(34, 34, 48)
+end)
+
+
+local PlayerListScroll = Instance.new("ScrollingFrame")
+PlayerListScroll.Name = "PlayerListScroll"
+PlayerListScroll.Size = UDim2.new(1, 0, 1, -66)
+PlayerListScroll.Position = UDim2.new(0, 0, 0, 66)
+PlayerListScroll.BackgroundTransparency = 1
+PlayerListScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+PlayerListScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+PlayerListScroll.ScrollBarThickness = 3
+PlayerListScroll.ScrollBarImageColor3 = Color3.fromRGB(140, 75, 255)
+PlayerListScroll.ScrollBarImageTransparency = 0.2
+PlayerListScroll.BorderSizePixel = 0
+PlayerListScroll.ClipsDescendants = true
+PlayerListScroll.Parent = LeftCol
+
+local PlayerListPad = Instance.new("UIPadding")
+PlayerListPad.PaddingLeft = UDim.new(0, 4)
+PlayerListPad.PaddingRight = UDim.new(0, 8)
+PlayerListPad.PaddingTop = UDim.new(0, 4)
+PlayerListPad.PaddingBottom = UDim.new(0, 14)
+PlayerListPad.Parent = PlayerListScroll
+
+local PlayerListLayout = Instance.new("UIListLayout")
+PlayerListLayout.Padding = UDim.new(0, 6)
+PlayerListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+PlayerListLayout.Parent = PlayerListScroll
+
+PlayerListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    PlayerListScroll.CanvasSize = UDim2.new(0, 0, 0, PlayerListLayout.AbsoluteContentSize.Y + 16)
+end)
+
+
+local CenterDivider = Instance.new("Frame")
+CenterDivider.Name = "CenterDivider"
+CenterDivider.Size = UDim2.new(0, 1, 1, -12)
+CenterDivider.Position = UDim2.new(0.5, 0, 0, 6)
+CenterDivider.BackgroundColor3 = Color3.fromRGB(32, 32, 46)
+CenterDivider.BorderSizePixel = 0
+CenterDivider.Parent = PlayerTabRoot
+
+
+local RightCol = Instance.new("Frame")
+RightCol.Name = "RightCol"
+RightCol.Size = UDim2.new(0.5, -7, 1, 0)
+RightCol.Position = UDim2.new(0.5, 7, 0, 0)
+RightCol.BackgroundTransparency = 1
+RightCol.BorderSizePixel = 0
+RightCol.ClipsDescendants = true
+RightCol.Parent = PlayerTabRoot
+
+local RightTitle = Instance.new("TextLabel")
+RightTitle.Name = "RightTitle"
+RightTitle.Size = UDim2.new(1, -12, 0, 24)
+RightTitle.Position = UDim2.new(0, 4, 0, 0)
+RightTitle.BackgroundTransparency = 1
+RightTitle.Text = "Actions Joueur"
+RightTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+RightTitle.Font = Enum.Font.GothamBold
+RightTitle.TextSize = 14
+RightTitle.TextXAlignment = Enum.TextXAlignment.Left
+RightTitle.Parent = RightCol
+
+
+local TargetCard = Instance.new("Frame")
+TargetCard.Name = "TargetCard"
+TargetCard.Size = UDim2.new(1, -12, 0, 48)
+TargetCard.Position = UDim2.new(0, 4, 0, 28)
+TargetCard.BackgroundColor3 = Color3.fromRGB(16, 15, 26)
+TargetCard.BorderSizePixel = 0
+TargetCard.ClipsDescendants = true
+TargetCard.Parent = RightCol
+makeCorner(TargetCard, 8)
+local targetCardStroke = makeStroke(TargetCard, Color3.fromRGB(48, 38, 74), 1)
+
+local TargetAvatar = Instance.new("ImageLabel")
+TargetAvatar.Name = "TargetAvatar"
+TargetAvatar.Size = UDim2.new(0, 34, 0, 34)
+TargetAvatar.Position = UDim2.new(0, 8, 0.5, -17)
+TargetAvatar.BackgroundColor3 = Color3.fromRGB(24, 22, 34)
+TargetAvatar.Image = "rbxthumb://type=AvatarHeadShot&id=1&w=100&h=100"
+TargetAvatar.BorderSizePixel = 0
+TargetAvatar.Parent = TargetCard
+makeCorner(TargetAvatar, 17)
+makeStroke(TargetAvatar, Color3.fromRGB(140, 75, 255), 1)
+
+local TargetHeaderLbl = Instance.new("TextLabel")
+TargetHeaderLbl.Name = "TargetHeaderLbl"
+TargetHeaderLbl.Size = UDim2.new(1, -95, 0, 14)
+TargetHeaderLbl.Position = UDim2.new(0, 48, 0, 7)
+TargetHeaderLbl.BackgroundTransparency = 1
+TargetHeaderLbl.Text = "CIBLE ACTIVE (VOUS)"
+TargetHeaderLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+TargetHeaderLbl.Font = Enum.Font.GothamBold
+TargetHeaderLbl.TextSize = 9
+TargetHeaderLbl.TextXAlignment = Enum.TextXAlignment.Left
+TargetHeaderLbl.Parent = TargetCard
+
+local TargetNameLbl = Instance.new("TextLabel")
+TargetNameLbl.Name = "TargetNameLbl"
+TargetNameLbl.Size = UDim2.new(1, -95, 0, 18)
+TargetNameLbl.Position = UDim2.new(0, 48, 0, 22)
+TargetNameLbl.BackgroundTransparency = 1
+TargetNameLbl.Text = "Aucun joueur"
+TargetNameLbl.TextColor3 = Color3.fromRGB(245, 245, 255)
+TargetNameLbl.Font = Enum.Font.GothamBold
+TargetNameLbl.TextSize = 12
+TargetNameLbl.TextXAlignment = Enum.TextXAlignment.Left
+TargetNameLbl.TextTruncate = Enum.TextTruncate.AtEnd
+TargetNameLbl.Parent = TargetCard
+
+local TargetStatusPill = Instance.new("TextLabel")
+TargetStatusPill.Name = "TargetStatusPill"
+TargetStatusPill.Size = UDim2.new(0, 46, 0, 18)
+TargetStatusPill.Position = UDim2.new(1, -52, 0.5, -9)
+TargetStatusPill.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
+TargetStatusPill.Text = "Moi"
+TargetStatusPill.TextColor3 = Color3.fromRGB(240, 240, 250)
+TargetStatusPill.Font = Enum.Font.GothamBold
+TargetStatusPill.TextSize = 9
+TargetStatusPill.Parent = TargetCard
+makeCorner(TargetStatusPill, 9)
+local statusStroke = makeStroke(TargetStatusPill, Color3.fromRGB(60, 60, 78), 1)
+
+
+local SettingsContainer = Instance.new("ScrollingFrame")
+SettingsContainer.Name = "SettingsContainer"
+SettingsContainer.Size = UDim2.new(1, 0, 1, -82)
+SettingsContainer.Position = UDim2.new(0, 0, 0, 82)
+SettingsContainer.BackgroundTransparency = 1
+SettingsContainer.BorderSizePixel = 0
+SettingsContainer.ScrollBarThickness = 3
+SettingsContainer.ScrollBarImageColor3 = Color3.fromRGB(140, 75, 255)
+SettingsContainer.ScrollBarImageTransparency = 0.2
+SettingsContainer.CanvasSize = UDim2.new(0, 0, 0, 0)
+SettingsContainer.AutomaticCanvasSize = Enum.AutomaticSize.Y
+SettingsContainer.ClipsDescendants = true
+SettingsContainer.ZIndex = 8
+SettingsContainer.Parent = RightCol
+
+local SettingsPad = Instance.new("UIPadding")
+SettingsPad.PaddingLeft = UDim.new(0, 4)
+SettingsPad.PaddingRight = UDim.new(0, 8)
+SettingsPad.PaddingTop = UDim.new(0, 4)
+SettingsPad.PaddingBottom = UDim.new(0, 14)
+SettingsPad.Parent = SettingsContainer
+
+local SettingsLayout = Instance.new("UIListLayout")
+SettingsLayout.Padding = UDim.new(0, 6)
+SettingsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+SettingsLayout.Parent = SettingsContainer
+
+SettingsLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    SettingsContainer.CanvasSize = UDim2.new(0, 0, 0, SettingsLayout.AbsoluteContentSize.Y + 16)
+end)
+
+local selectedPlayer = V.SelectedJoueurPlayer or LocalPlayer
+local actionRefreshers = {}
+local playerRowsByPlayer = {}
+
+local function updateTargetIndicator()
+    if selectedPlayer and selectedPlayer.Parent then
+        local isMe = (selectedPlayer == LocalPlayer)
+        TargetAvatar.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(selectedPlayer.UserId) .. "&w=100&h=100"
+        TargetNameLbl.Text = selectedPlayer.DisplayName .. " (@" .. selectedPlayer.Name .. ")"
+        if isMe then
+            TargetHeaderLbl.Text = "CIBLE ACTIVE (VOUS)"
+            TargetHeaderLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+            TargetStatusPill.Text = "Moi"
+            TargetStatusPill.BackgroundColor3 = Color3.fromRGB(30, 30, 42)
+            TargetStatusPill.TextColor3 = Color3.fromRGB(245, 245, 255)
+            statusStroke.Color = Color3.fromRGB(65, 65, 85)
+        else
+            TargetHeaderLbl.Text = "CIBLE SÉLECTIONNÉE"
+            TargetHeaderLbl.TextColor3 = Color3.fromRGB(185, 185, 200)
+            TargetStatusPill.Text = "En jeu"
+            TargetStatusPill.BackgroundColor3 = Color3.fromRGB(26, 26, 36)
+            TargetStatusPill.TextColor3 = Color3.fromRGB(210, 210, 225)
+            statusStroke.Color = Color3.fromRGB(50, 50, 68)
+        end
+    else
+        TargetAvatar.Image = "rbxthumb://type=AvatarHeadShot&id=1&w=100&h=100"
+        TargetHeaderLbl.Text = "AUCUNE CIBLE"
+        TargetHeaderLbl.TextColor3 = Color3.fromRGB(140, 140, 160)
+        TargetNameLbl.Text = "Sélectionnez un joueur"
+        TargetStatusPill.Text = "Aucun"
+        TargetStatusPill.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
+        TargetStatusPill.TextColor3 = Color3.fromRGB(150, 150, 165)
+        statusStroke.Color = Color3.fromRGB(45, 45, 60)
+    end
+end
+
+local function refreshAllActions()
+    for _, ref in ipairs(actionRefreshers) do
+        pcall(ref)
+    end
+end
+
+local function updateSelectionHighlight()
+    for p, rowData in pairs(playerRowsByPlayer) do
+        if rowData.btn and rowData.btn.Parent then
+            local isSel = (p == selectedPlayer)
+            if isSel then
+                rowData.btn.BackgroundColor3 = Color3.fromRGB(44, 22, 72)
+                rowData.stroke.Color = Color3.fromRGB(150, 85, 255)
+                rowData.dispLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+                rowData.userLbl.TextColor3 = Color3.fromRGB(195, 175, 240)
+            else
+                rowData.btn.BackgroundColor3 = Color3.fromRGB(18, 18, 26)
+                rowData.stroke.Color = Color3.fromRGB(32, 32, 46)
+                rowData.dispLbl.TextColor3 = Color3.fromRGB(240, 240, 250)
+                rowData.userLbl.TextColor3 = Color3.fromRGB(135, 135, 155)
+            end
+        end
+    end
+end
+
+local function updatePlayerCount()
+    local total = #Players:GetPlayers()
+    PlayerCountBadge.Text = tostring(total) .. " joueur" .. (total > 1 and "s" or "")
+end
+
+local function createPlayerRow(p)
+    if not p or playerRowsByPlayer[p] then return end
+
+    local isMe = (p == LocalPlayer)
+    local isSel = (p == selectedPlayer)
+
+    local row = Instance.new("TextButton")
+    row.Size = UDim2.new(1, -12, 0, 40) 
+    row.BackgroundColor3 = isSel and Color3.fromRGB(44, 22, 72) or Color3.fromRGB(18, 18, 26)
+    row.BorderSizePixel = 0
+    row.Text = ""
+    row.AutoButtonColor = false
+    row.ClipsDescendants = true
+    row.LayoutOrder = isMe and 0 or 1
+    row.Parent = PlayerListScroll
+    makeCorner(row, 8)
+    local rowStroke = makeStroke(row, isSel and Color3.fromRGB(150, 85, 255) or Color3.fromRGB(32, 32, 46), 1)
+
+    
+    local avatar = Instance.new("ImageLabel")
+    avatar.Name = "Avatar"
+    avatar.Size = UDim2.new(0, 28, 0, 28)
+    avatar.Position = UDim2.new(0, 6, 0.5, -14)
+    avatar.BackgroundColor3 = Color3.fromRGB(26, 26, 38)
+    avatar.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(p.UserId) .. "&w=100&h=100"
+    avatar.BorderSizePixel = 0
+    avatar.Parent = row
+    makeCorner(avatar, 14)
+    makeStroke(avatar, Color3.fromRGB(48, 48, 68), 1)
+
+    
+    local dispLabel = Instance.new("TextLabel")
+    dispLabel.Name = "DisplayName"
+    dispLabel.Size = UDim2.new(1, -96, 0, 16)
+    dispLabel.Position = UDim2.new(0, 42, 0, 4)
+    dispLabel.BackgroundTransparency = 1
+    dispLabel.Text = p.DisplayName
+    dispLabel.TextColor3 = isSel and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(240, 240, 250)
+    dispLabel.Font = Enum.Font.GothamBold
+    dispLabel.TextSize = 11
+    dispLabel.TextXAlignment = Enum.TextXAlignment.Left
+    dispLabel.TextTruncate = Enum.TextTruncate.AtEnd
+    dispLabel.Parent = row
+
+    
+    local userLabel = Instance.new("TextLabel")
+    userLabel.Name = "Username"
+    userLabel.Size = UDim2.new(1, -96, 0, 14)
+    userLabel.Position = UDim2.new(0, 42, 0, 20)
+    userLabel.BackgroundTransparency = 1
+    userLabel.Text = "@" .. p.Name
+    userLabel.TextColor3 = isSel and Color3.fromRGB(195, 175, 240) or Color3.fromRGB(140, 140, 160)
+    userLabel.Font = Enum.Font.GothamMedium
+    userLabel.TextSize = 10
+    userLabel.TextXAlignment = Enum.TextXAlignment.Left
+    userLabel.TextTruncate = Enum.TextTruncate.AtEnd
+    userLabel.Parent = row
+
+    
+    if isMe then
+        local meBadge = Instance.new("TextLabel")
+        meBadge.Name = "MeBadge"
+        meBadge.Size = UDim2.new(0, 36, 0, 18)
+        meBadge.Position = UDim2.new(1, -44, 0.5, -9)
+        meBadge.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
+        meBadge.Text = "MOI"
+        meBadge.TextColor3 = Color3.fromRGB(240, 240, 250)
+        meBadge.Font = Enum.Font.GothamBold
+        meBadge.TextSize = 9
+        meBadge.Parent = row
+        makeCorner(meBadge, 6)
+        makeStroke(meBadge, Color3.fromRGB(58, 58, 76), 1)
+    end
+
+    local searchKey = string.lower(p.Name .. " " .. p.DisplayName .. " " .. tostring(p.UserId))
+
+    row.MouseEnter:Connect(function()
+        if selectedPlayer ~= p then
+            row.BackgroundColor3 = Color3.fromRGB(26, 26, 38)
+            rowStroke.Color = Color3.fromRGB(48, 48, 68)
+        end
+    end)
+
+    row.MouseLeave:Connect(function()
+        if selectedPlayer ~= p then
+            row.BackgroundColor3 = Color3.fromRGB(18, 18, 26)
+            rowStroke.Color = Color3.fromRGB(32, 32, 46)
+        end
+    end)
+
+    row.MouseButton1Click:Connect(function()
+        playClick()
+        selectedPlayer = p
+        V.SelectedJoueurPlayer = p
+        _G.SelectedJoueurPlayer = p
+        updateTargetIndicator()
+        updateSelectionHighlight()
+        refreshAllActions()
+    end)
+
+    playerRowsByPlayer[p] = {btn = row, stroke = rowStroke, dispLbl = dispLabel, userLbl = userLabel, searchKey = searchKey}
+end
+
+local function removePlayerRow(p)
+    local data = playerRowsByPlayer[p]
+    if data then
+        if data.btn and data.btn.Parent then
+            data.btn:Destroy()
+        end
+        playerRowsByPlayer[p] = nil
+    end
+    if selectedPlayer == p then
+        selectedPlayer = LocalPlayer
+        V.SelectedJoueurPlayer = LocalPlayer
+        _G.SelectedJoueurPlayer = LocalPlayer
+        updateTargetIndicator()
+        updateSelectionHighlight()
+        refreshAllActions()
+    end
+    updatePlayerCount()
+end
+
+local function applyFilter()
+    local q = string.lower(FilterBox.Text or ""):match("^%s*(.-)%s*$")
+    for _, data in pairs(playerRowsByPlayer) do
+        if data.btn and data.btn.Parent then
+            if q == "" or string.find(data.searchKey, q, 1, true) then
+                data.btn.Visible = true
+            else
+                data.btn.Visible = false
+            end
+        end
+    end
+end
+
+
+for _, p in ipairs(Players:GetPlayers()) do
+    createPlayerRow(p)
+end
+if not selectedPlayer or not selectedPlayer.Parent then
+    selectedPlayer = LocalPlayer
+    V.SelectedJoueurPlayer = LocalPlayer
+    _G.SelectedJoueurPlayer = LocalPlayer
+end
+updatePlayerCount()
+updateTargetIndicator()
+updateSelectionHighlight()
+
+FilterBox:GetPropertyChangedSignal("Text"):Connect(applyFilter)
+
+Players.PlayerAdded:Connect(function(p)
+    createPlayerRow(p)
+    applyFilter()
+    updateSelectionHighlight()
+    updatePlayerCount()
+end)
+
+Players.PlayerRemoving:Connect(function(p)
+    removePlayerRow(p)
+end)
+
+
+local function createActionButton(btnTitle, callback, checkActive)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -12, 0, 35) 
+    btn.BackgroundColor3 = Color3.fromRGB(18, 18, 26)
+    btn.BorderSizePixel = 0
+    btn.Text = btnTitle
+    btn.TextColor3 = Color3.fromRGB(235, 235, 245)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 12
+    btn.RichText = true
+    btn.AutoButtonColor = false
+    btn.ZIndex = 10
+    btn.Parent = SettingsContainer
+    makeCorner(btn, 8)
+    local stroke = makeStroke(btn, Color3.fromRGB(34, 34, 48), 1)
+
+    local function refreshState()
+        local active = false
+        if checkActive then
+            pcall(function()
+                active = checkActive(btn)
+            end)
+        end
+        if active then
+            btn.BackgroundColor3 = Color3.fromRGB(56, 18, 30)
+            btn.TextColor3 = Color3.fromRGB(255, 95, 115)
+            stroke.Color = Color3.fromRGB(215, 48, 64)
+        else
+            btn.BackgroundColor3 = Color3.fromRGB(18, 18, 26)
+            btn.TextColor3 = Color3.fromRGB(235, 235, 245)
+            stroke.Color = Color3.fromRGB(34, 34, 48)
+        end
+    end
+
+    table.insert(actionRefreshers, refreshState)
+
+    btn.MouseEnter:Connect(function()
+        local active = false
+        if checkActive then pcall(function() active = checkActive(btn) end) end
+        if not active then
+            btn.BackgroundColor3 = Color3.fromRGB(26, 26, 38)
+            stroke.Color = Color3.fromRGB(52, 50, 72)
+        end
+    end)
+
+    btn.MouseLeave:Connect(function()
+        local active = false
+        if checkActive then pcall(function() active = checkActive(btn) end) end
+        if not active then
+            btn.BackgroundColor3 = Color3.fromRGB(18, 18, 26)
+            stroke.Color = Color3.fromRGB(34, 34, 48)
+        end
+    end)
+
+    btn.MouseButton1Down:Connect(function()
+        local active = false
+        if checkActive then pcall(function() active = checkActive(btn) end) end
+        if not active then
+            btn.BackgroundColor3 = Color3.fromRGB(42, 24, 68)
+            stroke.Color = Color3.fromRGB(150, 85, 255)
+            btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        end
+    end)
+
+    btn.MouseButton1Up:Connect(function()
+        task.wait(0.08)
+        refreshState()
+    end)
+
+    btn.MouseButton1Click:Connect(function()
+        playClick()
+        if not selectedPlayer or not selectedPlayer.Parent then
+            notify("Player", "Veuillez sélectionner un joueur à gauche !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        callback(btn)
+        refreshState()
+    end)
+
+    refreshState()
+    return btn
+end
+
+
+createActionButton("Teleport", function(btn)
+    if selectedPlayer == LocalPlayer then
+        notify("Teleport", "Vous êtes déjà sur vous-même !", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    if _G.teleportToPlayer then
+        _G.teleportToPlayer(selectedPlayer)
+    elseif teleportToPlayer then
+        teleportToPlayer(selectedPlayer)
+    end
+end)
+
+
+createActionButton('TP (<font color="rgb(175,110,255)">Bypass AC</font>)', function(btn)
+    if selectedPlayer == LocalPlayer then
+        notify("Teleport", "Vous êtes déjà sur vous-même !", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    local myChar = LocalPlayer.Character
+    local tChar = selectedPlayer and selectedPlayer.Character
+    if not myChar or not tChar then
+        notify("Teleport", "Personnage introuvable !", Color3.fromRGB(255, 90, 90))
+        return
+    end
+    local myRoot = myChar:FindFirstChild("HumanoidRootPart") or myChar.PrimaryPart
+    local tRoot = tChar:FindFirstChild("HumanoidRootPart") or tChar.PrimaryPart
+    if not myRoot or not tRoot then
+        notify("Teleport", "HumanoidRootPart introuvable !", Color3.fromRGB(255, 90, 90))
+        return
+    end
+    task.spawn(function()
+        _unsitLocalPlayer()
+        local startPos = myRoot.Position
+        local endPos = tRoot.Position + Vector3.new(0, 2, 2)
+        local totalDist = (endPos - startPos).Magnitude
+        local stepSize = 15
+        local steps = math.ceil(totalDist / stepSize)
+        if steps < 1 then steps = 1 end
+        notify("Teleport", "TP Bypass AC en cours... (" .. steps .. " micro-sauts)", Color3.fromRGB(80, 200, 120))
+        for i = 1, steps do
+            local alpha = i / steps
+            local interpPos = startPos:Lerp(endPos, alpha)
+            pcall(function()
+                myRoot.CFrame = CFrame.new(interpPos) * (myRoot.CFrame - myRoot.CFrame.Position)
+            end)
+            local hb = game:GetService("RunService").Heartbeat
+            hb:Wait()
+            hb:Wait()
+        end
+        notify("Teleport", "TP Bypass AC terminé vers " .. selectedPlayer.DisplayName, Color3.fromRGB(80, 200, 120))
+    end)
+end)
+
+
+createActionButton("Spectate", function(btn)
+    if selectedPlayer == LocalPlayer then
+        stopSpectate()
+        return
+    end
+    if V.Spectate and V.SelPlayer == selectedPlayer then
+        stopSpectate()
+    else
+        if V.Spectate then stopSpectate() end
+        startSpectate(selectedPlayer)
+    end
+end, function(btn)
+    local active = (V.Spectate and V.SelPlayer == selectedPlayer)
+    btn.Text = active and "Stop Spectate" or "Spectate"
+    return active
+end)
+
+
+createActionButton("Attach", function(btn)
+    if selectedPlayer == LocalPlayer then
+        notify("Attach", "Impossible de s'attacher à soi-même !", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    if V.Attached == selectedPlayer then
+        if _G.stopAttach then _G.stopAttach() elseif stopAttach then stopAttach() end
+    else
+        if _G.startAttach then _G.startAttach(selectedPlayer) elseif startAttach then startAttach(selectedPlayer) end
+    end
+end, function(btn)
+    local active = (V.Attached == selectedPlayer)
+    btn.Text = active and "Detach" or "Attach"
+    return active
+end)
+
+
+createActionButton('attach player (<font color="rgb(175,110,255)">bloxfruit</font>)', function(btn)
+    if selectedPlayer == LocalPlayer then
+        notify("Attach", "Impossible de s'attacher à soi-même !", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    if V.AttachedBloxFruit == selectedPlayer then
+        if _G.stopAttachBloxFruit then _G.stopAttachBloxFruit() elseif stopAttachBloxFruit then stopAttachBloxFruit() end
+    else
+        if _G.startAttachBloxFruit then _G.startAttachBloxFruit(selectedPlayer) elseif startAttachBloxFruit then startAttachBloxFruit(selectedPlayer) end
+    end
+end, function(btn)
+    local active = (V.AttachedBloxFruit == selectedPlayer)
+    btn.Text = active and 'Stop attach (<font color="rgb(175,110,255)">bloxfruit</font>)' or 'attach player (<font color="rgb(175,110,255)">bloxfruit</font>)'
+    return active
+end)
+
+
+createActionButton("WarpCar", function(btn)
+    if selectedPlayer == LocalPlayer then
+        notify("Player", "Vous êtes déjà dans votre session !", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    if _G.warpToPlayerCar then
+        _G.warpToPlayerCar(selectedPlayer)
+    elseif warpToPlayerCar then
+        warpToPlayerCar(selectedPlayer)
+    end
+end)
+
+
+createActionButton("Fling", function(btn)
+    if selectedPlayer == LocalPlayer then
+        notify("Fling", "Impossible de fling son propre personnage !", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    if V.Flinging and V.FlingTarget == selectedPlayer then
+        stopFling()
+    else
+        if V.Flinging then stopFling() end
+        startFling(selectedPlayer)
+    end
+end, function(btn)
+    local active = (V.Flinging and V.FlingTarget == selectedPlayer)
+    btn.Text = active and "Stop Fling" or "Fling"
+    return active
+end)
+
+_G.refreshPlayerList = function()
+    for _, p in ipairs(Players:GetPlayers()) do
+        createPlayerRow(p)
+    end
+    applyFilter()
+    updateSelectionHighlight()
+    updatePlayerCount()
+end
+end
+
+
+initStep = "cablage Vehicle/Fun"
+createLabel("VEHICLE MODIFICATIONS", VehicleContent)
+
+createButton("TP Véhicule Auto Seat (Touche J)", function()
+    if _G.tpToAimVehicleSeat then
+        _G.tpToAimVehicleSeat(true)
+    end
+end, VehicleContent)
+
+local instantDriveIdx = 0
+local function instantDriveNext()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hum or not hrp then return end
+
+        local freeSeats = {}
+        if _G.getAvailableVehicleSeats then
+            for _, seat in ipairs(_G.getAvailableVehicleSeats(true)) do
+                if seat ~= hum.SeatPart and seat.Occupant == nil then
+                    table.insert(freeSeats, seat)
+                end
+            end
+        end
+
+        if #freeSeats == 0 then
+            notify("Vehicle", "Aucune voiture libre trouvée !", Color3.fromRGB(255, 90, 90))
+            return
+        end
+
+        instantDriveIdx = (instantDriveIdx % #freeSeats) + 1
+        local targetSeat = freeSeats[instantDriveIdx]
+
+        if hum.SeatPart then
+            hum.Sit = false
+            task.wait(0.04)
+        end
+
+        hrp.CFrame = targetSeat.CFrame + Vector3.new(0, 2.5, 0)
+        task.wait(0.05)
+        if _G.sitInSeat then
+            _G.sitInSeat(hum, hrp, targetSeat)
+        else
+            targetSeat:Sit(hum)
+        end
+        local vehName = targetSeat.Parent and targetSeat.Parent.Name or "Véhicule"
+        notify("Vehicle", "Installé au volant: " .. vehName, Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.instantDriveNext = instantDriveNext
+
+local instantPropulseIdx = 0
+local isPropulsing = false
+local function instantPropulseAndTPBack()
+    if isPropulsing then return end
+    isPropulsing = true
+    task.spawn(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hum or not hrp then
+            isPropulsing = false
+            return
+        end
+
+        local returnCF = hrp.CFrame
+
+        local freeSeats = {}
+        if _G.getAvailableVehicleSeats then
+            for _, seat in ipairs(_G.getAvailableVehicleSeats(true)) do
+                if seat ~= hum.SeatPart and seat.Occupant == nil then
+                    table.insert(freeSeats, seat)
+                end
+            end
+        end
+
+        if #freeSeats == 0 then
+            notify("Vehicle", "Aucune voiture libre trouvée !", Color3.fromRGB(255, 90, 90))
+            isPropulsing = false
+            return
+        end
+
+        instantPropulseIdx = (instantPropulseIdx % #freeSeats) + 1
+        local targetSeat = freeSeats[instantPropulseIdx]
+        local veh = targetSeat:FindFirstAncestorWhichIsA("Model") or targetSeat.Parent
+
+        if hum.SeatPart then
+            hum.Sit = false
+            task.wait(0.04)
+        end
+
+        hrp.CFrame = targetSeat.CFrame + Vector3.new(0, 2.5, 0)
+        task.wait(0.06)
+        if _G.sitInSeat then
+            _G.sitInSeat(hum, hrp, targetSeat)
+        else
+            targetSeat:Sit(hum)
+        end
+
+        for _ = 1, 15 do
+            if hum.SeatPart == targetSeat then break end
+            task.wait(0.03)
+        end
+
+        local randX = math.random(-35000, 35000)
+        local randY = math.random(25000, 50000)
+        local randZ = math.random(-35000, 35000)
+        local launchVel = Vector3.new(randX, randY, randZ)
+        local launchRot = Vector3.new(math.random(-9000, 9000), math.random(-9000, 9000), math.random(-9000, 9000))
+
+        pcall(function() hum.PlatformStand = true end)
+
+        local bvSeat = Instance.new("BodyVelocity")
+        bvSeat.MaxForce = Vector3.new(1e12, 1e12, 1e12)
+        bvSeat.Velocity = launchVel
+        bvSeat.Parent = targetSeat
+        Debris:AddItem(bvSeat, 0.4)
+
+        local bavSeat = Instance.new("BodyAngularVelocity")
+        bavSeat.MaxTorque = Vector3.new(1e12, 1e12, 1e12)
+        bavSeat.AngularVelocity = launchRot
+        bavSeat.Parent = targetSeat
+        Debris:AddItem(bavSeat, 0.4)
+
+        targetSeat.AssemblyLinearVelocity = launchVel
+        targetSeat.AssemblyAngularVelocity = launchRot
+        if veh then
+            for _, p in ipairs(veh:GetDescendants()) do
+                if p:IsA("BasePart") then
+                    p.AssemblyLinearVelocity = launchVel
+                    p.AssemblyAngularVelocity = launchRot
+                end
+            end
+        end
+
+        task.wait(0.08)
+
+        hum.Sit = false
+        pcall(function()
+            local seatWeld = targetSeat:FindFirstChild("SeatWeld") or hrp:FindFirstChild("SeatWeld")
+            if seatWeld then seatWeld:Destroy() end
+            hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+        end)
+        task.wait(0.03)
+
+        pcall(function()
+            LocalPlayer:RequestStreamAroundAsync(returnCF.Position)
+        end)
+
+        hrp.Anchored = true
+        hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        hrp.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+        hrp.CFrame = returnCF
+
+        local lockStart = os.clock()
+        while os.clock() - lockStart < 0.25 do
+            if hrp and hrp.Parent then
+                hrp.CFrame = returnCF
+                hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+                hrp.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+            end
+            task.wait(0.03)
+        end
+
+        hrp.Anchored = false
+        pcall(function()
+            hum.PlatformStand = false
+            hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+        end)
+        notify("Vehicle", "Véhicule propulsé & Retour TP !", Color3.fromRGB(80, 200, 120))
+        isPropulsing = false
+    end)
+end
+_G.instantPropulseAndTPBack = instantPropulseAndTPBack
+
+do
+    local driveCard = createCard(VehicleContent, 0, 44)
+    local driveTitle = Instance.new("TextLabel")
+    driveTitle.Size = UDim2.new(1, -170, 1, 0)
+    driveTitle.Position = UDim2.new(0, 14, 0, 0)
+    driveTitle.BackgroundTransparency = 1
+    driveTitle.Text = "Instant Drive (Monter Conducteur)"
+    driveTitle.TextColor3 = theme.text
+    driveTitle.Font = Enum.Font.GothamMedium
+    driveTitle.TextSize = 12
+    driveTitle.TextXAlignment = Enum.TextXAlignment.Left
+    driveTitle.ZIndex = 8
+    driveTitle.Parent = driveCard
+
+    local driveBtn = Instance.new("TextButton")
+    driveBtn.Size = UDim2.new(0, 68, 0, 26)
+    driveBtn.Position = UDim2.new(1, -164, 0.5, -13)
+    driveBtn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+    driveBtn.BorderSizePixel = 0
+    driveBtn.Text = "Drive"
+    driveBtn.TextColor3 = theme.accent
+    driveBtn.Font = Enum.Font.GothamBold
+    driveBtn.TextSize = 11
+    driveBtn.ZIndex = 8
+    driveBtn.Parent = driveCard
+    makeCorner(driveBtn, 6)
+    local dStroke = makeStroke(driveBtn, theme.border, 1)
+
+    local driveKeyBtn = Instance.new("TextButton")
+    driveKeyBtn.Size = UDim2.new(0, 80, 0, 26)
+    driveKeyBtn.Position = UDim2.new(1, -88, 0.5, -13)
+    driveKeyBtn.BackgroundColor3 = theme.cardHover
+    driveKeyBtn.BorderSizePixel = 0
+    driveKeyBtn.Text = (Keybinds.InstantDrive and Keybinds.InstantDrive ~= Enum.KeyCode.Unknown) and Keybinds.InstantDrive.Name or "Aucun"
+    driveKeyBtn.TextColor3 = theme.accent
+    driveKeyBtn.Font = Enum.Font.GothamBold
+    driveKeyBtn.TextSize = 11
+    driveKeyBtn.ZIndex = 8
+    driveKeyBtn.Parent = driveCard
+    makeCorner(driveKeyBtn, 6)
+    local dkStroke = makeStroke(driveKeyBtn, theme.border, 1)
+
+    KeybindButtons["InstantDrive"] = driveKeyBtn
+    KeybindCallbacks["InstantDrive"] = instantDriveNext
+
+    driveBtn.MouseButton1Click:Connect(function()
+        instantDriveNext()
+    end)
+
+    driveKeyBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        KeybindSystem.Binding = true
+        KeybindSystem.BindingName = "InstantDrive"
+        KeybindSystem.BindingBtn = driveKeyBtn
+        driveKeyBtn.Text = "Press..."
+        driveKeyBtn.BackgroundColor3 = theme.accent
+        driveKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        dkStroke.Color = theme.accent
+    end)
+end
+
+do
+    local propCard = createCard(VehicleContent, 0, 44)
+    local propTitle = Instance.new("TextLabel")
+    propTitle.Size = UDim2.new(1, -170, 1, 0)
+    propTitle.Position = UDim2.new(0, 14, 0, 0)
+    propTitle.BackgroundTransparency = 1
+    propTitle.Text = "Propulser Véhicule & TP Back"
+    propTitle.TextColor3 = theme.text
+    propTitle.Font = Enum.Font.GothamMedium
+    propTitle.TextSize = 12
+    propTitle.TextXAlignment = Enum.TextXAlignment.Left
+    propTitle.ZIndex = 8
+    propTitle.Parent = propCard
+
+    local propBtn = Instance.new("TextButton")
+    propBtn.Size = UDim2.new(0, 68, 0, 26)
+    propBtn.Position = UDim2.new(1, -164, 0.5, -13)
+    propBtn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+    propBtn.BorderSizePixel = 0
+    propBtn.Text = "Propulser"
+    propBtn.TextColor3 = Color3.fromRGB(255, 90, 100)
+    propBtn.Font = Enum.Font.GothamBold
+    propBtn.TextSize = 11
+    propBtn.ZIndex = 8
+    propBtn.Parent = propCard
+    makeCorner(propBtn, 6)
+    local pStroke = makeStroke(propBtn, Color3.fromRGB(210, 48, 62), 1)
+
+    local propKeyBtn = Instance.new("TextButton")
+    propKeyBtn.Size = UDim2.new(0, 80, 0, 26)
+    propKeyBtn.Position = UDim2.new(1, -88, 0.5, -13)
+    propKeyBtn.BackgroundColor3 = theme.cardHover
+    propKeyBtn.BorderSizePixel = 0
+    propKeyBtn.Text = (Keybinds.InstantPropulse and Keybinds.InstantPropulse ~= Enum.KeyCode.Unknown) and Keybinds.InstantPropulse.Name or "Aucun"
+    propKeyBtn.TextColor3 = theme.accent
+    propKeyBtn.Font = Enum.Font.GothamBold
+    propKeyBtn.TextSize = 11
+    propKeyBtn.ZIndex = 8
+    propKeyBtn.Parent = propCard
+    makeCorner(propKeyBtn, 6)
+    local pkStroke = makeStroke(propKeyBtn, theme.border, 1)
+
+    KeybindButtons["InstantPropulse"] = propKeyBtn
+    KeybindCallbacks["InstantPropulse"] = instantPropulseAndTPBack
+
+    propBtn.MouseButton1Click:Connect(function()
+        instantPropulseAndTPBack()
+    end)
+
+    propKeyBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        KeybindSystem.Binding = true
+        KeybindSystem.BindingName = "InstantPropulse"
+        KeybindSystem.BindingBtn = propKeyBtn
+        propKeyBtn.Text = "Press..."
+        propKeyBtn.BackgroundColor3 = theme.accent
+        propKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        pkStroke.Color = theme.accent
+    end)
+end
+
+createSlider("Vehicle Speed Multiplier", 1, 10, 1, function(val)
+    V.VehicleSpeed = val
+end, VehicleContent,"VehicleSpeed")
+
+createSlider("Vehicle Max Speed", 0, 3000, 0, function(val)
+    V.VehicleMaxSpeed = val
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if seat and seat:IsA("VehicleSeat") then
+            if val > 0 then
+                seat.MaxSpeed = val
+                seat.Torque = math.max(seat.Torque, val * 5)
+            else
+                local origSpeed = seat:GetAttribute("_PearlOrigMaxSpeed")
+                local origTorque = seat:GetAttribute("_PearlOrigTorque")
+                if origSpeed then seat.MaxSpeed = origSpeed end
+                if origTorque then seat.Torque = origTorque end
+            end
+        end
+    end)
+end, VehicleContent, "VehicleMaxSpeed")
+
+createToggle("Vehicle Fly", false, function(enabled)
+    V.VehicleFly = enabled
+    notify("Vehicle","Vehicle Fly".. (enabled and"ON"or"OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, VehicleContent,"VehicleFly")
+createSlider("Vehicle Fly Speed", 50, 500, 150, function(val) V.VehicleFlySpeed = val end, VehicleContent,"VehicleFlySpeed")
+
+createSlider("Vehicle Boost Speed", 50, 1000, 250, function(val) V.VehicleBoostSpeed = val end, VehicleContent,"VehicleBoostSpeed")
+
+vehicleBoostModesList = {"Camera", "Vehicle Front"}
+currentVehicleBoostModeIdx = 1
+vehBoostModeFrame, vehBoostModeBtnObj, vehBoostModeValue = createValueButton(VehicleContent, "Vehicle Boost Mode", V.VehicleBoostMode or "Camera", function()
+    local foundIdx = table.find(vehicleBoostModesList, V.VehicleBoostMode)
+    if foundIdx then currentVehicleBoostModeIdx = foundIdx end
+    currentVehicleBoostModeIdx = (currentVehicleBoostModeIdx % #vehicleBoostModesList) + 1
+    V.VehicleBoostMode = vehicleBoostModesList[currentVehicleBoostModeIdx]
+    notify("Vehicle", "Mode de Boost : " .. V.VehicleBoostMode, Color3.fromRGB(80, 200, 120))
+    return V.VehicleBoostMode
+end, "VehicleBoostMode")
+
+createToggle("Vehicle Noclip", false, function(enabled)
+    V.VehicleNoclip = enabled
+    if not enabled then
+        pcall(function()
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local seat = hum and hum.SeatPart
+            local veh = seat and (seat:FindFirstAncestorOfClass("Model") or seat.Parent)
+            if veh then
+                for _, part in ipairs(veh:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = true
+                    end
+                end
+            end
+        end)
+    end
+    notify("Vehicle", "Vehicle Noclip " .. (enabled and "ACTIF" or "DÉSACTIVÉ"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, VehicleContent, "VehicleNoclip")
+
+function jumpCar(force)
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if not seat then
+            notify("Vehicle", "Tu dois être dans un véhicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        local veh = seat.Parent:IsA("Model") and seat.Parent or seat
+        local primary = (veh:IsA("Model") and veh.PrimaryPart) or seat
+        local jumpPower = force or V.VehicleJumpPower or 80
+
+        local pos = primary.Position
+        local rx, ry, rz = primary.CFrame:ToOrientation()
+        local uprightCF = CFrame.new(pos) * CFrame.Angles(0, ry, 0)
+
+        if veh:IsA("Model") and veh.PrimaryPart then
+            veh:SetPrimaryPartCFrame(uprightCF)
+        else
+            primary.CFrame = uprightCF
+        end
+
+        for _, part in pairs(veh:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.AssemblyAngularVelocity = Vector3.zero
+                local curVel = part.AssemblyLinearVelocity
+                part.AssemblyLinearVelocity = Vector3.new(curVel.X, jumpPower, curVel.Z)
+            end
+        end
+        if seat:IsA("BasePart") then
+            seat.AssemblyAngularVelocity = Vector3.zero
+            local curVel = seat.AssemblyLinearVelocity
+            seat.AssemblyLinearVelocity = Vector3.new(curVel.X, jumpPower, curVel.Z)
+        end
+
+        local existingStab = primary:FindFirstChild("PearlJumpCarStabilizer")
+        if existingStab then existingStab:Destroy() end
+
+        local stabilizer = Instance.new("BodyGyro")
+        stabilizer.Name = "PearlJumpCarStabilizer"
+        stabilizer.MaxTorque = Vector3.new(9e9, 0, 9e9)
+        stabilizer.P = 2e5
+        stabilizer.D = 1000
+        stabilizer.CFrame = CFrame.Angles(0, ry, 0)
+        stabilizer.Parent = primary
+
+        task.spawn(function()
+            local startTime = os.clock()
+            while primary and primary.Parent and stabilizer and stabilizer.Parent and (os.clock() - startTime) < 4 do
+                task.wait(0.03)
+                
+                local _, curY = primary.CFrame:ToOrientation()
+                stabilizer.CFrame = CFrame.Angles(0, curY, 0)
+                
+                for _, part in pairs(veh:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.AssemblyAngularVelocity = Vector3.new(0, part.AssemblyAngularVelocity.Y, 0)
+                    end
+                end
+
+                if (os.clock() - startTime) > 0.35 then
+                    local rayParams = RaycastParams.new()
+                    rayParams.FilterDescendantsInstances = { veh, char }
+                    rayParams.FilterType = Enum.RaycastFilterType.Exclude
+                    local hit = workspace:Raycast(primary.Position, Vector3.new(0, -6, 0), rayParams)
+                    
+                    if hit or (math.abs(primary.AssemblyLinearVelocity.Y) < 1.5 and (os.clock() - startTime) > 0.6) then
+                        task.wait(0.2)
+                        break
+                    end
+                end
+            end
+            if stabilizer and stabilizer.Parent then
+                stabilizer:Destroy()
+            end
+        end)
+
+        notify("Vehicle", "Jump Car (Stabilisé Air & Sol) !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.jumpCar = jumpCar
+
+function flipVehicle()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if not seat then
+            notify("Vehicle","Tu dois être dans un véhicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        local veh = seat.Parent:IsA("Model") and seat.Parent or seat
+        local primary = (veh:IsA("Model") and veh.PrimaryPart) or seat
+
+        local pos = primary.Position
+        local rx, ry, rz = primary.CFrame:ToOrientation()
+        local uprightCF = CFrame.new(pos + Vector3.new(0, 3, 0)) * CFrame.Angles(0, ry, 0)
+
+        if veh:IsA("Model") and veh.PrimaryPart then
+            veh:SetPrimaryPartCFrame(uprightCF)
+        else
+            primary.CFrame = uprightCF
+        end
+
+        for _, part in pairs(veh:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+                part.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+            end
+        end
+
+        notify("Vehicle","Véhicule remis droit sur ses roues !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.flipVehicle = flipVehicle
+
+createButton("Jump Car (Faire Sauter le Véhicule)", function()
+    jumpCar()
+end, VehicleContent)
+
+createSlider("Puissance Saut Véhicule (Jump Power)", 20, 300, 80, function(val)
+    V.VehicleJumpPower = val
+end, VehicleContent, "VehicleJumpPower")
+
+createToggle("Auto Jump Car (Touche Espace en Voiture)", false, function(enabled)
+    V.VehicleAutoJump = enabled
+    notify("Vehicle", "Auto Jump Car " .. (enabled and "ON (Espace pour sauter)" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, VehicleContent, "VehicleAutoJump")
+
+createButton("Remettre le Véhicule Droit (Auto-Flip)", function()
+    flipVehicle()
+end, VehicleContent)
+
+createButton("Explode / Propulser Véhicule (Touche L)", function()
+    explodeVehicle()
+end, VehicleContent)
+
+function explodeVehicle()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        local seat = hum and hum.SeatPart
+
+        if not seat then return end
+
+        local veh = seat:FindFirstAncestorWhichIsA("Model") or seat.Parent
+        if not veh then return end
+
+        if not seat:IsA("VehicleSeat") then
+            local driverSeat = nil
+            for _, obj in ipairs(veh:GetDescendants()) do
+                if obj:IsA("VehicleSeat") then
+                    if _G.isSeatFree and _G.isSeatFree(obj) then
+                        driverSeat = obj
+                        break
+                    end
+                end
+            end
+
+            if driverSeat then
+                if _G.sitInSeat then
+                    _G.sitInSeat(hum, hrp, driverSeat)
+                else
+                    pcall(function() driverSeat:Sit(hum) end)
+                end
+                task.wait(0.03)
+                seat = hum and hum.SeatPart
+            end
+        end
+
+        if not seat or not seat:IsA("VehicleSeat") then return end
+
+        notify("Vehicle", "Explode Véhicule !", Color3.fromRGB(255, 90, 90))
+
+        local randX = math.random(-30000, 30000)
+        local randY = math.random(20000, 45000)
+        local randZ = math.random(-30000, 30000)
+        local launchVel = Vector3.new(randX, randY, randZ)
+        local launchRot = Vector3.new(math.random(-8000, 8000), math.random(-8000, 8000), math.random(-8000, 8000))
+
+        pcall(function() hum.PlatformStand = true end)
+
+        local bv = Instance.new("BodyVelocity")
+        bv.MaxForce = Vector3.new(1e12, 1e12, 1e12)
+        bv.Velocity = launchVel
+        bv.Parent = hrp
+
+        local bav = Instance.new("BodyAngularVelocity")
+        bav.MaxTorque = Vector3.new(1e12, 1e12, 1e12)
+        bav.AngularVelocity = launchRot
+        bav.Parent = hrp
+
+        local bvSeat = Instance.new("BodyVelocity")
+        bvSeat.MaxForce = Vector3.new(1e12, 1e12, 1e12)
+        bvSeat.Velocity = launchVel
+        bvSeat.Parent = seat
+
+        Debris:AddItem(bv, 0.6)
+        Debris:AddItem(bav, 0.6)
+        Debris:AddItem(bvSeat, 0.6)
+
+        task.spawn(function()
+            local startTime = os.clock()
+            while os.clock() - startTime < 0.6 do
+                pcall(function()
+                    if hrp and hrp.Parent then
+                        hrp.AssemblyLinearVelocity = launchVel
+                        hrp.AssemblyAngularVelocity = launchRot
+                    end
+                    if seat and seat.Parent then
+                        seat.AssemblyLinearVelocity = launchVel
+                        seat.AssemblyAngularVelocity = launchRot
+                    end
+                    for _, p in ipairs(veh:GetDescendants()) do
+                        if p:IsA("BasePart") then
+                            p.AssemblyLinearVelocity = launchVel
+                            p.AssemblyAngularVelocity = launchRot
+                        end
+                    end
+                end)
+                task.wait(0.01)
+            end
+            task.wait(0.2)
+            pcall(function() hum.PlatformStand = false end)
+        end)
+    end)
+end
+_G.explodeVehicle = explodeVehicle
+
+task.spawn(function()
+    local lastSeat = nil
+    while task.wait(0.1) do
+        pcall(function()
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local seat = hum and hum.SeatPart
+            if seat then
+                if seat ~= lastSeat then
+                    lastSeat = seat
+                    if V.VehicleExplodeEnabled == true then
+                        explodeVehicle()
+                    end
+                end
+            else
+                lastSeat = nil
+            end
+        end)
+    end
+end)
+
+function spawnInstantRamp()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+
+        local refCF = seat and seat.CFrame or hrp.CFrame
+        local rampPos = refCF * CFrame.new(0, -1, -12) * CFrame.Angles(math.rad(28), 0, 0)
+
+        local ramp = Instance.new("Part")
+        ramp.Name = "Pearl_InstantRamp"
+        ramp.Size = Vector3.new(14, 1, 24)
+        ramp.CFrame = rampPos
+        ramp.Anchored = true
+        ramp.CanCollide = true
+        ramp.Material = Enum.Material.Neon
+        ramp.Color = Color3.fromRGB(140, 80, 255)
+        ramp.Parent = workspace
+
+        local stroke = Instance.new("SelectionBox")
+        stroke.Color3 = Color3.fromRGB(0, 230, 255)
+        stroke.Adornee = ramp
+        stroke.Parent = ramp
+
+        Debris:AddItem(ramp, 8)
+        notify("Vehicle", "Tremplin Instantané déployé devant vous ! (U)", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.spawnInstantRamp = spawnInstantRamp
+
+createButton("Instant Ramp Spawner (Touche U)", function()
+    spawnInstantRamp()
+end, VehicleContent)
+
+UserInputService.InputBegan:Connect(function(input, gpe)
+    if gpe then return end
+    if input.KeyCode == Enum.KeyCode.U then
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum and hum.SeatPart then
+            spawnInstantRamp()
+        end
+    end
+end)
+
+addConnection(LocalPlayer.CharacterAdded:Connect(function()
+    pcall(function()
+        for _, obj in pairs(workspace:GetChildren()) do
+            if obj.Name == "Pearl_InstantRamp" then
+                obj:Destroy()
+            end
+        end
+    end)
+end))
+
+function toggleCarCarry()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+
+        local targetVeh = nil
+        local targetPos = V.Freecam and Camera.CFrame.Position or hrp.Position
+        
+        local rayOrigin = Camera.CFrame.Position
+        local rayDirection = Camera.CFrame.LookVector * (V.Freecam and 2500 or 200)
+        local params = RaycastParams.new()
+        params.FilterType = Enum.RaycastFilterType.Exclude
+        params.FilterDescendantsInstances = {char}
+        params.IgnoreWater = true
+        
+        local result = workspace:Raycast(rayOrigin, rayDirection, params)
+        if result and result.Instance then
+            local model = result.Instance:FindFirstAncestorWhichIsA("Model")
+            if model then
+                local seat = model:FindFirstChildOfClass("VehicleSeat") or model:FindFirstChildOfClass("Seat")
+                if seat or model:FindFirstChild("Drive") or model:FindFirstChild("Engine") then
+                    targetVeh = model
+                end
+            end
+        end
+
+        if not targetVeh then
+            local closestDist = V.Freecam and 300 or 60
+            for _, obj in pairs(workspace:GetDescendants()) do
+                if obj:IsA("Model") and obj ~= char then
+                    local seat = obj:FindFirstChildOfClass("VehicleSeat") or obj:FindFirstChildOfClass("Seat")
+                    if seat then
+                        local primary = obj.PrimaryPart or seat
+                        local dist = (primary.Position - targetPos).Magnitude
+                        if dist < closestDist then
+                            closestDist = dist
+                            targetVeh = obj
+                        end
+                    end
+                end
+            end
+        end
+
+        if not targetVeh then
+            notify("Vehicle", V.Freecam and "Vise un véhicule avec la Freecam !" or "Approche-toi d'un véhicule (moins de 60 studs) !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+
+        local lookVec = Camera.CFrame.LookVector
+        local launchVel = (lookVec * 450) + Vector3.new(0, 65, 0)
+        local launchRot = Vector3.new(math.random(-35, 35), math.random(-25, 25), math.random(-35, 35))
+
+        pcall(function()
+            for _, part in pairs(targetVeh:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.Anchored = false
+                    part.CanCollide = true
+                    part.LocalTransparencyModifier = 0
+                    part.AssemblyLinearVelocity = launchVel
+                    part.AssemblyAngularVelocity = launchRot
+                end
+            end
+        end)
+
+        notify("Vehicle", "🚀 VÉHICULE PROJETÉ À SUPER VITESSE !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.toggleCarCarry = toggleCarCarry
+
+createButton("Propulser Véhicule Visé (Touche P)", function()
+    toggleCarCarry()
+end, VehicleContent)
+
+function vehicleBoost()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if not seat then
+            notify("Vehicle","Tu dois être dans un véhicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        if V.VehicleBoostVel then
+            pcall(function() V.VehicleBoostVel:Destroy() end)
+            V.VehicleBoostVel = nil
+        end
+        local veh = seat.Parent:IsA("Model") and seat.Parent or seat
+        local root = (veh:IsA("Model") and veh.PrimaryPart) or seat
+        
+        local mode = V.VehicleBoostMode or "Camera"
+        local boostDir
+        if mode == "Vehicle Front" then
+            boostDir = root.CFrame.LookVector
+            if boostDir.Magnitude < 0.001 then boostDir = seat.CFrame.LookVector end
+        else
+            boostDir = Camera.CFrame.LookVector
+            if boostDir.Magnitude < 0.001 then boostDir = seat.CFrame.LookVector end
+        end
+        boostDir = boostDir.Unit
+        local bv = Instance.new("BodyVelocity")
+        bv.Name ="PearlBoostVel"
+        bv.MaxForce = Vector3.new(1e9, 1e9, 1e9)
+        bv.Velocity = boostDir * (V.VehicleBoostSpeed or 250)
+        bv.Parent = root
+        V.VehicleBoostVel = bv
+        Debris:AddItem(bv, 1.2)
+        V.VehicleBoostEnd = os.clock() + 1.2
+        notify("Vehicle","BOOST (" .. mode .. ") !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.vehicleBoost = vehicleBoost
+
+function instantBrake()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if not seat then
+            notify("Vehicle","Tu dois être dans un véhicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        local veh = seat.Parent:IsA("Model") and seat.Parent or seat
+        for _, part in pairs(veh:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+                part.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+            end
+        end
+        if V.VehicleBoostVel then
+            pcall(function() V.VehicleBoostVel:Destroy() end)
+            V.VehicleBoostVel = nil
+        end
+        notify("Vehicle","Freinage instantané !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.instantBrake = instantBrake
+
+createButton("Vehicle Boost (Touche T)", function()
+    vehicleBoost()
+end, VehicleContent)
+createButton("Freinage Instantané (Touche N)", function()
+    instantBrake()
+end, VehicleContent)
+
+
+
+
+createLabel("TENUE DE ROUTE (ANTI-CRASH)", VehicleContent)
+
+createToggle("Anti-Flip Automatique (Auto-Stabilizer)", false, function(enabled)
+    V.VehicleAutoAntiFlip = enabled
+    notify("Vehicle", "Anti-Flip Auto " .. (enabled and "ACTIF" or "DESACTIVE"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, VehicleContent, "VehicleAutoAntiFlip")
+
+createLabel("FRANCHISSEMENT SURNATUREL (WATER & WALL)", VehicleContent)
+
+do
+local vehicleWaterPlate = nil
+createToggle("Jesus Car (Rouler sur l'eau)", false, function(enabled)
+    V.VehicleWaterDrive = enabled
+    if not enabled and vehicleWaterPlate and vehicleWaterPlate.Parent then
+        pcall(function() vehicleWaterPlate:Destroy() end)
+        vehicleWaterPlate = nil
+    end
+    notify("Vehicle", "Jesus Car " .. (enabled and "ACTIF" or "DESACTIVE"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, VehicleContent, "VehicleWaterDrive")
+
+createLabel("CONTROLE & TACTIQUE VEHICULE", VehicleContent)
+
+
+
+local origVehTransparency = {}
+
+local function toggleVehicleInvisible(forcedState)
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if not seat and not V._invisVehModel then
+            notify("Vehicle", "Tu dois être assis dans un véhicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        local veh = (seat and (seat:FindFirstAncestorOfClass("Model") or seat.Parent)) or V._invisVehModel
+        if not veh then return end
+
+        local newState = (forcedState ~= nil) and forcedState or not V.VehicleInvisibleActive
+        V.VehicleInvisibleActive = newState
+
+        if newState then
+            V._invisVehModel = veh
+            for _, part in pairs(veh:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    if origVehTransparency[part] == nil then
+                        origVehTransparency[part] = part.Transparency
+                    end
+                    part.Transparency = 1
+                    part.CastShadow = false
+                elseif part:IsA("Decal") or part:IsA("Texture") then
+                    if origVehTransparency[part] == nil then
+                        origVehTransparency[part] = part.Transparency
+                    end
+                    part.Transparency = 1
+                elseif part:IsA("SurfaceGui") or part:IsA("BillboardGui") or part:IsA("ParticleEmitter") or part:IsA("Light") then
+                    part.Enabled = false
+                end
+            end
+            notify("Vehicle", "Ghost Car ACTIF (Véhicule invisible)", Color3.fromRGB(80, 200, 120))
+        else
+            if V._invisVehModel then
+                for part, origTr in pairs(origVehTransparency) do
+                    if part and part.Parent then
+                        pcall(function()
+                            part.Transparency = origTr
+                            if part:IsA("BasePart") then part.CastShadow = true end
+                            if part:IsA("SurfaceGui") or part:IsA("BillboardGui") or part:IsA("ParticleEmitter") or part:IsA("Light") then
+                                part.Enabled = true
+                            end
+                        end)
+                    end
+                end
+            end
+            origVehTransparency = {}
+            V._invisVehModel = nil
+            notify("Vehicle", "Ghost Car DÉSACTIVÉ", Color3.fromRGB(255, 90, 90))
+        end
+    end)
+end
+_G.toggleVehicleInvisible = toggleVehicleInvisible
+KeybindCallbacks["VehicleInvisible"] = function() toggleVehicleInvisible() end
+
+local function deleteCurrentVehicle()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if not seat then
+            notify("Vehicle", "Tu dois être assis dans un véhicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        local veh = seat:FindFirstAncestorOfClass("Model") or (seat.Parent:IsA("Model") and seat.Parent or seat)
+        hum.Sit = false
+        task.wait(0.05)
+        pcall(function() veh:Destroy() end)
+        notify("Vehicle", "Véhicule supprimé avec succès !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.deleteCurrentVehicle = deleteCurrentVehicle
+KeybindCallbacks["VehicleDelete"] = function() deleteCurrentVehicle() end
+
+
+do
+    local delCard = createCard(VehicleContent, 0, 44)
+    local delTitle = Instance.new("TextLabel")
+    delTitle.Size = UDim2.new(0.6, 0, 1, 0)
+    delTitle.Position = UDim2.new(0, 14, 0, 0)
+    delTitle.BackgroundTransparency = 1
+    delTitle.Text = "Supprimer le Véhicule (Delete)"
+    delTitle.TextColor3 = theme.text
+    delTitle.Font = Enum.Font.GothamMedium
+    delTitle.TextSize = 12
+    delTitle.TextXAlignment = Enum.TextXAlignment.Left
+    delTitle.Parent = delCard
+
+    local delBtn = Instance.new("TextButton")
+    delBtn.Size = UDim2.new(0, 70, 0, 26)
+    delBtn.Position = UDim2.new(1, -164, 0.5, -13)
+    delBtn.BackgroundColor3 = Color3.fromRGB(55, 20, 28)
+    delBtn.BorderSizePixel = 0
+    delBtn.Text = "Delete"
+    delBtn.TextColor3 = Color3.fromRGB(255, 90, 100)
+    delBtn.Font = Enum.Font.GothamBold
+    delBtn.TextSize = 11
+    delBtn.Parent = delCard
+    makeCorner(delBtn, 6)
+    makeStroke(delBtn, Color3.fromRGB(210, 48, 62), 1)
+
+    local delKeyBtn = Instance.new("TextButton")
+    delKeyBtn.Size = UDim2.new(0, 80, 0, 26)
+    delKeyBtn.Position = UDim2.new(1, -88, 0.5, -13)
+    delKeyBtn.BackgroundColor3 = theme.cardHover
+    delKeyBtn.BorderSizePixel = 0
+    delKeyBtn.Text = (Keybinds.VehicleDelete and Keybinds.VehicleDelete ~= Enum.KeyCode.Unknown) and Keybinds.VehicleDelete.Name or "Aucun"
+    delKeyBtn.TextColor3 = theme.accent
+    delKeyBtn.Font = Enum.Font.GothamBold
+    delKeyBtn.TextSize = 11
+    delKeyBtn.Parent = delCard
+    makeCorner(delKeyBtn, 6)
+    local dStroke = makeStroke(delKeyBtn, theme.border, 1)
+
+    KeybindButtons["VehicleDelete"] = delKeyBtn
+    delBtn.MouseButton1Click:Connect(function()
+        playClick()
+        deleteCurrentVehicle()
+    end)
+    delKeyBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        KeybindSystem.Binding = true
+        KeybindSystem.BindingName = "VehicleDelete"
+        KeybindSystem.BindingBtn = delKeyBtn
+        delKeyBtn.Text = "Press..."
+    end)
+    registerSearchCard(delCard, "Delete Supprimer Vehicule Detruire Car", VehicleContent)
+end
+
+
+do
+    local invCard = createCard(VehicleContent, 0, 44)
+    local invTitle = Instance.new("TextLabel")
+    invTitle.Size = UDim2.new(0.6, 0, 1, 0)
+    invTitle.Position = UDim2.new(0, 14, 0, 0)
+    invTitle.BackgroundTransparency = 1
+    invTitle.Text = "Véhicule Invisible (Ghost Car)"
+    invTitle.TextColor3 = theme.text
+    invTitle.Font = Enum.Font.GothamMedium
+    invTitle.TextSize = 12
+    invTitle.TextXAlignment = Enum.TextXAlignment.Left
+    invTitle.Parent = invCard
+
+    local invBtn = Instance.new("TextButton")
+    invBtn.Size = UDim2.new(0, 70, 0, 26)
+    invBtn.Position = UDim2.new(1, -164, 0.5, -13)
+    invBtn.BackgroundColor3 = theme.cardHover
+    invBtn.BorderSizePixel = 0
+    invBtn.Text = "Ghost"
+    invBtn.TextColor3 = theme.accent
+    invBtn.Font = Enum.Font.GothamBold
+    invBtn.TextSize = 11
+    invBtn.Parent = invCard
+    makeCorner(invBtn, 6)
+    makeStroke(invBtn, theme.border, 1)
+
+    local invKeyBtn = Instance.new("TextButton")
+    invKeyBtn.Size = UDim2.new(0, 80, 0, 26)
+    invKeyBtn.Position = UDim2.new(1, -88, 0.5, -13)
+    invKeyBtn.BackgroundColor3 = theme.cardHover
+    invKeyBtn.BorderSizePixel = 0
+    invKeyBtn.Text = (Keybinds.VehicleInvisible and Keybinds.VehicleInvisible ~= Enum.KeyCode.Unknown) and Keybinds.VehicleInvisible.Name or "Aucun"
+    invKeyBtn.TextColor3 = theme.accent
+    invKeyBtn.Font = Enum.Font.GothamBold
+    invKeyBtn.TextSize = 11
+    invKeyBtn.Parent = invCard
+    makeCorner(invKeyBtn, 6)
+    local iStroke = makeStroke(invKeyBtn, theme.border, 1)
+
+    KeybindButtons["VehicleInvisible"] = invKeyBtn
+    invBtn.MouseButton1Click:Connect(function()
+        playClick()
+        toggleVehicleInvisible()
+        invBtn.TextColor3 = V.VehicleInvisibleActive and Color3.fromRGB(80, 220, 140) or theme.accent
+    end)
+    invKeyBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        KeybindSystem.Binding = true
+        KeybindSystem.BindingName = "VehicleInvisible"
+        KeybindSystem.BindingBtn = invKeyBtn
+        invKeyBtn.Text = "Press..."
+    end)
+    registerSearchCard(invCard, "Vehicule Invisible Ghost Car Transparent", VehicleContent)
+end
+
+
+
+local function toggleVehicleFreeze(enable)
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if not seat and not V._lastAnchoredRoot then
+            notify("Vehicle", "Tu dois etre dans un vehicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        local veh = seat and (seat.Parent:IsA("Model") and seat.Parent or seat) or V._lastAnchoredVeh
+        local root = seat and (veh:IsA("Model") and (veh.PrimaryPart or seat) or seat) or V._lastAnchoredRoot
+        if not root then return end
+
+        local shouldFreeze = (enable ~= nil) and enable or (not root.Anchored)
+        V.VehicleAnchorFreeze = shouldFreeze
+
+        if shouldFreeze then
+            V._lastAnchoredVeh = veh
+            V._lastAnchoredRoot = root
+            for _, p in pairs(veh:GetDescendants()) do
+                if p:IsA("BasePart") then
+                    p.AssemblyLinearVelocity = Vector3.zero
+                    p.AssemblyAngularVelocity = Vector3.zero
+                    p.Anchored = true
+                end
+            end
+            root.Anchored = true
+            notify("Vehicle", "Vehicule Ancre / Fige (Sky Parking) !", Color3.fromRGB(80, 200, 120))
+        else
+            for _, p in pairs(veh:GetDescendants()) do
+                if p:IsA("BasePart") then
+                    p.Anchored = false
+                end
+            end
+            root.Anchored = false
+            V._lastAnchoredVeh = nil
+            V._lastAnchoredRoot = nil
+            notify("Vehicle", "Vehicule Libere / Defreeze !", Color3.fromRGB(255, 165, 0))
+        end
+
+        if _G.updateVehicleFreezeUI then
+            _G.updateVehicleFreezeUI(shouldFreeze)
+        end
+    end)
+end
+_G.toggleVehicleFreeze = toggleVehicleFreeze
+
+
+local freezeCard = createCard(VehicleContent, 0, 48)
+
+local freezeTitle = Instance.new("TextLabel")
+freezeTitle.Size = UDim2.new(1, -165, 1, 0)
+freezeTitle.Position = UDim2.new(0, 14, 0, 0)
+freezeTitle.BackgroundTransparency = 1
+freezeTitle.Text = "Ancrage / Freeze (Sky Parking)"
+freezeTitle.TextColor3 = Colors.Text
+freezeTitle.Font = Enum.Font.GothamMedium
+freezeTitle.TextSize = 12
+freezeTitle.TextXAlignment = Enum.TextXAlignment.Left
+freezeTitle.ZIndex = 8
+freezeTitle.Parent = freezeCard
+
+local freezeKeyBtn = Instance.new("TextButton")
+freezeKeyBtn.Size = UDim2.new(0, 72, 0, 26)
+freezeKeyBtn.Position = UDim2.new(1, -140, 0.5, -13)
+freezeKeyBtn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+freezeKeyBtn.BorderSizePixel = 0
+freezeKeyBtn.Text = (Keybinds.VehicleFreeze and Keybinds.VehicleFreeze ~= Enum.KeyCode.Unknown) and Keybinds.VehicleFreeze.Name or "[None]"
+freezeKeyBtn.TextColor3 = Colors.Accent
+freezeKeyBtn.Font = Enum.Font.GothamBold
+freezeKeyBtn.TextSize = 11
+freezeKeyBtn.ZIndex = 8
+freezeKeyBtn.Parent = freezeCard
+makeCorner(freezeKeyBtn, 6)
+local fkbStroke = makeStroke(freezeKeyBtn, Colors.Border, 1)
+
+freezeKeyBtn.MouseEnter:Connect(function()
+    if not (KeybindSystem.Binding and KeybindSystem.BindingName == "VehicleFreeze") then
+        fkbStroke.Color = Colors.Accent
+    end
+end)
+freezeKeyBtn.MouseLeave:Connect(function()
+    if not (KeybindSystem.Binding and KeybindSystem.BindingName == "VehicleFreeze") then
+        fkbStroke.Color = Colors.Border
+    end
+end)
+
+freezeKeyBtn.MouseButton1Click:Connect(function()
+    pcall(function() GuiService.SelectedObject = nil end)
+    KeybindSystem.Binding = true
+    KeybindSystem.BindingName = "VehicleFreeze"
+    KeybindSystem.BindingBtn = freezeKeyBtn
+    freezeKeyBtn.Text = "Press..."
+    freezeKeyBtn.BackgroundColor3 = Colors.Accent
+    freezeKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    fkbStroke.Color = Colors.Accent
+end)
+
+KeybindButtons["VehicleFreeze"] = freezeKeyBtn
+KeybindCallbacks["VehicleFreeze"] = function()
+    toggleVehicleFreeze()
+end
+
+local freezeToggleBtn = Instance.new("TextButton")
+freezeToggleBtn.Size = UDim2.new(0, 52, 0, 24)
+freezeToggleBtn.Position = UDim2.new(1, -62, 0.5, -12)
+freezeToggleBtn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+freezeToggleBtn.BorderSizePixel = 0
+freezeToggleBtn.Text = "OFF"
+freezeToggleBtn.TextColor3 = Colors.TextDim
+freezeToggleBtn.Font = Enum.Font.GothamBold
+freezeToggleBtn.TextSize = 10
+freezeToggleBtn.AutoButtonColor = false
+freezeToggleBtn.ZIndex = 8
+freezeToggleBtn.Parent = freezeCard
+makeCorner(freezeToggleBtn, 6)
+local ftStroke = makeStroke(freezeToggleBtn, Colors.Border, 1)
+
+local function updateFreezeBtnState(active)
+    if active then
+        freezeToggleBtn.Text = "ON"
+        freezeToggleBtn.TextColor3 = Colors.Success
+        freezeToggleBtn.BackgroundColor3 = Colors.CardActive
+        ftStroke.Color = Colors.Success
+    else
+        freezeToggleBtn.Text = "OFF"
+        freezeToggleBtn.TextColor3 = Colors.TextDim
+        freezeToggleBtn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+        ftStroke.Color = Colors.Border
+    end
+end
+_G.updateVehicleFreezeUI = updateFreezeBtnState
+
+freezeToggleBtn.MouseButton1Click:Connect(function()
+    playClick()
+    local newState = not V.VehicleAnchorFreeze
+    toggleVehicleFreeze(newState)
+    updateFreezeBtnState(newState)
+end)
+
+registerSearchCard(freezeCard, "Ancrage Freeze Vehicule Sky Parking Bind Keybind", VehicleContent)
+
+local lastDrivenSeat = nil
+local function ejectFromVehicle()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        local seat = hum and hum.SeatPart
+        if not seat or not hrp then
+            notify("Vehicle", "Tu dois etre assis dans un vehicule !", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        lastDrivenSeat = seat
+        hum.Sit = false
+        task.wait(0.04)
+        hrp.CFrame = hrp.CFrame + Vector3.new(0, 35, 0)
+        hrp.AssemblyLinearVelocity = Vector3.new(hrp.AssemblyLinearVelocity.X, 25, hrp.AssemblyLinearVelocity.Z)
+        notify("Vehicle", "Ejection Tactique reussie (+35 studs) !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.ejectFromVehicle = ejectFromVehicle
+
+local function autoRecallToVehicle()
+    pcall(function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hrp or not hum then return end
+
+        local targetSeat = lastDrivenSeat
+        if not targetSeat or not targetSeat.Parent then
+            local closestDist = 150
+            for _, obj in pairs(workspace:GetDescendants()) do
+                if obj:IsA("VehicleSeat") then
+                    local dist = (obj.Position - hrp.Position).Magnitude
+                    if dist < closestDist then
+                        closestDist = dist
+                        targetSeat = obj
+                    end
+                end
+            end
+        end
+
+        if not targetSeat or not targetSeat.Parent then
+            notify("Vehicle", "Aucun vehicule a rappeler a proximite !", Color3.fromRGB(255, 90, 90))
+            return
+        end
+
+        hrp.CFrame = targetSeat.CFrame + Vector3.new(0, 2.5, 0)
+        task.wait(0.05)
+        if _G.sitInSeat then
+            _G.sitInSeat(hum, hrp, targetSeat)
+        else
+            targetSeat:Sit(hum)
+        end
+        lastDrivenSeat = targetSeat
+        notify("Vehicle", "Retour automatique au volant !", Color3.fromRGB(80, 200, 120))
+    end)
+end
+_G.autoRecallToVehicle = autoRecallToVehicle
+
+createButton("Ejection Tactique (Eject 35 studs)", function()
+    ejectFromVehicle()
+end, VehicleContent)
+
+createButton("Auto-Recall (Retour au Volant)", function()
+    autoRecallToVehicle()
+end, VehicleContent)
+end
+
+if V.VehicleBoostHoldConn then V.VehicleBoostHoldConn:Disconnect() end
+UserInputService.InputBegan:Connect(function(input, gpe)
+    if not gpe and input.KeyCode == Enum.KeyCode.Space then
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum and hum.SeatPart and (V.VehicleAutoJump ~= false) then
+            jumpCar(V.VehicleJumpPower or 80)
+        end
+    end
+end)
+
+V.VehicleBoostHoldConn = UserInputService.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Keybinds.VehicleBoost then
+        vehicleBoost()
+        if V.VehicleBoostHoldTask then return end
+        V.VehicleBoostHoldTask = task.spawn(function()
+            while UserInputService:IsKeyDown(Keybinds.VehicleBoost) do
+                task.wait(0.15)
+                vehicleBoost()
+            end
+            V.VehicleBoostHoldTask = nil
+        end)
+    end
+end)
+if V.VehicleBoostEndConn then V.VehicleBoostEndConn:Disconnect() end
+V.VehicleBoostEndConn = UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Keybinds.VehicleBoost then
+        if V.VehicleBoostHoldTask then
+            task.cancel(V.VehicleBoostHoldTask)
+            V.VehicleBoostHoldTask = nil
+        end
+    end
+end)
+
+
+
+
+if AutoFarmContent then
+    createLabel("AUTO FARM ARGENT (DISTANCE & VITESSE BOUCLE)", AutoFarmContent)
+
+    V.CarAutoFarmMoney = false
+    V.CarFarmSpeed = 400
+    V.CarFarmDistance = 100
+    V.CarFarmNoclip = true
+    V.CarFarmAntiFlip = true
+    V.CarFarmRemoveWheels = true
+
+    local function removeVehicleWheels(veh)
+        if not veh then return end
+        for _, obj in ipairs(veh:GetDescendants()) do
+            if obj:IsA("BasePart") then
+                local nm = string.lower(obj.Name)
+                if nm:find("wheel") or nm:find("tire") or nm:find("roue") or nm == "fl" or nm == "fr" or nm == "rl" or nm == "rr" or nm:find("spring") or nm:find("cylind") then
+                    pcall(function()
+                        obj.Transparency = 1
+                        obj.CanCollide = false
+                        obj.Massless = true
+                        obj:Destroy()
+                    end)
+                end
+            elseif obj:IsA("Model") then
+                local nm = string.lower(obj.Name)
+                if nm:find("wheel") or nm:find("tire") or nm:find("roue") or nm:find("wheels") or nm:find("roues") then
+                    pcall(function()
+                        for _, p in ipairs(obj:GetDescendants()) do
+                            if p:IsA("BasePart") then
+                                p.Transparency = 1
+                                p.CanCollide = false
+                                p.Massless = true
+                            end
+                        end
+                        obj:Destroy()
+                    end)
+                end
+            end
+        end
+    end
+
+    local farmMoneyConn = nil
+    local farmMoneyStartCF = nil
+    local farmDistanceTraveled = 0
+
+    local function getMyVehicle()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local seat = hum and hum.SeatPart
+        if seat and (seat:IsA("VehicleSeat") or seat:IsA("Seat")) then
+            local veh = seat:FindFirstAncestorOfClass("Model") or seat.Parent
+            local root = veh.PrimaryPart or seat:FindFirstChild("Body") or (seat.Parent and seat.Parent:FindFirstChild("Body")) or seat
+            if veh and not veh.PrimaryPart and root:IsA("BasePart") then
+                pcall(function() veh.PrimaryPart = root end)
+            end
+            return veh, seat, root
+        end
+        return nil, nil, nil
+    end
+
+    local function applyVehicleNoclip(veh, enabled)
+        if not veh then return end
+        for _, part in ipairs(veh:GetDescendants()) do
+            if part:IsA("BasePart") then
+                if enabled then
+                    part.CanCollide = false
+                else
+                    local pName = string.lower(part.Name)
+                    if pName:find("wheel") or pName:find("tire") or pName:find("roue") then
+                        part.CanCollide = true
+                    end
+                end
+            end
+        end
+    end
+
+    createToggle("Auto Farm Argent (Boucle 100m)", false, function(enabled)
+        V.CarAutoFarmMoney = enabled
+        farmMoneyStartCF = nil
+        farmDistanceTraveled = 0
+        if farmMoneyConn then
+            farmMoneyConn:Disconnect()
+            farmMoneyConn = nil
+        end
+        if enabled then
+            farmMoneyConn = RunService.Heartbeat:Connect(function(dt)
+                if not V.CarAutoFarmMoney then return end
+                local veh, seat, root = getMyVehicle()
+                if not veh or not root then
+                    farmMoneyStartCF = nil
+                    return
+                end
+
+                if V.CarFarmNoclip then
+                    applyVehicleNoclip(veh, true)
+                end
+                if V.CarFarmRemoveWheels then
+                    removeVehicleWheels(veh)
+                end
+
+                if not farmMoneyStartCF then
+                    farmMoneyStartCF = root.CFrame
+                    farmDistanceTraveled = 0
+                end
+
+                local look = farmMoneyStartCF.LookVector
+                local flatLook = Vector3.new(look.X, 0, look.Z)
+                if flatLook.Magnitude > 0.05 then
+                    flatLook = flatLook.Unit
+                else
+                    flatLook = Vector3.new(0, 0, 1)
+                end
+
+                local speedStuds = (V.CarFarmSpeed or 400)
+                local maxDistStuds = (V.CarFarmDistance or 100) * 3.571
+
+                farmDistanceTraveled = farmDistanceTraveled + (speedStuds * dt)
+                if farmDistanceTraveled >= maxDistStuds then
+                    root.CFrame = farmMoneyStartCF
+                    farmDistanceTraveled = 0
+                else
+                    root.CFrame = farmMoneyStartCF + (flatLook * farmDistanceTraveled)
+                end
+
+                root.AssemblyLinearVelocity = flatLook * speedStuds
+                if V.CarFarmAntiFlip then
+                    root.AssemblyAngularVelocity = Vector3.zero
+                end
+
+                if seat:IsA("VehicleSeat") then
+                    seat.Throttle = 1
+                    pcall(function() seat.ThrottleFloat = 1 end)
+                end
+            end)
+            notify("Auto Farm", "Auto Farm Argent ON (Monte dans une voiture)", Color3.fromRGB(80, 200, 120))
+        else
+            farmMoneyStartCF = nil
+            pcall(function()
+                local veh, _, root = getMyVehicle()
+                if root then
+                    root.AssemblyLinearVelocity = Vector3.zero
+                    root.AssemblyAngularVelocity = Vector3.zero
+                end
+                if veh then
+                    applyVehicleNoclip(veh, false)
+                end
+            end)
+            notify("Auto Farm", "Auto Farm Argent OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end, AutoFarmContent, "CarAutoFarmMoney")
+
+    createSlider("Vitesse Farm (Studs/s)", 100, 1000, 400, function(val)
+        V.CarFarmSpeed = val
+    end, AutoFarmContent, "CarFarmSpeed")
+
+    createSlider("Distance Boucle (Mètres)", 30, 300, 100, function(val)
+        V.CarFarmDistance = val
+    end, AutoFarmContent, "CarFarmDistance")
+
+    createToggle("Noclip Véhicule pendant Farm", true, function(enabled)
+        V.CarFarmNoclip = enabled
+        if not enabled then
+            local veh = select(1, getMyVehicle())
+            if veh then applyVehicleNoclip(veh, false) end
+        end
+    end, AutoFarmContent, "CarFarmNoclip")
+
+    createToggle("Stabilisateur Anti-Retournement", true, function(enabled)
+        V.CarFarmAntiFlip = enabled
+    end, AutoFarmContent, "CarFarmAntiFlip")
+
+    createToggle("Enlever les Roues du Véhicule", true, function(enabled)
+        V.CarFarmRemoveWheels = enabled
+        if enabled then
+            local veh = select(1, getMyVehicle())
+            if veh then removeVehicleWheels(veh) end
+        end
+    end, AutoFarmContent, "CarFarmRemoveWheels")
+
+    createButton("Enlever les Roues", function()
+        local veh = select(1, getMyVehicle())
+        if veh then removeVehicleWheels(veh) end
+    end, AutoFarmContent, "Active")
+
+    
+end
+
+task.spawn(function()
+    while task.wait(0.05) do
+        pcall(function()
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local seat = hum and hum.SeatPart
+            if seat and seat:IsA("VehicleSeat") then
+                if not seat:GetAttribute("_PearlOrigMaxSpeed") then
+                    seat:SetAttribute("_PearlOrigMaxSpeed", seat.MaxSpeed)
+                    seat:SetAttribute("_PearlOrigTorque", seat.Torque)
+                end
+                local origSpeed = seat:GetAttribute("_PearlOrigMaxSpeed") or seat.MaxSpeed
+                local origTorque = seat:GetAttribute("_PearlOrigTorque") or seat.Torque
+
+                if V.VehicleMaxSpeed and V.VehicleMaxSpeed > 0 then
+                    seat.MaxSpeed = V.VehicleMaxSpeed
+                    seat.Torque = math.max(origTorque, V.VehicleMaxSpeed * 5)
+
+                    local isForward = UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+                    local isBackward = UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down)
+
+                    if isForward and not isBackward then
+                        local lookVec = seat.CFrame.LookVector
+                        local fwdDir = Vector3.new(lookVec.X, 0, lookVec.Z).Unit
+                        local currentVel = seat.AssemblyLinearVelocity
+                        local hSpeed = Vector3.new(currentVel.X, 0, currentVel.Z).Magnitude
+                        if hSpeed < V.VehicleMaxSpeed then
+                            local boostForce = math.clamp((V.VehicleMaxSpeed - hSpeed) * 0.1, 2, 40)
+                            seat.AssemblyLinearVelocity = currentVel + fwdDir * boostForce
+                        end
+                    elseif isBackward and not isForward then
+                        local lookVec = seat.CFrame.LookVector
+                        local bwdDir = -Vector3.new(lookVec.X, 0, lookVec.Z).Unit
+                        local currentVel = seat.AssemblyLinearVelocity
+                        local hSpeed = Vector3.new(currentVel.X, 0, currentVel.Z).Magnitude
+                        if hSpeed < (V.VehicleMaxSpeed * 0.4) then
+                            seat.AssemblyLinearVelocity = currentVel + bwdDir * 5
+                        end
+                    end
+                elseif V.VehicleSpeed and V.VehicleSpeed > 1 then
+                    seat.MaxSpeed = origSpeed * V.VehicleSpeed
+                    seat.Torque = origTorque * V.VehicleSpeed
+
+                    local isForward = UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+                    local isBackward = UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down)
+
+                    if isForward and not isBackward then
+                        local lookVec = seat.CFrame.LookVector
+                        local fwdDir = Vector3.new(lookVec.X, 0, lookVec.Z).Unit
+                        local currentVel = seat.AssemblyLinearVelocity
+                        local hSpeed = Vector3.new(currentVel.X, 0, currentVel.Z).Magnitude
+                        if hSpeed < (40 * V.VehicleSpeed) then
+                            seat.AssemblyLinearVelocity = currentVel + fwdDir * ((V.VehicleSpeed - 1) * 2)
+                        end
+                    elseif isBackward and not isForward then
+                        local lookVec = seat.CFrame.LookVector
+                        local bwdDir = -Vector3.new(lookVec.X, 0, lookVec.Z).Unit
+                        local currentVel = seat.AssemblyLinearVelocity
+                        local hSpeed = Vector3.new(currentVel.X, 0, currentVel.Z).Magnitude
+                        if hSpeed < (40 * V.VehicleSpeed) then
+                            seat.AssemblyLinearVelocity = currentVel + bwdDir * ((V.VehicleSpeed - 1) * 2)
+                        end
+                    end
+                else
+                    seat.MaxSpeed = origSpeed
+                    seat.Torque = origTorque
+                end
+            end
+        end)
+        if V.VehicleFly then
+            V._VehFlyCleanedUp = false
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local seat = hum and hum.SeatPart
+                if seat then
+                    local root = seat.Parent:IsA("Model") and (seat.Parent.PrimaryPart or seat) or seat
+                    local vehModel = seat.Parent:IsA("Model") and seat.Parent or nil
+                    
+                    local bg = root:FindFirstChild("VehFlyGyro") or Instance.new("BodyGyro")
+                    bg.Name ="VehFlyGyro"
+                    bg.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+                    bg.P = 9e4
+                    bg.D = 500
+                    bg.CFrame = Camera.CFrame
+                    bg.Parent = root
+                    
+                    local bv = root:FindFirstChild("VehFlyVel") or Instance.new("BodyVelocity")
+                    bv.Name ="VehFlyVel"
+                    bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+                    bv.Parent = root
+                    
+                    local rootVel = root.AssemblyLinearVelocity
+                    if vehModel then
+                        for _, part in pairs(vehModel:GetDescendants()) do
+                            if part:IsA("BasePart") then
+                                part.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+                                part.AssemblyLinearVelocity = rootVel
+                            end
+                        end
+                    end
+                    
+                    local camCF = Camera.CFrame
+                    local moveDir = Vector3.new()
+                    
+                    if UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up) then
+                        moveDir = moveDir + camCF.LookVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left) then
+                        moveDir = moveDir - camCF.RightVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down) then
+                        moveDir = moveDir - camCF.LookVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right) then
+                        moveDir = moveDir + camCF.RightVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.RightShift) or UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+                        moveDir = moveDir + Vector3.new(0, 1, 0)
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.RightControl) then
+                        moveDir = moveDir - Vector3.new(0, 1, 0)
+                    end
+                    
+                    if moveDir.Magnitude > 0 then
+                        bv.Velocity = moveDir.Unit * (V.VehicleFlySpeed or 150)
+                    else
+                        bv.Velocity = Vector3.new(0, 0, 0)
+                    end
+                    bg.CFrame = camCF
+                end
+            end)
+        elseif not V._VehFlyCleanedUp then
+            V._VehFlyCleanedUp = true
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local seat = hum and hum.SeatPart
+                if seat then
+                    local root = seat.Parent:IsA("Model") and (seat.Parent.PrimaryPart or seat) or seat
+                    if root:FindFirstChild("VehFlyGyro") then root.VehFlyGyro:Destroy() end
+                    if root:FindFirstChild("VehFlyVel") then root.VehFlyVel:Destroy() end
+                end
+            end)
+        end
+        
+        if V.VehicleNoclip then
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local seat = hum and hum.SeatPart
+                if seat then
+                    local veh = seat:FindFirstAncestorOfClass("Model") or (seat.Parent:IsA("Model") and seat.Parent or seat)
+                    if veh then
+                        for _, part in ipairs(veh:GetDescendants()) do
+                            if part:IsA("BasePart") then
+                                local pName = string.lower(part.Name)
+                                local isWheel = pName:find("wheel") or pName:find("tire") or pName:find("roue") or pName:find("cylind") or pName:find("rim")
+                                if isWheel then
+                                    part.CanCollide = true
+                                else
+                                    part.CanCollide = false
+                                end
+                            end
+                        end
+                    end
+                    if char then
+                        for _, p in ipairs(char:GetDescendants()) do
+                            if p:IsA("BasePart") then
+                                p.CanCollide = false
+                            end
+                        end
+                    end
+                end
+            end)
+        end
+
+
+
+        
+        if V.VehicleAutoAntiFlip then
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local seat = hum and hum.SeatPart
+                if seat then
+                    local vehModel = seat.Parent:IsA("Model") and seat.Parent or nil
+                    local root = (vehModel and vehModel.PrimaryPart) or seat
+                    local up = root.CFrame.UpVector
+                    if up.Y < 0.55 then
+                        local cf = root.CFrame
+                        local look = cf.LookVector
+                        local flatLook = Vector3.new(look.X, 0, look.Z)
+                        if flatLook.Magnitude < 0.05 then flatLook = Vector3.new(0, 0, -1) else flatLook = flatLook.Unit end
+                        local targetCF = CFrame.lookAt(root.Position + Vector3.new(0, 1.2, 0), root.Position + Vector3.new(0, 1.2, 0) + flatLook)
+                        if vehModel and vehModel.PrimaryPart then
+                            vehModel:SetPrimaryPartCFrame(targetCF)
+                        else
+                            root.CFrame = targetCF
+                        end
+                        root.AssemblyAngularVelocity = Vector3.new(0, root.AssemblyAngularVelocity.Y, 0)
+                    end
+                end
+            end)
+        end
+
+
+
+        
+        if V.VehicleWaterDrive then
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local seat = hum and hum.SeatPart
+                if seat then
+                    local vehModel = seat.Parent:IsA("Model") and seat.Parent or nil
+                    local root = (vehModel and vehModel.PrimaryPart) or seat
+                    local rootPos = root.Position
+
+                    local rayParams = RaycastParams.new()
+                    rayParams.FilterDescendantsInstances = { char, (vehModel or seat.Parent) }
+                    rayParams.FilterType = Enum.RaycastFilterType.Exclude
+                    rayParams.IgnoreWater = false
+
+                    local rayResult = workspace:Raycast(rootPos + Vector3.new(0, 3, 0), Vector3.new(0, -30, 0), rayParams)
+                    local isWater = false
+                    local waterY = nil
+
+                    if rayResult then
+                        if rayResult.Material == Enum.Material.Water or (rayResult.Instance and (rayResult.Instance.Name:lower():find("water") or rayResult.Instance.Material == Enum.Material.Water)) then
+                            isWater = true
+                            waterY = rayResult.Position.Y
+                        end
+                    end
+
+                    if isWater and waterY then
+                        if not vehicleWaterPlate or not vehicleWaterPlate.Parent then
+                            vehicleWaterPlate = Instance.new("Part")
+                            vehicleWaterPlate.Name = "NebulaVehicleWaterPlate"
+                            vehicleWaterPlate.Size = Vector3.new(24, 1.2, 34)
+                            vehicleWaterPlate.Transparency = 1
+                            vehicleWaterPlate.Anchored = true
+                            vehicleWaterPlate.CanCollide = true
+                            vehicleWaterPlate.Material = Enum.Material.SmoothPlastic
+                            vehicleWaterPlate.Parent = workspace
+                        end
+                        vehicleWaterPlate.CFrame = CFrame.new(rootPos.X, waterY - 0.5, rootPos.Z) * CFrame.Angles(0, math.rad(root.Orientation.Y), 0)
+                    else
+                        if vehicleWaterPlate and vehicleWaterPlate.Parent then
+                            vehicleWaterPlate.CFrame = CFrame.new(0, -9999, 0)
+                        end
+                    end
+                end
+            end)
+        elseif not V.VehicleWaterDrive and vehicleWaterPlate then
+            pcall(function() vehicleWaterPlate:Destroy() end)
+            vehicleWaterPlate = nil
+        end
+
+
+
+
+    end
+end)
+
+initStep = "cablage Settings"
+
+
+function updateThemeAccent(col)
+    V.AccentColor = col
+    if setAccentColor then
+        pcall(function() setAccentColor(col) end)
+    end
+    notify("Theme","Couleur d'accentuation mise à jour !", col)
+end
+
+do
+    local KeybindHUDFrame = Instance.new("Frame")
+    KeybindHUDFrame.Name ="PearlKeybindHUD"
+    KeybindHUDFrame.Size = UDim2.new(0, 200, 0, 230)
+    KeybindHUDFrame.Position = UDim2.new(1, -210, 0.25, 0)
+    KeybindHUDFrame.BackgroundColor3 = theme.panel
+    KeybindHUDFrame.BackgroundTransparency = 0.05
+    KeybindHUDFrame.BorderSizePixel = 0
+    KeybindHUDFrame.Visible = false
+    KeybindHUDFrame.Active = true
+    KeybindHUDFrame.Draggable = true
+    KeybindHUDFrame.Parent = ScreenGui
+
+    makeCorner(KeybindHUDFrame, 12)
+    makeStroke(KeybindHUDFrame, theme.border, 1.2)
+
+    local khHeader = Instance.new("Frame")
+    khHeader.Size = UDim2.new(1, -12, 0, 34)
+    khHeader.Position = UDim2.new(0, 6, 0, 6)
+    khHeader.BackgroundColor3 = theme.panel2
+    khHeader.BorderSizePixel = 0
+    khHeader.Parent = KeybindHUDFrame
+    makeCorner(khHeader, 8)
+    makeStroke(khHeader, theme.border, 1)
+
+    local khTitle = Instance.new("TextLabel")
+    khTitle.Size = UDim2.new(1, -16, 1, 0)
+    khTitle.Position = UDim2.new(0, 10, 0, 0)
+    khTitle.BackgroundTransparency = 1
+    khTitle.Text = "KEYBINDS HUD"
+    khTitle.TextColor3 = theme.accent
+    khTitle.Font = Enum.Font.GothamBold
+    khTitle.TextSize = 11
+    khTitle.TextXAlignment = Enum.TextXAlignment.Left
+    khTitle.Parent = khHeader
+
+    local khContent = Instance.new("ScrollingFrame")
+    khContent.Size = UDim2.new(1, -12, 1, -48)
+    khContent.Position = UDim2.new(0, 6, 0, 44)
+    khContent.BackgroundTransparency = 1
+    khContent.BorderSizePixel = 0
+    khContent.ScrollBarThickness = 2
+    khContent.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    khContent.CanvasSize = UDim2.new(0, 0, 0, 0)
+    khContent.Parent = KeybindHUDFrame
+
+    local khLayout = Instance.new("UIListLayout", khContent)
+    khLayout.Padding = UDim.new(0, 4)
+
+    createToggle("Keybind List Overlay", false, function(enabled)
+        V.KeybindHUD = enabled
+        KeybindHUDFrame.Visible = enabled
+        if enabled then notify("Settings","Keybind HUD ON", Color3.fromRGB(80, 200, 120)) end
+    end, SettingsContent,"KeybindHUD")
+
+    task.spawn(function()
+        while task.wait(0.2) do
+            if V.KeybindHUD then
+                for _, child in pairs(khContent:GetChildren()) do
+                    if child:IsA("Frame") then child:Destroy() end
+                end
+                for name, key in pairs(Keybinds) do
+                    local active = false
+                    if name =="Fly"and V.Fly then active = true
+                    elseif name =="Noclip"and V.Noclip then active = true
+                    elseif name =="Invisible"and V.Invis then active = true
+                    elseif name =="DesyncFly"and V.DesyncFly then active = true
+                    elseif name =="ESP"and V.ESP then active = true
+                    elseif name =="Speed"and V.SpeedEnabled then active = true
+                    elseif name =="Freecam"and FreecamMenu and FreecamMenu.Enabled then active = true
+                    end
+
+                    local row = Instance.new("Frame")
+                    row.Size = UDim2.new(1, 0, 0, 26)
+                    row.BackgroundColor3 = theme.card
+                    row.BorderSizePixel = 0
+                    row.Parent = khContent
+                    makeCorner(row, 6)
+                    makeStroke(row, theme.border, 1)
+
+                    local lbl = Instance.new("TextLabel")
+                    lbl.Size = UDim2.new(0.65, 0, 1, 0)
+                    lbl.Position = UDim2.new(0, 8, 0, 0)
+                    lbl.BackgroundTransparency = 1
+                    lbl.Text = name .." [".. key.Name .."]"
+                    lbl.TextColor3 = theme.text
+                    lbl.Font = Enum.Font.GothamMedium
+                    lbl.TextSize = 10
+                    lbl.TextXAlignment = Enum.TextXAlignment.Left
+                    lbl.Parent = row
+
+                    local statusBadge = Instance.new("TextLabel")
+                    statusBadge.Size = UDim2.new(0, 42, 0, 18)
+                    statusBadge.Position = UDim2.new(1, -48, 0.5, -9)
+                    statusBadge.BackgroundColor3 = active and Color3.fromRGB(25, 55, 35) or theme.panel2
+                    statusBadge.Text = active and "ON" or "OFF"
+                    statusBadge.TextColor3 = active and Color3.fromRGB(80, 220, 120) or theme.sub
+                    statusBadge.Font = Enum.Font.GothamBold
+                    statusBadge.TextSize = 9
+                    statusBadge.BorderSizePixel = 0
+                    statusBadge.Parent = row
+                    makeCorner(statusBadge, 4)
+                    makeStroke(statusBadge, active and Color3.fromRGB(40, 90, 55) or theme.border, 1)
+                end
+            end
+        end
+    end)
+end
+
+createLabel("PERSONNALISATION DU MENU", SettingsContent)
+
+createToggle("Bulles Animées (Background)", true, function(enabled)
+    V.BubblesEnabled = enabled
+    if BubblesContainer then
+        BubblesContainer.Visible = enabled
+    end
+end, SettingsContent,"BubblesEnabled")
+
+createToggle("Fond Sombre (Opacité / Dimmer)", true, function(enabled)
+    V.DimmerEnabled = enabled
+    if BackgroundDimmer then
+        BackgroundDimmer.Visible = (menuOpen and not minimized and enabled) or false
+    end
+end, SettingsContent,"DimmerEnabled")
+
+createSlider("Opacité Fond Sombre (Dimmer)", 0, 100, 80, function(val)
+    V.DimmerOpacity = val
+    if BackgroundDimmer then
+        BackgroundDimmer.BackgroundTransparency = 1 - (val / 100)
+    end
+end, SettingsContent,"DimmerOpacity")
+
+createLabel("SYSTEME & ACCESSIBILITE", SettingsContent)
+
+do
+    local shiftLockEnabled = false
+    local shiftLockActive = false
+    local shiftLockConn = nil
+    local shiftLockInputConn = nil
+    local shiftLockDot = nil
+
+    local function updateShiftLockState(active)
+        shiftLockActive = active
+        pcall(function()
+            if shiftLockActive then
+                UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                if hum then hum.AutoRotate = false end
+                if not shiftLockDot then
+                    shiftLockDot = Instance.new("Frame")
+                    shiftLockDot.Name = "PearlShiftLockDot"
+                    shiftLockDot.Size = UDim2.new(0, 6, 0, 6)
+                    shiftLockDot.AnchorPoint = Vector2.new(0.5, 0.5)
+                    shiftLockDot.Position = UDim2.new(0.5, 0.5, 0.5, 0)
+                    shiftLockDot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+                    shiftLockDot.BorderSizePixel = 0
+                    shiftLockDot.ZIndex = 9999
+                    shiftLockDot.Parent = ScreenGui
+                    makeCorner(shiftLockDot, 3)
+                end
+                shiftLockDot.Visible = true
+            else
+                UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                if hum then hum.AutoRotate = true end
+                if shiftLockDot then shiftLockDot.Visible = false end
+            end
+        end)
+    end
+
+    createToggle("Shift Lock (Any Games)", false, function(enabled)
+        shiftLockEnabled = enabled
+        pcall(function() LocalPlayer.DevEnableMouseLock = true end)
+
+        if shiftLockConn then shiftLockConn:Disconnect() shiftLockConn = nil end
+        if shiftLockInputConn then shiftLockInputConn:Disconnect() shiftLockInputConn = nil end
+
+        if enabled then
+            updateShiftLockState(true)
+
+            shiftLockConn = RunService.RenderStepped:Connect(function()
+                if not shiftLockEnabled then return end
+                pcall(function()
+                    LocalPlayer.DevEnableMouseLock = true
+                    if shiftLockActive then
+                        if not menuOpen and not UserInputService:GetFocusedTextBox() then
+                            UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+                        end
+                        local char = LocalPlayer.Character
+                        local hrp = char and (char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart)
+                        local hum = char and char:FindFirstChildOfClass("Humanoid")
+                        if hrp and hum then
+                            hum.AutoRotate = false
+                            local camLook = Camera.CFrame.LookVector
+                            local flat = Vector3.new(camLook.X, 0, camLook.Z)
+                            if flat.Magnitude > 0 then
+                                hrp.CFrame = CFrame.new(hrp.Position, hrp.Position + flat.Unit)
+                            end
+                        end
+                    end
+                end)
+            end)
+            addConnection(shiftLockConn)
+
+            shiftLockInputConn = UserInputService.InputBegan:Connect(function(input, gpe)
+                if gpe then return end
+                if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
+                    if shiftLockEnabled then
+                        updateShiftLockState(not shiftLockActive)
+                    end
+                end
+            end)
+            addConnection(shiftLockInputConn)
+
+            notify("Settings", "Shift Lock (Any Games) ON", Color3.fromRGB(80, 200, 120))
+        else
+            updateShiftLockState(false)
+            if shiftLockDot then shiftLockDot:Destroy() shiftLockDot = nil end
+            notify("Settings", "Shift Lock (Any Games) OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end, SettingsContent, "ShiftLockAnyGames")
+end
+
+do
+    local antiAfkConn = nil
+    createToggle("Real Anti-AFK System", false, function(enabled)
+        V.AntiAFK = enabled
+        if enabled then
+            if antiAfkConn then antiAfkConn:Disconnect() end
+
+            
+            pcall(function()
+                if getconnections then
+                    for _, conn in pairs(getconnections(LocalPlayer.Idled)) do
+                        if conn.Disable then
+                            conn:Disable()
+                        elseif conn.Disconnect then
+                            conn:Disconnect()
+                        end
+                    end
+                end
+            end)
+
+            antiAfkConn = LocalPlayer.Idled:Connect(function()
+                if V.AntiAFK then
+                    pcall(function()
+                        if mouse1click then
+                            mouse1click()
+                        elseif keypress and keyrelease then
+                            keypress(0x20)
+                            task.wait(0.05)
+                            keyrelease(0x20)
+                        end
+                    end)
+                end
+            end)
+            addConnection(antiAfkConn)
+
+            task.spawn(function()
+                while V.AntiAFK do
+                    task.wait(45)
+                    if V.AntiAFK then
+                        pcall(function()
+                            if mouse1click then
+                                mouse1click()
+                            elseif keypress and keyrelease then
+                                keypress(0x20)
+                                task.wait(0.05)
+                                keyrelease(0x20)
+                            end
+                        end)
+                    end
+                end
+            end)
+
+            notify("Settings","Real Anti-AFK System ON (Zero Detection)", Color3.fromRGB(80, 200, 120))
+        else
+            if antiAfkConn then antiAfkConn:Disconnect() antiAfkConn = nil end
+            notify("Settings","Anti-AFK System OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end, SettingsContent,"AntiAFK")
+end
+
+createToggle("Notifications", true, function(enabled)
+    V.Notif = enabled
+    if enabled then
+        notify("Settings","Notifications ON", Color3.fromRGB(80, 200, 120))
+    end
+end, SettingsContent,"Notif")
+
+V.Watermark = true
+createToggle("Afficher Watermark", true, function(enabled)
+    V.Watermark = enabled
+    if Watermark then
+        Watermark.Visible = enabled
+    end
+    notify("Settings", "Watermark " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, SettingsContent, "ShowWatermark")
+do
+    local MenuKeybindFrame = createCard(SettingsContent, 0, 44)
+
+    local MenuKeyLabel = Instance.new("TextLabel")
+    MenuKeyLabel.Size = UDim2.new(0.6, 0, 1, 0)
+    MenuKeyLabel.Position = UDim2.new(0, 14, 0, 0)
+    MenuKeyLabel.BackgroundTransparency = 1
+    MenuKeyLabel.Text = "Menu Toggle Key"
+    MenuKeyLabel.TextColor3 = theme.text
+    MenuKeyLabel.Font = Enum.Font.GothamMedium
+    MenuKeyLabel.TextSize = 12
+    MenuKeyLabel.TextXAlignment = Enum.TextXAlignment.Left
+    MenuKeyLabel.ZIndex = 8
+    MenuKeyLabel.Parent = MenuKeybindFrame
+
+    local MenuKeyBtn = Instance.new("TextButton")
+    MenuKeyBtn.Size = UDim2.new(0, 84, 0, 26)
+    MenuKeyBtn.Position = UDim2.new(1, -96, 0.5, -13)
+    MenuKeyBtn.BackgroundColor3 = theme.cardHover
+    MenuKeyBtn.BorderSizePixel = 0
+    MenuKeyBtn.Text = Keybinds.Menu.Name
+    MenuKeyBtn.TextColor3 = theme.accent
+    MenuKeyBtn.Font = Enum.Font.GothamBold
+    MenuKeyBtn.TextSize = 11
+    MenuKeyBtn.ZIndex = 8
+    MenuKeyBtn.Parent = MenuKeybindFrame
+
+    makeCorner(MenuKeyBtn, 6)
+    local menuBtnStroke = makeStroke(MenuKeyBtn, theme.border, 1)
+
+    KeybindButtons["Menu"] = MenuKeyBtn
+    registerSearchCard(MenuKeybindFrame, "Menu Keybind Touche Ouvrir Fermer", SettingsContent)
+
+    MenuKeyBtn.MouseEnter:Connect(function()
+        if not (KeybindSystem.Binding and KeybindSystem.BindingName == "Menu") then
+            menuBtnStroke.Color = theme.accent
+        end
+    end)
+    MenuKeyBtn.MouseLeave:Connect(function()
+        if not (KeybindSystem.Binding and KeybindSystem.BindingName == "Menu") then
+            menuBtnStroke.Color = theme.border
+        end
+    end)
+
+    MenuKeyBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        KeybindSystem.Binding = true
+        KeybindSystem.BindingName = "Menu"
+        KeybindSystem.BindingBtn = MenuKeyBtn
+        MenuKeyBtn.Text = "Press..."
+        MenuKeyBtn.BackgroundColor3 = theme.accent
+        MenuKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        menuBtnStroke.Color = theme.accent
+    end)
+
+    createLabel("CLAVIER & DISPOSITION", SettingsContent)
+createToggle("Mode Clavier AZERTY (Touches ZQSD)", true, function(enabled)
+    V.KeyboardLayout = enabled and "AZERTY" or "QWERTY"
+    notify("Settings", enabled and "Clavier AZERTY (ZQSD) Verrouille" or "Clavier QWERTY Actif", Color3.fromRGB(80, 200, 120))
+end, SettingsContent, "KeyboardLayoutSetting")
+createLabel("KEYBINDS", SettingsContent)
+    local function createKeybindButton(name, defaultKey, callback)
+        local KeybindFrame = createCard(SettingsContent, 0, 44)
+
+        local Label = Instance.new("TextLabel")
+        Label.Size = UDim2.new(0.6, 0, 1, 0)
+        Label.Position = UDim2.new(0, 14, 0, 0)
+        Label.BackgroundTransparency = 1
+        Label.Text = name
+        Label.TextColor3 = theme.text
+        Label.Font = Enum.Font.GothamMedium
+        Label.TextSize = 12
+        Label.TextXAlignment = Enum.TextXAlignment.Left
+        Label.ZIndex = 8
+        Label.Parent = KeybindFrame
+
+        local KeyBtn = Instance.new("TextButton")
+        KeyBtn.Size = UDim2.new(0, 84, 0, 26)
+        KeyBtn.Position = UDim2.new(1, -96, 0.5, -13)
+        KeyBtn.BackgroundColor3 = theme.cardHover
+        KeyBtn.BorderSizePixel = 0
+        KeyBtn.Text = (Keybinds[name] and Keybinds[name] ~= Enum.KeyCode.Unknown) and Keybinds[name].Name or ((defaultKey and defaultKey ~= Enum.KeyCode.Unknown) and defaultKey.Name or "Aucun")
+        KeyBtn.TextColor3 = theme.accent
+        KeyBtn.Font = Enum.Font.GothamBold
+        KeyBtn.TextSize = 11
+        KeyBtn.ZIndex = 8
+        KeyBtn.Parent = KeybindFrame
+
+        makeCorner(KeyBtn, 6)
+        local btnStroke = makeStroke(KeyBtn, theme.border, 1)
+
+        KeybindCallbacks[name] = callback
+        KeybindButtons[name] = KeyBtn
+
+        KeyBtn.MouseEnter:Connect(function()
+            if not (KeybindSystem.Binding and KeybindSystem.BindingName == name) then
+                btnStroke.Color = theme.accent
+            end
+        end)
+        KeyBtn.MouseLeave:Connect(function()
+            if not (KeybindSystem.Binding and KeybindSystem.BindingName == name) then
+                btnStroke.Color = theme.border
+            end
+        end)
+
+        KeyBtn.MouseButton1Click:Connect(function()
+            pcall(function() GuiService.SelectedObject = nil end)
+            KeybindSystem.Binding = true
+            KeybindSystem.BindingName = name
+            KeybindSystem.BindingBtn = KeyBtn
+            KeyBtn.Text = "Press..."
+            KeyBtn.BackgroundColor3 = theme.accent
+            KeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+            btnStroke.Color = theme.accent
+        end)
+    end
+
+    createKeybindButton("Fly", Keybinds.Fly, function() toggleFlyAction() end)
+    createKeybindButton("Noclip", Keybinds.Noclip, ToggleNoclip)
+    createKeybindButton("Invisible", Keybinds.Invisible, ToggleInvis)
+    createKeybindButton("DesyncFly", Keybinds.DesyncFly, ToggleDesync)
+    createKeybindButton("ESP", Keybinds.ESP, ToggleESP)
+    createKeybindButton("Speed", Keybinds.Speed, ToggleSpeed)
+    createKeybindButton("Respawn", Keybinds.Respawn, respawnPlayer)
+    createKeybindButton("Freecam", Keybinds.Freecam, ToggleFreecam)
+    createKeybindButton("VehicleFly", Keybinds.VehicleFly, function()
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum and hum.SeatPart then
+            V.VehicleFly = not V.VehicleFly
+            notify("Vehicle","Vehicle Fly".. (V.VehicleFly and"ON"or"OFF"), V.VehicleFly and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+        end
+    end)
+    createKeybindButton("VehicleBoost", Keybinds.VehicleBoost, function()
+        vehicleBoost()
+    end)
+    createKeybindButton("InstantBrake", Keybinds.InstantBrake, function()
+        instantBrake()
+    end)
+    createKeybindButton("VehicleSeatTP", Keybinds.VehicleSeatTP, function()
+        if _G.tpToAimVehicleSeat then _G.tpToAimVehicleSeat(true) end
+    end)
+    createKeybindButton("VehicleAutoFlip", Keybinds.VehicleAutoFlip, function()
+        if _G.flipVehicle then _G.flipVehicle() end
+    end)
+    createKeybindButton("VehicleExplode", Keybinds.VehicleExplode, function()
+        if _G.explodeVehicle then _G.explodeVehicle() end
+    end)
+    createKeybindButton("VehiclePropulse", Keybinds.VehiclePropulse, function()
+        if _G.toggleCarCarry then _G.toggleCarCarry() end
+    end)
+    createKeybindButton("RecordMovement", Keybinds.RecordMovement, function() toggleMovementRecording() end)
+    createKeybindButton("ReplayMovement", Keybinds.ReplayMovement, function() toggleMovementReplaying() end)
+    createKeybindButton("VehicleFreeze", Keybinds.VehicleFreeze or Enum.KeyCode.Unknown, function()
+        if _G.toggleVehicleFreeze then _G.toggleVehicleFreeze() end
+    end)
+    createKeybindButton("VehicleDelete", Keybinds.VehicleDelete or Enum.KeyCode.Unknown, function()
+        if _G.deleteCurrentVehicle then _G.deleteCurrentVehicle() end
+    end)
+    createKeybindButton("VehicleInvisible", Keybinds.VehicleInvisible or Enum.KeyCode.Unknown, function()
+        if _G.toggleVehicleInvisible then _G.toggleVehicleInvisible() end
+    end)
+    createKeybindButton("InstantDrive", Keybinds.InstantDrive or Enum.KeyCode.Unknown, function()
+        if _G.instantDriveNext then _G.instantDriveNext() end
+    end)
+    createKeybindButton("InstantPropulse", Keybinds.InstantPropulse or Enum.KeyCode.Unknown, function()
+        if _G.instantPropulseAndTPBack then _G.instantPropulseAndTPBack() end
+    end)
+end
+
+createLabel("UNLOAD", SettingsContent)
+createButton("Unload le Hub", function()
+    performFullUnload()
+end, SettingsContent, "Unload", true)
+
+Players.PlayerAdded:Connect(function(p)
+    if V.PlayerJoinLeaveNotifs then
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title ="Joueur Rejoint",
+            Text = p.DisplayName .."(@".. p.Name ..") a rejoint la partie.",
+            Duration = 6,
+            Icon ="rbxthumb://type=AvatarHeadShot&id=".. p.UserId .."&w=150&h=150"
+        })
+    end
+    if V.AdminJoinNotif or V.AutoPanicStaff then
+        task.spawn(function()
+            local isStaff, reason = isRobloxAdminOrStaff(p)
+            if isStaff then
+                if V.AdminJoinNotif then
+                    notify("ADMIN REJOINT", p.DisplayName .. " (" .. reason .. ")", Color3.fromRGB(255, 50, 50))
+                end
+                if V.AutoPanicStaff then
+                    if triggerStaffPanic then triggerStaffPanic(p, reason) end
+                end
+            end
+        end)
+    end
+end)
+
+Players.PlayerRemoving:Connect(function(p)
+    if V.PlayerJoinLeaveNotifs then
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title ="Joueur Quitté",
+            Text = p.DisplayName .."(@".. p.Name ..") a quitté la partie.",
+            Duration = 6,
+            Icon ="rbxthumb://type=AvatarHeadShot&id=".. p.UserId .."&w=150&h=150"
+        })
+    end
+    if V.AdminJoinNotif then
+        task.spawn(function()
+            local isStaff, reason = isRobloxAdminOrStaff(p)
+            if isStaff then
+                notify("ADMIN QUITTÉ", p.DisplayName .. " a quitté", Color3.fromRGB(80, 200, 120))
+            end
+        end)
+    end
+end)
+
+
+task.spawn(function()
+    task.wait(1)
+    pcall(function()
+        
+    end)
+end)
+
+if V.UnifiedInputConn then
+    pcall(function() V.UnifiedInputConn:Disconnect() end)
+    V.UnifiedInputConn = nil
+end
+
+V.UnifiedInputConn = UserInputService.InputBegan:Connect(function(input, gpe)
+    if input.UserInputType == Enum.UserInputType.Keyboard then
+        if KeybindSystem and KeybindSystem.Binding then
+            local newKey = input.KeyCode
+            local alreadyUsed = false
+            for kName, kVal in pairs(Keybinds) do
+                if kName ~= KeybindSystem.BindingName and kVal == newKey then
+                    alreadyUsed = true
+                    break
+                end
+            end
+
+            if alreadyUsed then
+                if KeybindSystem.BindingBtn and Keybinds[KeybindSystem.BindingName] then
+                    KeybindSystem.BindingBtn.Text = Keybinds[KeybindSystem.BindingName].Name
+                end
+                notify("Settings", "Touche deja utilisee!", Color3.fromRGB(255, 90, 90))
+            else
+                Keybinds[KeybindSystem.BindingName] = newKey
+                if KeybindSystem.BindingBtn then
+                    KeybindSystem.BindingBtn.Text = newKey.Name
+                end
+                if KeybindButtons and KeybindButtons[KeybindSystem.BindingName] and KeybindButtons[KeybindSystem.BindingName] ~= KeybindSystem.BindingBtn then
+                    KeybindButtons[KeybindSystem.BindingName].Text = newKey.Name
+                end
+                notify("Settings", KeybindSystem.BindingName .. " assigne a " .. newKey.Name, Color3.fromRGB(80, 200, 120))
+            end
+            KeybindSystem.Binding = false
+            KeybindSystem.BindingName = nil
+            KeybindSystem.BindingBtn = nil
+            return
+        end
+
+        local isMenuKey = (input.KeyCode == Enum.KeyCode.Insert) or (Keybinds and Keybinds.Menu and input.KeyCode == Keybinds.Menu)
+        if isMenuKey then
+            pcall(function() GuiService.SelectedObject = nil end)
+            if not UserInputService:GetFocusedTextBox() then
+                if toggleMenu then
+                    toggleMenu()
+                elseif _G.togglePearlMenu then
+                    _G.togglePearlMenu()
+                elseif Panel then
+                    Panel.Visible = not Panel.Visible
+                end
+            end
+            return
+        end
+
+        if not UserInputService:GetFocusedTextBox() then
+            for name, key in pairs(Keybinds) do
+                if name ~= "Menu" and input.KeyCode == key and KeybindCallbacks and KeybindCallbacks[name] then
+                    pcall(KeybindCallbacks[name])
+                    return
+                end
+            end
+        end
+    end
+end)
+if addConnection then addConnection(V.UnifiedInputConn) end
