@@ -49,8 +49,6 @@ end
 local WhitelistedUsers = {
     ["@gims_93bandit"] = true,
     ["gims_93bandit"] = true,
-    ["@myhackv2"] = true,
-    ["myhackv2"] = true,
 	["@cdroom193"] = true,
     ["cdroom193"] = true,
 }
@@ -60,32 +58,47 @@ local BlacklistedUsers = {}
 _G.PearlBlacklistedUsers = BlacklistedUsers
 
 local function isCurrentUserWhitelisted()
-    if not LocalPlayer then return false end
+    if not LocalPlayer then return false, "NOT_WHITELISTED" end
     local rawName = tostring(LocalPlayer.Name):lower()
     local atName = "@" .. rawName
+    local userId = LocalPlayer.UserId
 
-    if WhitelistedUsers[atName] or WhitelistedUsers[rawName] then
-        return true
-    end
-
-    for k, v in pairs(WhitelistedUsers) do
-        if type(k) == "string" and v == true then
-            local s = k:lower():gsub("%s+", ""):gsub("^@", "")
-            if s == rawName then
+    local function checkListForUser(listTable)
+        if type(listTable) ~= "table" then return false end
+        if listTable[atName] == true or listTable[rawName] == true or (userId and listTable[userId] == true) then
+            return true
+        end
+        for k, v in pairs(listTable) do
+            if type(k) == "string" and v == true then
+                local s = k:lower():gsub("%s+", ""):gsub("^@", "")
+                if s == rawName then
+                    return true
+                end
+            elseif type(v) == "string" then
+                local s = v:lower():gsub("%s+", ""):gsub("^@", "")
+                if s == rawName then
+                    return true
+                end
+            elseif type(v) == "number" and userId and v == userId then
                 return true
             end
         end
-        if type(v) == "string" then
-            local s = v:lower():gsub("%s+", ""):gsub("^@", "")
-            if s == rawName then
-                return true
-            end
-        end
+        return false
     end
-    return false
+
+    if checkListForUser(BlacklistedUsers) or checkListForUser(_G.PearlBlacklistedUsers) then
+        return false, "BLACKLIST"
+    end
+
+    if checkListForUser(WhitelistedUsers) or checkListForUser(_G.PearlWhitelistedUsers) then
+        return true, "OK"
+    end
+
+    return false, "NOT_WHITELISTED"
 end
 
-local function showWhitelistMenu()
+local function showWhitelistMenu(reasonMode)
+    local isBlacklisted = (tostring(reasonMode or ""):upper() == "BLACKLIST")
     local guiTarget = getSafeGuiParent()
 
     for _, c in ipairs(guiTarget:GetChildren()) do
@@ -95,7 +108,7 @@ local function showWhitelistMenu()
     end
 
     local WhitelistGui = Instance.new("ScreenGui")
-    WhitelistGui.Name = "PearlWhitelistUI"
+    WhitelistGui.Name = isBlacklisted and "PearlBlacklistUI" or "PearlWhitelistUI"
     WhitelistGui.ResetOnSpawn = false
     WhitelistGui.DisplayOrder = 100000
     WhitelistGui.IgnoreGuiInset = true
@@ -127,149 +140,288 @@ local function showWhitelistMenu()
     Dimmer.Name = "Dimmer"
     Dimmer.Size = UDim2.new(1, 0, 1, 0)
     Dimmer.Position = UDim2.new(0, 0, 0, 0)
-    Dimmer.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-    Dimmer.BackgroundTransparency = 0.45
+    Dimmer.BackgroundColor3 = Color3.fromRGB(4, 5, 10)
+    Dimmer.BackgroundTransparency = 1
     Dimmer.BorderSizePixel = 0
     Dimmer.Active = true
     Dimmer.Parent = WhitelistGui
+    TweenService:Create(Dimmer, TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        BackgroundTransparency = 0.42
+    }):Play()
+
+    local CardHolder = Instance.new("Frame")
+    CardHolder.Name = "WhitelistCardHolder"
+    CardHolder.Size = UDim2.new(0, 480, 0, 344)
+    CardHolder.Position = UDim2.new(0.5, -240, 0.5, -172)
+    CardHolder.BackgroundTransparency = 1
+    CardHolder.BorderSizePixel = 0
+    CardHolder.Parent = WhitelistGui
+
+    local CardScale = Instance.new("UIScale")
+    CardScale.Scale = 0.88
+    CardScale.Parent = CardHolder
+    TweenService:Create(CardScale, TweenInfo.new(0.36, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Scale = 1
+    }):Play()
+
+    local DropShadow = Instance.new("ImageLabel")
+    DropShadow.Name = "DropShadow"
+    DropShadow.BackgroundTransparency = 1
+    DropShadow.Position = UDim2.new(0, -24, 0, -24)
+    DropShadow.Size = UDim2.new(1, 48, 1, 48)
+    DropShadow.ZIndex = 0
+    DropShadow.Image = "rbxassetid://6014261993"
+    DropShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+    DropShadow.ImageTransparency = 0.3
+    DropShadow.ScaleType = Enum.ScaleType.Slice
+    DropShadow.SliceCenter = Rect.new(49, 49, 450, 450)
+    DropShadow.Parent = CardHolder
 
     local Card = Instance.new("Frame")
     Card.Name = "WhitelistCard"
-    Card.Size = UDim2.new(0, 460, 0, 310)
-    Card.Position = UDim2.new(0.5, -230, 0.5, -155)
-    Card.BackgroundColor3 = Color3.fromRGB(15, 16, 24)
+    Card.Size = UDim2.new(1, 0, 1, 0)
+    Card.BackgroundColor3 = Color3.fromRGB(13, 14, 21)
     Card.BorderSizePixel = 0
     Card.ClipsDescendants = true
-    Card.Parent = WhitelistGui
+    Card.ZIndex = 1
+    Card.Parent = CardHolder
     makeCorner(Card, 14)
-    makeStroke(Card, Color3.fromRGB(180, 50, 70), 1.5)
+    makeStroke(Card, Color3.fromRGB(210, 42, 58), 1.4, 0.12)
 
-    local CardScale = Instance.new("UIScale")
-    CardScale.Scale = 0.85
-    CardScale.Parent = Card
-    TweenService:Create(CardScale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+    local CardGradient = Instance.new("UIGradient")
+    CardGradient.Rotation = 90
+    CardGradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 12, 18)),
+        ColorSequenceKeypoint.new(0.45, Color3.fromRGB(14, 15, 22)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 11, 17)),
+    })
+    CardGradient.Parent = Card
 
-    -- Header
+    -- Header (draggable)
     local Header = Instance.new("Frame")
-    Header.Size = UDim2.new(1, 0, 0, 50)
+    Header.Name = "Header"
+    Header.Size = UDim2.new(1, 0, 0, 52)
+    Header.Position = UDim2.new(0, 0, 0, 2)
     Header.BackgroundTransparency = 1
+    Header.Active = true
+    Header.ZIndex = 2
     Header.Parent = Card
 
+    local StatusRing = Instance.new("Frame")
+    StatusRing.Size = UDim2.new(0, 16, 0, 16)
+    StatusRing.Position = UDim2.new(0, 18, 0.5, -8)
+    StatusRing.BackgroundColor3 = Color3.fromRGB(240, 58, 76)
+    StatusRing.BackgroundTransparency = 0.78
+    StatusRing.BorderSizePixel = 0
+    StatusRing.Parent = Header
+    makeCorner(StatusRing, 999)
+
+    local StatusDot = Instance.new("Frame")
+    StatusDot.Size = UDim2.new(0, 8, 0, 8)
+    StatusDot.Position = UDim2.new(0.5, -4, 0.5, -4)
+    StatusDot.BackgroundColor3 = Color3.fromRGB(255, 74, 90)
+    StatusDot.BorderSizePixel = 0
+    StatusDot.Parent = StatusRing
+    makeCorner(StatusDot, 999)
+
     local HeaderTitle = Instance.new("TextLabel")
-    HeaderTitle.Size = UDim2.new(1, -145, 1, 0)
-    HeaderTitle.Position = UDim2.new(0, 20, 0, 0)
+    HeaderTitle.Size = UDim2.new(1, -180, 1, 0)
+    HeaderTitle.Position = UDim2.new(0, 42, 0, 0)
     HeaderTitle.BackgroundTransparency = 1
-    HeaderTitle.Text = "PEARL - SYSTÈME WHITELIST"
+    HeaderTitle.RichText = true
+    HeaderTitle.Text = '<font color="#F4F5FA"><b>PEARL HUB</b></font>  <font color="#7C839E">·  CONTRÔLE D\'ACCÈS</font>'
     HeaderTitle.TextColor3 = Color3.fromRGB(245, 245, 250)
-    HeaderTitle.Font = Enum.Font.GothamBold
+    HeaderTitle.Font = Enum.Font.GothamMedium
     HeaderTitle.TextSize = 13
     HeaderTitle.TextXAlignment = Enum.TextXAlignment.Left
     HeaderTitle.Parent = Header
 
     local Badge = Instance.new("Frame")
-    Badge.Size = UDim2.new(0, 130, 0, 24)
-    Badge.Position = UDim2.new(1, -145, 0.5, -12)
-    Badge.BackgroundColor3 = Color3.fromRGB(40, 18, 24)
+    Badge.Size = UDim2.new(0, 132, 0, 24)
+    Badge.AnchorPoint = Vector2.new(1, 0.5)
+    Badge.Position = UDim2.new(1, -18, 0.5, 0)
+    Badge.BackgroundColor3 = Color3.fromRGB(42, 16, 23)
     Badge.BorderSizePixel = 0
     Badge.Parent = Header
-    makeCorner(Badge, 6)
-    makeStroke(Badge, Color3.fromRGB(180, 50, 70), 1)
+    makeCorner(Badge, 999)
+    makeStroke(Badge, Color3.fromRGB(195, 52, 70), 1, 0.25)
 
     local BadgeLabel = Instance.new("TextLabel")
     BadgeLabel.Size = UDim2.new(1, 0, 1, 0)
     BadgeLabel.BackgroundTransparency = 1
-    BadgeLabel.Text = "⛔ NON WHITELISTÉ"
-    BadgeLabel.TextColor3 = Color3.fromRGB(255, 75, 75)
+    BadgeLabel.Text = isBlacklisted and "COMPTE BLACKLISTÉ" or "NON WHITELISTÉ"
+    BadgeLabel.TextColor3 = Color3.fromRGB(255, 96, 110)
     BadgeLabel.Font = Enum.Font.GothamBold
-    BadgeLabel.TextSize = 9
+    BadgeLabel.TextSize = 10
     BadgeLabel.Parent = Badge
 
     local Divider = Instance.new("Frame")
     Divider.Size = UDim2.new(1, -36, 0, 1)
-    Divider.Position = UDim2.new(0, 18, 0, 50)
-    Divider.BackgroundColor3 = Color3.fromRGB(32, 34, 48)
+    Divider.Position = UDim2.new(0, 18, 0, 56)
+    Divider.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     Divider.BorderSizePixel = 0
     Divider.Parent = Card
 
-    -- Info Box
-    local InfoBox = Instance.new("Frame")
-    InfoBox.Size = UDim2.new(1, -36, 0, 160)
-    InfoBox.Position = UDim2.new(0, 18, 0, 62)
-    InfoBox.BackgroundColor3 = Color3.fromRGB(18, 19, 28)
-    InfoBox.BorderSizePixel = 0
-    InfoBox.Parent = Card
-    makeCorner(InfoBox, 10)
-    makeStroke(InfoBox, Color3.fromRGB(44, 46, 62), 1)
+    local DividerGrad = Instance.new("UIGradient")
+    DividerGrad.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(30, 32, 46)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(130, 42, 58)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 32, 46)),
+    })
+    DividerGrad.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0.85),
+        NumberSequenceKeypoint.new(0.5, 0.25),
+        NumberSequenceKeypoint.new(1, 0.85),
+    })
+    DividerGrad.Parent = Divider
 
-    local IconLabel = Instance.new("TextLabel")
-    IconLabel.Size = UDim2.new(0, 36, 0, 36)
-    IconLabel.Position = UDim2.new(0, 12, 0, 12)
-    IconLabel.BackgroundColor3 = Color3.fromRGB(42, 20, 26)
-    IconLabel.BorderSizePixel = 0
-    IconLabel.Text = "🔒"
-    IconLabel.TextSize = 18
-    IconLabel.Parent = InfoBox
-    makeCorner(IconLabel, 8)
-    makeStroke(IconLabel, Color3.fromRGB(90, 30, 42), 1)
+    -- Hero message block
+    local Hero = Instance.new("Frame")
+    Hero.Size = UDim2.new(1, -36, 0, 82)
+    Hero.Position = UDim2.new(0, 18, 0, 70)
+    Hero.BackgroundTransparency = 1
+    Hero.Parent = Card
+
+    local ShieldBadge = Instance.new("Frame")
+    ShieldBadge.Size = UDim2.new(0, 48, 0, 48)
+    ShieldBadge.Position = UDim2.new(0, 0, 0, 4)
+    ShieldBadge.BackgroundColor3 = Color3.fromRGB(44, 17, 25)
+    ShieldBadge.BorderSizePixel = 0
+    ShieldBadge.Parent = Hero
+    makeCorner(ShieldBadge, 12)
+    makeStroke(ShieldBadge, Color3.fromRGB(205, 55, 74), 1.2, 0.2)
+
+    local ShieldSymbol = Instance.new("TextLabel")
+    ShieldSymbol.Size = UDim2.new(1, 0, 1, 0)
+    ShieldSymbol.BackgroundTransparency = 1
+    ShieldSymbol.Text = isBlacklisted and "×" or "!"
+    ShieldSymbol.TextColor3 = Color3.fromRGB(255, 92, 108)
+    ShieldSymbol.Font = Enum.Font.GothamBlack
+    ShieldSymbol.TextSize = isBlacklisted and 28 or 24
+    ShieldSymbol.Parent = ShieldBadge
 
     local MsgTitle = Instance.new("TextLabel")
-    MsgTitle.Size = UDim2.new(1, -66, 0, 20)
-    MsgTitle.Position = UDim2.new(0, 56, 0, 12)
+    MsgTitle.Size = UDim2.new(1, -62, 0, 22)
+    MsgTitle.Position = UDim2.new(0, 62, 0, 2)
     MsgTitle.BackgroundTransparency = 1
-    MsgTitle.Text = "Accès Restreint - Non Whitelisté"
-    MsgTitle.TextColor3 = Color3.fromRGB(240, 240, 245)
+    MsgTitle.Text = isBlacklisted and "Accès révoqué — Blacklist active" or "Accès refusé — Compte non autorisé"
+    MsgTitle.TextColor3 = Color3.fromRGB(246, 247, 252)
     MsgTitle.Font = Enum.Font.GothamBold
-    MsgTitle.TextSize = 13
+    MsgTitle.TextSize = 15
     MsgTitle.TextXAlignment = Enum.TextXAlignment.Left
-    MsgTitle.Parent = InfoBox
+    MsgTitle.Parent = Hero
 
     local MsgDesc = Instance.new("TextLabel")
-    MsgDesc.Size = UDim2.new(1, -66, 0, 40)
-    MsgDesc.Position = UDim2.new(0, 56, 0, 32)
+    MsgDesc.Size = UDim2.new(1, -62, 0, 52)
+    MsgDesc.Position = UDim2.new(0, 62, 0, 26)
     MsgDesc.BackgroundTransparency = 1
-    MsgDesc.Text = "Ce script est sous whitelist stricte. Votre compte n'est pas autorisé à exécuter Pearl Hub.\nSeuls @GIMS_93BANDIT et @MYHACKV2 ont accès."
-    MsgDesc.TextColor3 = Color3.fromRGB(140, 144, 162)
-    MsgDesc.Font = Enum.Font.GothamMedium
-    MsgDesc.TextSize = 10
+    MsgDesc.Text = isBlacklisted
+        and "Votre accès à Pearl Hub a été révoqué par l'administration. L'exécution du script reste bloquée pour ce compte."
+        or "Ce script est protégé par une whitelist privée. Votre compte n'est pas encore enregistré parmi les membres autorisés."
+    MsgDesc.TextColor3 = Color3.fromRGB(164, 170, 192)
+    MsgDesc.Font = Enum.Font.Gotham
+    MsgDesc.TextSize = 12
     MsgDesc.TextXAlignment = Enum.TextXAlignment.Left
+    MsgDesc.TextYAlignment = Enum.TextYAlignment.Top
     MsgDesc.TextWrapped = true
-    MsgDesc.Parent = InfoBox
+    MsgDesc.Parent = Hero
 
-    local UserTag = Instance.new("Frame")
-    UserTag.Size = UDim2.new(1, -24, 0, 54)
-    UserTag.Position = UDim2.new(0, 12, 0, 88)
-    UserTag.BackgroundColor3 = Color3.fromRGB(13, 14, 20)
-    UserTag.BorderSizePixel = 0
-    UserTag.Parent = InfoBox
-    makeCorner(UserTag, 8)
-    makeStroke(UserTag, Color3.fromRGB(34, 36, 48), 1)
+    -- Player identity card
+    local UserCard = Instance.new("Frame")
+    UserCard.Size = UDim2.new(1, -36, 0, 74)
+    UserCard.Position = UDim2.new(0, 18, 0, 160)
+    UserCard.BackgroundColor3 = Color3.fromRGB(18, 20, 30)
+    UserCard.BorderSizePixel = 0
+    UserCard.Parent = Card
+    makeCorner(UserCard, 10)
+    makeStroke(UserCard, Color3.fromRGB(46, 50, 70), 1, 0.1)
 
-    local UserTagAccount = Instance.new("TextLabel")
-    UserTagAccount.Size = UDim2.new(1, -16, 0, 20)
-    UserTagAccount.Position = UDim2.new(0, 8, 0, 6)
-    UserTagAccount.BackgroundTransparency = 1
-    UserTagAccount.Text = "👤 Compte : @" .. tostring(LocalPlayer.Name)
-    UserTagAccount.TextColor3 = Color3.fromRGB(240, 80, 80)
-    UserTagAccount.Font = Enum.Font.Code
-    UserTagAccount.TextSize = 11
-    UserTagAccount.TextXAlignment = Enum.TextXAlignment.Left
-    UserTagAccount.Parent = UserTag
+    local AvatarFrame = Instance.new("Frame")
+    AvatarFrame.Size = UDim2.new(0, 48, 0, 48)
+    AvatarFrame.Position = UDim2.new(0, 13, 0.5, -24)
+    AvatarFrame.BackgroundColor3 = Color3.fromRGB(26, 28, 42)
+    AvatarFrame.BorderSizePixel = 0
+    AvatarFrame.ClipsDescendants = true
+    AvatarFrame.Parent = UserCard
+    makeCorner(AvatarFrame, 999)
+    makeStroke(AvatarFrame, Color3.fromRGB(195, 52, 70), 1.4, 0.2)
 
-    local UserTagId = Instance.new("TextLabel")
-    UserTagId.Size = UDim2.new(1, -16, 0, 18)
-    UserTagId.Position = UDim2.new(0, 8, 0, 28)
-    UserTagId.BackgroundTransparency = 1
-    UserTagId.Text = "🆔 UserId : " .. tostring(LocalPlayer.UserId) .. "  |  Whitelist : ❌ Refusé"
-    UserTagId.TextColor3 = Color3.fromRGB(150, 154, 172)
-    UserTagId.Font = Enum.Font.Gotham
-    UserTagId.TextSize = 10
-    UserTagId.TextXAlignment = Enum.TextXAlignment.Left
-    UserTagId.Parent = UserTag
+    local AvatarImg = Instance.new("ImageLabel")
+    AvatarImg.Size = UDim2.new(1, 0, 1, 0)
+    AvatarImg.BackgroundTransparency = 1
+    AvatarImg.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(LocalPlayer.UserId) .. "&w=150&h=150"
+    AvatarImg.ScaleType = Enum.ScaleType.Crop
+    AvatarImg.Parent = AvatarFrame
+    makeCorner(AvatarImg, 999)
+
+    task.spawn(function()
+        local ok, content = pcall(function()
+            return Players:GetUserThumbnailAsync(LocalPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+        end)
+        if ok and content and content ~= "" and AvatarImg.Parent then
+            AvatarImg.Image = content
+        end
+    end)
+
+    local UserDisplay = Instance.new("TextLabel")
+    UserDisplay.Size = UDim2.new(1, -172, 0, 22)
+    UserDisplay.Position = UDim2.new(0, 73, 0, 15)
+    UserDisplay.BackgroundTransparency = 1
+    UserDisplay.RichText = true
+    UserDisplay.Text = '<font color="#F4F5FA"><b>' .. tostring(LocalPlayer.DisplayName) .. '</b></font>  <font color="#8E95B0">@' .. tostring(LocalPlayer.Name) .. '</font>'
+    UserDisplay.Font = Enum.Font.GothamMedium
+    UserDisplay.TextSize = 13
+    UserDisplay.TextXAlignment = Enum.TextXAlignment.Left
+    UserDisplay.TextTruncate = Enum.TextTruncate.AtEnd
+    UserDisplay.Parent = UserCard
+
+    local UserIdLbl = Instance.new("TextLabel")
+    UserIdLbl.Size = UDim2.new(1, -172, 0, 18)
+    UserIdLbl.Position = UDim2.new(0, 73, 0, 39)
+    UserIdLbl.BackgroundTransparency = 1
+    UserIdLbl.Text = "UserId : " .. tostring(LocalPlayer.UserId)
+    UserIdLbl.TextColor3 = Color3.fromRGB(132, 138, 162)
+    UserIdLbl.Font = Enum.Font.Code
+    UserIdLbl.TextSize = 11
+    UserIdLbl.TextXAlignment = Enum.TextXAlignment.Left
+    UserIdLbl.Parent = UserCard
+
+    local StateChip = Instance.new("Frame")
+    StateChip.Size = UDim2.new(0, 80, 0, 24)
+    StateChip.AnchorPoint = Vector2.new(1, 0.5)
+    StateChip.Position = UDim2.new(1, -14, 0.5, 0)
+    StateChip.BackgroundColor3 = Color3.fromRGB(48, 18, 26)
+    StateChip.BorderSizePixel = 0
+    StateChip.Parent = UserCard
+    makeCorner(StateChip, 6)
+    makeStroke(StateChip, Color3.fromRGB(190, 50, 68), 1, 0.3)
+
+    local StateChipLbl = Instance.new("TextLabel")
+    StateChipLbl.Size = UDim2.new(1, 0, 1, 0)
+    StateChipLbl.BackgroundTransparency = 1
+    StateChipLbl.Text = isBlacklisted and "BLACKLIST" or "BLOQUÉ"
+    StateChipLbl.TextColor3 = Color3.fromRGB(255, 102, 114)
+    StateChipLbl.Font = Enum.Font.GothamBold
+    StateChipLbl.TextSize = 10
+    StateChipLbl.Parent = StateChip
+
+    local HelpTip = Instance.new("TextLabel")
+    HelpTip.Size = UDim2.new(1, -36, 0, 20)
+    HelpTip.Position = UDim2.new(0, 18, 0, 246)
+    HelpTip.BackgroundTransparency = 1
+    HelpTip.Text = isBlacklisted
+        and "Si vous pensez qu'il s'agit d'une erreur, copiez votre identifiant et contactez le support."
+        or "Copiez votre identifiant ci-dessous et transmettez-le au support pour demander l'accès."
+    HelpTip.TextColor3 = Color3.fromRGB(118, 124, 148)
+    HelpTip.Font = Enum.Font.GothamMedium
+    HelpTip.TextSize = 10
+    HelpTip.TextWrapped = true
+    HelpTip.Parent = Card
 
     -- Buttons
     local BtnRow = Instance.new("Frame")
     BtnRow.Size = UDim2.new(1, -36, 0, 42)
-    BtnRow.Position = UDim2.new(0, 18, 1, -56)
+    BtnRow.Position = UDim2.new(0, 18, 1, -58)
     BtnRow.BackgroundTransparency = 1
     BtnRow.BorderSizePixel = 0
     BtnRow.Parent = Card
@@ -277,22 +429,53 @@ local function showWhitelistMenu()
     local CopyBtn = Instance.new("TextButton")
     CopyBtn.Size = UDim2.new(0.485, 0, 1, 0)
     CopyBtn.Position = UDim2.new(0, 0, 0, 0)
-    CopyBtn.BackgroundColor3 = Color3.fromRGB(24, 25, 36)
+    CopyBtn.BackgroundColor3 = Color3.fromRGB(24, 27, 38)
+    CopyBtn.AutoButtonColor = false
     CopyBtn.BorderSizePixel = 0
-    CopyBtn.Text = "📋 Copier Mon Pseudo"
-    CopyBtn.TextColor3 = Color3.fromRGB(235, 235, 242)
+    CopyBtn.Text = "Copier mon identifiant"
+    CopyBtn.TextColor3 = Color3.fromRGB(235, 237, 245)
     CopyBtn.Font = Enum.Font.GothamBold
-    CopyBtn.TextSize = 11
+    CopyBtn.TextSize = 12
     CopyBtn.Parent = BtnRow
-    makeCorner(CopyBtn, 8)
-    makeStroke(CopyBtn, Color3.fromRGB(44, 46, 62), 1)
+    makeCorner(CopyBtn, 9)
+    local CopyStroke = makeStroke(CopyBtn, Color3.fromRGB(54, 60, 82), 1, 0)
+
+    local copyResetting = false
+    CopyBtn.MouseEnter:Connect(function()
+        if not copyResetting then
+            TweenService:Create(CopyBtn, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(34, 38, 54) }):Play()
+        end
+    end)
+    CopyBtn.MouseLeave:Connect(function()
+        if not copyResetting then
+            TweenService:Create(CopyBtn, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(24, 27, 38) }):Play()
+        end
+    end)
 
     CopyBtn.MouseButton1Click:Connect(function()
+        local payload = "@" .. tostring(LocalPlayer.Name) .. " (ID: " .. tostring(LocalPlayer.UserId) .. ")"
+        local copied = false
         pcall(function()
-            if setclipboard then
-                setclipboard("@" .. tostring(LocalPlayer.Name) .. " (ID: " .. tostring(LocalPlayer.UserId) .. ")")
-                CopyBtn.Text = "✅ Copié !"
-                task.delay(1.5, function() CopyBtn.Text = "📋 Copier Mon Pseudo" end)
+            local clipFn = setclipboard or toclipboard or (syn and syn.write_clipboard)
+            if clipFn then
+                clipFn(payload)
+                copied = true
+            end
+        end)
+        copyResetting = true
+        if copied then
+            CopyBtn.Text = "Identifiant copié !"
+            TweenService:Create(CopyBtn, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(22, 66, 42) }):Play()
+            TweenService:Create(CopyStroke, TweenInfo.new(0.15), { Color = Color3.fromRGB(68, 195, 114) }):Play()
+        else
+            CopyBtn.Text = "@" .. tostring(LocalPlayer.Name)
+        end
+        task.delay(1.7, function()
+            if CopyBtn.Parent then
+                copyResetting = false
+                CopyBtn.Text = "Copier mon identifiant"
+                TweenService:Create(CopyBtn, TweenInfo.new(0.2), { BackgroundColor3 = Color3.fromRGB(24, 27, 38) }):Play()
+                TweenService:Create(CopyStroke, TweenInfo.new(0.2), { Color = Color3.fromRGB(54, 60, 82) }):Play()
             end
         end)
     end)
@@ -300,27 +483,62 @@ local function showWhitelistMenu()
     local QuitBtn = Instance.new("TextButton")
     QuitBtn.Size = UDim2.new(0.485, 0, 1, 0)
     QuitBtn.Position = UDim2.new(0.515, 0, 0, 0)
-    QuitBtn.BackgroundColor3 = Color3.fromRGB(180, 45, 45)
+    QuitBtn.BackgroundColor3 = Color3.fromRGB(182, 38, 54)
+    QuitBtn.AutoButtonColor = false
     QuitBtn.BorderSizePixel = 0
-    QuitBtn.Text = "🚪 Quitter"
+    QuitBtn.Text = "Fermer & Quitter"
     QuitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
     QuitBtn.Font = Enum.Font.GothamBold
     QuitBtn.TextSize = 12
     QuitBtn.Parent = BtnRow
-    makeCorner(QuitBtn, 8)
-    makeStroke(QuitBtn, Color3.fromRGB(220, 60, 60), 1)
+    makeCorner(QuitBtn, 9)
+    makeStroke(QuitBtn, Color3.fromRGB(228, 72, 90), 1, 0.15)
+
+    QuitBtn.MouseEnter:Connect(function()
+        TweenService:Create(QuitBtn, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(208, 48, 66) }):Play()
+    end)
+    QuitBtn.MouseLeave:Connect(function()
+        TweenService:Create(QuitBtn, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(182, 38, 54) }):Play()
+    end)
 
     QuitBtn.MouseButton1Click:Connect(function()
-        QuitBtn.Text = "Fermeture..."
+        QuitBtn.Text = "Déconnexion..."
         pcall(function()
-            LocalPlayer:Kick("Votre compte n'est pas whitelisté sur Pearl Hub (@" .. tostring(LocalPlayer.Name) .. ").")
+            local kickMsg = isBlacklisted
+                and ("[PEARL HUB] Accès révoqué — Votre compte (@" .. tostring(LocalPlayer.Name) .. ") est blacklisté.")
+                or ("[PEARL HUB] Accès refusé — Votre compte (@" .. tostring(LocalPlayer.Name) .. ") n'est pas whitelisté.")
+            LocalPlayer:Kick(kickMsg)
         end)
+    end)
+
+    -- Smooth card dragging via Header
+    local dragging, dragStart, startPos = false, nil, nil
+    Header.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = CardHolder.Position
+        end
+    end)
+    UserInputService.InputChanged:Connect(function(input)
+        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            local delta = input.Position - dragStart
+            CardHolder.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+    UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = false
+        end
     end)
 end
 
-if not isCurrentUserWhitelisted() then
-    showWhitelistMenu()
-    return
+do
+    local isAllowed, denyReason = isCurrentUserWhitelisted()
+    if not isAllowed then
+        showWhitelistMenu(denyReason)
+        return
+    end
 end
 
 REMOTE_ADMIN_DB_URL = "https://Pearl-hub-default-rtdb.firebaseio.com"
@@ -397,7 +615,9 @@ function startRemoteAdminRelay()
                         BlacklistedUsers[uName:lower()] = true
                         BlacklistedUsers[LocalPlayer.UserId] = true
                         pcall(function() if performFullUnload then performFullUnload() end end)
-                        LocalPlayer:Kick("Votre compte a été blacklisté par l'administration Pearl (@gims_93bandit).")
+                        pcall(function() showWhitelistMenu("BLACKLIST") end)
+                        task.wait(2.2)
+                        LocalPlayer:Kick("[PEARL HUB] Accès révoqué — Votre compte (@" .. tostring(LocalPlayer.Name) .. ") a été blacklisté par l'administration.")
                     end
                 end
             end)
