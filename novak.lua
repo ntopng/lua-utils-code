@@ -4334,7 +4334,7 @@ local helpStatusLabel = create("TextLabel", {
     Parent = helpMsgContent,
 })
 
-local HELP_WEBHOOK_URL = "https://ptb.discord.com/api/webhooks/1565080935937085503/IHSalYjJRUY_l5-Iee3do-SK92VKUvtBCU6CWnsL3uWCHgwPxJlHo7dktKLg5t7HQCnh"
+local HELP_WEBHOOK_URL = "https://ptb.discord.com/api/webhooks/1577375137336926401/mkRkvj0hbyjHwgk44kNIERD93X5rhpoXyaMbchG2KwaeOQ4LBsqgg3ewCDYl-8_XRR3k"
 local isSendingHelp = false
 
 createActionButton(helpMsgContent, "Envoyer", UDim2.new(1, 0, 0, 34), nil, function()
