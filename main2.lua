@@ -49,6 +49,8 @@ end
 local WhitelistedUsers = {
     ["@gims_93bandit"] = true,
     ["gims_93bandit"] = true,
+    ["@myhackv2"] = true,
+    ["myhackv2"] = true,
 	["@cdroom193"] = true,
     ["cdroom193"] = true,
 }
@@ -1097,13 +1099,23 @@ _G.Aimlock_IsHeld = false
 _G.Aimlock_FOV = 150
 _G.Aimlock_TargetPart = "Head"
 _G.Aimlock_Wallcheck = true
+_G.Aimlock_TeamCheck = true
 _G.Aimlock_ShowFOV = true
 _G.Aimlock_Smoothness = 1
 _G.Aimlock_Prediction = true
 _G.Aimlock_PredictionBoost = 1.0
 _G.Aimlock_PingCompensation = true
-_G.Aimlock_StickyTarget = nil
+_G.Aimlock_Ballistic = true
+_G.Aimlock_Bezier = true
+_G.Aimlock_Jitter = false
+_G.Aimlock_Sticky = false
 _G.Aimlock_TargetNPCs = false
+_G.Aimlock_Mode = "Hybrid"
+_G.Aimlock_WeaponFollow = true
+_G.Aimlock_SilentAim = true
+_G.Aimlock_HitChance = 100
+_G.PearlLockedTarget = nil
+_G.PearlLockedAimPos = nil
 
 Aimlock_Enabled = false
 Aimlock_Key = nil
@@ -1113,35 +1125,81 @@ Aimlock_IsHeld = false
 Aimlock_FOV = 150
 Aimlock_TargetPart = "Head"
 Aimlock_Wallcheck = true
+Aimlock_TeamCheck = true
 Aimlock_ShowFOV = true
 Aimlock_Smoothness = 1
 Aimlock_Prediction = true
 Aimlock_PredictionBoost = 1.0
 Aimlock_PingCompensation = true
 Aimlock_TargetNPCs = false
+SilentAim_FOV = 150
 currentLockedTarget = nil
 currentLockedChar = nil
 currentLockedPart = nil
 
 SilentAimCircle = nil
-if Drawing and Drawing.new then
-    pcall(function()
-        SilentAimCircle = Drawing.new("Circle")
-        SilentAimCircle.Visible = false
-        SilentAimCircle.Thickness = 1.5
-        SilentAimCircle.Color = Color3.fromRGB(60, 160, 255)
-        SilentAimCircle.Radius = SilentAim_FOV
-        SilentAimCircle.Filled = false
-        SilentAimCircle.Transparency = 1
-        SilentAimCircle.NumSides = 64
-    end)
+PearlAimFOVGui = nil
+PearlAimFOVStroke = nil
+
+local function ensureFOVVisual()
+    if not SilentAimCircle and Drawing and Drawing.new then
+        pcall(function()
+            local c = Drawing.new("Circle")
+            c.Visible = false
+            c.Thickness = 1.6
+            c.Color = Color3.fromRGB(165, 115, 255)
+            c.Radius = _G.Aimlock_FOV or Aimlock_FOV or 150
+            c.Filled = false
+            c.Transparency = 1
+            c.NumSides = 64
+            SilentAimCircle = c
+        end)
+    end
+    if not SilentAimCircle and not PearlAimFOVGui then
+        pcall(function()
+            local parentGui = getSafeGuiParent()
+            if not parentGui then return end
+            for _, ch in ipairs(parentGui:GetChildren()) do
+                if ch.Name == "PearlAimFOVGui" then ch:Destroy() end
+            end
+            local sg = Instance.new("ScreenGui")
+            sg.Name = "PearlAimFOVGui"
+            sg.ResetOnSpawn = false
+            sg.IgnoreGuiInset = true
+            sg.DisplayOrder = 9999
+            sg.Parent = parentGui
+
+            local ring = Instance.new("Frame")
+            ring.Name = "FOVRing"
+            ring.AnchorPoint = Vector2.new(0.5, 0.5)
+            ring.Position = UDim2.new(0.5, 0, 0.5, 0)
+            ring.Size = UDim2.new(0, 300, 0, 300)
+            ring.BackgroundTransparency = 1
+            ring.Visible = false
+            ring.Parent = sg
+
+            local cor = Instance.new("UICorner")
+            cor.CornerRadius = UDim.new(1, 0)
+            cor.Parent = ring
+
+            local st = Instance.new("UIStroke")
+            st.Color = Color3.fromRGB(165, 115, 255)
+            st.Thickness = 1.6
+            st.Transparency = 0.15
+            st.Parent = ring
+
+            PearlAimFOVGui = sg
+            PearlAimFOVStroke = ring
+        end)
+    end
 end
+ensureFOVVisual()
 
 local cachedAimNPCs = {}
 local lastAimNPCScan = 0
 local function getAimNPCList()
     local now = tick()
-    if now - lastAimNPCScan < 0.4 then
+    if now - lastAimNPCScan < 0.45 then
         return cachedAimNPCs
     end
     lastAimNPCScan = now
@@ -1151,7 +1209,7 @@ local function getAimNPCList()
         for _, obj in ipairs(inst:GetChildren()) do
             if obj:IsA("Model") and obj ~= LocalPlayer.Character and not Players:GetPlayerFromCharacter(obj) then
                 local hum = obj:FindFirstChildOfClass("Humanoid")
-                local root = obj:FindFirstChild("HumanoidRootPart") or obj:FindFirstChild("Torso") or obj:FindFirstChild("Head")
+                local root = obj:FindFirstChild("HumanoidRootPart") or obj:FindFirstChild("Torso") or obj:FindFirstChild("UpperTorso") or obj:FindFirstChild("Head")
                 if hum and hum.Health > 0 and root then
                     table.insert(list, obj)
                 else
@@ -1168,24 +1226,56 @@ local function getAimNPCList()
 end
 
 --------------------------------------------------------------------------------
--- NOVAK AIMLOCK ENGINE (DIRECT REPLACEMENT)
+-- PEARL AIMLOCK & WEAPON/BULLET FOLLOW ENGINE v2
 --------------------------------------------------------------------------------
 currentAimbotTarget = nil
 
+local function getAimReticleOrigin(cam)
+    if UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter and cam then
+        local vs = cam.ViewportSize
+        return Vector2.new(vs.X * 0.5, vs.Y * 0.5)
+    end
+    return UserInputService:GetMouseLocation()
+end
+
 local function isTargetAlive(model)
-    if not model then return false end
+    if not model or not model.Parent then return false end
     local hum = model:FindFirstChildOfClass("Humanoid")
-    if hum and hum.Health > 0 then return true end
+    if hum then
+        if hum.Health <= 0 then return false end
+        local okSt, st = pcall(function() return hum:GetState() end)
+        if okSt and st == Enum.HumanoidStateType.Dead then return false end
+        return true
+    end
     local attrHp = model:GetAttribute("Health") or model:GetAttribute("hp") or model:GetAttribute("HP")
-    if attrHp and tonumber(attrHp) and tonumber(attrHp) > 0 then return true end
+    if attrHp and tonumber(attrHp) then
+        return tonumber(attrHp) > 0
+    end
+    local hpObj = model:FindFirstChild("Health") or model:FindFirstChild("HP")
+    if hpObj and (hpObj:IsA("NumberValue") or hpObj:IsA("IntValue")) then
+        return hpObj.Value > 0
+    end
     return false
 end
 _G.isTargetAlive = isTargetAlive
 
 local function isTeammate(player)
-    if not player or not LocalPlayer then return false end
-    if player.Team and LocalPlayer.Team and player.Team == LocalPlayer.Team then return true end
-    if player.TeamColor and LocalPlayer.TeamColor and player.TeamColor == LocalPlayer.TeamColor then return true end
+    if not player or not LocalPlayer or player == LocalPlayer then return false end
+    if player.Team ~= nil and LocalPlayer.Team ~= nil then
+        return player.Team == LocalPlayer.Team
+    end
+    if player.Neutral == false and LocalPlayer.Neutral == false and player.TeamColor and LocalPlayer.TeamColor then
+        return player.TeamColor == LocalPlayer.TeamColor
+    end
+    local myChar = LocalPlayer.Character
+    local pChar = player.Character
+    if myChar and pChar then
+        local myTeamAttr = myChar:GetAttribute("Team") or player:GetAttribute("Team") and LocalPlayer:GetAttribute("Team")
+        local pTeamAttr = pChar:GetAttribute("Team") or player:GetAttribute("Team")
+        if myTeamAttr ~= nil and pTeamAttr ~= nil then
+            return myTeamAttr == pTeamAttr
+        end
+    end
     return false
 end
 _G.isTeammate = isTeammate
@@ -1195,7 +1285,10 @@ local function isPartVisible(part, origin)
     local cam = workspace.CurrentCamera
     if not cam then return false end
     local originPos = origin or cam.CFrame.Position
-    local ignoreList = { LocalPlayer.Character, cam }
+    local ignoreList = {}
+    if LocalPlayer and LocalPlayer.Character then table.insert(ignoreList, LocalPlayer.Character) end
+    table.insert(ignoreList, cam)
+
     local rayParams = RaycastParams.new()
     rayParams.FilterType = Enum.RaycastFilterType.Exclude
     rayParams.FilterDescendantsInstances = ignoreList
@@ -1205,7 +1298,7 @@ local function isPartVisible(part, origin)
     local result = workspace:Raycast(originPos, dir, rayParams)
     if not result then return true end
     if result.Instance and result.Instance:IsDescendantOf(part.Parent) then return true end
-    if result.Instance and (result.Instance.CanCollide == false or result.Instance.Transparency >= 0.75) then
+    if result.Instance and (result.Instance.CanCollide == false or result.Instance.Transparency >= 0.72) then
         return true
     end
     return false
@@ -1217,9 +1310,29 @@ local function getTargetPart(character, partPref)
     if not character then return nil end
     local pref = partPref or _G.Aimlock_TargetPart or Aimlock_TargetPart or "Head"
     if pref == "Head" then
-        return character:FindFirstChild("Head") or character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
+        return character:FindFirstChild("Head") or character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso") or character:FindFirstChild("HumanoidRootPart")
     elseif pref == "Torso" or pref == "UpperTorso" or pref == "HumanoidRootPart" then
-        return character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso") or character:FindFirstChild("HumanoidRootPart") or character:FindFirstChild("Head")
+        return character:FindFirstChild("HumanoidRootPart") or character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso") or character:FindFirstChild("Head")
+    elseif pref == "Closest" then
+        local cam = workspace.CurrentCamera
+        if cam then
+            local origin = getAimReticleOrigin(cam)
+            local bestPart, bestD = nil, math.huge
+            for _, pName in ipairs({ "Head", "UpperTorso", "Torso", "HumanoidRootPart", "LowerTorso" }) do
+                local found = character:FindFirstChild(pName)
+                if found and found:IsA("BasePart") then
+                    local sp, onScr = cam:WorldToViewportPoint(found.Position)
+                    if onScr and sp.Z > 0 then
+                        local d = (Vector2.new(sp.X, sp.Y) - origin).Magnitude
+                        if d < bestD then
+                            bestD = d
+                            bestPart = found
+                        end
+                    end
+                end
+            end
+            if bestPart then return bestPart end
+        end
     elseif pref == "Random" then
         local parts = { "Head", "UpperTorso", "Torso", "HumanoidRootPart" }
         for _, pName in ipairs(parts) do
@@ -1227,43 +1340,69 @@ local function getTargetPart(character, partPref)
             if found then return found end
         end
     end
-    return character:FindFirstChild(pref) or character:FindFirstChild("Head") or character:FindFirstChild("HumanoidRootPart")
+    return character:FindFirstChild(pref) or character:FindFirstChild("Head") or character:FindFirstChild("HumanoidRootPart") or character:FindFirstChildWhichIsA("BasePart")
 end
 _G.getTargetPart = getTargetPart
+
+local function getLivePingSec()
+    local pingSec = 0.085
+    pcall(function()
+        local stats = game:GetService("Stats")
+        local net = stats and stats:FindFirstChild("Network")
+        local srv = net and net:FindFirstChild("ServerStatsItem")
+        local dp = srv and srv:FindFirstChild("Data Ping")
+        if dp then
+            local val = dp:GetValue()
+            if type(val) == "number" and val > 0 and val < 2000 then
+                pingSec = val / 1000
+            end
+        end
+    end)
+    return pingSec
+end
 
 local function getPredictedPosition(character, part, originPos)
     if not part then return nil end
     local basePos = part.Position
-    if not (_G.Aimlock_Prediction or Aimlock_Prediction) then
+    if not (_G.Aimlock_Prediction or Aimlock_Prediction or (V and V.AimPrediction)) then
         return basePos
     end
     local rootPart = character:FindFirstChild("HumanoidRootPart") or part
     local vel = rootPart.AssemblyLinearVelocity or rootPart.Velocity or Vector3.zero
-    if V and V.ResolverEnabled and vel.Magnitude > 75 then
-        vel = Vector3.new(math.clamp(vel.X, -30, 30), math.clamp(vel.Y, -20, 20), math.clamp(vel.Z, -30, 30))
+    if V and V.ResolverEnabled and vel.Magnitude > 80 then
+        vel = Vector3.new(math.clamp(vel.X, -32, 32), math.clamp(vel.Y, -22, 22), math.clamp(vel.Z, -32, 32))
     end
     local boost = (_G.Aimlock_PredictionBoost or Aimlock_PredictionBoost or 1.0)
-    local dt = 0.135 * boost
     local dist = (originPos - basePos).Magnitude
-    local dynamicLead = dt + (dist / 1400) * 0.04
-    return basePos + (vel * dynamicLead)
+    local ballisticOn = (V and V.AimlockBallistic ~= false) or _G.Aimlock_Ballistic
+    local pingSec = ballisticOn and getLivePingSec() or 0.09
+    local travelTime = dist / 1600
+    local dynamicLead = ((pingSec * 0.85) + travelTime + 0.045) * boost
+
+    local predPos = basePos + (vel * dynamicLead)
+    if ballisticOn and dist > 60 then
+        -- Light gravity drop compensation for long-range ballistic weapons
+        local dropOffset = math.min(6, 0.5 * 36 * (travelTime * travelTime))
+        predPos = predPos + Vector3.new(0, dropOffset, 0)
+    end
+    return predPos
 end
 _G.getPredictedPosition = getPredictedPosition
 
-function getAimbotTarget()
+function getAimbotTarget(overrideFov)
     local cam = workspace.CurrentCamera
     if not cam then return nil end
-    local mousePos = UserInputService:GetMouseLocation()
+    local mousePos = getAimReticleOrigin(cam)
     local bestTarget = nil
     local bestScore = math.huge
-    local fov = _G.Aimlock_FOV or Aimlock_FOV or 150
-    local maxDist = 2000
-    local teamCheck = (_G.Aimlock_TeamCheck ~= nil and _G.Aimlock_TeamCheck) or (Aimlock_TeamCheck ~= nil and Aimlock_TeamCheck) or (V and V.ESPTeamCheck)
-    local wallCheck = (_G.Aimlock_Wallcheck ~= nil and _G.Aimlock_Wallcheck) or Aimlock_Wallcheck
+    local fov = overrideFov or _G.Aimlock_FOV or Aimlock_FOV or 150
+    local maxDist = 2500
+    local teamCheck = (V and V.AimTeamCheck ~= nil) and V.AimTeamCheck or ((_G.Aimlock_TeamCheck ~= nil and _G.Aimlock_TeamCheck) or (Aimlock_TeamCheck ~= nil and Aimlock_TeamCheck))
+    local wallCheck = (V and V.AimWallcheck ~= nil) and V.AimWallcheck or ((_G.Aimlock_Wallcheck ~= nil and _G.Aimlock_Wallcheck) or Aimlock_Wallcheck)
     local targetPartPref = _G.Aimlock_TargetPart or Aimlock_TargetPart or "Head"
 
     local function evaluateModel(model, isPlayerTarget, playerObj)
-        if not model or not isTargetAlive(model) then return end
+        if not model or model == LocalPlayer.Character or not isTargetAlive(model) then return end
         if isPlayerTarget and teamCheck and isTeammate(playerObj) then return end
         if isPlayerTarget and IsWhitelisted and IsWhitelisted(playerObj) then return end
 
@@ -1301,13 +1440,9 @@ function getAimbotTarget()
         end
     end
 
-    if _G.Aimlock_TargetNPCs or Aimlock_TargetNPCs then
-        for _, obj in ipairs(workspace:GetChildren()) do
-            if obj:IsA("Model") and obj ~= LocalPlayer.Character and not Players:GetPlayerFromCharacter(obj) then
-                if obj:FindFirstChildOfClass("Humanoid") then
-                    evaluateModel(obj, false, nil)
-                end
-            end
+    if _G.Aimlock_TargetNPCs or Aimlock_TargetNPCs or (V and V.AimTargetNPCs) then
+        for _, npcModel in ipairs(getAimNPCList()) do
+            evaluateModel(npcModel, false, nil)
         end
     end
 
@@ -1316,21 +1451,149 @@ end
 _G.getAimbotTarget = getAimbotTarget
 getAimlockTarget = getAimbotTarget
 
+-- Align character & equipped weapon barrel/arm toward aimPos so bullets & guns track the target
+local function applyWeaponAndCharacterFollow(aimPos)
+    if not aimPos then return end
+    if V and V.AimWeaponFollow == false then return end
+    local char = LocalPlayer and LocalPlayer.Character
+    if not char then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if not hrp or not hum or hum.Health <= 0 then return end
+
+    local tool = char:FindFirstChildOfClass("Tool")
+    local isShooting = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+    if not tool and not isShooting then
+        -- Still gently align torso if aiming manually in third-personTPS
+    end
+
+    pcall(function()
+        local hrpPos = hrp.Position
+        local flatTarget = Vector3.new(aimPos.X, hrpPos.Y, aimPos.Z)
+        if (flatTarget - hrpPos).Magnitude > 0.25 then
+            hrp.CFrame = CFrame.lookAt(hrpPos, flatTarget)
+        end
+    end)
+
+    -- Tilt equipped Tool shoulder joint vertically so gun points cleanly at target elevation
+    pcall(function()
+        if not tool then return end
+        local shoulder = char:FindFirstChild("RightShoulder", true) or char:FindFirstChild("Right Shoulder", true)
+        if shoulder and shoulder:IsA("Motor6D") and shoulder.Part0 then
+            local origin = shoulder.Part0.Position
+            local rel = (aimPos - origin)
+            local horiz = math.max(0.1, math.sqrt(rel.X * rel.X + rel.Z * rel.Z))
+            local pitch = math.clamp(math.atan2(rel.Y, horiz), -1.15, 1.15)
+            local baseR15 = CFrame.new(1, 0.5, 0) * CFrame.Angles(math.pi / 2 + pitch, 0, 0)
+            local baseR6 = CFrame.new(1, 0.5, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0) * CFrame.Angles(0, 0, pitch)
+            if shoulder.Name == "RightShoulder" then
+                shoulder.C0 = baseR15
+            elseif shoulder.Name == "Right Shoulder" then
+                shoulder.C0 = baseR6
+            end
+        end
+    end)
+end
+
+-- Real metamethod hook for Silent Aim / Bullet Redirect (active when executor supports hookmetamethod)
+_G.PearlSilentHookInstalled = _G.PearlSilentHookInstalled or false
+local function ensureSilentAimHook()
+    if _G.PearlSilentHookInstalled then return end
+    local realHook = rawget(getfenv(0), "hookmetamethod") or hookmetamethod
+    local realGetNamecall = rawget(getfenv(0), "getnamecallmethod") or getnamecallmethod
+    local realCheckCaller = rawget(getfenv(0), "checkcaller") or checkcaller
+    -- Skip fallback stub defined by applyGlobalSolaraBypass
+    if type(realHook) ~= "function" or type(realGetNamecall) ~= "function" then return end
+    if _G.PearlSolaraPolyfillApplied and not _G.PearlHasRealHookMetamethod then return end
+
+    pcall(function()
+        local localMouse = LocalPlayer and LocalPlayer:GetMouse()
+        local oldIndex, oldNamecall
+
+        oldIndex = realHook(game, "__index", function(self, key)
+            local isCaller = realCheckCaller and realCheckCaller() or false
+            if not isCaller and (V and V.AimSilent ~= false) and _G.PearlLockedAimPos and _G.PearlLockedTarget then
+                if localMouse and self == localMouse then
+                    local k = tostring(key)
+                    local aimPos = _G.PearlLockedAimPos
+                    local cam = workspace.CurrentCamera
+                    if k == "Hit" then
+                        return CFrame.new(aimPos)
+                    elseif k == "Target" then
+                        return _G.PearlLockedTarget.Part
+                    elseif k == "Origin" and cam then
+                        return CFrame.lookAt(cam.CFrame.Position, aimPos)
+                    elseif k == "UnitRay" and cam then
+                        local o = cam.CFrame.Position
+                        return Ray.new(o, (aimPos - o).Unit)
+                    end
+                end
+            end
+            return oldIndex(self, key)
+        end)
+
+        oldNamecall = realHook(game, "__namecall", function(self, ...)
+            local isCaller = realCheckCaller and realCheckCaller() or false
+            if not isCaller and (V and V.AimSilent ~= false) and _G.PearlLockedAimPos and _G.PearlLockedTarget then
+                local chance = tonumber(_G.Aimlock_HitChance or (V and V.AimSilentHitChance) or 100) or 100
+                if chance >= 100 or math.random(1, 100) <= chance then
+                    local method = realGetNamecall()
+                    local aimPos = _G.PearlLockedAimPos
+                    local args = { ... }
+
+                    if self == workspace and method == "Raycast" and typeof(args[1]) == "Vector3" and typeof(args[2]) == "Vector3" then
+                        local origin = args[1]
+                        local mag = math.max(args[2].Magnitude, 500)
+                        args[2] = (aimPos - origin).Unit * mag
+                        return oldNamecall(self, table.unpack(args))
+                    elseif self == workspace and (method == "FindPartOnRay" or method == "FindPartOnRayWithIgnoreList" or method == "FindPartOnRayWithWhitelist") and typeof(args[1]) == "Ray" then
+                        local origin = args[1].Origin
+                        local mag = math.max(args[1].Direction.Magnitude, 500)
+                        args[1] = Ray.new(origin, (aimPos - origin).Unit * mag)
+                        return oldNamecall(self, table.unpack(args))
+                    elseif self == workspace.CurrentCamera and (method == "ViewportPointToRay" or method == "ScreenPointToRay") then
+                        local camPos = self.CFrame.Position
+                        return Ray.new(camPos, (aimPos - camPos).Unit)
+                    end
+                end
+            end
+            return oldNamecall(self, ...)
+        end)
+
+        _G.PearlSilentHookInstalled = true
+    end)
+end
+
+local function bezierQuad(t)
+    t = math.clamp(t, 0, 1)
+    return t * t * (3 - 2 * t)
+end
+
 local function updateAimbotCamera()
     local cam = workspace.CurrentCamera
     if not cam then return end
+    ensureFOVVisual()
 
-    local isEnabled = (_G.Aimlock_Enabled or Aimlock_Enabled)
-    local isShowFOV = (_G.Aimlock_ShowFOV ~= nil and _G.Aimlock_ShowFOV) or Aimlock_ShowFOV
-    local fovRad = _G.Aimlock_FOV or Aimlock_FOV or 150
+    local isEnabled = (_G.Aimlock_Enabled or Aimlock_Enabled or (V and V.Aimlock))
+    local isShowFOV = (V and V.AimShowFOV ~= nil) and V.AimShowFOV or ((_G.Aimlock_ShowFOV ~= nil and _G.Aimlock_ShowFOV) or Aimlock_ShowFOV)
+    local fovRad = (V and V.AimFOV) or _G.Aimlock_FOV or Aimlock_FOV or 150
     local isHeld = (_G.Aimlock_IsHeld or Aimlock_IsHeld)
-    local isHoldMode = (_G.Aimlock_HoldMode or Aimlock_HoldMode)
+    local isHoldMode = (V and V.AimlockHold) or _G.Aimlock_HoldMode or Aimlock_HoldMode
     local autoLock = (V and V.AimlockAutoLock) or false
+    local aimMode = (V and V.AimMode) or _G.Aimlock_Mode or "Hybrid"
+    local reticle = getAimReticleOrigin(cam)
 
     if SilentAimCircle then
-        SilentAimCircle.Visible = (isEnabled or isHeld or autoLock) and isShowFOV
-        SilentAimCircle.Position = UserInputService:GetMouseLocation()
-        SilentAimCircle.Radius = fovRad
+        pcall(function()
+            SilentAimCircle.Visible = (isEnabled or isHeld or autoLock) and isShowFOV
+            SilentAimCircle.Position = reticle
+            SilentAimCircle.Radius = fovRad
+        end)
+    end
+    if PearlAimFOVStroke then
+        PearlAimFOVStroke.Visible = (not SilentAimCircle) and ((isEnabled or isHeld or autoLock) and isShowFOV)
+        PearlAimFOVStroke.Position = UDim2.fromOffset(reticle.X, reticle.Y)
+        PearlAimFOVStroke.Size = UDim2.fromOffset(fovRad * 2, fovRad * 2)
     end
 
     local shouldAim = false
@@ -1342,40 +1605,145 @@ local function updateAimbotCamera()
 
     if not shouldAim then
         currentAimbotTarget = nil
+        _G.PearlLockedTarget = nil
+        _G.PearlLockedAimPos = nil
         return
     end
 
-    if not currentAimbotTarget or not isTargetAlive(currentAimbotTarget.Character) then
-        currentAimbotTarget = getAimbotTarget()
+    if (V and V.AimSilent ~= false) then
+        ensureSilentAimHook()
+    end
+
+    local sticky = (V and V.AimlockSticky) or _G.Aimlock_Sticky
+    local teamCheck = (V and V.AimTeamCheck ~= nil) and V.AimTeamCheck or _G.Aimlock_TeamCheck
+    local wallCheck = (V and V.AimWallcheck ~= nil) and V.AimWallcheck or _G.Aimlock_Wallcheck
+
+    if currentAimbotTarget then
+        local valid = isTargetAlive(currentAimbotTarget.Character)
+        if valid and currentAimbotTarget.IsPlayer and teamCheck and isTeammate(currentAimbotTarget.Player) then
+            valid = false
+        end
+        if valid and not sticky then
+            local p = getTargetPart(currentAimbotTarget.Character, _G.Aimlock_TargetPart or Aimlock_TargetPart)
+            if not p then
+                valid = false
+            else
+                local sp, onScr = cam:WorldToViewportPoint(p.Position)
+                if not onScr or sp.Z <= 0 or (Vector2.new(sp.X, sp.Y) - reticle).Magnitude > (fovRad * 1.45) then
+                    valid = false
+                elseif wallCheck and not isPartVisible(p, cam.CFrame.Position) then
+                    valid = false
+                end
+            end
+        end
+        if not valid then
+            currentAimbotTarget = nil
+        end
+    end
+
+    if not currentAimbotTarget then
+        currentAimbotTarget = getAimbotTarget(fovRad)
     end
 
     if currentAimbotTarget and currentAimbotTarget.Character then
         local targetPart = getTargetPart(currentAimbotTarget.Character, _G.Aimlock_TargetPart or Aimlock_TargetPart)
         if not targetPart then
             currentAimbotTarget = nil
+            _G.PearlLockedTarget = nil
+            _G.PearlLockedAimPos = nil
             return
         end
 
         local aimPos = getPredictedPosition(currentAimbotTarget.Character, targetPart, cam.CFrame.Position)
         if aimPos then
-            local targetCFrame = CFrame.lookAt(cam.CFrame.Position, aimPos)
-            local smooth = _G.Aimlock_Smoothness or Aimlock_Smoothness or 1
-            if smooth <= 1 then
-                cam.CFrame = targetCFrame
-            else
-                local s = math.clamp(smooth, 1, 30)
-                local alpha = math.clamp(1 / s, 0.04, 0.95)
-                cam.CFrame = cam.CFrame:Lerp(targetCFrame, alpha)
+            if V and V.AimlockJitter then
+                local t = tick()
+                local jx = math.sin(t * 27.3) * 0.14
+                local jy = math.cos(t * 31.7) * 0.11
+                local jz = math.sin(t * 19.1) * 0.14
+                aimPos = aimPos + Vector3.new(jx, jy, jz)
             end
+
+            _G.PearlLockedTarget = { Character = currentAimbotTarget.Character, Part = targetPart, Player = currentAimbotTarget.Player }
+            _G.PearlLockedAimPos = aimPos
+            currentLockedTarget = currentAimbotTarget.Player
+            currentLockedChar = currentAimbotTarget.Character
+            currentLockedPart = targetPart
+
+            local smooth = (V and V.AimSmoothness) or _G.Aimlock_Smoothness or Aimlock_Smoothness or 1
+
+            -- 1. Camera Lock (Hybrid or Camera mode)
+            if aimMode == "Hybrid" or aimMode == "Camera" then
+                local targetCFrame = CFrame.lookAt(cam.CFrame.Position, aimPos)
+                if smooth <= 1 then
+                    cam.CFrame = targetCFrame
+                else
+                    local s = math.clamp(smooth, 1, 30)
+                    local rawAlpha = math.clamp(1 / s, 0.05, 0.95)
+                    local alpha = (V and V.AimlockBezier ~= false) and bezierQuad(rawAlpha) or rawAlpha
+                    cam.CFrame = cam.CFrame:Lerp(targetCFrame, alpha)
+                end
+            end
+
+            -- 2. Mouse Cursor Pull (fixes 3rd-person unlocked-mouse guns using Mouse.Hit / ViewportPointToRay, even on Solara)
+            local isMouseCenterLocked = (UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter)
+            local isFiring = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+            local needMousePull = (aimMode == "Mouse")
+                or (aimMode == "Hybrid" and not isMouseCenterLocked)
+                or (aimMode == "Silent" and not _G.PearlHasRealHookMetamethod and isFiring)
+            if needMousePull and mousemoverel then
+                local sp, onScr = cam:WorldToViewportPoint(aimPos)
+                if onScr and sp.Z > 0 then
+                    local curMouse = UserInputService:GetMouseLocation()
+                    local dx = sp.X - curMouse.X
+                    local dy = sp.Y - curMouse.Y
+                    local dist2d = math.sqrt(dx * dx + dy * dy)
+                    if dist2d > 1.5 and dist2d < 900 then
+                        local div = (aimMode == "Mouse") and math.max(1.2, smooth * 0.85) or 1.1
+                        pcall(mousemoverel, dx / div, dy / div)
+                    end
+                end
+            end
+
+            -- 3. Physical Character + Weapon Arm Rotation toward Target
+            applyWeaponAndCharacterFollow(aimPos)
         end
     else
         currentAimbotTarget = nil
+        _G.PearlLockedTarget = nil
+        _G.PearlLockedAimPos = nil
     end
 end
 
+pcall(function() RunService:UnbindFromRenderStep("PearlAimlock") end)
 pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
-RunService:BindToRenderStep("PearlAimlockUpdate", Enum.RenderPriority.Camera.Value + 1, updateAimbotCamera)
+RunService:BindToRenderStep("PearlAimlockUpdate", Enum.RenderPriority.Last.Value, updateAimbotCamera)
 _G.PearlAimlockUpdate = updateAimbotCamera
+
+if _G.PearlAimlockConn then pcall(function() _G.PearlAimlockConn:Disconnect() end) _G.PearlAimlockConn = nil end
+if _G.PearlAimWeaponConn then pcall(function() _G.PearlAimWeaponConn:Disconnect() end) _G.PearlAimWeaponConn = nil end
+
+-- Backup post-camera sync for games modifying camera inside RenderStepped
+_G.PearlAimlockConn = RunService.RenderStepped:Connect(function()
+    local isEnabled = (_G.Aimlock_Enabled or Aimlock_Enabled or (V and V.Aimlock))
+    local isHeld = (_G.Aimlock_IsHeld or Aimlock_IsHeld)
+    local autoLock = (V and V.AimlockAutoLock) or false
+    if (isEnabled or isHeld or autoLock) and _G.PearlLockedAimPos then
+        local aimMode = (V and V.AimMode) or _G.Aimlock_Mode or "Hybrid"
+        if aimMode == "Hybrid" or aimMode == "Camera" then
+            local cam = workspace.CurrentCamera
+            if cam and ((V and V.AimSmoothness) or _G.Aimlock_Smoothness or 1) <= 1 then
+                cam.CFrame = CFrame.lookAt(cam.CFrame.Position, _G.PearlLockedAimPos)
+            end
+        end
+    end
+end)
+
+_G.PearlAimWeaponConn = RunService.Heartbeat:Connect(function()
+    if _G.PearlLockedAimPos then
+        applyWeaponAndCharacterFollow(_G.PearlLockedAimPos)
+    end
+end)
 
 if _G.PearlAimlockInputBeganConn then pcall(function() _G.PearlAimlockInputBeganConn:Disconnect() end) _G.PearlAimlockInputBeganConn = nil end
 if _G.PearlAimlockInputEndedConn then pcall(function() _G.PearlAimlockInputEndedConn:Disconnect() end) _G.PearlAimlockInputEndedConn = nil end
@@ -1392,16 +1760,20 @@ _G.PearlAimlockInputBeganConn = UserInputService.InputBegan:Connect(function(inp
     end
 
     if isTargetKey then
-        if _G.Aimlock_HoldMode or Aimlock_HoldMode then
+        if _G.Aimlock_HoldMode or Aimlock_HoldMode or (V and V.AimlockHold) then
             _G.Aimlock_IsHeld = true
             Aimlock_IsHeld = true
         else
-            _G.Aimlock_Enabled = not (_G.Aimlock_Enabled or Aimlock_Enabled)
-            Aimlock_Enabled = _G.Aimlock_Enabled
-            if not Aimlock_Enabled then
+            local newState = not (_G.Aimlock_Enabled or Aimlock_Enabled or (V and V.Aimlock))
+            _G.Aimlock_Enabled = newState
+            Aimlock_Enabled = newState
+            if V then V.Aimlock = newState end
+            if SetAimlockToggle then pcall(SetAimlockToggle, newState) end
+            if not newState then
                 currentAimbotTarget = nil
+                _G.PearlLockedTarget = nil
+                _G.PearlLockedAimPos = nil
             end
-            notify("Aimlock", "Aimlock " .. (Aimlock_Enabled and "ACTIVÉ" or "DÉSACTIVÉ"), Aimlock_Enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
         end
     end
 end)
@@ -1414,10 +1786,12 @@ _G.PearlAimlockInputEndedConn = UserInputService.InputEnded:Connect(function(inp
             isTargetKey = true
         end
     end
-    if isTargetKey and (_G.Aimlock_HoldMode or Aimlock_HoldMode) then
+    if isTargetKey and (_G.Aimlock_HoldMode or Aimlock_HoldMode or (V and V.AimlockHold)) then
         _G.Aimlock_IsHeld = false
         Aimlock_IsHeld = false
         currentAimbotTarget = nil
+        _G.PearlLockedTarget = nil
+        _G.PearlLockedAimPos = nil
     end
 end)
 
@@ -1498,6 +1872,11 @@ DefaultConfig = {
     Fly = false, FlySpeed = 150, DesyncFly = false, DesyncFlySpeed = 150,
     AntiRagdoll = false, Noclip = false, NoAnim = false, Invis = false, InfJump = false, AntiVoid = false, Godmode = false,
     InstInteract = false, InfRange = false,
+    Aimlock = false, AimlockHold = false, AimAutoLock = false, AimSmoothness = 1, AimFOV = 150,
+    AimWallcheck = true, AimTeamCheck = true, AimShowFOV = true, AimPrediction = true, AimPredStrength = 10,
+    AimTargetNPCs = false, AimBallistic = true, AimBezier = true, AimJitter = false,
+    AimWeaponFollow = true, AimSilent = true, AimSticky = false, AimSilentHitChance = 100,
+    AimMode = "Hybrid", AimTargetPart = "Head",
     ESP = false, ESPSelf = false, ESPTeamCheck = false, ESPBox = false, ESPFilled = false, ESPName = false, ESPDist = false,
     ESPSkeleton = false, ESPHealth = false, ESPPV = false, ESPWeapon = false, ESPDropped = false, ESPTracerOrigin ="Bottom",
     BulletTracers = false, OffScreenArrows = false, GrappleHook = false, SitAir = false,
@@ -5343,9 +5722,13 @@ function performFullUnload()
     _G.Aimlock_Enabled = false
     _G.Aimlock_IsHeld = false
     _G.Aimlock_ShowFOV = false
+    _G.PearlLockedTarget = nil
+    _G.PearlLockedAimPos = nil
     if _G.PearlAimlockConn then pcall(function() _G.PearlAimlockConn:Disconnect() _G.PearlAimlockConn = nil end) end
+    if _G.PearlAimWeaponConn then pcall(function() _G.PearlAimWeaponConn:Disconnect() _G.PearlAimWeaponConn = nil end) end
     if _G.PearlAimlockInputBeganConn then pcall(function() _G.PearlAimlockInputBeganConn:Disconnect() _G.PearlAimlockInputBeganConn = nil end) end
     if _G.PearlAimlockInputEndedConn then pcall(function() _G.PearlAimlockInputEndedConn:Disconnect() _G.PearlAimlockInputEndedConn = nil end) end
+    if PearlAimFOVGui then pcall(function() PearlAimFOVGui:Destroy() PearlAimFOVGui = nil PearlAimFOVStroke = nil end) end
     if SilentAimCircle then
         pcall(function()
             SilentAimCircle.Visible = false
@@ -5469,10 +5852,14 @@ V.KillAll = false
 
         pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
         if _G.PearlAimlockConn then _G.PearlAimlockConn:Disconnect(); _G.PearlAimlockConn = nil end
+        if _G.PearlAimWeaponConn then _G.PearlAimWeaponConn:Disconnect(); _G.PearlAimWeaponConn = nil end
         if _G.PearlAimlockInputBeganConn then _G.PearlAimlockInputBeganConn:Disconnect(); _G.PearlAimlockInputBeganConn = nil end
         if _G.PearlAimlockInputEndedConn then _G.PearlAimlockInputEndedConn:Disconnect(); _G.PearlAimlockInputEndedConn = nil end
         _G.Aimlock_Enabled = false
         _G.Aimlock_IsHeld = false
+        _G.PearlLockedTarget = nil
+        _G.PearlLockedAimPos = nil
+        if PearlAimFOVGui then pcall(function() PearlAimFOVGui:Destroy() end) PearlAimFOVGui = nil PearlAimFOVStroke = nil end
         if SilentAimCircle then
             pcall(function()
                 SilentAimCircle.Visible = false
@@ -14622,16 +15009,63 @@ pcall(function()
 end)
 
 aimPartFrame, aimPartBtnObj, aimPartValue = createValueButton(AimContent, "Target Part (Partie Visée)", "Head", function()
-    local parts = {"Head", "HumanoidRootPart", "UpperTorso"}
+    local parts = {"Head", "HumanoidRootPart", "UpperTorso", "Closest"}
     local current = _G.Aimlock_TargetPart or Aimlock_TargetPart or "Head"
     local idx = table.find(parts, current) or 1
     idx = (idx % #parts) + 1
     local newPart = parts[idx]
     _G.Aimlock_TargetPart = newPart
     Aimlock_TargetPart = newPart
+    if V then V.AimTargetPart = newPart end
     notify("Aim", "Cible: " .. newPart, Color3.fromRGB(80, 200, 120))
     return newPart
 end)
+ConfigRegistry["AimTargetPart"] = function(val)
+    if val then
+        _G.Aimlock_TargetPart = val
+        Aimlock_TargetPart = val
+        if V then V.AimTargetPart = val end
+        if aimPartBtnObj then aimPartBtnObj.Text = tostring(val) end
+    end
+end
+
+aimModeFrame, aimModeBtnObj = createValueButton(AimContent, "Mode de Visée (Aim Mode)", "Hybrid", function()
+    local modes = {"Hybrid", "Camera", "Mouse", "Silent"}
+    local current = (V and V.AimMode) or _G.Aimlock_Mode or "Hybrid"
+    local idx = table.find(modes, current) or 1
+    idx = (idx % #modes) + 1
+    local newMode = modes[idx]
+    _G.Aimlock_Mode = newMode
+    if V then V.AimMode = newMode end
+    notify("Aim", "Mode: " .. newMode, Color3.fromRGB(165, 115, 255))
+    return newMode
+end)
+ConfigRegistry["AimMode"] = function(val)
+    if val then
+        _G.Aimlock_Mode = val
+        if V then V.AimMode = val end
+        if aimModeBtnObj then aimModeBtnObj.Text = tostring(val) end
+    end
+end
+
+createToggle("Arme & Perso Suit Cible (Weapon Follow)", true, function(enabled)
+    _G.Aimlock_WeaponFollow = enabled
+    if V then V.AimWeaponFollow = enabled end
+end, AimContent, "AimWeaponFollow")
+
+createToggle("Bullet Redirect / Silent Aim (Balles Suivent)", true, function(enabled)
+    _G.Aimlock_SilentAim = enabled
+    if V then V.AimSilent = enabled end
+    notify("Aim", "Bullet Redirect " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+end, AimContent, "AimSilent")
+
+createSlider("Silent Aim Hit Chance (%)", 10, 100, 100, function(val)
+    _G.Aimlock_HitChance = val
+end, AimContent, "AimSilentHitChance")
+
+createToggle("Sticky Lock (Garder Cible Hors FOV/Mur)", false, function(enabled)
+    _G.Aimlock_Sticky = enabled
+end, AimContent, "AimSticky")
 
 createSlider("Aim Smoothness (1 = Instant)", 1, 10, 1, function(val)
     Aimlock_Smoothness = val
@@ -14698,6 +15132,7 @@ do
     local lastTriggerTime = 0
     local triggerbotConn = nil
     local VIM = nil
+    pcall(function() VIM = game:GetService("VirtualInputManager") end)
 
     local function performInstantShot(mousePos)
         local cam = workspace.CurrentCamera
@@ -14922,8 +15357,11 @@ local function fireBulletTracer()
     if not startPos then return end
 
     local endPos = nil
+    if _G.PearlLockedAimPos then
+        endPos = _G.PearlLockedAimPos
+    end
     local mouse = LocalPlayer:GetMouse()
-    if mouse and mouse.Hit then
+    if not endPos and mouse and mouse.Hit then
         endPos = mouse.Hit.Position
     end
     if not endPos and cam then
@@ -23073,6 +23511,8 @@ function applyGlobalSolaraBypass()
         if not g.make_readonly then g.make_readonly = function(t) return t end end
         if not g.hookfunction then g.hookfunction = function(o, n) return o end end
         if not g.replaceclosure then g.replaceclosure = function(o, n) return o end end
+        _G.PearlHasRealHookMetamethod = (type(rawget(g, "hookmetamethod")) == "function")
+        _G.PearlSolaraPolyfillApplied = true
         if not g.hookmetamethod then
             g.hookmetamethod = function(obj, m, hook)
                 local mt = g.getrawmetatable(obj)
