@@ -49,8 +49,6 @@ end
 local WhitelistedUsers = {
     ["@gims_93bandit"] = true,
     ["gims_93bandit"] = true,
-    ["@myhackv2"] = true,
-    ["myhackv2"] = true,
 	["@cdroom193"] = true,
     ["cdroom193"] = true,
 }
@@ -1451,22 +1449,71 @@ end
 _G.getAimbotTarget = getAimbotTarget
 getAimlockTarget = getAimbotTarget
 
--- Align character & equipped weapon barrel/arm toward aimPos so bullets & guns track the target
+-- Align character, FPS viewmodel, weapon handle, and muzzle/barrel toward aimPos
+local function alignMuzzlesAndViewmodel(container, aimPos)
+    if not container or not aimPos then return end
+    for _, inst in ipairs(container:GetDescendants()) do
+        if inst:IsA("Attachment") then
+            local n = inst.Name:lower()
+            if n:find("muzzle") or n:find("barrel") or n:find("fire") or n:find("shoot") or n:find("tip") or n:find("bullet") then
+                pcall(function()
+                    inst.WorldCFrame = CFrame.lookAt(inst.WorldPosition, aimPos)
+                end)
+            end
+        elseif inst:IsA("BasePart") then
+            local n = inst.Name:lower()
+            if n == "muzzle" or n == "barrel" or n == "firepoint" or n == "muzzlepoint" or n == "shootpoint" or n == "shootpart" or n == "bulletspawn" then
+                pcall(function()
+                    -- Direct CFrame alignment when part is anchored / CFrame-driven (e.g. FPS viewmodel) or adjust parent weld C0
+                    if inst.Anchored then
+                        inst.CFrame = CFrame.lookAt(inst.Position, aimPos)
+                    end
+                    for _, ch in ipairs(inst:GetChildren()) do
+                        if ch:IsA("JointInstance") and ch.Part0 and ch.Part1 == inst then
+                            local targetWorld = CFrame.lookAt(inst.Position, aimPos)
+                            ch.C0 = ch.Part0.CFrame:ToObjectSpace(targetWorld * ch.C1)
+                        end
+                    end
+                end)
+            end
+        end
+    end
+end
+
 local function applyWeaponAndCharacterFollow(aimPos)
     if not aimPos then return end
     if V and V.AimWeaponFollow == false then return end
     local char = LocalPlayer and LocalPlayer.Character
+    local cam = workspace.CurrentCamera
+
+    -- 1. Align FPS Viewmodels inside CurrentCamera (e.g. Aero / Rivals / custom FPS rigs)
+    if cam then
+        pcall(function()
+            for _, ch in ipairs(cam:GetChildren()) do
+                if ch:IsA("Model") then
+                    local pp = ch.PrimaryPart or ch:FindFirstChild("HumanoidRootPart") or ch:FindFirstChild("Handle") or ch:FindFirstChild("AimPart")
+                    if pp and pp.Anchored then
+                        local pivot = ch:GetPivot()
+                        -- Keep camera-relative viewmodel position, steer forward look axis cleanly onto aimPos
+                        local dist = (aimPos - pivot.Position).Magnitude
+                        if dist > 0.5 then
+                            local targetRot = CFrame.lookAt(pivot.Position, aimPos)
+                            ch:PivotTo(CFrame.new(pivot.Position) * (targetRot - targetRot.Position))
+                        end
+                    end
+                    alignMuzzlesAndViewmodel(ch, aimPos)
+                end
+            end
+            alignMuzzlesAndViewmodel(cam, aimPos)
+        end)
+    end
+
     if not char then return end
     local hrp = char:FindFirstChild("HumanoidRootPart")
     local hum = char:FindFirstChildOfClass("Humanoid")
     if not hrp or not hum or hum.Health <= 0 then return end
 
-    local tool = char:FindFirstChildOfClass("Tool")
-    local isShooting = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
-    if not tool and not isShooting then
-        -- Still gently align torso if aiming manually in third-personTPS
-    end
-
+    -- 2. Turn Character Root horizontally toward Target
     pcall(function()
         local hrpPos = hrp.Position
         local flatTarget = Vector3.new(aimPos.X, hrpPos.Y, aimPos.Z)
@@ -1475,21 +1522,52 @@ local function applyWeaponAndCharacterFollow(aimPos)
         end
     end)
 
-    -- Tilt equipped Tool shoulder joint vertically so gun points cleanly at target elevation
+    -- 3. Aim UpperTorso (Waist) + RightShoulder + Muzzle Attachments/Welds on equipped Tool or weapon Model
     pcall(function()
-        if not tool then return end
-        local shoulder = char:FindFirstChild("RightShoulder", true) or char:FindFirstChild("Right Shoulder", true)
-        if shoulder and shoulder:IsA("Motor6D") and shoulder.Part0 then
-            local origin = shoulder.Part0.Position
-            local rel = (aimPos - origin)
+        local upperTorso = char:FindFirstChild("UpperTorso")
+        local waist = upperTorso and upperTorso:FindFirstChild("Waist")
+        if waist and waist:IsA("Motor6D") and waist.Part0 then
+            local rel = aimPos - waist.Part0.Position
             local horiz = math.max(0.1, math.sqrt(rel.X * rel.X + rel.Z * rel.Z))
             local pitch = math.clamp(math.atan2(rel.Y, horiz), -1.15, 1.15)
-            local baseR15 = CFrame.new(1, 0.5, 0) * CFrame.Angles(math.pi / 2 + pitch, 0, 0)
-            local baseR6 = CFrame.new(1, 0.5, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0) * CFrame.Angles(0, 0, pitch)
-            if shoulder.Name == "RightShoulder" then
-                shoulder.C0 = baseR15
-            elseif shoulder.Name == "Right Shoulder" then
-                shoulder.C0 = baseR6
+            pcall(function() waist.Transform = CFrame.identity end)
+            waist.C0 = CFrame.new(waist.C0.Position) * CFrame.Angles(pitch, 0, 0)
+        else
+            local shoulder = char:FindFirstChild("RightShoulder", true) or char:FindFirstChild("Right Shoulder", true)
+            if shoulder and shoulder:IsA("Motor6D") and shoulder.Part0 then
+                local origin = shoulder.Part0.Position
+                local rel = aimPos - origin
+                local horiz = math.max(0.1, math.sqrt(rel.X * rel.X + rel.Z * rel.Z))
+                local pitch = math.clamp(math.atan2(rel.Y, horiz), -1.15, 1.15)
+                pcall(function() shoulder.Transform = CFrame.identity end)
+                if shoulder.Name == "RightShoulder" then
+                    shoulder.C0 = CFrame.new(shoulder.C0.Position) * CFrame.Angles(math.pi / 2 + pitch, 0, 0)
+                elseif shoulder.Name == "Right Shoulder" then
+                    shoulder.C0 = CFrame.new(1, 0.5, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0) * CFrame.Angles(0, 0, pitch)
+                end
+            end
+        end
+    end)
+
+    -- 4. Orient any Tool/Weapon Model Muzzles, Barrels, Grips & ToolGrips inside Character
+    pcall(function()
+        alignMuzzlesAndViewmodel(char, aimPos)
+        local tool = char:FindFirstChildOfClass("Tool")
+        if tool then
+            local handle = tool:FindFirstChild("Handle") or tool:FindFirstChildWhichIsA("BasePart")
+            if handle then
+                local gripMotor = char:FindFirstChild("RightGrip", true) or char:FindFirstChild("ToolGrip", true)
+                if gripMotor and gripMotor:IsA("JointInstance") and gripMotor.Part0 then
+                    pcall(function()
+                        if gripMotor:IsA("Motor6D") then gripMotor.Transform = CFrame.identity end
+                    end)
+                    local muzzle = tool:FindFirstChild("Muzzle", true) or tool:FindFirstChild("Barrel", true) or tool:FindFirstChild("FirePoint", true) or handle
+                    local origin = muzzle:IsA("Attachment") and muzzle.WorldPosition or muzzle.Position
+                    if (aimPos - origin).Magnitude > 0.25 then
+                        local desiredHandleWorld = CFrame.lookAt(handle.Position, aimPos)
+                        gripMotor.C0 = gripMotor.Part0.CFrame:ToObjectSpace(desiredHandleWorld * gripMotor.C1)
+                    end
+                end
             end
         end
     end)
@@ -1541,14 +1619,14 @@ local function ensureSilentAimHook()
                     local aimPos = _G.PearlLockedAimPos
                     local args = { ... }
 
-                    if self == workspace and method == "Raycast" and typeof(args[1]) == "Vector3" and typeof(args[2]) == "Vector3" then
+                    if typeof(self) == "Instance" and self:IsA("WorldRoot") and method == "Raycast" and typeof(args[1]) == "Vector3" and typeof(args[2]) == "Vector3" then
                         local origin = args[1]
-                        local mag = math.max(args[2].Magnitude, 500)
+                        local mag = math.max(args[2].Magnitude, (aimPos - origin).Magnitude + 10)
                         args[2] = (aimPos - origin).Unit * mag
                         return oldNamecall(self, table.unpack(args))
-                    elseif self == workspace and (method == "FindPartOnRay" or method == "FindPartOnRayWithIgnoreList" or method == "FindPartOnRayWithWhitelist") and typeof(args[1]) == "Ray" then
+                    elseif typeof(self) == "Instance" and self:IsA("WorldRoot") and (method == "FindPartOnRay" or method == "FindPartOnRayWithIgnoreList" or method == "FindPartOnRayWithWhitelist") and typeof(args[1]) == "Ray" then
                         local origin = args[1].Origin
-                        local mag = math.max(args[1].Direction.Magnitude, 500)
+                        local mag = math.max(args[1].Direction.Magnitude, (aimPos - origin).Magnitude + 10)
                         args[1] = Ray.new(origin, (aimPos - origin).Unit * mag)
                         return oldNamecall(self, table.unpack(args))
                     elseif self == workspace.CurrentCamera and (method == "ViewportPointToRay" or method == "ScreenPointToRay") then
@@ -1716,7 +1794,10 @@ local function updateAimbotCamera()
 end
 
 pcall(function() RunService:UnbindFromRenderStep("PearlAimlock") end)
+pcall(function() RunService:UnbindFromRenderStep("PearlAimlockPre") end)
 pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
+-- Pre-weapon lock right after Roblox CameraModule so FPS viewmodels read the locked camera on the SAME frame
+RunService:BindToRenderStep("PearlAimlockPre", Enum.RenderPriority.Camera.Value + 1, updateAimbotCamera)
 RunService:BindToRenderStep("PearlAimlockUpdate", Enum.RenderPriority.Last.Value, updateAimbotCamera)
 _G.PearlAimlockUpdate = updateAimbotCamera
 
@@ -1976,28 +2057,26 @@ end
 getgenv().BloxFruitsUILoaded = true
 
 theme = setmetatable({
-    text = Color3.fromRGB(248, 245, 246),
-    sub = Color3.fromRGB(172, 160, 166),
-    textDim = Color3.fromRGB(172, 160, 166),
-    panel = Color3.fromRGB(16, 12, 14),
-    panel2 = Color3.fromRGB(22, 16, 19),
-    card = Color3.fromRGB(26, 19, 22),
-    cardHover = Color3.fromRGB(36, 26, 30),
-    border = Color3.fromRGB(82, 34, 42),
+    text = Color3.fromRGB(235, 235, 242),
+    sub = Color3.fromRGB(130, 134, 152),
+    textDim = Color3.fromRGB(130, 134, 152),
+    panel = Color3.fromRGB(10, 10, 14),
+    panel2 = Color3.fromRGB(13, 13, 19),
+    card = Color3.fromRGB(17, 17, 24),
+    cardHover = Color3.fromRGB(24, 24, 34),
+    border = Color3.fromRGB(34, 35, 48),
     accent = Color3.fromRGB(224, 48, 58),
-    accent2 = Color3.fromRGB(46, 185, 95),
+    accent2 = Color3.fromRGB(255, 82, 92),
     danger = Color3.fromRGB(240, 60, 65),
 }, {
     __index = function(tbl, key)
-        if key == "textDim" then return Color3.fromRGB(172, 160, 166) end
-        return Color3.fromRGB(240, 235, 238)
+        if key == "textDim" then return Color3.fromRGB(130, 134, 152) end
+        return Color3.fromRGB(200, 200, 200)
     end
 })
 
 -- Assets Noel heberges sur ImgBB (chargement single-flight sans lag au demarrage)
 PearlXmas = {
-    TreeUrl = "https://i.ibb.co/XZGckKtc/uploaded-media-0-1796061398328.png",
-    GarlandUrl = "https://i.ibb.co/DD4xnZxS/uploaded-media-1-1796061398328.png",
     FlakeUrl = "https://i.ibb.co/MD2NhzL4/uploaded-media-2-1796061398328.png",
     SantaUrl = "https://i.ibb.co/ymM8RtD3/santa-wave.png",
     GlowUrl = "rbxassetid://5028857472",
@@ -2005,7 +2084,6 @@ PearlXmas = {
     Cache = {},
     Pending = {},
     Waiting = {},
-    Twinkles = {},
     Santa = nil,
 }
 function applyImgbbAsset(imgLabel, fileName, url)
@@ -2190,20 +2268,20 @@ end
 
 
 local Colors = {
-	Background = Color3.fromRGB(17, 12, 14),
-	Card = Color3.fromRGB(25, 18, 21),
-	CardSub = Color3.fromRGB(35, 24, 28),
-	Border = Color3.fromRGB(82, 34, 42),
-	BorderActive = Color3.fromRGB(46, 185, 95),
+	Background = Color3.fromRGB(10, 10, 14),
+	Card = Color3.fromRGB(17, 17, 24),
+	CardSub = Color3.fromRGB(24, 24, 34),
+	Border = Color3.fromRGB(34, 35, 48),
+	BorderActive = Color3.fromRGB(224, 48, 58),
 	Accent = Color3.fromRGB(224, 48, 58),
-	AccentDark = Color3.fromRGB(20, 56, 32),
-	AccentLight = Color3.fromRGB(64, 215, 112),
-	Text = Color3.fromRGB(248, 245, 246),
-	TextDim = Color3.fromRGB(172, 160, 166),
-	TextMuted = Color3.fromRGB(122, 108, 115),
-	Success = Color3.fromRGB(58, 210, 105),
-	Warning = Color3.fromRGB(245, 195, 85),
-	Error = Color3.fromRGB(245, 75, 80),
+	AccentDark = Color3.fromRGB(62, 16, 22),
+	AccentLight = Color3.fromRGB(255, 82, 92),
+	Text = Color3.fromRGB(235, 235, 242),
+	TextDim = Color3.fromRGB(130, 134, 152),
+	TextMuted = Color3.fromRGB(86, 86, 98),
+	Success = Color3.fromRGB(115, 235, 145),
+	Warning = Color3.fromRGB(245, 185, 85),
+	Error = Color3.fromRGB(245, 95, 95),
 	Info = Color3.fromRGB(224, 48, 58)
 }
 
@@ -2462,7 +2540,7 @@ function notify(title, text, color)
 	lastNotifyKey = key
 	lastNotifyTime = now
 
-	local notifColor = color or (theme and theme.accent) or Color3.fromRGB(145, 120, 255)
+	local notifColor = color or (theme and theme.accent) or Color3.fromRGB(224, 48, 58)
 
 	-- Cap maximum active notifications on screen to 5
 	if #activeNotifCards >= 5 then
@@ -2805,35 +2883,13 @@ Sidebar = Instance.new("Frame")
 Sidebar.Name = "Sidebar"
 Sidebar.Size = UDim2.new(0, 68, 1, 0)
 Sidebar.Position = UDim2.new(0, 0, 0, 0)
-Sidebar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Sidebar.BackgroundColor3 = Colors.Background
 Sidebar.BorderSizePixel = 0
 Sidebar.ClipsDescendants = true
 Sidebar.ZIndex = 6
 Sidebar.Parent = Panel
 
 do
-    local SidebarShadow = Instance.new("ImageLabel")
-    SidebarShadow.Name = "SidebarShadow"
-    SidebarShadow.Position = UDim2.new(0, -22, 0, -18)
-    SidebarShadow.Size = UDim2.new(0, 112, 1, 44)
-    SidebarShadow.BackgroundTransparency = 1
-    SidebarShadow.Image = PearlXmas.ShadowUrl
-    SidebarShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
-    SidebarShadow.ImageTransparency = 0.35
-    SidebarShadow.ScaleType = Enum.ScaleType.Slice
-    SidebarShadow.SliceCenter = Rect.new(49, 49, 450, 450)
-    SidebarShadow.ZIndex = 4
-    SidebarShadow.Parent = Panel
-
-    local SidebarGrad = Instance.new("UIGradient")
-    SidebarGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(42, 15, 21)),
-        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(18, 12, 16)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 34, 21))
-    })
-    SidebarGrad.Rotation = 90
-    SidebarGrad.Parent = Sidebar
-
     local SidebarCorner = Instance.new("UICorner")
     SidebarCorner.CornerRadius = UDim.new(0, 14)
     SidebarCorner.Parent = Sidebar
@@ -2842,15 +2898,6 @@ do
     SidebarStroke.Color = Colors.Border
     SidebarStroke.Thickness = 1.2
     SidebarStroke.Parent = Sidebar
-
-    local SidebarTopSheen = Instance.new("Frame")
-    SidebarTopSheen.Size = UDim2.new(1, -18, 0, 1)
-    SidebarTopSheen.Position = UDim2.new(0, 9, 0, 1)
-    SidebarTopSheen.BackgroundColor3 = Color3.fromRGB(255, 235, 235)
-    SidebarTopSheen.BackgroundTransparency = 0.78
-    SidebarTopSheen.BorderSizePixel = 0
-    SidebarTopSheen.ZIndex = 7
-    SidebarTopSheen.Parent = Sidebar
 end
 
 do
@@ -2914,9 +2961,9 @@ NavScroll.Size = UDim2.new(1, 0, 1, -78)
 NavScroll.Position = UDim2.new(0, 0, 0, 68)
 NavScroll.BackgroundTransparency = 1
 NavScroll.BorderSizePixel = 0
-NavScroll.ScrollBarThickness = 2
+NavScroll.ScrollBarThickness = 0
 NavScroll.ScrollBarImageColor3 = Colors.BorderActive
-NavScroll.ScrollBarImageTransparency = 0.8
+NavScroll.ScrollBarImageTransparency = 1
 NavScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 NavScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 NavScroll.ZIndex = 7
@@ -2940,35 +2987,12 @@ TopBar = Instance.new("Frame")
 TopBar.Name = "TopBar"
 TopBar.Size = UDim2.new(1, 0, 0, 52)
 TopBar.Position = UDim2.new(0, 0, 0, 0)
-TopBar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TopBar.BackgroundColor3 = Colors.Background
 TopBar.BorderSizePixel = 0
 TopBar.ZIndex = 7
 TopBar.Parent = ContentPanel
 
 do
-    local TopBarShadow = Instance.new("ImageLabel")
-    TopBarShadow.Name = "TopBarShadow"
-    TopBarShadow.AnchorPoint = Vector2.new(0.5, 0.5)
-    TopBarShadow.Position = UDim2.new(0.5, 0, 0.5, 4)
-    TopBarShadow.Size = UDim2.new(1, 38, 1, 36)
-    TopBarShadow.BackgroundTransparency = 1
-    TopBarShadow.Image = PearlXmas.ShadowUrl
-    TopBarShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
-    TopBarShadow.ImageTransparency = 0.38
-    TopBarShadow.ScaleType = Enum.ScaleType.Slice
-    TopBarShadow.SliceCenter = Rect.new(49, 49, 450, 450)
-    TopBarShadow.ZIndex = 5
-    TopBarShadow.Parent = TopBar
-
-    local TopBarGrad = Instance.new("UIGradient")
-    TopBarGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(46, 15, 22)),
-        ColorSequenceKeypoint.new(0.52, Color3.fromRGB(20, 13, 17)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 38, 24))
-    })
-    TopBarGrad.Rotation = 0
-    TopBarGrad.Parent = TopBar
-
     local TopBarCorner = Instance.new("UICorner")
     TopBarCorner.CornerRadius = UDim.new(0, 14)
     TopBarCorner.Parent = TopBar
@@ -2977,15 +3001,6 @@ do
     TopBarStroke.Color = Colors.Border
     TopBarStroke.Thickness = 1.2
     TopBarStroke.Parent = TopBar
-
-    local TopBarSheen = Instance.new("Frame")
-    TopBarSheen.Size = UDim2.new(1, -28, 0, 1)
-    TopBarSheen.Position = UDim2.new(0, 14, 0, 1)
-    TopBarSheen.BackgroundColor3 = Color3.fromRGB(255, 240, 240)
-    TopBarSheen.BackgroundTransparency = 0.78
-    TopBarSheen.BorderSizePixel = 0
-    TopBarSheen.ZIndex = 8
-    TopBarSheen.Parent = TopBar
 end
 
 PanelHeader = TopBar
@@ -3289,35 +3304,13 @@ ContentArea = Instance.new("Frame")
 ContentArea.Name = "ContentArea"
 ContentArea.Size = UDim2.new(1, 0, 1, -64)
 ContentArea.Position = UDim2.new(0, 0, 0, 64)
-ContentArea.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+ContentArea.BackgroundColor3 = Colors.Background
 ContentArea.BorderSizePixel = 0
 ContentArea.ClipsDescendants = true
 ContentArea.ZIndex = 6
 ContentArea.Parent = ContentPanel
 
 do
-    local ContentShadow = Instance.new("ImageLabel")
-    ContentShadow.Name = "ContentShadow"
-    ContentShadow.Position = UDim2.new(0, -24, 0, 44)
-    ContentShadow.Size = UDim2.new(1, 48, 1, -18)
-    ContentShadow.BackgroundTransparency = 1
-    ContentShadow.Image = PearlXmas.ShadowUrl
-    ContentShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
-    ContentShadow.ImageTransparency = 0.34
-    ContentShadow.ScaleType = Enum.ScaleType.Slice
-    ContentShadow.SliceCenter = Rect.new(49, 49, 450, 450)
-    ContentShadow.ZIndex = 4
-    ContentShadow.Parent = ContentPanel
-
-    local ContentAreaGrad = Instance.new("UIGradient")
-    ContentAreaGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(36, 12, 18)),
-        ColorSequenceKeypoint.new(0.48, Color3.fromRGB(16, 12, 16)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(11, 32, 20))
-    })
-    ContentAreaGrad.Rotation = 135
-    ContentAreaGrad.Parent = ContentArea
-
     local ContentAreaCorner = Instance.new("UICorner")
     ContentAreaCorner.CornerRadius = UDim.new(0, 14)
     ContentAreaCorner.Parent = ContentArea
@@ -3326,123 +3319,6 @@ do
     ContentAreaStroke.Color = Colors.Border
     ContentAreaStroke.Thickness = 1.2
     ContentAreaStroke.Parent = ContentArea
-
-    -- Reflet vitre neigeux en haut du panneau
-    local TopFrostLine = Instance.new("Frame")
-    TopFrostLine.Size = UDim2.new(1, -28, 0, 1)
-    TopFrostLine.Position = UDim2.new(0, 14, 0, 1)
-    TopFrostLine.BackgroundColor3 = Color3.fromRGB(255, 240, 240)
-    TopFrostLine.BackgroundTransparency = 0.78
-    TopFrostLine.BorderSizePixel = 0
-    TopFrostLine.ZIndex = 7
-    TopFrostLine.Parent = ContentArea
-
-    -- Plan lointain : silhouettes de sapins embrumes (profondeur)
-    local FarTree1 = Instance.new("ImageLabel")
-    FarTree1.Size = UDim2.new(0, 110, 0, 150)
-    FarTree1.Position = UDim2.new(0.28, -55, 1, -155)
-    FarTree1.BackgroundTransparency = 1
-    FarTree1.ScaleType = Enum.ScaleType.Fit
-    FarTree1.ImageColor3 = Color3.fromRGB(55, 120, 82)
-    FarTree1.ImageTransparency = 0.68
-    FarTree1.ZIndex = 6
-    FarTree1.Parent = ContentArea
-    applyImgbbAsset(FarTree1, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
-
-    local FarTree2 = Instance.new("ImageLabel")
-    FarTree2.Size = UDim2.new(0, 125, 0, 170)
-    FarTree2.Position = UDim2.new(0.68, -62, 1, -172)
-    FarTree2.BackgroundTransparency = 1
-    FarTree2.ScaleType = Enum.ScaleType.Fit
-    FarTree2.ImageColor3 = Color3.fromRGB(55, 120, 82)
-    FarTree2.ImageTransparency = 0.64
-    FarTree2.ZIndex = 6
-    FarTree2.Parent = ContentArea
-    applyImgbbAsset(FarTree2, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
-
-    -- Plan intermediaire : Sapins principaux asymetriques
-    local XmasTreeLeft = Instance.new("ImageLabel")
-    XmasTreeLeft.Name = "XmasTreeLeft"
-    XmasTreeLeft.Size = UDim2.new(0, 134, 0, 182)
-    XmasTreeLeft.Position = UDim2.new(0, 16, 1, -186)
-    XmasTreeLeft.BackgroundTransparency = 1
-    XmasTreeLeft.ScaleType = Enum.ScaleType.Fit
-    XmasTreeLeft.ImageTransparency = 0.28
-    XmasTreeLeft.ZIndex = 6
-    XmasTreeLeft.Parent = ContentArea
-    applyImgbbAsset(XmasTreeLeft, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
-
-    local XmasTreeCenter = Instance.new("ImageLabel")
-    XmasTreeCenter.Name = "XmasTreeCenter"
-    XmasTreeCenter.Size = UDim2.new(0, 160, 0, 218)
-    XmasTreeCenter.Position = UDim2.new(0.47, -80, 1, -214)
-    XmasTreeCenter.BackgroundTransparency = 1
-    XmasTreeCenter.ScaleType = Enum.ScaleType.Fit
-    XmasTreeCenter.ImageTransparency = 0.48
-    XmasTreeCenter.ZIndex = 6
-    XmasTreeCenter.Parent = ContentArea
-    applyImgbbAsset(XmasTreeCenter, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
-
-    local XmasTreeRight = Instance.new("ImageLabel")
-    XmasTreeRight.Name = "XmasTreeRight"
-    XmasTreeRight.Size = UDim2.new(0, 180, 0, 246)
-    XmasTreeRight.Position = UDim2.new(1, -186, 1, -242)
-    XmasTreeRight.BackgroundTransparency = 1
-    XmasTreeRight.ScaleType = Enum.ScaleType.Fit
-    XmasTreeRight.ImageTransparency = 0.16
-    XmasTreeRight.ZIndex = 6
-    XmasTreeRight.Parent = ContentArea
-    applyImgbbAsset(XmasTreeRight, "pearl_xmas_tree.png", PearlXmas.TreeUrl)
-
-    -- Brume neigeuse douce en bas du menu (degrade fluide sans bord dur)
-    local BottomFrostMist = Instance.new("Frame")
-    BottomFrostMist.Size = UDim2.new(1, 0, 0, 54)
-    BottomFrostMist.Position = UDim2.new(0, 0, 1, -54)
-    BottomFrostMist.BackgroundColor3 = Color3.fromRGB(220, 240, 255)
-    BottomFrostMist.BorderSizePixel = 0
-    BottomFrostMist.ZIndex = 6
-    BottomFrostMist.Parent = ContentArea
-    local mistGrad = Instance.new("UIGradient")
-    mistGrad.Rotation = 90
-    mistGrad.Transparency = NumberSequence.new({
-        NumberSequenceKeypoint.new(0, 1),
-        NumberSequenceKeypoint.new(0.65, 0.93),
-        NumberSequenceKeypoint.new(1, 0.80),
-    })
-    mistGrad.Parent = BottomFrostMist
-
-    -- Guirlandes 3D raccordees noeud-a-noeud : passent DERRIERE (ZIndex 4) et reviennent DEVANT sur les 4 coins (ZIndex 15)
-    local function addWrapGarland(parentObj, pos, size, rot, zIdx, trans, anchor)
-        local g = Instance.new("ImageLabel")
-        if anchor then g.AnchorPoint = anchor end
-        g.Size = size
-        g.Position = pos
-        g.Rotation = rot or 0
-        g.BackgroundTransparency = 1
-        g.ScaleType = Enum.ScaleType.Fit
-        g.ImageTransparency = trans or 0.05
-        g.ZIndex = zIdx
-        g.Active = false
-        g.Parent = parentObj
-        applyImgbbAsset(g, "pearl_xmas_garland.png", PearlXmas.GarlandUrl)
-        return g
-    end
-
-    -- 1) Ligne du haut derriere TopBar (ZIndex = 4) + coins qui reviennent DEVANT (ZIndex = 15), taille 179x25, raccord exact sans depassement
-    addWrapGarland(Panel, UDim2.new(0, 154, 0, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
-    addWrapGarland(Panel, UDim2.new(0, 319, 0, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
-    addWrapGarland(Panel, UDim2.new(0, 484, 0, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
-
-    addWrapGarland(Panel, UDim2.new(0, 154, 0, -2), UDim2.new(0, 179, 0, 25), -6, 15, 0.02, Vector2.new(0.96, 0.28))
-    addWrapGarland(Panel, UDim2.new(0, 649, 0, -2), UDim2.new(0, 179, 0, 25), 6, 15, 0.02, Vector2.new(0.04, 0.28))
-
-    -- 2) Ligne du bas derriere ContentArea (ZIndex = 4) + coins qui reviennent DEVANT (ZIndex = 15), taille 179x25, raccord exact sans depassement
-    addWrapGarland(Panel, UDim2.new(0, 154, 1, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
-    addWrapGarland(Panel, UDim2.new(0, 319, 1, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
-    addWrapGarland(Panel, UDim2.new(0, 484, 1, -2), UDim2.new(0, 179, 0, 25), 0, 4, 0.06, Vector2.new(0.04, 0.28))
-
-    addWrapGarland(Panel, UDim2.new(0, 154, 1, -2), UDim2.new(0, 179, 0, 25), 6, 15, 0.02, Vector2.new(0.96, 0.28))
-    addWrapGarland(Panel, UDim2.new(0, 649, 1, -2), UDim2.new(0, 179, 0, 25), -6, 15, 0.02, Vector2.new(0.04, 0.28))
 
     -- Pere Noel qui sort du cote droit du menu et salue joyeusement
     local SantaImg = Instance.new("ImageLabel")
@@ -3458,59 +3334,6 @@ do
     SantaImg.Parent = Panel
     applyImgbbAsset(SantaImg, "pearl_xmas_santa.png", PearlXmas.SantaUrl)
     PearlXmas.Santa = SantaImg
-
-    -- Lumieres scintillantes circulaires (cercles UICorner propres, ZERO carre)
-    local twinklePalette = {
-        Color3.fromRGB(255, 70, 82),
-        Color3.fromRGB(255, 220, 95),
-        Color3.fromRGB(70, 235, 130),
-        Color3.fromRGB(255, 195, 85),
-    }
-    local twinkleSpecs = {
-        { parent = ContentArea, x = UDim.new(0.08, 0), y = UDim.new(0.72, 0), z = 6 },
-        { parent = ContentArea, x = UDim.new(0.13, 0), y = UDim.new(0.83, 0), z = 6 },
-        { parent = ContentArea, x = UDim.new(0.47, 0), y = UDim.new(0.69, 0), z = 6 },
-        { parent = ContentArea, x = UDim.new(0.44, 0), y = UDim.new(0.81, 0), z = 6 },
-        { parent = ContentArea, x = UDim.new(0.86, 0), y = UDim.new(0.64, 0), z = 6 },
-        { parent = ContentArea, x = UDim.new(0.91, 0), y = UDim.new(0.77, 0), z = 6 },
-        { parent = ContentArea, x = UDim.new(0.82, 0), y = UDim.new(0.86, 0), z = 6 },
-        { parent = Panel,       x = UDim.new(0, 154),  y = UDim.new(0, -2),   z = 16 },
-        { parent = Panel,       x = UDim.new(0, 649),  y = UDim.new(0, -2),   z = 16 },
-        { parent = Panel,       x = UDim.new(0, 154),  y = UDim.new(1, -2),   z = 16 },
-        { parent = Panel,       x = UDim.new(0, 649),  y = UDim.new(1, -2),   z = 16 },
-    }
-    PearlXmas.Twinkles = {}
-    for idx, pt in ipairs(twinkleSpecs) do
-        local col = twinklePalette[((idx - 1) % #twinklePalette) + 1]
-        local halo = Instance.new("Frame")
-        halo.AnchorPoint = Vector2.new(0.5, 0.5)
-        halo.Position = UDim2.new(pt.x, pt.y)
-        halo.Size = UDim2.new(0, 14, 0, 14)
-        halo.BackgroundColor3 = col
-        halo.BackgroundTransparency = 0.68
-        halo.BorderSizePixel = 0
-        halo.ZIndex = pt.z
-        halo.Parent = pt.parent
-        makeCorner(halo, 20)
-
-        local dot = Instance.new("Frame")
-        dot.AnchorPoint = Vector2.new(0.5, 0.5)
-        dot.Position = UDim2.fromScale(0.5, 0.5)
-        dot.Size = UDim2.new(0, 4, 0, 4)
-        dot.BackgroundColor3 = Color3.fromRGB(255, 250, 240)
-        dot.BackgroundTransparency = 0.15
-        dot.BorderSizePixel = 0
-        dot.ZIndex = pt.z
-        dot.Parent = halo
-        makeCorner(dot, 10)
-
-        table.insert(PearlXmas.Twinkles, {
-            halo = halo,
-            dot = dot,
-            speed = 1.6 + (idx % 4) * 0.55,
-            phase = idx * 0.85,
-        })
-    end
 end
 
 panels = {}
@@ -3551,9 +3374,9 @@ function createPanel(name)
 	panel.Position = UDim2.new(0, 12, 0, 12)
 	panel.BackgroundTransparency = 1
 	panel.BorderSizePixel = 0
-	panel.ScrollBarThickness = 3
+	panel.ScrollBarThickness = 0
 	panel.ScrollBarImageColor3 = Colors.Accent
-	panel.ScrollBarImageTransparency = 0.6
+	panel.ScrollBarImageTransparency = 1
 	panel.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	panel.CanvasSize = UDim2.new(0, 0, 0, 0)
 	panel.Visible = false
@@ -4093,7 +3916,7 @@ local function initVisualPreview()
 		sCorner.Parent = sRing
 		local sStroke = Instance.new("UIStroke")
 		sStroke.Thickness = 2
-		sStroke.Color = Color3.fromRGB(145, 120, 255)
+		sStroke.Color = Color3.fromRGB(224, 48, 58)
 		sStroke.Parent = sRing
 		VP.SonarRing = sRing
 		VP.SonarRingStroke = sStroke
@@ -4210,7 +4033,7 @@ local function initVisualPreview()
 		lvLbl.Position = UDim2.new(0.5, 0, 0, -34)
 		lvLbl.BackgroundTransparency = 1
 		lvLbl.Text = "[Lv. 2550]"
-		lvLbl.TextColor3 = Color3.fromRGB(175, 110, 255)
+		lvLbl.TextColor3 = Color3.fromRGB(255, 82, 92)
 		lvLbl.TextStrokeTransparency = 0.2
 		lvLbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
 		lvLbl.Font = Enum.Font.GothamBold
@@ -5710,6 +5533,7 @@ end)
 
 function performFullUnload()
     pcall(function() RunService:UnbindFromRenderStep("PearlAimlock") end)
+    pcall(function() RunService:UnbindFromRenderStep("PearlAimlockPre") end)
     pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
     pcall(function() RunService:UnbindFromRenderStep("PearlFreecam") end)
     local pg = getSafeGuiParent()
@@ -5824,6 +5648,8 @@ V.KillAll = false
         if V and V.NoAnimConn then V.NoAnimConn:Disconnect(); V.NoAnimConn = nil end
         if V and V.SpecConn then V.SpecConn:Disconnect(); V.SpecConn = nil end
         if V and V.FlingConn then V.FlingConn:Disconnect(); V.FlingConn = nil end
+        if V and V.FlingStepConn then V.FlingStepConn:Disconnect(); V.FlingStepConn = nil end
+        if V and V.FlingBAV then pcall(function() V.FlingBAV:Destroy() end); V.FlingBAV = nil end
         if V and V.AntiRagdollConn then V.AntiRagdollConn:Disconnect(); V.AntiRagdollConn = nil end
         if V and V.AntiFlingConn then V.AntiFlingConn:Disconnect(); V.AntiFlingConn = nil end
         if V and V.AntiVoidConn then V.AntiVoidConn:Disconnect(); V.AntiVoidConn = nil end
@@ -5850,6 +5676,7 @@ V.KillAll = false
         if nSliderMoveConn then nSliderMoveConn:Disconnect(); nSliderMoveConn = nil end
         if nSliderEndConn then nSliderEndConn:Disconnect(); nSliderEndConn = nil end
 
+        pcall(function() RunService:UnbindFromRenderStep("PearlAimlockPre") end)
         pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
         if _G.PearlAimlockConn then _G.PearlAimlockConn:Disconnect(); _G.PearlAimlockConn = nil end
         if _G.PearlAimWeaponConn then _G.PearlAimWeaponConn:Disconnect(); _G.PearlAimWeaponConn = nil end
@@ -6956,7 +6783,7 @@ V.VehicleESPBox3D = true
 V.VehicleESPName = true
 V.VehicleESPDist = true
 V.VehicleESPDriver = true
-V.VehicleESPColor = Color3.fromRGB(145, 120, 255)
+V.VehicleESPColor = Color3.fromRGB(224, 48, 58)
 V.VehicleESPObjects = {}
 V.ESPPV = false
 V.ESPWeapon = false
@@ -7748,68 +7575,237 @@ function stopSpectate()
 end
 _G.stopSpectate = stopSpectate
 
-function startFling(player)
-    if V.Flinging then return end
-    V.Flinging = true
-    V.FlingTarget = player
-    local char = getCharacter()
-    local hrp = char and char:FindFirstChild("HumanoidRootPart")
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-
-    if hrp and hum then
-        hum.PlatformStand = true
-        local rotAngle = 0
-
-        V.FlingConn = RunService.Heartbeat:Connect(function()
-            if not V.Flinging or not V.FlingTarget or not V.FlingTarget.Character then
-                stopFling()
-                return
-            end
-            local tHrp = V.FlingTarget.Character:FindFirstChild("HumanoidRootPart") or V.FlingTarget.Character:FindFirstChild("Torso") or V.FlingTarget.Character:FindFirstChild("UpperTorso")
-            if tHrp and hrp then
-                pcall(function()
-                    rotAngle = rotAngle + 100
-                    
-                    local offset = Vector3.new(math.sin(rotAngle) * 1.5, (rotAngle % 3) - 1, math.cos(rotAngle) * 1.5)
-                    hrp.CFrame = tHrp.CFrame * CFrame.new(offset) * CFrame.Angles(math.rad(math.random(-180, 180)), math.rad(math.random(-180, 180)), math.rad(math.random(-180, 180)))
-                    hrp.AssemblyAngularVelocity = Vector3.new(500000, 500000, 500000)
-                    hrp.AssemblyLinearVelocity = Vector3.new(500000, 500000, 500000)
-
-                    for _, part in pairs(char:GetChildren()) do
-                        if part:IsA("BasePart") then
-                            part.CanCollide = false
-                        end
-                    end
-                end)
-            end
-        end)
-        addConnection(V.FlingConn)
-        notify("Troll","Fling 100% Max Power ->".. player.Name, Color3.fromRGB(255, 80, 80))
-    end
-end
-
-function stopFling()
+function stopFling(silent)
+    local wasFlinging = V.Flinging or (V.FlingConn ~= nil) or (V.FlingStepConn ~= nil)
     V.Flinging = false
     V.FlingTarget = nil
-    if V.FlingConn then V.FlingConn:Disconnect() V.FlingConn = nil end
+    if V.FlingConn then
+        pcall(function() V.FlingConn:Disconnect() end)
+        V.FlingConn = nil
+    end
+    if V.FlingStepConn then
+        pcall(function() V.FlingStepConn:Disconnect() end)
+        V.FlingStepConn = nil
+    end
+
+    local savedOrigPos = V.FlingOrigPos
+    V.FlingOrigPos = nil
+
     pcall(function()
-        local char = getCharacter()
+        if V.FlingOrigFallHeight ~= nil then
+            workspace.FallenPartsDestroyHeight = V.FlingOrigFallHeight
+            V.FlingOrigFallHeight = nil
+        end
+        if V.FlingBAV then
+            pcall(function() V.FlingBAV:Destroy() end)
+            V.FlingBAV = nil
+        end
+
+        local char = LocalPlayer and LocalPlayer.Character
         local hum = char and char:FindFirstChildOfClass("Humanoid")
         local hrp = char and char:FindFirstChild("HumanoidRootPart")
-        if hum then hum.PlatformStand = false end
+
         if hrp then
-            hrp.AssemblyAngularVelocity = Vector3.new(0,0,0)
-            hrp.AssemblyLinearVelocity = Vector3.new(0,0,0)
+            local leftover = hrp:FindFirstChild("PearlFlingBAV")
+            if leftover then pcall(function() leftover:Destroy() end) end
         end
+
+        if hum then
+            pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Seated, true) end)
+            hum.PlatformStand = false
+            pcall(function() hum:ChangeState(Enum.HumanoidStateType.GettingUp) end)
+            local cam = workspace.CurrentCamera
+            if cam then
+                cam.CameraSubject = hum
+            end
+        end
+
         if char then
-            for _, part in pairs(char:GetChildren()) do
-                if part:IsA("BasePart") and part.Name ~="HumanoidRootPart"then
-                    part.CanCollide = true
+            for _, part in ipairs(char:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.Velocity = Vector3.zero
+                    part.RotVelocity = Vector3.zero
+                    part.AssemblyLinearVelocity = Vector3.zero
+                    part.AssemblyAngularVelocity = Vector3.zero
                 end
             end
         end
+
+        if hrp and savedOrigPos then
+            task.spawn(function()
+                for _ = 1, 6 do
+                    if not hrp or not hrp.Parent then break end
+                    pcall(function()
+                        hrp.CFrame = savedOrigPos
+                        hrp.Velocity = Vector3.zero
+                        hrp.RotVelocity = Vector3.zero
+                        hrp.AssemblyLinearVelocity = Vector3.zero
+                        hrp.AssemblyAngularVelocity = Vector3.zero
+                        if char then
+                            for _, part in ipairs(char:GetDescendants()) do
+                                if part:IsA("BasePart") then
+                                    part.AssemblyLinearVelocity = Vector3.zero
+                                    part.AssemblyAngularVelocity = Vector3.zero
+                                end
+                            end
+                        end
+                    end)
+                    RunService.Heartbeat:Wait()
+                end
+            end)
+        end
     end)
-    notify("Troll","Fling arrêté.", Color3.fromRGB(255, 80, 80))
+
+    if _G.refreshFlingButtonVisual then
+        pcall(_G.refreshFlingButtonVisual)
+    end
+    if wasFlinging and not silent then
+        notify("Fling", "Cible fling -> retour à ta position d'origine.", Color3.fromRGB(80, 200, 120))
+    end
+end
+
+-- Fling Slingshot Haute Puissance (importé de mm2.lua) + retour automatique à la position de départ
+function startFling(player)
+    if V.Flinging or V.FlingConn then
+        stopFling(true)
+    end
+    if not player or player == LocalPlayer then return end
+
+    local char = LocalPlayer and LocalPlayer.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if not hrp or not hum then return end
+
+    local tChar = player.Character
+    local tRoot = tChar and (tChar:FindFirstChild("HumanoidRootPart") or tChar:FindFirstChild("Torso") or tChar:FindFirstChild("UpperTorso"))
+    if not tRoot then
+        notify("Fling", "Cible introuvable ou morte.", Color3.fromRGB(255, 165, 0))
+        return
+    end
+
+    V.Flinging = true
+    V.FlingTarget = player
+    V.FlingOrigPos = hrp.CFrame
+
+    pcall(function()
+        V.FlingOrigFallHeight = workspace.FallenPartsDestroyHeight
+        workspace.FallenPartsDestroyHeight = 0 / 0
+    end)
+
+    pcall(function()
+        local tHum = tChar:FindFirstChildOfClass("Humanoid")
+        local cam = workspace.CurrentCamera
+        if cam and tHum then
+            cam.CameraSubject = tHum
+        end
+    end)
+
+    local oldBav = hrp:FindFirstChild("PearlFlingBAV")
+    if oldBav then pcall(function() oldBav:Destroy() end) end
+
+    local bav = Instance.new("BodyAngularVelocity")
+    bav.Name = "PearlFlingBAV"
+    bav.AngularVelocity = Vector3.new(9e8, 9e8, 9e8)
+    bav.MaxTorque = Vector3.new(9e8, 9e8, 9e8)
+    bav.P = 9e8
+    bav.Parent = hrp
+    V.FlingBAV = bav
+
+    pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Seated, false) end)
+    hum.PlatformStand = true
+
+    local startTime = tick()
+    local frameCounter = 0
+    local angleIndex = 0
+
+    V.FlingStepConn = RunService.Stepped:Connect(function()
+        if not V.Flinging then return end
+        pcall(function()
+            if char and char.Parent then
+                for _, part in ipairs(char:GetChildren()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = true
+                    end
+                end
+            end
+        end)
+    end)
+    addConnection(V.FlingStepConn)
+
+    V.FlingConn = RunService.Heartbeat:Connect(function()
+        pcall(function()
+            if not V.Flinging then return end
+            if not player or not player.Parent or not player.Character then
+                stopFling()
+                return
+            end
+            if not hrp or not hrp.Parent then
+                stopFling()
+                return
+            end
+
+            local tRoot2 = player.Character:FindFirstChild("HumanoidRootPart")
+                or player.Character:FindFirstChild("Torso")
+                or player.Character:FindFirstChild("UpperTorso")
+            local tHum2 = player.Character:FindFirstChildOfClass("Humanoid")
+            if not tRoot2 or (tHum2 and tHum2.Health <= 0) then
+                stopFling()
+                return
+            end
+
+            local tVel = tRoot2.AssemblyLinearVelocity or Vector3.zero
+            -- Cible éjectée -> on arrête et on re-TP immédiatement à la position d'origine
+            if tVel.Magnitude > 115 and (tick() - startTime) > 0.35 then
+                stopFling()
+                return
+            end
+
+            frameCounter = frameCounter + 1
+            local cycleStep = frameCounter % 5
+            if cycleStep == 1 then
+                angleIndex = angleIndex + 1
+            end
+
+            local strikeAngle = angleIndex * 1.35
+            local strikeDir = Vector3.new(math.cos(strikeAngle), 0, math.sin(strikeAngle))
+            if tVel.Magnitude > 2 then
+                local moveHoriz = Vector3.new(tVel.X, 0, tVel.Z)
+                if moveHoriz.Magnitude > 1 then
+                    strikeDir = moveHoriz.Unit
+                end
+            end
+
+            local targetPos = tRoot2.Position + (Vector3.new(tVel.X, 0, tVel.Z) * 0.14)
+
+            if cycleStep == 1 then
+                local farPos = targetPos - (strikeDir * 95) + Vector3.new(0, 18, 0)
+                hrp.CFrame = CFrame.lookAt(farPos, targetPos)
+                hrp.Velocity = strikeDir * 500000 + Vector3.new(0, 200000, 0)
+                hrp.AssemblyLinearVelocity = strikeDir * 500000 + Vector3.new(0, 200000, 0)
+                hrp.RotVelocity = Vector3.new(9e7, 9e7, 9e7)
+                hrp.AssemblyAngularVelocity = Vector3.new(9e7, 9e7, 9e7)
+            else
+                local passOffset = (cycleStep - 3) * 1.35
+                local impactPos = targetPos + (strikeDir * passOffset)
+                local spinCF = CFrame.Angles(
+                    math.rad(math.random(-180, 180)),
+                    math.rad(math.random(-180, 180)),
+                    math.rad(math.random(-180, 180))
+                )
+                hrp.CFrame = CFrame.new(impactPos) * spinCF
+                hrp.Velocity = Vector3.new(9e7, 9e7, 9e7)
+                hrp.AssemblyLinearVelocity = Vector3.new(9e7, 9e7, 9e7)
+                hrp.RotVelocity = Vector3.new(9e8, 9e8, 9e8)
+                hrp.AssemblyAngularVelocity = Vector3.new(9e8, 9e8, 9e8)
+            end
+
+            if tick() - startTime > 2.8 then
+                stopFling()
+            end
+        end)
+    end)
+    addConnection(V.FlingConn)
+    notify("Fling", "Fling Slingshot -> " .. (player.DisplayName or player.Name), Color3.fromRGB(255, 80, 80))
 end
 
 
@@ -9324,7 +9320,7 @@ local function createESPForVehicle(veh, seat)
         line.Name = "Edge_" .. i
         line.BorderSizePixel = 0
         line.AnchorPoint = Vector2.new(0.5, 0.5)
-        line.BackgroundColor3 = V.VehicleESPColor or Color3.fromRGB(145, 120, 255)
+        line.BackgroundColor3 = V.VehicleESPColor or Color3.fromRGB(224, 48, 58)
         line.Visible = false
         line.ZIndex = 8
         line.Parent = linesFolder
@@ -9355,7 +9351,7 @@ local function createESPForVehicle(veh, seat)
     nameLabel.BackgroundTransparency = 1
     nameLabel.Font = Enum.Font.GothamBold
     nameLabel.Text = tostring(veh.Name)
-    nameLabel.TextColor3 = V.VehicleESPColor or Color3.fromRGB(145, 120, 255)
+    nameLabel.TextColor3 = V.VehicleESPColor or Color3.fromRGB(224, 48, 58)
     nameLabel.TextStrokeTransparency = 0.4
     nameLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
     nameLabel.TextSize = 11.5
@@ -9430,7 +9426,7 @@ local function createESPForVehicle(veh, seat)
             if onScreen and sp.Z > 0 then anyOnScreen = true end
         end
 
-        local boxColor = V.VehicleESPColor or Color3.fromRGB(145, 120, 255)
+        local boxColor = V.VehicleESPColor or Color3.fromRGB(224, 48, 58)
 
         if anyOnScreen and V.VehicleESPBox3D then
             for idxEdge, pair in ipairs(VEHICLE_EDGE_PAIRS) do
@@ -9872,7 +9868,7 @@ do
     uDateLbl.Position = UDim2.new(0, 14, 0, 27)
     uDateLbl.BackgroundTransparency = 1
     uDateLbl.Text = "20 Novembre 2026 a 20:56 (Heure FR)"
-    uDateLbl.TextColor3 = Colors.Accent or Color3.fromRGB(145, 120, 255)
+    uDateLbl.TextColor3 = Colors.Accent or Color3.fromRGB(224, 48, 58)
     uDateLbl.Font = Enum.Font.GothamBold
     uDateLbl.TextSize = 11
     uDateLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -9948,7 +9944,7 @@ do
     cName.Position = UDim2.new(0, 14, 0, 24)
     cName.BackgroundTransparency = 1
     cName.Text = "COLE"
-    cName.TextColor3 = Colors.Accent or Color3.fromRGB(145, 120, 255)
+    cName.TextColor3 = Colors.Accent or Color3.fromRGB(224, 48, 58)
     cName.Font = Enum.Font.GothamBold
     cName.TextSize = 12
     cName.TextXAlignment = Enum.TextXAlignment.Left
@@ -9963,13 +9959,13 @@ do
     cBadge.ZIndex = 9
     cBadge.Parent = creatorCard
     local cbCorner2 = Instance.new("UICorner") cbCorner2.CornerRadius = UDim.new(0, 6) cbCorner2.Parent = cBadge
-    local cbStroke2 = Instance.new("UIStroke") cbStroke2.Color = Colors.Accent or Color3.fromRGB(145, 120, 255) cbStroke2.Thickness = 1 cbStroke2.Transparency = 0.5 cbStroke2.Parent = cBadge
+    local cbStroke2 = Instance.new("UIStroke") cbStroke2.Color = Colors.Accent or Color3.fromRGB(224, 48, 58) cbStroke2.Thickness = 1 cbStroke2.Transparency = 0.5 cbStroke2.Parent = cBadge
 
     local cbLbl = Instance.new("TextLabel")
     cbLbl.Size = UDim2.new(1, 0, 1, 0)
     cbLbl.BackgroundTransparency = 1
     cbLbl.Text = "Developpeur"
-    cbLbl.TextColor3 = Colors.Accent or Color3.fromRGB(145, 120, 255)
+    cbLbl.TextColor3 = Colors.Accent or Color3.fromRGB(224, 48, 58)
     cbLbl.Font = Enum.Font.GothamBold
     cbLbl.TextSize = 10
     cbLbl.TextXAlignment = Enum.TextXAlignment.Center
@@ -10088,7 +10084,7 @@ do
     vbLbl.Size = UDim2.new(1, 0, 1, 0)
     vbLbl.BackgroundTransparency = 1
     vbLbl.Text = "V2.0"
-    vbLbl.TextColor3 = Colors.Accent or Color3.fromRGB(145, 120, 255)
+    vbLbl.TextColor3 = Colors.Accent or Color3.fromRGB(224, 48, 58)
     vbLbl.Font = Enum.Font.GothamBold
     vbLbl.TextSize = 10
     vbLbl.TextXAlignment = Enum.TextXAlignment.Center
@@ -10141,7 +10137,7 @@ do
         { text = "- Fix Menu & ESP : Anti-Desync Resolver Freecam, FOV Clic-Droit & Marges Layout", color = Color3.fromRGB(46, 204, 113) },
         { text = "- Player Size & Weapon Size : Echelles locales, armes geantes et calage parfait au sol", color = Color3.fromRGB(46, 204, 113) },
         { text = "- Vehicle ESP 3D : Box 3D, Nom, Distance, Statut Conducteur & Palette Couleurs", color = Color3.fromRGB(241, 196, 15) },
-        { text = "- Vehicle ESP 100% Indépendant : Toggle dédié, couleur violette par défaut & palette", color = Color3.fromRGB(145, 120, 255) },
+        { text = "- Vehicle ESP 100% Indépendant : Toggle dédié, couleur violette par défaut & palette", color = Color3.fromRGB(224, 48, 58) },
         { text = "- Véhicules Allégés : Ancrage / Freeze unifié avec Keybind custom, Anti-Flip & Tout-Terrain", color = Color3.fromRGB(46, 204, 113) },
         { text = "- Anti-Desordre Recherche : Stabilisation automatique permanente du LayoutOrder", color = Color3.fromRGB(140, 100, 255) },
         { text = "- Air Walk / Jesus Walk : Escalier Celeste & plateforme dynamique dans le vide", color = Color3.fromRGB(46, 204, 113) },
@@ -11413,7 +11409,7 @@ do
             restoreStreamerOriginals()
             applyStreamerSpoof()
         end
-        notify("Protection", "Nouveau Pseudo Fake : " .. fakeName, Color3.fromRGB(145, 120, 255))
+        notify("Protection", "Nouveau Pseudo Fake : " .. fakeName, Color3.fromRGB(224, 48, 58))
     end, ProtectionContent, "Changer")
 end
 
@@ -12136,7 +12132,7 @@ createToggle("Ghost Desync (Fake-Lag Positionnel)", false, function(enabled)
         boxPart.CFrame = V._GhostDesyncServerCF * CFrame.new(0, -0.4, 0)
         boxPart.Parent = workspace
 
-        local col = (theme and theme.accent) or Colors.Accent or Color3.fromRGB(145, 120, 255)
+        local col = (theme and theme.accent) or Colors.Accent or Color3.fromRGB(224, 48, 58)
         local selBox = Instance.new("SelectionBox")
         selBox.Name = "GhostServerBox"
         selBox.Adornee = boxPart
@@ -12195,7 +12191,7 @@ createToggle("Ghost Desync (Fake-Lag Positionnel)", false, function(enabled)
                 V._GhostDesyncBox.CFrame = V._GhostDesyncServerCF * CFrame.new(0, -0.4, 0)
                 local sb = V._GhostDesyncBox:FindFirstChildOfClass("SelectionBox")
                 if sb then
-                    local curCol = (theme and theme.accent) or Colors.Accent or Color3.fromRGB(145, 120, 255)
+                    local curCol = (theme and theme.accent) or Colors.Accent or Color3.fromRGB(224, 48, 58)
                     sb.Color3 = curCol
                     sb.SurfaceColor3 = curCol
                 end
@@ -13313,7 +13309,7 @@ do
         specContainer.BackgroundTransparency = 1
         specContainer.BorderSizePixel = 0
         specContainer.ScrollBarThickness = 2
-        specContainer.ScrollBarImageColor3 = Color3.fromRGB(140, 75, 255)
+        specContainer.ScrollBarImageColor3 = Color3.fromRGB(224, 48, 58)
         specContainer.CanvasSize = UDim2.new(0, 0, 0, 0)
         specContainer.AutomaticCanvasSize = Enum.AutomaticSize.Y
         specContainer.Parent = win
@@ -13751,7 +13747,7 @@ do
         Container.ClipsDescendants = true
         Container.Parent = RadarGui
         makeCorner(Container, radius)
-        makeStroke(Container, Color3.fromRGB(140, 82, 255), 1.6)
+        makeStroke(Container, Color3.fromRGB(224, 48, 58), 1.6)
 
         -- Anneau de bordure interne subtil
         local innerRim = Instance.new("Frame")
@@ -14187,7 +14183,7 @@ function toggleBloxFruitsLevelESP(enabled)
                                 lbl.Size = UDim2.new(1, 0, 1, 0)
                                 lbl.BackgroundTransparency = 1
                                 lbl.Text = "[Lv. " .. levelText .. "]"
-                                lbl.TextColor3 = Color3.fromRGB(175, 110, 255)
+                                lbl.TextColor3 = Color3.fromRGB(255, 82, 92)
                                 lbl.TextSize = 12
                                 lbl.Font = Enum.Font.GothamBold
                                 lbl.TextStrokeTransparency = 0.2
@@ -14466,7 +14462,7 @@ function toggleBloxFruitsFruitESP(enabled)
                             activeKeys[groundKey] = true
                             if not notifiedFruits[groundKey] then
                                 notifiedFruits[groundKey] = true
-                                notify("Blox Fruits", "Fruit detecte au sol : " .. fruitName, Color3.fromRGB(175, 110, 255))
+                                notify("Blox Fruits", "Fruit detecte au sol : " .. fruitName, Color3.fromRGB(255, 82, 92))
                             end
                             local dist = 0
                             if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
@@ -14512,7 +14508,7 @@ function toggleBloxFruitsFruitESP(enabled)
                                 local hl = Instance.new("Highlight")
                                 hl.Name = "FruitHighlight"
                                 hl.Adornee = obj
-                                hl.FillColor = Color3.fromRGB(175, 110, 255)
+                                hl.FillColor = Color3.fromRGB(255, 82, 92)
                                 hl.FillTransparency = 0.5
                                 hl.OutlineColor = Color3.fromRGB(255, 255, 255)
                                 hl.OutlineTransparency = 0.2
@@ -14842,7 +14838,7 @@ do
         end)
     end
 
-    createVehPaletteColor(Color3.fromRGB(145, 120, 255)) -- Violet (Defaut)
+    createVehPaletteColor(Color3.fromRGB(224, 48, 58)) -- Violet (Defaut)
     createVehPaletteColor(Color3.fromRGB(255, 170, 0))   -- Orange / Ambre
     createVehPaletteColor(Color3.fromRGB(255, 60, 60))   -- Rouge
     createVehPaletteColor(Color3.fromRGB(60, 180, 255))  -- Bleu Ciel
@@ -14902,7 +14898,7 @@ do
     createPaletteColor(Color3.fromRGB(60, 255, 100))
     createPaletteColor(Color3.fromRGB(255, 255, 255))
     createPaletteColor(Color3.fromRGB(180, 60, 255))
-    createPaletteColor(Color3.fromRGB(145, 120, 255))
+    createPaletteColor(Color3.fromRGB(224, 48, 58))
     createPaletteColor(Color3.fromRGB(255, 180, 60))
 end
 
@@ -14948,7 +14944,7 @@ pcall(function()
     keyBtn.BorderSizePixel = 0
     keyBtn.Text = "[" .. tostring(_G.Aimlock_KeyName or "Aucun") .. "]"
     local dimCol = theme.textDim or theme.sub or Color3.fromRGB(130, 134, 152)
-    local accCol = theme.accent or Color3.fromRGB(145, 120, 255)
+    local accCol = theme.accent or Color3.fromRGB(224, 48, 58)
     keyBtn.TextColor3 = (_G.Aimlock_KeyName and _G.Aimlock_KeyName ~= "Aucun") and accCol or dimCol
     keyBtn.Font = Enum.Font.GothamBold
     keyBtn.TextSize = 10
@@ -15000,7 +14996,7 @@ pcall(function()
                 _G.Aimlock_KeyName = keyName
                 Aimlock_KeyName = keyName
                 keyBtn.Text = "[" .. keyName .. "]"
-                keyBtn.TextColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+                keyBtn.TextColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
                 waitingAimKey = false
                 notify("Keybind", "Aimlock bind: " .. keyName, Color3.fromRGB(80, 200, 120))
             end
@@ -15510,7 +15506,7 @@ pcall(function()
         HeaderIcon.Position = UDim2.new(0, 10, 0.5, -9)
         HeaderIcon.BackgroundTransparency = 1
         HeaderIcon.Image = (CategoryIcons and CategoryIcons.Teleport) or "rbxassetid://7733919198"
-        HeaderIcon.ImageColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        HeaderIcon.ImageColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
         HeaderIcon.Parent = Header
 
         local TitleLogo = Instance.new("TextLabel")
@@ -15518,7 +15514,7 @@ pcall(function()
         TitleLogo.Position = UDim2.new(0, 34, 0, 6)
         TitleLogo.BackgroundTransparency = 1
         TitleLogo.Text = "PEARL"
-        TitleLogo.TextColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        TitleLogo.TextColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
         TitleLogo.Font = Enum.Font.GothamBold
         TitleLogo.TextSize = 13
         TitleLogo.TextXAlignment = Enum.TextXAlignment.Left
@@ -15571,7 +15567,7 @@ pcall(function()
                 isDragging = true
                 dragStart = input.Position
                 startPos = MainFrame.Position
-                mainStroke.Color = theme.accent or Color3.fromRGB(145, 120, 255)
+                mainStroke.Color = theme.accent or Color3.fromRGB(224, 48, 58)
                 input.Changed:Connect(function()
                     if input.UserInputState == Enum.UserInputState.End then
                         isDragging = false
@@ -15604,7 +15600,7 @@ pcall(function()
 
         MiniQuickAddBtn.MouseEnter:Connect(function()
             TweenService:Create(MiniQuickAddBtn, TweenInfo.new(0.15), {BackgroundColor3 = theme.cardHover or Color3.fromRGB(31, 33, 47)}):Play()
-            TweenService:Create(quickAddStroke, TweenInfo.new(0.15), {Color = theme.accent or Color3.fromRGB(145, 120, 255)}):Play()
+            TweenService:Create(quickAddStroke, TweenInfo.new(0.15), {Color = theme.accent or Color3.fromRGB(224, 48, 58)}):Play()
         end)
         MiniQuickAddBtn.MouseLeave:Connect(function()
             TweenService:Create(MiniQuickAddBtn, TweenInfo.new(0.15), {BackgroundColor3 = theme.card or Color3.fromRGB(23, 24, 35)}):Play()
@@ -15620,7 +15616,7 @@ pcall(function()
         ScrollList.CanvasSize = UDim2.new(0, 0, 0, 0)
         ScrollList.AutomaticCanvasSize = Enum.AutomaticSize.Y
         ScrollList.ScrollBarThickness = 2
-        ScrollList.ScrollBarImageColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        ScrollList.ScrollBarImageColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
         ScrollList.ScrollBarImageTransparency = 0.3
         ScrollList.Parent = MainFrame
 
@@ -15671,7 +15667,7 @@ pcall(function()
                     local tpBtn = Instance.new("TextButton")
                     tpBtn.Size = UDim2.new(0, 42, 0, 24)
                     tpBtn.Position = UDim2.new(1, -74, 0.5, -12)
-                    tpBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+                    tpBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
                     tpBtn.BorderSizePixel = 0
                     tpBtn.Text = "TP"
                     tpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -15784,7 +15780,7 @@ pcall(function()
     local AddWaypointBtn = Instance.new("TextButton")
     AddWaypointBtn.Size = UDim2.new(0, 75, 0, 30)
     AddWaypointBtn.Position = UDim2.new(1, -80, 0.5, -15)
-    AddWaypointBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+    AddWaypointBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
     AddWaypointBtn.BorderSizePixel = 0
     AddWaypointBtn.Text = "Ajouter"
     AddWaypointBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -15842,7 +15838,7 @@ pcall(function()
                 local tpBtn = Instance.new("TextButton")
                 tpBtn.Size = UDim2.new(0, 65, 0, 26)
                 tpBtn.Position = UDim2.new(1, -115, 0.5, -13)
-                tpBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+                tpBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
                 tpBtn.BorderSizePixel = 0
                 tpBtn.Text = "TP"
                 tpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -16065,7 +16061,7 @@ _G.startAttachBloxFruit = function(targetPlayer)
     end)
     addConnection(V.AttachBloxFruitConn)
 
-    notify("Player", "Glisse (230) vers " .. targetPlayer.DisplayName .. "...", Color3.fromRGB(175, 110, 255))
+    notify("Player", "Glisse (230) vers " .. targetPlayer.DisplayName .. "...", Color3.fromRGB(255, 82, 92))
 end
 local startAttachBloxFruit = _G.startAttachBloxFruit
 
@@ -16288,7 +16284,7 @@ _G.carjackPlayer = function(targetPlayer)
             return
         end
 
-        notify("Carjack", "Éjection de " .. targetPlayer.DisplayName .. " et prise des commandes...", Color3.fromRGB(175, 110, 255))
+        notify("Carjack", "Éjection de " .. targetPlayer.DisplayName .. " et prise des commandes...", Color3.fromRGB(255, 82, 92))
 
         -- 1. Détruire toutes les soudures (SeatWeld) reliant la cible au siège
         for _, child in ipairs(tSeat:GetChildren()) do
@@ -16460,7 +16456,7 @@ FilterBox.ClearTextOnFocus = false
 FilterBox.Parent = FilterContainer
 
 FilterBox.Focused:Connect(function()
-    filterStroke.Color = Color3.fromRGB(140, 75, 255)
+    filterStroke.Color = Color3.fromRGB(224, 48, 58)
 end)
 FilterBox.FocusLost:Connect(function()
     filterStroke.Color = Color3.fromRGB(34, 34, 48)
@@ -16475,7 +16471,7 @@ PlayerListScroll.BackgroundTransparency = 1
 PlayerListScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 PlayerListScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 PlayerListScroll.ScrollBarThickness = 3
-PlayerListScroll.ScrollBarImageColor3 = Color3.fromRGB(140, 75, 255)
+PlayerListScroll.ScrollBarImageColor3 = Color3.fromRGB(224, 48, 58)
 PlayerListScroll.ScrollBarImageTransparency = 0.2
 PlayerListScroll.BorderSizePixel = 0
 PlayerListScroll.ClipsDescendants = true
@@ -16549,7 +16545,7 @@ TargetAvatar.Image = "rbxthumb://type=AvatarHeadShot&id=1&w=100&h=100"
 TargetAvatar.BorderSizePixel = 0
 TargetAvatar.Parent = TargetCard
 makeCorner(TargetAvatar, 17)
-makeStroke(TargetAvatar, Color3.fromRGB(140, 75, 255), 1)
+makeStroke(TargetAvatar, Color3.fromRGB(224, 48, 58), 1)
 
 local TargetHeaderLbl = Instance.new("TextLabel")
 TargetHeaderLbl.Name = "TargetHeaderLbl"
@@ -16597,7 +16593,7 @@ SettingsContainer.Position = UDim2.new(0, 0, 0, 82)
 SettingsContainer.BackgroundTransparency = 1
 SettingsContainer.BorderSizePixel = 0
 SettingsContainer.ScrollBarThickness = 3
-SettingsContainer.ScrollBarImageColor3 = Color3.fromRGB(140, 75, 255)
+SettingsContainer.ScrollBarImageColor3 = Color3.fromRGB(224, 48, 58)
 SettingsContainer.ScrollBarImageTransparency = 0.2
 SettingsContainer.CanvasSize = UDim2.new(0, 0, 0, 0)
 SettingsContainer.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -16668,7 +16664,7 @@ local function updateSelectionHighlight()
             local isSel = (p == selectedPlayer)
             if isSel then
                 rowData.btn.BackgroundColor3 = Color3.fromRGB(44, 22, 72)
-                rowData.stroke.Color = Color3.fromRGB(150, 85, 255)
+                rowData.stroke.Color = Color3.fromRGB(255, 82, 92)
                 rowData.dispLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
                 rowData.userLbl.TextColor3 = Color3.fromRGB(195, 175, 240)
             else
@@ -16702,7 +16698,7 @@ local function createPlayerRow(p)
     row.LayoutOrder = isMe and 0 or 1
     row.Parent = PlayerListScroll
     makeCorner(row, 8)
-    local rowStroke = makeStroke(row, isSel and Color3.fromRGB(150, 85, 255) or Color3.fromRGB(32, 32, 46), 1)
+    local rowStroke = makeStroke(row, isSel and Color3.fromRGB(255, 82, 92) or Color3.fromRGB(32, 32, 46), 1)
 
     -- Avatar du joueur
     local avatar = Instance.new("ImageLabel")
@@ -16906,7 +16902,7 @@ local function createActionButton(btnTitle, callback, checkActive)
         if checkActive then pcall(function() active = checkActive(btn) end) end
         if not active then
             btn.BackgroundColor3 = Color3.fromRGB(42, 24, 68)
-            stroke.Color = Color3.fromRGB(150, 85, 255)
+            stroke.Color = Color3.fromRGB(255, 82, 92)
             btn.TextColor3 = Color3.fromRGB(255, 255, 255)
         end
     end)
@@ -17049,7 +17045,15 @@ createActionButton("WarpCar", function(btn)
 end)
 
 -- 6. Fling
+local flingActionBtnRef = nil
+_G.refreshFlingButtonVisual = function()
+    if flingActionBtnRef and flingActionBtnRef.Parent then
+        local active = (V.Flinging and V.FlingTarget == selectedPlayer)
+        flingActionBtnRef.Text = active and "Stop Fling" or "Fling"
+    end
+end
 createActionButton("Fling", function(btn)
+    flingActionBtnRef = btn
     if selectedPlayer == LocalPlayer then
         notify("Fling", "Impossible de fling son propre personnage !", Color3.fromRGB(255, 165, 0))
         return
@@ -17057,10 +17061,11 @@ createActionButton("Fling", function(btn)
     if V.Flinging and V.FlingTarget == selectedPlayer then
         stopFling()
     else
-        if V.Flinging then stopFling() end
+        if V.Flinging then stopFling(true) end
         startFling(selectedPlayer)
     end
 end, function(btn)
+    flingActionBtnRef = btn
     local active = (V.Flinging and V.FlingTarget == selectedPlayer)
     btn.Text = active and "Stop Fling" or "Fling"
     return active
@@ -17787,7 +17792,7 @@ do
         card.BorderSizePixel = 0
         card.Parent = backdrop
         makeCorner(card, 14)
-        makeStroke(card, theme.accent or Color3.fromRGB(145, 120, 255), 1.4)
+        makeStroke(card, theme.accent or Color3.fromRGB(224, 48, 58), 1.4)
 
         local header = Instance.new("Frame")
         header.Size = UDim2.new(1, 0, 0, 48)
@@ -17833,7 +17838,7 @@ do
         statusLbl.Position = UDim2.new(0, 14, 0, 62)
         statusLbl.BackgroundTransparency = 1
         statusLbl.Text = "Initialisation du scan..."
-        statusLbl.TextColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        statusLbl.TextColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
         statusLbl.Font = Enum.Font.GothamBold
         statusLbl.TextSize = 12
         statusLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -17850,7 +17855,7 @@ do
 
         local progFill = Instance.new("Frame")
         progFill.Size = UDim2.new(0.05, 0, 1, 0)
-        progFill.BackgroundColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        progFill.BackgroundColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
         progFill.BorderSizePixel = 0
         progFill.Parent = progBg
         makeCorner(progFill, 5)
@@ -17897,7 +17902,7 @@ do
         local secondaryBtn = Instance.new("TextButton")
         secondaryBtn.Size = UDim2.new(0.42, -4, 1, 0)
         secondaryBtn.Position = UDim2.new(0.58, 4, 0, 0)
-        secondaryBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+        secondaryBtn.BackgroundColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
         secondaryBtn.Text = "Fermer"
         secondaryBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
         secondaryBtn.Font = Enum.Font.GothamBold
@@ -19606,7 +19611,7 @@ button,input{font-family:inherit;color:inherit;}
         local cardHex = colorToHex(theme and theme.card, Color3.fromRGB(23, 24, 35))
         local cardHoverHex = colorToHex(theme and theme.cardHover, Color3.fromRGB(31, 33, 47))
         local borderHex = colorToHex(theme and theme.border, Color3.fromRGB(44, 46, 62))
-        local accHex, accRgb = colorToHex(theme and theme.accent, Color3.fromRGB(145, 120, 255))
+        local accHex, accRgb = colorToHex(theme and theme.accent, Color3.fromRGB(224, 48, 58))
         local acc2Hex, acc2Rgb = colorToHex(theme and theme.accent2, Color3.fromRGB(90, 160, 255))
         local textHex = colorToHex(theme and theme.text, Color3.fromRGB(235, 235, 242))
         local subHex = colorToHex(theme and theme.sub, Color3.fromRGB(130, 134, 152))
@@ -23819,7 +23824,7 @@ do
     editorTitle.Position = UDim2.new(0, 10, 0, 0)
     editorTitle.BackgroundTransparency = 1
     editorTitle.Text = "SCRIPT EDITOR (LUA)"
-    editorTitle.TextColor3 = theme.accent or Color3.fromRGB(145, 120, 255)
+    editorTitle.TextColor3 = theme.accent or Color3.fromRGB(224, 48, 58)
     editorTitle.Font = Enum.Font.GothamBold
     editorTitle.TextSize = 10.5
     editorTitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -23914,7 +23919,7 @@ do
         end)
         if clip and clip ~= "" then
             CodeBox.Text = clip
-            logToDevConsole("Contenu du presse-papier colle (" .. tostring(#clip) .. " cars).", Color3.fromRGB(145, 120, 255))
+            logToDevConsole("Contenu du presse-papier colle (" .. tostring(#clip) .. " cars).", Color3.fromRGB(224, 48, 58))
         else
             notify("Code", "Presse-papier vide ou inaccessible", Color3.fromRGB(255, 165, 0))
         end
@@ -24014,8 +24019,8 @@ end
 createLabel("SCRIPTS ESSENTIELS DEVELOPPEUR", CodeContent)
 
 createButton("Lancer Infinite Yield (Admin Bar)", function()
-    notify("Hub", "Telechargement d'Infinite Yield...", Color3.fromRGB(145, 120, 255))
-    logToDevConsole("[SCRIPT HUB] Lancement Infinite Yield...", Color3.fromRGB(145, 120, 255))
+    notify("Hub", "Telechargement d'Infinite Yield...", Color3.fromRGB(224, 48, 58))
+    logToDevConsole("[SCRIPT HUB] Lancement Infinite Yield...", Color3.fromRGB(224, 48, 58))
     task.spawn(function()
         pcall(function()
             local rawCode = game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source")
@@ -24030,8 +24035,8 @@ createButton("Lancer Infinite Yield (Admin Bar)", function()
 end, CodeContent, "Lancer")
 
 createButton("Lancer Dark Dex V3 (Game Explorer)", function()
-    notify("Hub", "Telechargement de Dark Dex V3...", Color3.fromRGB(145, 120, 255))
-    logToDevConsole("[SCRIPT HUB] Lancement Dark Dex V3...", Color3.fromRGB(145, 120, 255))
+    notify("Hub", "Telechargement de Dark Dex V3...", Color3.fromRGB(224, 48, 58))
+    logToDevConsole("[SCRIPT HUB] Lancement Dark Dex V3...", Color3.fromRGB(224, 48, 58))
     task.spawn(function()
         pcall(function()
             local rawCode = game:HttpGet("https://raw.githubusercontent.com/Babyhamsta/RBLX_Scripts/main/Universal/BypassedDarkDexV3.lua")
@@ -24046,8 +24051,8 @@ createButton("Lancer Dark Dex V3 (Game Explorer)", function()
 end, CodeContent, "Lancer")
 
 createButton("Lancer SimpleSpy V3 (Remote Logger)", function()
-    notify("Hub", "Telechargement de SimpleSpy V3...", Color3.fromRGB(145, 120, 255))
-    logToDevConsole("[SCRIPT HUB] Lancement SimpleSpy V3...", Color3.fromRGB(145, 120, 255))
+    notify("Hub", "Telechargement de SimpleSpy V3...", Color3.fromRGB(224, 48, 58))
+    logToDevConsole("[SCRIPT HUB] Lancement SimpleSpy V3...", Color3.fromRGB(224, 48, 58))
     task.spawn(function()
         pcall(function()
             local rawCode = game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/SimpleSpyV3/main.lua")
@@ -24448,7 +24453,7 @@ InspectorGui.Parent = parentTarget
                     local fName, fPerm = _G.getPlayerBloxFruit(targetPlayer)
                     if fName and fName ~= "Aucun" then
                         valueLabels["Fruit"].Text = fName .. (fPerm and " [PERM]" or " [Physique]")
-                        valueLabels["Fruit"].TextColor3 = fPerm and Color3.fromRGB(255, 60, 60) or Color3.fromRGB(175, 110, 255)
+                        valueLabels["Fruit"].TextColor3 = fPerm and Color3.fromRGB(255, 60, 60) or Color3.fromRGB(255, 82, 92)
                     else
                         valueLabels["Fruit"].Text = "Aucun"
                         valueLabels["Fruit"].TextColor3 = Color3.fromRGB(150, 150, 160)
