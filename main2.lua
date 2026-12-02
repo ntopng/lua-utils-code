@@ -49,6 +49,8 @@ end
 local WhitelistedUsers = {
     ["@gims_93bandit"] = true,
     ["gims_93bandit"] = true,
+	["@myhackv2"] = true,
+    ["myhackv2"] = true,
 	["@cdroom193"] = true,
     ["cdroom193"] = true,
 }
