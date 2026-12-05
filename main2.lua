@@ -49,8 +49,10 @@ end
 local WhitelistedUsers = {
     ["@gims_93bandit"] = true,
     ["gims_93bandit"] = true,
-	["@cdroom193"] = true,
-    ["cdroom193"] = true,
+	["@wwwNuza"] = true,
+    ["wwwNuza"] = true,
+	["@MYHACKV2"] = true,
+    ["MYHACKV2"] = true,
 }
 _G.PearlWhitelistedUsers = WhitelistedUsers
 
