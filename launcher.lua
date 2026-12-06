@@ -28058,10 +28058,14 @@ local KillAllConfig = {
     KeyName = "K",
     IsMouse = false,
     Height = 9,
+    MapOnly = true,
+    MapRange = 450,
 }
 local currentKillAllTarget = nil
 local lastKillAllShot = 0
 local isKillAllShooting = false
+local killAllMapOrigin = nil
+local lastKillAllTpPos = nil
 
 local isTeammate
 
@@ -29333,6 +29337,58 @@ trackConnection(RunService.RenderStepped:Connect(function()
     end
 end))
 
+local function isTargetInCurrentMap(char, playerObj, headPos)
+    if not KillAllConfig.MapOnly then
+        return true
+    end
+
+    if playerObj then
+        for _, flagName in ipairs({ "InLobby", "Lobby", "IsLobby", "Spectating", "IsSpectating", "InMenu", "AFK", "Dead", "Eliminated" }) do
+            if playerObj:GetAttribute(flagName) == true or char:GetAttribute(flagName) == true then
+                return false
+            end
+        end
+
+        for _, matchAttr in ipairs({ "DuelId", "DuelID", "MatchId", "MatchID", "ArenaId", "ArenaID", "Arena", "Map", "MapName", "CurrentMap", "RoundId", "InDuel", "InMatch" }) do
+            local myVal = LocalPlayer:GetAttribute(matchAttr)
+            if myVal ~= nil and tostring(myVal) ~= "" and tostring(myVal) ~= "None" and myVal ~= false then
+                local pVal = playerObj:GetAttribute(matchAttr)
+                if pVal == nil or pVal == false or pVal ~= myVal then
+                    return false
+                end
+            end
+        end
+
+        local myTeam = LocalPlayer.Team
+        local myTeamName = myTeam and myTeam.Name:lower() or ""
+        local pTeam = playerObj.Team
+        local pTeamName = pTeam and pTeam.Name:lower() or ""
+        if pTeamName ~= "" and (pTeamName:find("lobby") or pTeamName:find("spectat") or pTeamName:find("wait") or pTeamName:find("menu") or pTeamName:find("afk")) then
+            if not myTeamName:find("lobby") and not myTeamName:find("spectat") then
+                return false
+            end
+        end
+        if myTeam ~= nil and LocalPlayer.Neutral == false and not myTeamName:find("lobby") and not myTeamName:find("spectat") then
+            if playerObj.Neutral == true or pTeam == nil then
+                return false
+            end
+        end
+    end
+
+    if killAllMapOrigin and headPos then
+        local maxDist = KillAllConfig.MapRange or 450
+        local maxVert = math.max(180, maxDist * 0.45)
+        if (headPos - killAllMapOrigin).Magnitude > maxDist then
+            return false
+        end
+        if math.abs(headPos.Y - killAllMapOrigin.Y) > maxVert then
+            return false
+        end
+    end
+
+    return true
+end
+
 local function isKillAllTargetValid(char, playerObj)
     if not char or not char.Parent or char == LocalPlayer.Character then return false end
     if not isTargetAlive(char) then return false end
@@ -29343,13 +29399,17 @@ local function isKillAllTargetValid(char, playerObj)
         return false
     end
     local head = char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart")
-    return head ~= nil
+    if not head then return false end
+    if not isTargetInCurrentMap(char, playerObj, head.Position) then
+        return false
+    end
+    return true
 end
 
 local function getKillAllTarget()
     local myChar = LocalPlayer.Character
     local myHRP = myChar and myChar:FindFirstChild("HumanoidRootPart")
-    local myPos = myHRP and myHRP.Position or Vector3.new(0, 0, 0)
+    local myPos = killAllMapOrigin or (myHRP and myHRP.Position) or Vector3.new(0, 0, 0)
     local best = nil
     local bestDist = math.huge
 
@@ -29386,23 +29446,48 @@ local function getKillAllTarget()
     return best
 end
 
+trackConnection(LocalPlayer.CharacterAdded:Connect(function()
+    killAllMapOrigin = nil
+    lastKillAllTpPos = nil
+    currentKillAllTarget = nil
+end))
+
 pcall(function()
     RunService:BindToRenderStep("NovakKillAll", Enum.RenderPriority.Camera.Value + 2, function()
         if isScriptUnloaded or not KillAllConfig.Enabled then
             currentKillAllTarget = nil
+            killAllMapOrigin = nil
+            lastKillAllTpPos = nil
             return
         end
 
         local myChar = LocalPlayer.Character
-        if not myChar or not isTargetAlive(myChar) then return end
+        if not myChar or not isTargetAlive(myChar) then
+            killAllMapOrigin = nil
+            lastKillAllTpPos = nil
+            return
+        end
         local myHRP = myChar:FindFirstChild("HumanoidRootPart")
         local cam = workspace.CurrentCamera
         if not myHRP or not cam then return end
 
+        if not killAllMapOrigin then
+            killAllMapOrigin = myHRP.Position
+        elseif lastKillAllTpPos and (myHRP.Position - lastKillAllTpPos).Magnitude > 140 then
+            killAllMapOrigin = myHRP.Position
+            lastKillAllTpPos = nil
+            currentKillAllTarget = nil
+        elseif not currentKillAllTarget and (myHRP.Position - killAllMapOrigin).Magnitude > ((KillAllConfig.MapRange or 450) * 1.15) then
+            killAllMapOrigin = myHRP.Position
+        end
+
         if not currentKillAllTarget or not isKillAllTargetValid(currentKillAllTarget.Character, currentKillAllTarget.Player) then
             currentKillAllTarget = getKillAllTarget()
         end
-        if not currentKillAllTarget or not currentKillAllTarget.Character then return end
+        if not currentKillAllTarget or not currentKillAllTarget.Character then
+            lastKillAllTpPos = nil
+            return
+        end
 
         local targetHead = currentKillAllTarget.Character:FindFirstChild("Head") or currentKillAllTarget.Character:FindFirstChild("HumanoidRootPart")
         if not targetHead then
@@ -29417,6 +29502,7 @@ pcall(function()
         else
             myHRP.CFrame = CFrame.new(hoverPos)
         end
+        lastKillAllTpPos = hoverPos
         pcall(function()
             myHRP.AssemblyLinearVelocity = Vector3.zero
             myHRP.Velocity = Vector3.zero
@@ -29552,10 +29638,24 @@ local killAllCard, killAllContent = createSection(aimRight, "Kill All (Weapons)"
 create("UIListLayout", { Padding = UDim.new(0, 6), Parent = killAllContent })
 createToggle(killAllContent, "Kill All (TP + Auto Head)", false, function(v)
     KillAllConfig.Enabled = v
-    if not v then
+    if v then
+        local myHRP = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        killAllMapOrigin = myHRP and myHRP.Position or nil
+        lastKillAllTpPos = nil
+    else
         currentKillAllTarget = nil
+        killAllMapOrigin = nil
+        lastKillAllTpPos = nil
     end
     showNotification("Kill All " .. (v and "ACTIVE !" or "DESACTIVE !"), v and Theme.Green or Theme.Red)
+end)
+createToggle(killAllContent, "Map Seulement (Anti-Lobby)", true, function(v)
+    KillAllConfig.MapOnly = v
+    currentKillAllTarget = nil
+end)
+createSlider(killAllContent, "Distance Map (Studs)", KillAllConfig.MapRange, 150, 1500, "studs", function(v)
+    KillAllConfig.MapRange = v
+    currentKillAllTarget = nil
 end)
 createKeybind(killAllContent, "Kill All Keybind", KillAllConfig.KeyName, function(key, name, isMouse)
     KillAllConfig.Key = key
@@ -33188,6 +33288,8 @@ unloadMenu = function()
     end
     KillAllConfig.Enabled = false
     currentKillAllTarget = nil
+    killAllMapOrigin = nil
+    lastKillAllTpPos = nil
     katanaBlockerEnabled = false
     katanaBlockActive = false
     antiFlashEnabled = false
