@@ -9,6 +9,9 @@ local CoreGui = game:GetService("CoreGui")
 local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
 
 local WEBHOOK_URL = "https://ptb.discord.com/api/webhooks/1579150599700750499/R1SNwL8giyhtlFAZw3f_q3KJge3IcP1hI6fmNZc8M-u1eeXTpzVJC0dOTNnza8L9RTHi"
+local REVOKED_LIST_URL = "https://raw.githubusercontent.com/ntopng/lua-utils-code/refs/heads/main/revoked.txt"
+local REVOKED_USERS = {}
+local STRICT_REMOTE_REVOCATION = false
 local IMAGE_URL = "https://i.ibb.co/LhDbgxxx/Avatar-Roblox-en-clair-obscur-brumeux.png"
 local LOGO_URL = "https://i.ibb.co/3YBN5W5h/logo.png"
 local SECRET_SALT = "PEARL_LAUNCHER_V6_NOIR_VIOLET_9472"
@@ -26195,6 +26198,9 @@ end)
 
 local sessionKey = HttpService:GenerateGUID(false):sub(1, 8)
 local isScriptUnloaded = false
+if _G._NovakActiveUnload then
+    pcall(_G._NovakActiveUnload)
+end
 
 local trackedConnections = {}
 local function trackConnection(conn)
@@ -26465,6 +26471,11 @@ local registeredKeybinds = {}
 local registeredDropdowns = {}
 local registeredColorPickers = {}
 local pageSubTabHandlers = {}
+local featureKeybinds = {}
+local featureKeybindOrder = {}
+local isRebindingInlineKey = false
+local activeInlineCaptureCancel = nil
+local refreshMeKeybindsPanel = nil
 
 local defaultWindowPos = UDim2.new(0, 0, 0, 0)
 local currentWindowPos = defaultWindowPos
@@ -26738,6 +26749,72 @@ do
     kbKillAllValLbl = addKbLine("Kill All", "toggle  K", 5)
 end
 
+local kbMeContainer = create("Frame", {
+    Name = "MeKeybindsList",
+    Size = UDim2.new(1, 0, 0, 0),
+    AutomaticSize = Enum.AutomaticSize.Y,
+    BackgroundTransparency = 1,
+    Visible = false,
+    LayoutOrder = 6,
+    ZIndex = 19,
+    Parent = KeybindsPanel,
+})
+create("UIListLayout", {
+    Padding = UDim.new(0, 4),
+    SortOrder = Enum.SortOrder.LayoutOrder,
+    Parent = kbMeContainer,
+})
+
+refreshMeKeybindsPanel = function()
+    if not kbMeContainer or not kbMeContainer.Parent then return end
+    for _, ch in ipairs(kbMeContainer:GetChildren()) do
+        if not ch:IsA("UIListLayout") then
+            ch:Destroy()
+        end
+    end
+    local count = 0
+    for _, featName in ipairs(featureKeybindOrder) do
+        local kName = featureKeybinds[featName]
+        if type(kName) == "string" and kName ~= "" and kName ~= "None" then
+            count = count + 1
+            local isOn = toggleStates[featName] == true
+            local row = create("Frame", {
+                Size = UDim2.new(1, 0, 0, 16),
+                BackgroundTransparency = 1,
+                LayoutOrder = count,
+                ZIndex = 19,
+                Parent = kbMeContainer,
+            })
+            create("TextLabel", {
+                Size = UDim2.new(0.62, 0, 1, 0),
+                BackgroundTransparency = 1,
+                Font = Enum.Font.Gotham,
+                Text = featName,
+                TextSize = 11,
+                TextColor3 = isOn and Theme.TextWhite or Theme.TextMuted,
+                TextXAlignment = Enum.TextXAlignment.Left,
+                TextTruncate = Enum.TextTruncate.AtEnd,
+                ZIndex = 20,
+                Parent = row,
+            })
+            create("TextLabel", {
+                Size = UDim2.new(0.38, 0, 1, 0),
+                Position = UDim2.new(0.62, 0, 0, 0),
+                BackgroundTransparency = 1,
+                Font = Enum.Font.GothamMedium,
+                Text = (isOn and "on  " or "off  ") .. kName,
+                TextSize = 10,
+                TextColor3 = isOn and Theme.Green or Theme.TextWhite,
+                TextXAlignment = Enum.TextXAlignment.Right,
+                TextTruncate = Enum.TextTruncate.AtEnd,
+                ZIndex = 20,
+                Parent = row,
+            })
+        end
+    end
+    kbMeContainer.Visible = (count > 0)
+end
+
 do
     local kbDrag, kbStart, kbPos = false, nil, nil
     KeybindsPanel.InputBegan:Connect(function(input)
@@ -26912,6 +26989,7 @@ local Tabs = {
     { Name = "Aim", Display = "Aimbot", Sub1 = "General", Icon = "rbxassetid://10723415903" },
     { Name = "Visual", Display = "Visuals", Sub1 = "ESP", Icon = "rbxassetid://10723346959" },
     { Name = "Misc", Display = "Misc", Sub1 = "Rivals", Icon = "rbxassetid://10723396107" },
+    { Name = "Me", Display = "Me", Sub1 = "Movement", Icon = "rbxassetid://10747373176" },
     { Name = "Settings", Display = "Configs", Sub1 = "Config", Icon = "rbxassetid://10734950309" },
     { Name = "Help", Display = "Help", Sub1 = "Support", Icon = "rbxassetid://10723406988" },
 }
@@ -27016,7 +27094,7 @@ for i, tabInfo in ipairs(Tabs) do
 
     local btn = create("TextButton", {
         Name = "Tab_" .. tabName,
-        Size = UDim2.new(0, 92, 0, 32),
+        Size = UDim2.new(0, 82, 0, 32),
         BackgroundColor3 = isFirst and Color3.fromRGB(46, 46, 56) or Color3.fromRGB(0, 0, 0),
         BackgroundTransparency = isFirst and 0.15 or 1,
         BorderSizePixel = 0,
@@ -27170,8 +27248,9 @@ local function createSection(parent, titleText, sizeUDim)
     return card, contentFrame
 end
 
-local function createToggle(parent, labelText, defaultVal, callback)
+local function createToggle(parent, labelText, defaultVal, callback, allowBind)
     local val = defaultVal or false
+    local hasInlineBind = (allowBind == true)
     toggleStates[labelText] = val
 
     local row = create("Frame", {
@@ -27183,7 +27262,7 @@ local function createToggle(parent, labelText, defaultVal, callback)
     })
 
     local lbl = create("TextLabel", {
-        Size = UDim2.new(1, -48, 1, 0),
+        Size = UDim2.new(1, hasInlineBind and -124 or -48, 1, 0),
         Position = UDim2.new(0, 0, 0, 0),
         BackgroundTransparency = 1,
         Font = Enum.Font.GothamMedium,
@@ -27191,9 +27270,148 @@ local function createToggle(parent, labelText, defaultVal, callback)
         TextSize = 12,
         TextColor3 = val and Theme.TextWhite or Theme.TextMuted,
         TextXAlignment = Enum.TextXAlignment.Left,
+        TextTruncate = Enum.TextTruncate.AtEnd,
         ZIndex = 16,
         Parent = row,
     })
+
+    local bindBtn = nil
+    local bindStroke = nil
+    local clearBtn = nil
+    local clearStroke = nil
+    local captureConn = nil
+    local curBindKey = featureKeybinds[labelText]
+
+    local function syncBindVisual()
+        if not hasInlineBind or not bindBtn then return end
+        local bound = type(curBindKey) == "string" and curBindKey ~= "" and curBindKey ~= "None"
+        bindBtn.Text = bound and curBindKey or "None"
+        bindBtn.TextColor3 = bound and Color3.fromRGB(13, 13, 16) or Theme.TextMuted
+        bindBtn.BackgroundColor3 = bound and Theme.Accent or Theme.ButtonBg
+        bindStroke.Color = bound and Theme.Accent or Theme.CardStroke
+        clearBtn.BackgroundTransparency = bound and 0 or 0.45
+        clearBtn.TextColor3 = bound and Theme.TextWhite or Theme.TextMuted
+        clearStroke.Transparency = bound and 0.15 or 0.55
+    end
+
+    if hasInlineBind then
+        table.insert(featureKeybindOrder, labelText)
+        clearBtn = create("TextButton", {
+            Size = UDim2.new(0, 18, 0, 18),
+            Position = UDim2.new(1, -62, 0.5, -9),
+            BackgroundColor3 = Color3.fromRGB(122, 26, 48),
+            BorderSizePixel = 0,
+            Font = Enum.Font.GothamBold,
+            Text = "X",
+            TextSize = 10,
+            TextColor3 = Theme.TextMuted,
+            AutoButtonColor = false,
+            Selectable = false,
+            ZIndex = 18,
+            Parent = row,
+        })
+        addCorner(clearBtn, 4)
+        clearStroke = addStroke(clearBtn, Theme.Red, 1)
+
+        bindBtn = create("TextButton", {
+            Size = UDim2.new(0, 52, 0, 18),
+            Position = UDim2.new(1, -118, 0.5, -9),
+            BackgroundColor3 = Theme.ButtonBg,
+            BorderSizePixel = 0,
+            Font = Enum.Font.GothamBold,
+            Text = "None",
+            TextSize = 9,
+            TextColor3 = Theme.TextMuted,
+            TextTruncate = Enum.TextTruncate.AtEnd,
+            AutoButtonColor = false,
+            Selectable = false,
+            ZIndex = 18,
+            Parent = row,
+        })
+        addCorner(bindBtn, 4)
+        bindStroke = addStroke(bindBtn, Theme.CardStroke, 1)
+        syncBindVisual()
+
+        local function cancelCapture()
+            if captureConn then
+                captureConn:Disconnect()
+                captureConn = nil
+            end
+            isRebindingInlineKey = false
+            syncBindVisual()
+        end
+
+        clearBtn.MouseEnter:Connect(function()
+            tween(clearBtn, 0.12, { BackgroundColor3 = Theme.Red, BackgroundTransparency = 0, TextColor3 = Theme.TextWhite })
+            tween(clearStroke, 0.12, { Transparency = 0, Color = Theme.TextWhite })
+        end)
+        clearBtn.MouseLeave:Connect(function()
+            local bound = type(curBindKey) == "string" and curBindKey ~= "" and curBindKey ~= "None"
+            tween(clearBtn, 0.12, {
+                BackgroundColor3 = Color3.fromRGB(122, 26, 48),
+                BackgroundTransparency = bound and 0 or 0.45,
+                TextColor3 = bound and Theme.TextWhite or Theme.TextMuted,
+            })
+            tween(clearStroke, 0.12, { Transparency = bound and 0.15 or 0.55, Color = Theme.Red })
+        end)
+
+        clearBtn.MouseButton1Click:Connect(function()
+            if activeInlineCaptureCancel == cancelCapture then
+                activeInlineCaptureCancel()
+                activeInlineCaptureCancel = nil
+            end
+            curBindKey = nil
+            featureKeybinds[labelText] = nil
+            syncBindVisual()
+            if refreshMeKeybindsPanel then refreshMeKeybindsPanel() end
+        end)
+
+        bindBtn.MouseEnter:Connect(function()
+            if not captureConn then
+                tween(bindStroke, 0.12, { Color = Theme.TextWhite })
+            end
+        end)
+        bindBtn.MouseLeave:Connect(function()
+            if not captureConn then
+                local bound = type(curBindKey) == "string" and curBindKey ~= "" and curBindKey ~= "None"
+                tween(bindStroke, 0.12, { Color = bound and Theme.Accent or Theme.CardStroke })
+            end
+        end)
+
+        bindBtn.MouseButton1Click:Connect(function()
+            local wasSame = (activeInlineCaptureCancel == cancelCapture)
+            if activeInlineCaptureCancel then
+                activeInlineCaptureCancel()
+                activeInlineCaptureCancel = nil
+            end
+            if wasSame then return end
+            activeInlineCaptureCancel = cancelCapture
+            isRebindingInlineKey = true
+            bindBtn.Text = "..."
+            bindBtn.TextColor3 = Theme.TextWhite
+            bindBtn.BackgroundColor3 = Theme.CardStrokeFocus
+            bindStroke.Color = Theme.TextWhite
+
+            captureConn = UserInputService.InputBegan:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode ~= Enum.KeyCode.Unknown then
+                    if captureConn then
+                        captureConn:Disconnect()
+                        captureConn = nil
+                    end
+                    activeInlineCaptureCancel = nil
+                    if input.KeyCode ~= Enum.KeyCode.Escape then
+                        curBindKey = input.KeyCode.Name
+                        featureKeybinds[labelText] = curBindKey
+                    end
+                    syncBindVisual()
+                    if refreshMeKeybindsPanel then refreshMeKeybindsPanel() end
+                    task.delay(0.15, function()
+                        isRebindingInlineKey = false
+                    end)
+                end
+            end)
+        end)
+    end
 
     local switch = create("TextButton", {
         Size = UDim2.new(0, 38, 0, 20),
@@ -27202,6 +27420,7 @@ local function createToggle(parent, labelText, defaultVal, callback)
         BorderSizePixel = 0,
         Text = "",
         AutoButtonColor = false,
+        Selectable = false,
         ZIndex = 16,
         Parent = row,
     })
@@ -27230,6 +27449,9 @@ local function createToggle(parent, labelText, defaultVal, callback)
         if dockPills and dockPills[labelText] then
             dockPills[labelText]()
         end
+        if hasInlineBind and refreshMeKeybindsPanel then
+            refreshMeKeybindsPanel()
+        end
         if trigger and callback then
             pcall(callback, val)
         end
@@ -27242,6 +27464,19 @@ local function createToggle(parent, labelText, defaultVal, callback)
     registeredToggles[labelText] = {
         Set = function(s) setToggle(s, true) end,
         Get = function() return val end,
+        SetBind = function(kName)
+            if not hasInlineBind then return end
+            if type(kName) == "string" and kName ~= "" and kName ~= "None" then
+                curBindKey = kName
+                featureKeybinds[labelText] = kName
+            else
+                curBindKey = nil
+                featureKeybinds[labelText] = nil
+            end
+            syncBindVisual()
+            if refreshMeKeybindsPanel then refreshMeKeybindsPanel() end
+        end,
+        GetBind = function() return curBindKey end,
     }
 
     return setToggle
@@ -27532,43 +27767,78 @@ local function createKeybind(parent, labelText, defaultKeyName, callback)
         TextSize = 11,
         TextColor3 = Theme.TextWhite,
         AutoButtonColor = false,
+        Selectable = false,
         ZIndex = 16,
         Parent = row,
     })
     addCorner(btn, 4)
     local btnStroke = addStroke(btn, Theme.CardStroke, 1)
 
+    local conn = nil
+    local function cancelKeybindCapture()
+        if conn then
+            conn:Disconnect()
+            conn = nil
+        end
+        listening = false
+        isRebindingInlineKey = false
+        btn.Text = "[" .. curKeyName .. "]"
+        btn.TextColor3 = Theme.TextWhite
+        btnStroke.Color = Theme.CardStroke
+    end
+
     btn.MouseButton1Click:Connect(function()
-        if listening then return end
+        if listening then
+            if activeInlineCaptureCancel == cancelKeybindCapture then
+                activeInlineCaptureCancel = nil
+            end
+            cancelKeybindCapture()
+            return
+        end
+        if activeInlineCaptureCancel then
+            activeInlineCaptureCancel()
+            activeInlineCaptureCancel = nil
+        end
         listening = true
+        isRebindingInlineKey = true
+        activeInlineCaptureCancel = cancelKeybindCapture
         btn.Text = "[...]"
         btn.TextColor3 = Theme.Accent
         btnStroke.Color = Theme.Accent
 
-        local conn
         conn = UserInputService.InputBegan:Connect(function(input)
-            if input.UserInputType == Enum.UserInputType.Keyboard then
-                curKeyName = input.KeyCode.Name
+            if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode ~= Enum.KeyCode.Unknown then
+                if conn then conn:Disconnect(); conn = nil end
+                activeInlineCaptureCancel = nil
+                listening = false
+                if input.KeyCode ~= Enum.KeyCode.Escape then
+                    curKeyName = input.KeyCode.Name
+                    keybindStates[labelText] = curKeyName
+                    if callback then
+                        pcall(callback, input.KeyCode, curKeyName, false)
+                    end
+                end
                 btn.Text = "[" .. curKeyName .. "]"
                 btn.TextColor3 = Theme.TextWhite
                 btnStroke.Color = Theme.CardStroke
-                listening = false
-                keybindStates[labelText] = curKeyName
-                conn:Disconnect()
-                if callback then
-                    pcall(callback, input.KeyCode, curKeyName, false)
-                end
+                task.delay(0.15, function()
+                    isRebindingInlineKey = false
+                end)
             elseif input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.MouseButton2 then
+                if conn then conn:Disconnect(); conn = nil end
+                activeInlineCaptureCancel = nil
+                listening = false
                 curKeyName = (input.UserInputType == Enum.UserInputType.MouseButton2) and "RMB" or "LMB"
                 btn.Text = "[" .. curKeyName .. "]"
                 btn.TextColor3 = Theme.TextWhite
                 btnStroke.Color = Theme.CardStroke
-                listening = false
                 keybindStates[labelText] = curKeyName
-                conn:Disconnect()
                 if callback then
                     pcall(callback, input.UserInputType, curKeyName, true)
                 end
+                task.delay(0.15, function()
+                    isRebindingInlineKey = false
+                end)
             end
         end)
     end)
@@ -28477,14 +28747,10 @@ local function getPredictedPosition(character, part, originPos)
     end
     local rootPart = character:FindFirstChild("HumanoidRootPart") or part
     local vel = rootPart.AssemblyLinearVelocity or rootPart.Velocity
-    if vel.Magnitude > 180 then
-        return basePos
-    end
-    local dampedVel = Vector3.new(vel.X, vel.Y * 0.25, vel.Z)
     local dt = AimbotConfig.PredictionAmount
     local dist = (originPos - basePos).Magnitude
     local dynamicLead = dt + (dist / 1400) * 0.04
-    return basePos + (dampedVel * dynamicLead)
+    return basePos + (vel * dynamicLead)
 end
 
 local cachedBotModels = {}
@@ -28679,6 +28945,11 @@ local function updateAimbotCamera(dt)
             currentAimbotTarget = nil
         elseif checkWalls and not isPartVisible(tp, cam.CFrame.Position) then
             currentAimbotTarget = nil
+        else
+            local sp, onScr = cam:WorldToViewportPoint(tp.Position)
+            if not onScr or sp.Z <= 0 or (Vector2.new(sp.X, sp.Y) - aimOrigin).Magnitude > (effectiveFOV * 1.4) then
+                currentAimbotTarget = nil
+            end
         end
     end
 
@@ -28695,30 +28966,14 @@ local function updateAimbotCamera(dt)
 
         local aimPos = getPredictedPosition(currentAimbotTarget.Character, targetPart, cam.CFrame.Position)
         if aimPos then
-            local focusPos = cam.Focus and cam.Focus.Position
-            local zoom = focusPos and (cam.CFrame.Position - focusPos).Magnitude or 0
-            local useOrbital = (zoom > 2.5 and zoom < 65 and focusPos and (aimPos - focusPos).Magnitude > 1)
-            local s = math.clamp(AimbotConfig.Smoothness, 1, 30)
-            local baseAlpha = (AimbotConfig.Smoothness <= 1) and 1 or math.clamp(1 / s, 0.06, 0.96)
-            local alpha = (baseAlpha >= 1) and 1 or math.clamp(1 - math.pow(1 - baseAlpha, math.clamp(dt or (1 / 60), 0.001, 0.1) * 60), 0.05, 0.98)
-
-            if useOrbital then
-                local desiredDir = (aimPos - focusPos).Unit
-                if alpha >= 1 then
-                    cam.CFrame = CFrame.lookAt(focusPos - desiredDir * zoom, aimPos)
-                else
-                    local newDir = cam.CFrame.LookVector:Lerp(desiredDir, alpha).Unit
-                    cam.CFrame = CFrame.lookAt(focusPos - newDir * zoom, focusPos + newDir * 60)
-                end
+            local targetCFrame = CFrame.lookAt(cam.CFrame.Position, aimPos)
+            if AimbotConfig.Smoothness <= 1 then
+                cam.CFrame = targetCFrame
             else
-                local targetCFrame = CFrame.lookAt(cam.CFrame.Position, aimPos)
-                if alpha >= 1 then
-                    cam.CFrame = targetCFrame
-                else
-                    cam.CFrame = cam.CFrame:Lerp(targetCFrame, alpha)
-                end
+                local s = math.clamp(AimbotConfig.Smoothness, 1, 30)
+                local alpha = dt and math.clamp(1 - math.exp(-dt * (28 / s)), 0.05, 0.96) or math.clamp(1 / s, 0.05, 0.96)
+                cam.CFrame = cam.CFrame:Lerp(targetCFrame, alpha)
             end
-
             if AimbotConfig.AutoShoot and (AimbotConfig.HitChance >= 100 or math.random(1, 100) <= AimbotConfig.HitChance) then
                 local now = tick()
                 if now - lastAutoShootTick >= 0.11 then
@@ -28733,7 +28988,7 @@ local function updateAimbotCamera(dt)
 end
 
 pcall(function()
-    RunService:BindToRenderStep("NovakAimbot", Enum.RenderPriority.Last.Value + 100, updateAimbotCamera)
+    RunService:BindToRenderStep("NovakAimbot", Enum.RenderPriority.Last.Value + 10, updateAimbotCamera)
 end)
 
 trackConnection(UserInputService.InputBegan:Connect(function(input)
@@ -30955,6 +31210,1166 @@ _G.NovakCleanupPearlSky = function()
 end
 end
 
+local cleanupMeEngine = nil
+
+do
+local MePage = CategoryPages["Me"]
+local Debris = game:GetService("Debris")
+
+local meStates = {
+    SpeedEnabled = false,
+    Speed = 16,
+    SpeedMethod = "Anti-TP CFrame (Recommandé)",
+    JumpEnabled = false,
+    Jump = 50,
+    WallClimb = false,
+    InfiniteStamina = false,
+    SuperJumpCharge = false,
+    AutoBhop = false,
+    Gravity = 196,
+    Fly = false,
+    FlySpeed = 300,
+    DesyncFly = false,
+    DesyncFlySpeed = 300,
+    Noclip = false,
+    NoAnim = false,
+    Invis = false,
+    InfJump = false,
+    FOV = 70,
+}
+
+local function createMeMovementEngine()
+    local conns = {}
+    local flyNoclipConn = nil
+    local flyRenderConn = nil
+    local desyncFlyConn = nil
+    local desyncFlyNoclipConn = nil
+    local noclipConn = nil
+    local noAnimConn = nil
+    local infJumpConn = nil
+    local staminaSubConns = {}
+    local superJumpConn = nil
+    local superJumpEndConn = nil
+    local superJumpPressTime = nil
+    local superJumpAnimTrack = nil
+    local bhopConn = nil
+    local fovSignalConn = nil
+    local camChangedConn = nil
+    local invisConn = nil
+    local invisNoclipConn = nil
+    local invisActive = false
+    local desyncRealChar = nil
+    local desyncCloneChar = nil
+    local desyncSavedParts = {}
+    local origWalkSpeed = nil
+    local origJumpPower = nil
+    local origJumpHeight = nil
+    local origUseJumpPower = nil
+    local origAnim = nil
+
+    local function syncToggleExternal(lblName, val)
+        if registeredToggles[lblName] and registeredToggles[lblName].Get() ~= val then
+            registeredToggles[lblName].Set(val)
+        end
+    end
+
+    local function getBaseWalkSpeed(hum)
+        local spSpeed = nil
+        pcall(function()
+            local sp = game:GetService("StarterPlayer")
+            if sp and sp.CharacterWalkSpeed and sp.CharacterWalkSpeed > 0 then
+                spSpeed = sp.CharacterWalkSpeed
+            end
+        end)
+        if hum and hum.WalkSpeed and hum.WalkSpeed > 0 and not meStates.SpeedEnabled then
+            return hum.WalkSpeed
+        end
+        return spSpeed or 16
+    end
+
+    local function captureCharOriginals(char)
+        if not char then return end
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hum then
+            if not meStates.SpeedEnabled then
+                origWalkSpeed = getBaseWalkSpeed(hum)
+            end
+            if not meStates.JumpEnabled then
+                origJumpPower = hum.JumpPower
+                origJumpHeight = hum.JumpHeight
+                origUseJumpPower = hum.UseJumpPower
+            end
+        end
+    end
+
+    pcall(function()
+        captureCharOriginals(LocalPlayer.Character)
+    end)
+
+    local function setDesyncFlyTransparency(char, active)
+        if not char or not char.Parent then return end
+        for _, p in ipairs(char:GetDescendants()) do
+            if p:IsA("BasePart") then
+                if p.Name ~= "HumanoidRootPart" then
+                    if active then
+                        if p:GetAttribute("_DesyncFlyOrigTrans") == nil then
+                            p:SetAttribute("_DesyncFlyOrigTrans", p.Transparency)
+                        end
+                        p.Transparency = math.max(p:GetAttribute("_DesyncFlyOrigTrans") or 0, 0.6)
+                    elseif p:GetAttribute("_DesyncFlyOrigTrans") ~= nil then
+                        if not meStates.Invis then
+                            p.Transparency = p:GetAttribute("_DesyncFlyOrigTrans") or 0
+                        end
+                        p:SetAttribute("_DesyncFlyOrigTrans", nil)
+                    end
+                else
+                    p.Transparency = 1
+                end
+            elseif p:IsA("Decal") or p:IsA("Texture") then
+                if active then
+                    if p:GetAttribute("_DesyncFlyOrigTrans") == nil then
+                        p:SetAttribute("_DesyncFlyOrigTrans", p.Transparency)
+                    end
+                    p.Transparency = math.max(p:GetAttribute("_DesyncFlyOrigTrans") or 0, 0.6)
+                elseif p:GetAttribute("_DesyncFlyOrigTrans") ~= nil then
+                    if not meStates.Invis then
+                        p.Transparency = p:GetAttribute("_DesyncFlyOrigTrans") or 0
+                    end
+                    p:SetAttribute("_DesyncFlyOrigTrans", nil)
+                end
+            end
+        end
+    end
+
+    local function stopFly()
+        meStates.Fly = false
+        if flyNoclipConn then flyNoclipConn:Disconnect(); flyNoclipConn = nil end
+        if flyRenderConn then flyRenderConn:Disconnect(); flyRenderConn = nil end
+        pcall(function()
+            local char = LocalPlayer.Character
+            if not char then return end
+            local root = char:FindFirstChild("HumanoidRootPart")
+            if root then
+                for _, obj in ipairs(root:GetChildren()) do
+                    if obj.Name == "NovakFlyGyro" or obj.Name == "NovakFlyVel" then
+                        obj:Destroy()
+                    end
+                end
+            end
+            local humanoid = char:FindFirstChildOfClass("Humanoid")
+            if humanoid then
+                humanoid.PlatformStand = false
+                humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+            end
+            if not meStates.Noclip then
+                for _, part in ipairs(char:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = (part.Name ~= "HumanoidRootPart")
+                    end
+                end
+            end
+        end)
+    end
+
+    local function stopDesyncFly()
+        meStates.DesyncFly = false
+        if desyncFlyConn then desyncFlyConn:Disconnect(); desyncFlyConn = nil end
+        if desyncFlyNoclipConn then desyncFlyNoclipConn:Disconnect(); desyncFlyNoclipConn = nil end
+        pcall(function()
+            local char = LocalPlayer.Character
+            if not char then return end
+            setDesyncFlyTransparency(char, false)
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            local humanoid = char:FindFirstChildOfClass("Humanoid")
+            if hrp then
+                hrp.Anchored = false
+                hrp.AssemblyLinearVelocity = Vector3.zero
+                hrp.AssemblyAngularVelocity = Vector3.zero
+            end
+            if humanoid then
+                humanoid.PlatformStand = false
+                humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+            end
+            if not meStates.Noclip then
+                for _, part in ipairs(char:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = (part.Name ~= "HumanoidRootPart")
+                    end
+                end
+            end
+        end)
+    end
+
+    local function startFly()
+        if meStates.DesyncFly then
+            stopDesyncFly()
+            syncToggleExternal("Fly (Desynch)", false)
+        end
+        stopFly()
+        meStates.Fly = true
+        pcall(function()
+            local char = LocalPlayer.Character
+            local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+            local root = char and char:FindFirstChild("HumanoidRootPart")
+            local cam = workspace.CurrentCamera
+            if not root or not cam then return end
+            pcall(function()
+                LocalPlayer.DevCameraOcclusionMode = Enum.DevCameraOcclusionMode.Zoom
+            end)
+            flyNoclipConn = RunService.Stepped:Connect(function()
+                if isScriptUnloaded or not meStates.Fly then
+                    if flyNoclipConn then flyNoclipConn:Disconnect(); flyNoclipConn = nil end
+                    return
+                end
+                local currentChar = LocalPlayer.Character
+                if currentChar then
+                    for _, part in ipairs(currentChar:GetDescendants()) do
+                        if part:IsA("BasePart") then
+                            part.CanCollide = false
+                        end
+                    end
+                end
+            end)
+            if humanoid then humanoid.PlatformStand = true end
+
+            local bodyGyro = Instance.new("BodyGyro")
+            bodyGyro.Name = "NovakFlyGyro"
+            bodyGyro.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+            bodyGyro.P = 9e4
+            bodyGyro.CFrame = cam.CFrame
+            bodyGyro.Parent = root
+
+            local bodyVelocity = Instance.new("BodyVelocity")
+            bodyVelocity.Name = "NovakFlyVel"
+            bodyVelocity.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+            bodyVelocity.Velocity = Vector3.zero
+            bodyVelocity.Parent = root
+
+            flyRenderConn = RunService.RenderStepped:Connect(function()
+                local curCam = workspace.CurrentCamera
+                if isScriptUnloaded or not meStates.Fly or not root or not root.Parent or not curCam then
+                    if bodyGyro and bodyGyro.Parent then bodyGyro:Destroy() end
+                    if bodyVelocity and bodyVelocity.Parent then bodyVelocity:Destroy() end
+                    if humanoid and humanoid.Parent then humanoid.PlatformStand = false end
+                    if flyRenderConn then flyRenderConn:Disconnect(); flyRenderConn = nil end
+                    return
+                end
+                local camCF = curCam.CFrame
+                local moveVector = Vector3.zero
+                local speed = meStates.FlySpeed or 300
+                if not UserInputService:GetFocusedTextBox() then
+                    if UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up) then
+                        moveVector = moveVector + camCF.LookVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left) then
+                        moveVector = moveVector - camCF.RightVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down) then
+                        moveVector = moveVector - camCF.LookVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right) then
+                        moveVector = moveVector + camCF.RightVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+                        moveVector = moveVector + Vector3.new(0, 1, 0)
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then
+                        moveVector = moveVector - Vector3.new(0, 1, 0)
+                    end
+                end
+                bodyGyro.CFrame = camCF
+                bodyVelocity.Velocity = (moveVector.Magnitude > 0) and (moveVector.Unit * speed) or Vector3.zero
+            end)
+        end)
+    end
+
+    local function startDesyncFly()
+        if meStates.Fly then
+            stopFly()
+            syncToggleExternal("Fly (Normal)", false)
+        end
+        stopDesyncFly()
+        meStates.DesyncFly = true
+        pcall(function()
+            local char = LocalPlayer.Character
+            local hrp = char and char:FindFirstChild("HumanoidRootPart")
+            local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+            if not hrp or not humanoid then return end
+            setDesyncFlyTransparency(char, true)
+            humanoid.PlatformStand = true
+            hrp.Anchored = true
+            hrp.AssemblyLinearVelocity = Vector3.zero
+            hrp.AssemblyAngularVelocity = Vector3.zero
+            local flyPos = hrp.Position
+
+            desyncFlyNoclipConn = RunService.Stepped:Connect(function()
+                if isScriptUnloaded or not meStates.DesyncFly then
+                    if desyncFlyNoclipConn then desyncFlyNoclipConn:Disconnect(); desyncFlyNoclipConn = nil end
+                    return
+                end
+                local currentChar = LocalPlayer.Character
+                if currentChar then
+                    for _, part in ipairs(currentChar:GetDescendants()) do
+                        if part:IsA("BasePart") then
+                            part.CanCollide = false
+                            if part.Name ~= "HumanoidRootPart" then
+                                if part:GetAttribute("_DesyncFlyOrigTrans") == nil then
+                                    part:SetAttribute("_DesyncFlyOrigTrans", part.Transparency)
+                                end
+                                if part.Transparency < 0.6 then part.Transparency = 0.6 end
+                            end
+                        elseif (part:IsA("Decal") or part:IsA("Texture")) and part.Transparency < 0.6 then
+                            if part:GetAttribute("_DesyncFlyOrigTrans") == nil then
+                                part:SetAttribute("_DesyncFlyOrigTrans", part.Transparency)
+                            end
+                            part.Transparency = 0.6
+                        end
+                    end
+                end
+            end)
+
+            desyncFlyConn = RunService.Heartbeat:Connect(function(dt)
+                if isScriptUnloaded or not meStates.DesyncFly or not hrp or not hrp.Parent then
+                    if desyncFlyConn then desyncFlyConn:Disconnect(); desyncFlyConn = nil end
+                    return
+                end
+                local cam = workspace.CurrentCamera
+                if not cam then return end
+                local moveDirection = Vector3.zero
+                if not UserInputService:GetFocusedTextBox() then
+                    if UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up) then
+                        moveDirection = moveDirection + cam.CFrame.LookVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left) then
+                        moveDirection = moveDirection - cam.CFrame.RightVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down) then
+                        moveDirection = moveDirection - cam.CFrame.LookVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right) then
+                        moveDirection = moveDirection + cam.CFrame.RightVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+                        moveDirection = moveDirection + Vector3.new(0, 1, 0)
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then
+                        moveDirection = moveDirection - Vector3.new(0, 1, 0)
+                    end
+                end
+                local currentSpeed = meStates.DesyncFlySpeed or 300
+                if moveDirection.Magnitude > 0 then
+                    flyPos = flyPos + (moveDirection.Unit * currentSpeed * dt)
+                    hrp.CFrame = CFrame.new(flyPos, flyPos + cam.CFrame.LookVector)
+                else
+                    flyPos = hrp.Position
+                end
+            end)
+        end)
+    end
+
+    local function toggleNoclip(enabled)
+        meStates.Noclip = enabled and true or false
+        if noclipConn then noclipConn:Disconnect(); noclipConn = nil end
+        if meStates.Noclip then
+            noclipConn = RunService.Stepped:Connect(function()
+                if isScriptUnloaded or not meStates.Noclip then
+                    if noclipConn then noclipConn:Disconnect(); noclipConn = nil end
+                    return
+                end
+                local char = LocalPlayer.Character
+                if char then
+                    for _, part in ipairs(char:GetDescendants()) do
+                        if part:IsA("BasePart") then part.CanCollide = false end
+                    end
+                end
+            end)
+        else
+            pcall(function()
+                local char = LocalPlayer.Character
+                if char and not meStates.Fly then
+                    for _, part in ipairs(char:GetDescendants()) do
+                        if part:IsA("BasePart") then
+                            part.CanCollide = (part.Name ~= "HumanoidRootPart")
+                        end
+                    end
+                end
+            end)
+        end
+    end
+
+    local function toggleNoAnim(enabled)
+        meStates.NoAnim = enabled and true or false
+        if noAnimConn then noAnimConn:Disconnect(); noAnimConn = nil end
+        if meStates.NoAnim then
+            pcall(function()
+                local char = LocalPlayer.Character
+                local animate = char and char:FindFirstChild("Animate")
+                if animate then
+                    if not origAnim then origAnim = animate:Clone() end
+                    animate:Destroy()
+                end
+            end)
+            noAnimConn = RunService.RenderStepped:Connect(function()
+                if isScriptUnloaded or not meStates.NoAnim then return end
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local animator = hum and hum:FindFirstChildOfClass("Animator")
+                if animator then
+                    for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+                        track:Stop()
+                    end
+                end
+            end)
+        else
+            pcall(function()
+                local char = LocalPlayer.Character
+                if char and not char:FindFirstChild("Animate") and origAnim then
+                    origAnim:Clone().Parent = char
+                    origAnim = nil
+                end
+            end)
+        end
+    end
+
+    local function restoreGhostTrans(char, savedTbl)
+        for part, info in pairs(savedTbl) do
+            if part and part.Parent then
+                pcall(function()
+                    part.Transparency = info.trans
+                    if info.collide ~= nil then part.CanCollide = info.collide end
+                end)
+            end
+        end
+        if char and char.Parent then
+            for _, p in ipairs(char:GetDescendants()) do
+                if (p:IsA("BillboardGui") or p:IsA("SurfaceGui")) and p:GetAttribute("_InvisOrigEnabled") ~= nil then
+                    p.Enabled = (p:GetAttribute("_InvisOrigEnabled") == true)
+                    p:SetAttribute("_InvisOrigEnabled", nil)
+                end
+            end
+        end
+    end
+
+    local function cleanupCloneInvis()
+        if invisConn then pcall(function() invisConn:Disconnect() end); invisConn = nil end
+        if invisNoclipConn then pcall(function() invisNoclipConn:Disconnect() end); invisNoclipConn = nil end
+        invisActive = false
+        meStates.Invis = false
+        local realChar = desyncRealChar
+        local cloneChar = desyncCloneChar
+        desyncRealChar = nil
+        desyncCloneChar = nil
+        if realChar and realChar.Parent then
+            local realHRP = realChar:FindFirstChild("HumanoidRootPart")
+            local realHum = realChar:FindFirstChildOfClass("Humanoid")
+            if realHRP then
+                pcall(function()
+                    realHRP.Anchored = false
+                    realHRP.AssemblyLinearVelocity = Vector3.zero
+                    realHRP.AssemblyAngularVelocity = Vector3.zero
+                end)
+            end
+            if realHum then pcall(function() realHum.PlatformStand = false end) end
+            restoreGhostTrans(realChar, desyncSavedParts)
+            desyncSavedParts = {}
+            pcall(function() LocalPlayer.Character = realChar end)
+            local cam = workspace.CurrentCamera
+            if cam and realHum then cam.CameraSubject = realHum end
+        else
+            desyncSavedParts = {}
+        end
+        if cloneChar then pcall(function() cloneChar:Destroy() end) end
+    end
+
+    local function toggleInvisibility(enabled)
+        invisActive = enabled and true or false
+        meStates.Invis = invisActive
+        if not invisActive then
+            cleanupCloneInvis()
+            return
+        end
+        pcall(function()
+            local realChar = desyncRealChar or LocalPlayer.Character
+            if not realChar or not realChar.Parent then
+                cleanupCloneInvis()
+                syncToggleExternal("Invisible", false)
+                return
+            end
+            local realHum = realChar:FindFirstChildOfClass("Humanoid")
+            local realHRP = realChar:FindFirstChild("HumanoidRootPart")
+            if not realHum or not realHRP or realHum.Health <= 0 then
+                cleanupCloneInvis()
+                syncToggleExternal("Invisible", false)
+                return
+            end
+            if desyncCloneChar then pcall(function() desyncCloneChar:Destroy() end); desyncCloneChar = nil end
+            if invisConn then invisConn:Disconnect(); invisConn = nil end
+            if invisNoclipConn then invisNoclipConn:Disconnect(); invisNoclipConn = nil end
+
+            realChar.Archivable = true
+            for _, d in ipairs(realChar:GetDescendants()) do
+                pcall(function() d.Archivable = true end)
+            end
+            local cloneChar = realChar:Clone()
+            cloneChar.Name = LocalPlayer.Name .. "_ClientBody"
+            local cloneHRP = cloneChar:FindFirstChild("HumanoidRootPart")
+            local cloneHum = cloneChar:FindFirstChildOfClass("Humanoid")
+            if not cloneHRP or not cloneHum then
+                pcall(function() cloneChar:Destroy() end)
+                cleanupCloneInvis()
+                syncToggleExternal("Invisible", false)
+                return
+            end
+
+            desyncRealChar = realChar
+            desyncCloneChar = cloneChar
+            local serverLockCF = realHRP.CFrame
+
+            realHum.PlatformStand = true
+            realHRP.AssemblyLinearVelocity = Vector3.zero
+            realHRP.AssemblyAngularVelocity = Vector3.zero
+            realHRP.Anchored = true
+
+            desyncSavedParts = {}
+            for _, p in ipairs(realChar:GetDescendants()) do
+                if p:IsA("BasePart") then
+                    desyncSavedParts[p] = { trans = p.Transparency, collide = p.CanCollide }
+                    p.CanCollide = false
+                end
+            end
+
+            for _, p in ipairs(cloneChar:GetDescendants()) do
+                if p:IsA("BasePart") then
+                    p.Transparency = (p.Name == "HumanoidRootPart") and 1 or math.max(p.Transparency, 0.6)
+                elseif p:IsA("Decal") or p:IsA("Texture") then
+                    p.Transparency = math.max(p.Transparency, 0.6)
+                elseif p:IsA("BillboardGui") or p:IsA("SurfaceGui") then
+                    p.Enabled = false
+                end
+            end
+
+            cloneChar.Parent = workspace
+            cloneHRP.CFrame = serverLockCF
+            cloneHRP.Anchored = false
+            LocalPlayer.Character = cloneChar
+            local cam = workspace.CurrentCamera
+            if cam then cam.CameraSubject = cloneHum end
+
+            invisNoclipConn = RunService.Stepped:Connect(function()
+                if isScriptUnloaded or not invisActive or not desyncRealChar or not desyncRealChar.Parent then return end
+                for _, p in ipairs(desyncRealChar:GetDescendants()) do
+                    if p:IsA("BasePart") and p.CanCollide then p.CanCollide = false end
+                end
+            end)
+
+            invisConn = RunService.Heartbeat:Connect(function()
+                if isScriptUnloaded or not invisActive then return end
+                if not desyncRealChar or not desyncRealChar.Parent then
+                    cleanupCloneInvis()
+                    syncToggleExternal("Invisible", false)
+                    return
+                end
+                local rHum = desyncRealChar:FindFirstChildOfClass("Humanoid")
+                local rHRP = desyncRealChar:FindFirstChild("HumanoidRootPart")
+                if not rHum or rHum.Health <= 0 or not rHRP then
+                    cleanupCloneInvis()
+                    syncToggleExternal("Invisible", false)
+                    return
+                end
+                rHum.PlatformStand = true
+                if not rHRP.Anchored then rHRP.Anchored = true end
+                rHRP.AssemblyLinearVelocity = Vector3.zero
+                rHRP.AssemblyAngularVelocity = Vector3.zero
+            end)
+        end)
+    end
+
+    local function toggleInfiniteStamina(enabled)
+        meStates.InfiniteStamina = enabled and true or false
+        for _, c in ipairs(staminaSubConns) do pcall(function() c:Disconnect() end) end
+        staminaSubConns = {}
+        if not meStates.InfiniteStamina then return end
+
+        local keywords = { "stamina", "energy", "sprint", "sprintenergy", "staminabar", "sprintvalue", "dashstamina", "runenergy", "endurance", "fatigue", "sprintstamina", "playerstamina" }
+        local function isStaminaName(str)
+            local s = string.lower(tostring(str))
+            for _, kw in ipairs(keywords) do
+                if string.find(s, kw, 1, true) then return true end
+            end
+            return false
+        end
+
+        local function lockObject(obj)
+            if not obj then return end
+            if (obj:IsA("NumberValue") or obj:IsA("IntValue")) and isStaminaName(obj.Name) then
+                local maxVal = obj:FindFirstChild("MaxValue") or obj:FindFirstChild("Max")
+                local target = (maxVal and maxVal.Value) or 100
+                pcall(function() obj.Value = target end)
+                table.insert(staminaSubConns, obj.Changed:Connect(function(newVal)
+                    if meStates.InfiniteStamina and newVal < target then
+                        task.defer(function()
+                            if meStates.InfiniteStamina and obj and obj.Parent then pcall(function() obj.Value = target end) end
+                        end)
+                    end
+                end))
+            elseif obj:IsA("BoolValue") then
+                local ln = string.lower(obj.Name)
+                if ln == "exhausted" or ln == "tired" or ln == "outofbreath" then
+                    pcall(function() obj.Value = false end)
+                    table.insert(staminaSubConns, obj.Changed:Connect(function(newVal)
+                        if meStates.InfiniteStamina and newVal == true then
+                            task.defer(function()
+                                if meStates.InfiniteStamina and obj and obj.Parent then pcall(function() obj.Value = false end) end
+                            end)
+                        end
+                    end))
+                end
+            end
+        end
+
+        local function bindChar(char)
+            if not char then return end
+            pcall(function()
+                for attrName, val in pairs(char:GetAttributes()) do
+                    if isStaminaName(attrName) then
+                        if type(val) == "number" then char:SetAttribute(attrName, 100)
+                        elseif type(val) == "boolean" and (string.find(string.lower(attrName), "tired") or string.find(string.lower(attrName), "exhaust")) then
+                            char:SetAttribute(attrName, false)
+                        end
+                    end
+                end
+            end)
+            table.insert(staminaSubConns, char.AttributeChanged:Connect(function(attrName)
+                if not meStates.InfiniteStamina then return end
+                if isStaminaName(attrName) then
+                    local cur = char:GetAttribute(attrName)
+                    if type(cur) == "number" and cur < 100 then char:SetAttribute(attrName, 100)
+                    elseif type(cur) == "boolean" and cur == true and (string.find(string.lower(attrName), "tired") or string.find(string.lower(attrName), "exhaust")) then
+                        char:SetAttribute(attrName, false)
+                    end
+                end
+            end))
+            for _, desc in ipairs(char:GetDescendants()) do lockObject(desc) end
+            table.insert(staminaSubConns, char.DescendantAdded:Connect(function(desc)
+                if meStates.InfiniteStamina then lockObject(desc) end
+            end))
+        end
+
+        bindChar(LocalPlayer.Character)
+        for _, desc in ipairs(LocalPlayer:GetDescendants()) do lockObject(desc) end
+        table.insert(staminaSubConns, LocalPlayer.CharacterAdded:Connect(function(c)
+            task.wait(0.25)
+            if meStates.InfiniteStamina and not isScriptUnloaded then bindChar(c) end
+        end))
+    end
+
+    local function removeChargeEffects(char)
+        if not char then return end
+        pcall(function()
+            for _, desc in ipairs(char:GetDescendants()) do
+                if desc.Name == "NovakChargeAtt" or desc.Name == "NovakChargeParticles" then
+                    desc:Destroy()
+                end
+            end
+        end)
+    end
+
+    local function stopChargeAnim()
+        pcall(function()
+            if superJumpAnimTrack then
+                superJumpAnimTrack:Stop(0.1)
+                superJumpAnimTrack:Destroy()
+                superJumpAnimTrack = nil
+            end
+        end)
+    end
+
+    local function toggleSuperJumpCharge(enabled)
+        meStates.SuperJumpCharge = enabled and true or false
+        if superJumpConn then superJumpConn:Disconnect(); superJumpConn = nil end
+        if superJumpEndConn then superJumpEndConn:Disconnect(); superJumpEndConn = nil end
+        superJumpPressTime = nil
+        removeChargeEffects(LocalPlayer.Character)
+        stopChargeAnim()
+
+        if not meStates.SuperJumpCharge then
+            pcall(function()
+                local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+                if hum then hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true) end
+            end)
+            return
+        end
+
+        superJumpConn = UserInputService.InputBegan:Connect(function(input, gpe)
+            if gpe or isScriptUnloaded or not meStates.SuperJumpCharge then return end
+            if input.KeyCode == Enum.KeyCode.Space and not UserInputService:GetFocusedTextBox() then
+                local c = LocalPlayer.Character
+                local hum = c and c:FindFirstChildOfClass("Humanoid")
+                local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                if hum and hrp and hum.FloorMaterial ~= Enum.Material.Air then
+                    superJumpPressTime = tick()
+                    hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
+                    pcall(function()
+                        local a = Instance.new("Attachment")
+                        a.Name = "NovakChargeAtt"
+                        a.Parent = hrp
+                        local p = Instance.new("ParticleEmitter")
+                        p.Name = "NovakChargeParticles"
+                        p.Texture = "rbxassetid://29712167"
+                        p.Color = ColorSequence.new({
+                            ColorSequenceKeypoint.new(0, Theme.AccentDim),
+                            ColorSequenceKeypoint.new(0.5, Theme.AccentMuted),
+                            ColorSequenceKeypoint.new(1, Theme.Accent)
+                        })
+                        p.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.4), NumberSequenceKeypoint.new(1, 2) })
+                        p.Lifetime = NumberRange.new(0.3, 0.6)
+                        p.Rate = 50
+                        p.Speed = NumberRange.new(5, 15)
+                        p.SpreadAngle = Vector2.new(180, 180)
+                        p.Parent = a
+                    end)
+                    pcall(function()
+                        stopChargeAnim()
+                        local anim = Instance.new("Animation")
+                        anim.AnimationId = (hum.RigType == Enum.RigType.R15) and "rbxassetid://282574440" or "rbxassetid://182436935"
+                        superJumpAnimTrack = hum:LoadAnimation(anim)
+                        if superJumpAnimTrack then
+                            superJumpAnimTrack.Priority = Enum.AnimationPriority.Action4
+                            superJumpAnimTrack.Looped = true
+                            superJumpAnimTrack:Play(0.15)
+                            superJumpAnimTrack:AdjustSpeed(0.5)
+                        end
+                    end)
+                end
+            end
+        end)
+
+        superJumpEndConn = UserInputService.InputEnded:Connect(function(input)
+            if input.KeyCode == Enum.KeyCode.Space and superJumpPressTime then
+                local c = LocalPlayer.Character
+                local hum = c and c:FindFirstChildOfClass("Humanoid")
+                local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                local chargeTime = math.min(tick() - superJumpPressTime, 3)
+                superJumpPressTime = nil
+                removeChargeEffects(c)
+                stopChargeAnim()
+                if hum then hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true) end
+                if chargeTime >= 0.15 and hrp and hum then
+                    local ratio = math.clamp(chargeTime / 2.5, 0.1, 1)
+                    local launchVel = 160 + (ratio * 420)
+                    local bv = Instance.new("BodyVelocity")
+                    bv.Name = "NovakSuperJumpLaunch"
+                    bv.MaxForce = Vector3.new(1e8, 1e8, 1e8)
+                    bv.Velocity = Vector3.new(hrp.AssemblyLinearVelocity.X, launchVel, hrp.AssemblyLinearVelocity.Z)
+                    bv.Parent = hrp
+                    Debris:AddItem(bv, 0.45)
+                    hum:ChangeState(Enum.HumanoidStateType.Jumping)
+                end
+            end
+        end)
+    end
+
+    local function toggleAutoBhop(enabled)
+        meStates.AutoBhop = enabled and true or false
+        if bhopConn then bhopConn:Disconnect(); bhopConn = nil end
+        if meStates.AutoBhop then
+            bhopConn = RunService.Heartbeat:Connect(function()
+                if isScriptUnloaded or not meStates.AutoBhop then return end
+                pcall(function()
+                    local char = LocalPlayer.Character
+                    local hum = char and char:FindFirstChildOfClass("Humanoid")
+                    if hum then
+                        local state = hum:GetState()
+                        if hum.MoveDirection.Magnitude > 0 and (state == Enum.HumanoidStateType.Running or (hum.FloorMaterial ~= Enum.Material.Air and state == Enum.HumanoidStateType.Landed)) then
+                            hum:ChangeState(Enum.HumanoidStateType.Jumping)
+                        end
+                    end
+                end)
+            end)
+        end
+    end
+
+    local function toggleInfJump(enabled)
+        meStates.InfJump = enabled and true or false
+        if infJumpConn then infJumpConn:Disconnect(); infJumpConn = nil end
+        if meStates.InfJump then
+            infJumpConn = UserInputService.JumpRequest:Connect(function()
+                if not isScriptUnloaded and meStates.InfJump then
+                    pcall(function()
+                        local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+                        if hum then hum:ChangeState(Enum.HumanoidStateType.Jumping) end
+                    end)
+                end
+            end)
+        end
+    end
+
+    local function toggleSpeedEnabled(enabled)
+        meStates.SpeedEnabled = enabled and true or false
+        if not meStates.SpeedEnabled then
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                if hum then hum.WalkSpeed = origWalkSpeed or getBaseWalkSpeed(hum) or 16 end
+                if hrp then hrp.AssemblyLinearVelocity = Vector3.new(0, hrp.AssemblyLinearVelocity.Y, 0) end
+            end)
+        end
+    end
+
+    local function toggleJumpEnabled(enabled)
+        meStates.JumpEnabled = enabled and true or false
+        if not meStates.JumpEnabled then
+            pcall(function()
+                local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+                if hum then
+                    if origUseJumpPower ~= nil then hum.UseJumpPower = origUseJumpPower end
+                    hum.JumpPower = origJumpPower or 50
+                    if origJumpHeight then hum.JumpHeight = origJumpHeight end
+                end
+            end)
+        end
+    end
+
+    local function toggleWallClimb(enabled)
+        meStates.WallClimb = enabled and true or false
+        if not meStates.WallClimb then
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                if hum and hrp then
+                    hum.PlatformStand = false
+                    hum.Sit = false
+                    local _, ry, _ = hrp.CFrame:ToOrientation()
+                    hrp.CFrame = CFrame.new(hrp.Position) * CFrame.Angles(0, ry, 0)
+                    if hum:GetState() == Enum.HumanoidStateType.Climbing then
+                        hum:ChangeState(Enum.HumanoidStateType.Running)
+                    end
+                end
+            end)
+        end
+    end
+
+    local function applyGravity(val)
+        meStates.Gravity = val
+        workspace.Gravity = val
+    end
+
+    local function bindFovLock()
+        if fovSignalConn then fovSignalConn:Disconnect(); fovSignalConn = nil end
+        local cam = workspace.CurrentCamera
+        if cam then
+            fovSignalConn = cam:GetPropertyChangedSignal("FieldOfView"):Connect(function()
+                if not isScriptUnloaded and meStates.FOV and meStates.FOV ~= 70 and cam.FieldOfView ~= meStates.FOV then
+                    cam.FieldOfView = meStates.FOV
+                end
+            end)
+        end
+    end
+
+    bindFovLock()
+    camChangedConn = workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+        bindFovLock()
+        local cam = workspace.CurrentCamera
+        if cam and meStates.FOV and meStates.FOV ~= 70 then
+            cam.FieldOfView = meStates.FOV
+        end
+    end)
+
+    local function applyFOV(val)
+        meStates.FOV = val
+        targetFOV = val
+        isFOVForced = (val ~= 70)
+        local cam = workspace.CurrentCamera
+        if cam then cam.FieldOfView = val end
+    end
+
+    local function instantRespawn()
+        pcall(function()
+            local char = LocalPlayer.Character
+            if char then
+                local hum = char:FindFirstChildOfClass("Humanoid")
+                if hum then
+                    hum.BreakJointsOnDeath = true
+                    hum.Health = 0
+                end
+                local head = char:FindFirstChild("Head")
+                local torso = char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart")
+                if head and torso then
+                    local neck = head:FindFirstChild("Neck") or torso:FindFirstChild("Neck")
+                    if neck then neck:Destroy() else char:BreakJoints() end
+                else
+                    char:BreakJoints()
+                end
+                task.spawn(function()
+                    task.wait(0.05)
+                    pcall(function() LocalPlayer:LoadCharacter() end)
+                end)
+            else
+                pcall(function() LocalPlayer:LoadCharacter() end)
+            end
+        end)
+    end
+
+    table.insert(conns, LocalPlayer.CharacterAdded:Connect(function(char)
+        if char == desyncCloneChar or char == desyncRealChar then return end
+        if desyncCloneChar then pcall(function() desyncCloneChar:Destroy() end); desyncCloneChar = nil end
+        desyncRealChar = nil
+        desyncSavedParts = {}
+        task.wait(0.25)
+        if isScriptUnloaded then return end
+        captureCharOriginals(char)
+        if meStates.Invis then toggleInvisibility(true) end
+        if meStates.NoAnim then toggleNoAnim(true) end
+    end))
+
+    table.insert(conns, RunService.RenderStepped:Connect(function()
+        if isScriptUnloaded then return end
+        if not meStates.SpeedEnabled and not meStates.JumpEnabled and not meStates.WallClimb then return end
+        pcall(function()
+            local char = LocalPlayer.Character
+            if not char then return end
+            local humanoid = char:FindFirstChildOfClass("Humanoid")
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if not humanoid or not hrp or humanoid.Health <= 0 or humanoid.SeatPart or humanoid.Sit then return end
+            if meStates.Fly or meStates.DesyncFly then return end
+
+            if meStates.JumpEnabled and meStates.Jump and meStates.Jump > 0 then
+                humanoid.UseJumpPower = true
+                humanoid.JumpPower = meStates.Jump
+            end
+
+            if meStates.SpeedEnabled and meStates.Speed and meStates.Speed > 16 then
+                local currentSpeed = meStates.Speed
+                local method = meStates.SpeedMethod or "Anti-TP CFrame (Recommandé)"
+                if humanoid.MoveDirection.Magnitude > 0.05 then
+                    local moveVec = humanoid.MoveDirection.Unit
+                    local yVel = hrp.AssemblyLinearVelocity.Y
+                    if method == "Anti-TP CFrame (Recommandé)" or method == "Velocity" then
+                        hrp.AssemblyLinearVelocity = Vector3.new(moveVec.X * currentSpeed, yVel, moveVec.Z * currentSpeed)
+                        local baseWS = origWalkSpeed or getBaseWalkSpeed(humanoid) or 16
+                        if humanoid.WalkSpeed ~= baseWS then humanoid.WalkSpeed = baseWS end
+                    elseif method == "Humanoid" then
+                        humanoid.WalkSpeed = currentSpeed
+                    elseif method == "VectorForce" then
+                        hrp.AssemblyLinearVelocity = moveVec * (currentSpeed * 1.5)
+                    end
+                else
+                    local yVel = hrp.AssemblyLinearVelocity.Y
+                    hrp.AssemblyLinearVelocity = Vector3.new(0, yVel, 0)
+                    local baseWS = origWalkSpeed or getBaseWalkSpeed(humanoid) or 16
+                    if method == "Humanoid" and humanoid.WalkSpeed ~= baseWS then
+                        humanoid.WalkSpeed = baseWS
+                    end
+                end
+            end
+
+            if meStates.WallClimb and not UserInputService:GetFocusedTextBox() then
+                local isFwd = UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+                local isBwd = UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down)
+                local isLft = UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left)
+                local isRgt = UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right)
+                local rayParams = RaycastParams.new()
+                rayParams.FilterDescendantsInstances = { char }
+                rayParams.FilterType = Enum.RaycastFilterType.Exclude
+                local fwdLook = hrp.CFrame.LookVector
+                local hitWallNormal = nil
+                for _, offset in ipairs({ Vector3.new(0, 0, 0), Vector3.new(0, 1.2, 0), Vector3.new(0, -1.2, 0) }) do
+                    local res = workspace:Raycast(hrp.Position + offset, fwdLook * 2.8, rayParams)
+                    if res and res.Instance and res.Instance.CanCollide and math.abs(res.Normal.Y) < 0.4 then
+                        hitWallNormal = res.Normal
+                        break
+                    end
+                end
+                if hitWallNormal then
+                    local _, cy, _ = hrp.CFrame:ToOrientation()
+                    hrp.CFrame = CFrame.new(hrp.Position) * CFrame.Angles(0, cy, 0)
+                    humanoid.PlatformStand = false
+                    humanoid.Sit = false
+                    local climbSpeed = (meStates.Speed and meStates.Speed > 16) and meStates.Speed or 32
+                    local wallRight = Vector3.new(0, 1, 0):Cross(hitWallNormal).Unit
+                    local climbY = isFwd and climbSpeed or (isBwd and -climbSpeed or 0)
+                    local climbX, climbZ = 0, 0
+                    if isLft then
+                        local sm = -wallRight * (climbSpeed * 0.8)
+                        climbX, climbZ = sm.X, sm.Z
+                    elseif isRgt then
+                        local sm = wallRight * (climbSpeed * 0.8)
+                        climbX, climbZ = sm.X, sm.Z
+                    end
+                    local stick = -Vector3.new(hitWallNormal.X, 0, hitWallNormal.Z).Unit * 3.5
+                    if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+                        hrp.AssemblyLinearVelocity = Vector3.new(hitWallNormal.X * 28, 55, hitWallNormal.Z * 28)
+                        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+                    elseif climbY ~= 0 or climbX ~= 0 or climbZ ~= 0 then
+                        hrp.AssemblyLinearVelocity = Vector3.new(stick.X + climbX, climbY, stick.Z + climbZ)
+                        humanoid:ChangeState(Enum.HumanoidStateType.Climbing)
+                    else
+                        hrp.AssemblyLinearVelocity = Vector3.new(stick.X, 0.15, stick.Z)
+                        humanoid:ChangeState(Enum.HumanoidStateType.Climbing)
+                    end
+                elseif humanoid:GetState() == Enum.HumanoidStateType.Climbing then
+                    humanoid:ChangeState(Enum.HumanoidStateType.Running)
+                end
+            end
+        end)
+    end))
+
+    return {
+        ToggleSpeedEnabled = toggleSpeedEnabled,
+        ToggleJumpEnabled = toggleJumpEnabled,
+        ToggleWallClimb = toggleWallClimb,
+        ToggleInfiniteStamina = toggleInfiniteStamina,
+        ToggleSuperJumpCharge = toggleSuperJumpCharge,
+        ToggleAutoBhop = toggleAutoBhop,
+        ApplyGravity = applyGravity,
+        SetFly = function(enabled) if enabled then startFly() else stopFly() end end,
+        SetDesyncFly = function(enabled) if enabled then startDesyncFly() else stopDesyncFly() end end,
+        ToggleNoclip = toggleNoclip,
+        ToggleNoAnim = toggleNoAnim,
+        ToggleInvisibility = toggleInvisibility,
+        ToggleInfJump = toggleInfJump,
+        ApplyFOV = applyFOV,
+        InstantRespawn = instantRespawn,
+        Cleanup = function()
+            stopFly()
+            stopDesyncFly()
+            toggleNoclip(false)
+            toggleNoAnim(false)
+            cleanupCloneInvis()
+            toggleInfiniteStamina(false)
+            toggleSuperJumpCharge(false)
+            toggleAutoBhop(false)
+            toggleInfJump(false)
+            toggleSpeedEnabled(false)
+            toggleJumpEnabled(false)
+            toggleWallClimb(false)
+            pcall(function()
+                if meStates.Gravity ~= 196 then workspace.Gravity = 196.2 end
+                local cam = workspace.CurrentCamera
+                if cam and meStates.FOV ~= 70 then cam.FieldOfView = 70 end
+            end)
+            if fovSignalConn then fovSignalConn:Disconnect(); fovSignalConn = nil end
+            if camChangedConn then camChangedConn:Disconnect(); camChangedConn = nil end
+            for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
+            conns = {}
+        end,
+    }
+end
+
+local meEngine = createMeMovementEngine()
+cleanupMeEngine = meEngine.Cleanup
+
+local meLeft = create("Frame", {
+    Size = UDim2.new(0, colWidth, 0, 0),
+    Position = UDim2.new(0, 0, 0, 0),
+    AutomaticSize = Enum.AutomaticSize.Y,
+    BackgroundTransparency = 1,
+    ZIndex = 14,
+    Parent = MePage,
+})
+create("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, Parent = meLeft })
+
+local meRight = create("Frame", {
+    Size = UDim2.new(0, colWidth, 0, 0),
+    Position = UDim2.new(0, 358, 0, 0),
+    AutomaticSize = Enum.AutomaticSize.Y,
+    BackgroundTransparency = 1,
+    ZIndex = 14,
+    Parent = MePage,
+})
+create("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, Parent = meRight })
+
+local _, speedJumpContent = createSection(meLeft, "Speed & Jump", UDim2.new(1, 0, 0, 0))
+create("UIListLayout", { Padding = UDim.new(0, 6), Parent = speedJumpContent })
+
+createToggle(speedJumpContent, "Enable Walk Speed", false, function(v)
+    meEngine.ToggleSpeedEnabled(v)
+    showNotification("Walk Speed " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createSlider(speedJumpContent, "Walk Speed", 16, 16, 1000, "", function(v)
+    meStates.Speed = v
+end)
+createDropdown(speedJumpContent, "Speed Method", { "Anti-TP CFrame (Recommandé)", "Humanoid", "Velocity", "VectorForce" }, function(v)
+    meStates.SpeedMethod = v
+end)
+createToggle(speedJumpContent, "Enable Jump Power", false, function(v)
+    meEngine.ToggleJumpEnabled(v)
+    showNotification("Jump Power " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createSlider(speedJumpContent, "Jump Power", 50, 50, 300, "", function(v)
+    meStates.Jump = v
+end)
+
+local _, agilityContent = createSection(meLeft, "Agility & Tech", UDim2.new(1, 0, 0, 0))
+create("UIListLayout", { Padding = UDim.new(0, 6), Parent = agilityContent })
+
+createToggle(agilityContent, "Wall Climb (Spider)", false, function(v)
+    meEngine.ToggleWallClimb(v)
+    showNotification("Wall Climb " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createToggle(agilityContent, "Infinite Stamina", false, function(v)
+    meEngine.ToggleInfiniteStamina(v)
+    showNotification("Infinite Stamina " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createToggle(agilityContent, "Super Jump Charge", false, function(v)
+    meEngine.ToggleSuperJumpCharge(v)
+    showNotification("Super Jump Charge " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createToggle(agilityContent, "Auto-Bhop", false, function(v)
+    meEngine.ToggleAutoBhop(v)
+    showNotification("Auto-Bhop " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+
+local _, flightContent = createSection(meRight, "Gravity & Flight", UDim2.new(1, 0, 0, 0))
+create("UIListLayout", { Padding = UDim.new(0, 6), Parent = flightContent })
+
+createSlider(flightContent, "Gravity", 196, 0, 200, "", function(v)
+    meEngine.ApplyGravity(v)
+end)
+createToggle(flightContent, "Fly (Normal)", false, function(v)
+    meEngine.SetFly(v)
+    showNotification("Fly (Normal) " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createSlider(flightContent, "Fly Speed", 300, 50, 2000, "", function(v)
+    meStates.FlySpeed = v
+end)
+createToggle(flightContent, "Fly (Desynch)", false, function(v)
+    meEngine.SetDesyncFly(v)
+    showNotification("Fly (Desynch) " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createSlider(flightContent, "Fly Speed (Desync)", 300, 50, 2000, "", function(v)
+    meStates.DesyncFlySpeed = v
+end)
+
+local _, playerCamContent = createSection(meRight, "Player & Camera", UDim2.new(1, 0, 0, 0))
+create("UIListLayout", { Padding = UDim.new(0, 6), Parent = playerCamContent })
+
+createToggle(playerCamContent, "Noclip", false, function(v)
+    meEngine.ToggleNoclip(v)
+    showNotification("Noclip " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createToggle(playerCamContent, "No Animations", false, function(v)
+    meEngine.ToggleNoAnim(v)
+    showNotification("No Animations " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createToggle(playerCamContent, "Invisible", false, function(v)
+    meEngine.ToggleInvisibility(v)
+    showNotification("Invisible " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createToggle(playerCamContent, "Infinite Jump", false, function(v)
+    meEngine.ToggleInfJump(v)
+    showNotification("Infinite Jump " .. (v and "ACTIVE" or "DESACTIVE"), v and Theme.Green or Theme.Red)
+end, true)
+createSlider(playerCamContent, "FOV Changer", 70, 70, 120, "deg", function(v)
+    meEngine.ApplyFOV(v)
+end)
+createActionButton(playerCamContent, "Instant Respawn", UDim2.new(1, 0, 0, 30), nil, function()
+    meEngine.InstantRespawn()
+end, false)
+end
+
 do
 local SettingsPage = CategoryPages["Settings"]
 
@@ -31168,6 +32583,7 @@ local function saveConfig(name)
         Toggles = toggleStates,
         Sliders = sliderStates,
         Keybinds = keybindStates,
+        FeatureKeybinds = featureKeybinds,
         Dropdowns = dropdownStates,
         Colors = colorStates,
         Friends = FriendListConfig.Selected,
@@ -31237,6 +32653,13 @@ local function loadConfig(name)
         if cfg.Keybinds then
             for k, v in pairs(cfg.Keybinds) do
                 if registeredKeybinds[k] then registeredKeybinds[k].Set(v) end
+            end
+        end
+        if type(cfg.FeatureKeybinds) == "table" then
+            for _, tName in ipairs(featureKeybindOrder) do
+                if registeredToggles[tName] and registeredToggles[tName].SetBind then
+                    registeredToggles[tName].SetBind(cfg.FeatureKeybinds[tName])
+                end
             end
         end
         if cfg.ToggleKey and Enum.KeyCode[cfg.ToggleKey] then
@@ -31716,6 +33139,14 @@ end)
 unloadMenu = function()
     if isScriptUnloaded then return end
     isScriptUnloaded = true
+    if activeInlineCaptureCancel then
+        pcall(activeInlineCaptureCancel)
+        activeInlineCaptureCancel = nil
+    end
+    isRebindingInlineKey = false
+    if _G._NovakActiveUnload then
+        _G._NovakActiveUnload = nil
+    end
     KillAllConfig.Enabled = false
     currentKillAllTarget = nil
     katanaBlockerEnabled = false
@@ -31747,6 +33178,7 @@ unloadMenu = function()
 
     ClearAllESP()
     pcall(function()
+        if cleanupMeEngine then cleanupMeEngine() end
         if _G.NovakCleanupPearlSky then _G.NovakCleanupPearlSky() end
     end)
 
@@ -31765,13 +33197,25 @@ unloadMenu = function()
     pcall(function() crosshairGui:Destroy() end)
 end
 
-trackConnection(UserInputService.InputBegan:Connect(function(input, gp)
-    if gp then return end
-    if input.KeyCode == ToggleKey then
+_G._NovakActiveUnload = unloadMenu
+
+trackConnection(UserInputService.InputBegan:Connect(function(input)
+    if isScriptUnloaded or isRebindingInlineKey or UserInputService:GetFocusedTextBox() then return end
+    if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == ToggleKey then
         toggleMenu()
-    elseif (KillAllConfig.IsMouse and input.UserInputType == KillAllConfig.Key) or (not KillAllConfig.IsMouse and input.KeyCode == KillAllConfig.Key) then
+        return
+    end
+    if (KillAllConfig.IsMouse and input.UserInputType == KillAllConfig.Key) or (not KillAllConfig.IsMouse and input.KeyCode == KillAllConfig.Key) then
         if registeredToggles["Kill All (TP + Auto Head)"] then
             registeredToggles["Kill All (TP + Auto Head)"].Set(not registeredToggles["Kill All (TP + Auto Head)"].Get())
+        end
+    end
+    if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode ~= Enum.KeyCode.Unknown then
+        local pressedName = input.KeyCode.Name
+        for _, featName in ipairs(featureKeybindOrder) do
+            if featureKeybinds[featName] == pressedName and registeredToggles[featName] then
+                registeredToggles[featName].Set(not registeredToggles[featName].Get())
+            end
         end
     end
 end))
@@ -92180,6 +93624,133 @@ local Theme = {
 	Success = Color3.fromRGB(192, 132, 252)
 }
 
+local THEME_PRESET_NAMES = { "Violet Pearl", "Monochrome", "Crimson", "Cyan" }
+
+local THEME_PRESETS = {
+	["Violet Pearl"] = {
+		CardHover = Color3.fromRGB(24, 21, 39),
+		Border = Color3.fromRGB(38, 34, 58),
+		BorderBright = Color3.fromRGB(168, 85, 247),
+		Accent = Color3.fromRGB(130, 76, 238),
+		AccentHover = Color3.fromRGB(196, 148, 255),
+		AccentBright = Color3.fromRGB(192, 132, 252),
+		AccentDeep = Color3.fromRGB(91, 33, 182),
+		Success = Color3.fromRGB(192, 132, 252)
+	},
+	Monochrome = {
+		CardHover = Color3.fromRGB(24, 24, 30),
+		Border = Color3.fromRGB(52, 52, 60),
+		BorderBright = Color3.fromRGB(218, 218, 226),
+		Accent = Color3.fromRGB(186, 186, 198),
+		AccentHover = Color3.fromRGB(244, 244, 250),
+		AccentBright = Color3.fromRGB(228, 228, 236),
+		AccentDeep = Color3.fromRGB(92, 92, 104),
+		Success = Color3.fromRGB(228, 228, 236)
+	},
+	Crimson = {
+		CardHover = Color3.fromRGB(32, 18, 24),
+		Border = Color3.fromRGB(58, 30, 38),
+		BorderBright = Color3.fromRGB(244, 63, 94),
+		Accent = Color3.fromRGB(225, 45, 75),
+		AccentHover = Color3.fromRGB(255, 118, 140),
+		AccentBright = Color3.fromRGB(248, 92, 118),
+		AccentDeep = Color3.fromRGB(135, 20, 42),
+		Success = Color3.fromRGB(248, 92, 118)
+	},
+	Cyan = {
+		CardHover = Color3.fromRGB(18, 28, 38),
+		Border = Color3.fromRGB(28, 46, 62),
+		BorderBright = Color3.fromRGB(34, 211, 238),
+		Accent = Color3.fromRGB(14, 165, 233),
+		AccentHover = Color3.fromRGB(115, 234, 252),
+		AccentBright = Color3.fromRGB(56, 189, 248),
+		AccentDeep = Color3.fromRGB(12, 84, 128),
+		Success = Color3.fromRGB(56, 189, 248)
+	}
+}
+
+local themeRefreshers = {}
+
+local function registerThemeRefresher(guardInst, fn)
+	table.insert(themeRefreshers, { Guard = guardInst, Fn = fn })
+end
+
+local function clearThemeRefreshers()
+	themeRefreshers = {}
+end
+
+local function applyThemePreset(presetName)
+	local palette = THEME_PRESETS[presetName] or THEME_PRESETS["Violet Pearl"]
+	for k, col in pairs(palette) do
+		Theme[k] = col
+	end
+	local alive = {}
+	for _, entry in ipairs(themeRefreshers) do
+		if entry.Guard and entry.Guard.Parent then
+			pcall(entry.Fn)
+			table.insert(alive, entry)
+		end
+	end
+	themeRefreshers = alive
+end
+
+local function setLauncherBlur(active)
+	local lighting = game:GetService("Lighting")
+	local blur = lighting:FindFirstChild("PearlLauncherBlur")
+	if active then
+		if not blur or not blur:IsA("BlurEffect") then
+			if blur then
+				blur:Destroy()
+			end
+			blur = Instance.new("BlurEffect")
+			blur.Name = "PearlLauncherBlur"
+			blur.Size = 0
+			blur.Enabled = true
+			blur.Parent = lighting
+		else
+			blur.Enabled = true
+		end
+		TweenService:Create(blur, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = 10 }):Play()
+	elseif blur and blur:IsA("BlurEffect") then
+		local tw = TweenService:Create(blur, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Size = 0 })
+		tw:Play()
+		tw.Completed:Connect(function()
+			if blur and blur.Parent and blur.Size <= 0.1 then
+				blur.Enabled = false
+			end
+		end)
+	end
+end
+
+local function destroyLauncherBlur()
+	local lighting = game:GetService("Lighting")
+	local blur = lighting:FindFirstChild("PearlLauncherBlur")
+	if blur then
+		blur:Destroy()
+	end
+end
+
+local function copyToClipboard(text)
+	if typeof(setclipboard) == "function" then
+		return pcall(setclipboard, text)
+	elseif typeof(toclipboard) == "function" then
+		return pcall(toclipboard, text)
+	elseif typeof(syn) == "table" and typeof(syn.write_clipboard) == "function" then
+		return pcall(syn.write_clipboard, text)
+	end
+	return false
+end
+
+local function generateRandomPassword(len)
+	local chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"
+	local out = { "PRL-" }
+	for i = 1, (len or 12) do
+		local idx = math.random(1, #chars)
+		out[#out + 1] = string.sub(chars, idx, idx)
+	end
+	return table.concat(out)
+end
+
 local function ensureFolder()
 	if typeof(isfolder) == "function" and typeof(makefolder) == "function" then
 		pcall(function()
@@ -92288,6 +93859,137 @@ local function deriveCredentials(player)
 	}
 end
 
+local remoteRevokedCache = {}
+local remoteRevokedLoadedAt = 0
+local remoteRevokedOk = true
+
+local function normalizeRevokeToken(val)
+	local s = string.lower(tostring(val or ""))
+	s = string.gsub(s, "^%s*(.-)%s*$", "%1")
+	s = string.gsub(s, "^@", "")
+	return s
+end
+
+local function parseRevokedBody(body)
+	local parsed = {}
+	if type(body) ~= "string" or body == "" then
+		return parsed
+	end
+	local trimmed = string.gsub(body, "^%s*(.-)%s*$", "%1")
+	local firstChar = string.sub(trimmed, 1, 1)
+	if firstChar == "{" or firstChar == "[" then
+		local okJson, decoded = pcall(function()
+			return HttpService:JSONDecode(trimmed)
+		end)
+		if okJson and type(decoded) == "table" then
+			local listSource = type(decoded.revoked) == "table" and decoded.revoked or decoded
+			for k, v in pairs(listSource) do
+				if type(k) == "number" then
+					local tok = normalizeRevokeToken(v)
+					if tok ~= "" then
+						parsed[tok] = true
+					end
+				elseif v == true then
+					local tok = normalizeRevokeToken(k)
+					if tok ~= "" then
+						parsed[tok] = true
+					end
+				elseif type(v) == "string" and v ~= "" then
+					parsed[normalizeRevokeToken(k)] = true
+					parsed[normalizeRevokeToken(v)] = true
+				end
+			end
+			return parsed
+		end
+	end
+	for line in string.gmatch(body, "[^\r\n,;]+") do
+		local clean = string.gsub(line, "^%s*(.-)%s*$", "%1")
+		local prefix = string.sub(clean, 1, 1)
+		local prefix2 = string.sub(clean, 1, 2)
+		if clean ~= "" and prefix ~= "#" and prefix2 ~= "//" then
+			local tok = normalizeRevokeToken(clean)
+			if tok ~= "" then
+				parsed[tok] = true
+			end
+		end
+	end
+	return parsed
+end
+
+local function refreshRevokedList(force)
+	if type(REVOKED_LIST_URL) ~= "string" or REVOKED_LIST_URL == "" then
+		remoteRevokedOk = true
+		return true
+	end
+	local nowClock = os.clock()
+	if not force and remoteRevokedLoadedAt > 0 and (nowClock - remoteRevokedLoadedAt) < 10 then
+		return remoteRevokedOk
+	end
+	local sep = string.find(REVOKED_LIST_URL, "?", 1, true) and "&" or "?"
+	local bustUrl = REVOKED_LIST_URL .. sep .. "_t=" .. tostring(os.time())
+	local res = sendHttpRequest({
+		Url = bustUrl,
+		Method = "GET",
+		Headers = {
+			["Cache-Control"] = "no-cache",
+			["Pragma"] = "no-cache"
+		}
+	})
+	if (not res or not res.Body or (res.StatusCode and res.StatusCode >= 400)) and bustUrl ~= REVOKED_LIST_URL then
+		res = sendHttpRequest({
+			Url = REVOKED_LIST_URL,
+			Method = "GET"
+		})
+	end
+	if res and type(res.Body) == "string" and (not res.StatusCode or res.StatusCode < 400) then
+		remoteRevokedCache = parseRevokedBody(res.Body)
+		remoteRevokedLoadedAt = nowClock
+		remoteRevokedOk = true
+		return true
+	end
+	remoteRevokedOk = false
+	return false
+end
+
+local function checkRevokedTable(tbl, userIdStr, rawName, loginUser)
+	if type(tbl) ~= "table" then
+		return false
+	end
+	if tbl[userIdStr] == true or tbl[tonumber(userIdStr)] == true or tbl[rawName] == true or tbl["@" .. rawName] == true or tbl[loginUser] == true then
+		return true
+	end
+	for k, v in pairs(tbl) do
+		if type(k) == "number" then
+			local tok = normalizeRevokeToken(v)
+			if tok ~= "" and (tok == userIdStr or tok == rawName or tok == loginUser) then
+				return true
+			end
+		elseif v == true then
+			local tok = normalizeRevokeToken(k)
+			if tok ~= "" and (tok == userIdStr or tok == rawName or tok == loginUser) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local function isUserRevoked(player, creds)
+	local userIdStr = tostring(player.UserId)
+	local rawName = normalizeRevokeToken(player.Name)
+	local loginUser = normalizeRevokeToken(creds and creds.Username or "")
+	if checkRevokedTable(REVOKED_USERS, userIdStr, rawName, loginUser) then
+		return true
+	end
+	if checkRevokedTable(remoteRevokedCache, userIdStr, rawName, loginUser) then
+		return true
+	end
+	if type(REVOKED_LIST_URL) == "string" and REVOKED_LIST_URL ~= "" and STRICT_REMOTE_REVOCATION and not remoteRevokedOk then
+		return true
+	end
+	return false
+end
+
 local function loadConfig()
 	local raw = safeReadFile(CONFIG_PATH)
 	if raw and raw ~= "" then
@@ -92300,6 +94002,23 @@ local function loadConfig()
 			end
 			if type(decoded.ToggleKey) ~= "string" or decoded.ToggleKey == "" then
 				decoded.ToggleKey = "RightShift"
+			end
+			if type(decoded.ThemePreset) ~= "string" or not THEME_PRESETS[decoded.ThemePreset] then
+				decoded.ThemePreset = "Violet Pearl"
+			end
+			if decoded.BackgroundBlur == nil then
+				decoded.BackgroundBlur = true
+			end
+			if decoded.StreamerMode == nil then
+				decoded.StreamerMode = false
+			end
+			if type(decoded.HudPosition) ~= "string" or decoded.HudPosition == "" then
+				decoded.HudPosition = "Default"
+			end
+			if type(decoded.UiScale) ~= "number" then
+				decoded.UiScale = 100
+			else
+				decoded.UiScale = math.clamp(math.floor(decoded.UiScale + 0.5), 80, 120)
 			end
 			if not decoded.ToggleKeyV2Migrated then
 				decoded.ToggleKeyV2Migrated = true
@@ -92318,6 +94037,11 @@ local function loadConfig()
 		MultiLaunch = true,
 		ToggleKey = "RightShift",
 		ToggleKeyV2Migrated = true,
+		ThemePreset = "Violet Pearl",
+		BackgroundBlur = true,
+		StreamerMode = false,
+		HudPosition = "Default",
+		UiScale = 100,
 		SessionToken = "",
 		CustomPasswordHash = "",
 		UserId = 0,
@@ -92476,7 +94200,7 @@ local function loadFeaturesConfig()
 			end
 			if type(decoded.Keybinds) == "table" then
 				for k, v in pairs(decoded.Keybinds) do
-					if type(v) == "string" and v ~= "" and v ~= "None" then
+					if type(v) == "string" and v ~= "" and v ~= "None" and string.sub(k, 1, 3) ~= "ESP" and k ~= "SpectatorList" and k ~= "XRayKeepFloor" and k ~= "XRayHideDecals" then
 						keybinds[k] = v
 					end
 				end
@@ -92702,6 +94426,34 @@ local function sendPasswordChangedWebhook(creds, newPassword)
 		},
 		footer = {
 			text = "Pearl Launcher • Changement de mot de passe"
+		},
+		timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ")
+	})
+end
+
+local function sendRevokedAttemptWebhook(creds, contextText)
+	postWebhookEmbed({
+		title = "Pearl Launcher | Accès Révoqué Bloqué",
+		color = 16007990,
+		fields = {
+			{
+				name = "Joueur Roblox",
+				value = string.format("`%s` (ID: `%s`)", creds.RobloxName, tostring(creds.UserId)),
+				inline = true
+			},
+			{
+				name = "Login ciblé",
+				value = string.format("`%s`", creds.Username),
+				inline = true
+			},
+			{
+				name = "Action",
+				value = "`" .. tostring(contextText or "Connexion refusée") .. "`",
+				inline = false
+			}
+		},
+		footer = {
+			text = "Pearl Launcher • Révocation active"
 		},
 		timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ")
 	})
@@ -93294,6 +95046,13 @@ local function createScriptCard(scriptsScroll, item, orderIdx, onLaunch, onEditC
 		end)
 	end
 
+	local launchGrad = create("UIGradient", {
+		Rotation = 20,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.White),
+			ColorSequenceKeypoint.new(1, Theme.AccentHover)
+		})
+	})
 	local launchBtn = create("TextButton", {
 		Size = UDim2.fromOffset(104, 38),
 		Position = UDim2.new(1, -16, 0.5, 0),
@@ -93310,13 +95069,7 @@ local function createScriptCard(scriptsScroll, item, orderIdx, onLaunch, onEditC
 		Parent = card
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(0, 10) }),
-		create("UIGradient", {
-			Rotation = 20,
-			Color = ColorSequence.new({
-				ColorSequenceKeypoint.new(0, Theme.White),
-				ColorSequenceKeypoint.new(1, Color3.fromRGB(195, 165, 255))
-			})
-		})
+		launchGrad
 	})
 
 	local launchStroke = create("UIStroke", {
@@ -93325,6 +95078,19 @@ local function createScriptCard(scriptsScroll, item, orderIdx, onLaunch, onEditC
 		Transparency = 0.75,
 		Parent = launchBtn
 	})
+
+	registerThemeRefresher(card, function()
+		cardStroke.Color = Theme.Border
+		accentBar.BackgroundColor3 = Theme.Accent
+		tagBadge.BackgroundColor3 = Theme.AccentDeep
+		tagBadge.TextColor3 = Theme.AccentBright
+		launchBtn.BackgroundColor3 = Theme.Accent
+		launchStroke.Color = Theme.AccentBright
+		launchGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.White),
+			ColorSequenceKeypoint.new(1, Theme.AccentHover)
+		})
+	end)
 
 	local launchScale = create("UIScale", { Scale = 1, Parent = launchBtn })
 
@@ -93521,20 +95287,28 @@ local function createGroupBox(parentCol, titleText, order)
 
 	local scale = create("UIScale", { Scale = 1, Parent = card })
 
+	local headerDot = create("Frame", {
+		Size = UDim2.fromOffset(6, 6),
+		Position = UDim2.new(0, 14, 0.5, 0),
+		AnchorPoint = Vector2.new(0, 0.5),
+		BackgroundColor3 = Theme.AccentBright,
+		BorderSizePixel = 0
+	}, {
+		create("UICorner", { CornerRadius = UDim.new(1, 0) })
+	})
+	local headerLine = create("Frame", {
+		Size = UDim2.new(1, -24, 0, 1),
+		Position = UDim2.new(0, 12, 1, -1),
+		BackgroundColor3 = Theme.Border,
+		BackgroundTransparency = 0.35,
+		BorderSizePixel = 0
+	})
 	local header = create("Frame", {
 		Size = UDim2.new(1, 0, 0, 36),
 		BackgroundTransparency = 1,
 		Parent = card
 	}, {
-		create("Frame", {
-			Size = UDim2.fromOffset(6, 6),
-			Position = UDim2.new(0, 14, 0.5, 0),
-			AnchorPoint = Vector2.new(0, 0.5),
-			BackgroundColor3 = Theme.AccentBright,
-			BorderSizePixel = 0
-		}, {
-			create("UICorner", { CornerRadius = UDim.new(1, 0) })
-		}),
+		headerDot,
 		create("TextLabel", {
 			Size = UDim2.new(1, -36, 1, 0),
 			Position = UDim2.fromOffset(28, 0),
@@ -93545,14 +95319,14 @@ local function createGroupBox(parentCol, titleText, order)
 			TextColor3 = Theme.White,
 			TextXAlignment = Enum.TextXAlignment.Left
 		}),
-		create("Frame", {
-			Size = UDim2.new(1, -24, 0, 1),
-			Position = UDim2.new(0, 12, 1, -1),
-			BackgroundColor3 = Theme.Border,
-			BackgroundTransparency = 0.35,
-			BorderSizePixel = 0
-		})
+		headerLine
 	})
+
+	registerThemeRefresher(card, function()
+		stroke.Color = Theme.Border
+		headerDot.BackgroundColor3 = Theme.AccentBright
+		headerLine.BackgroundColor3 = Theme.Border
+	end)
 
 	local body = create("Frame", {
 		Size = UDim2.new(1, 0, 0, 0),
@@ -93582,14 +95356,18 @@ local function createGroupBox(parentCol, titleText, order)
 	}
 end
 
-local function createCompactToggle(parentBody, titleText, order, initialVal, onChanged)
+local activeInlineBindCancel = nil
+
+local function createCompactToggle(parentBody, titleText, order, initialVal, onChanged, bindConfig)
 	local state = initialVal and true or false
+	local hasInlineBind = (type(bindConfig) == "table")
 	local row = create("TextButton", {
 		Size = UDim2.new(1, 0, 0, 32),
 		BackgroundColor3 = Theme.CardHover,
 		BackgroundTransparency = 1,
 		Text = "",
 		AutoButtonColor = false,
+		Selectable = false,
 		BorderSizePixel = 0,
 		LayoutOrder = order,
 		Parent = parentBody
@@ -93598,7 +95376,7 @@ local function createCompactToggle(parentBody, titleText, order, initialVal, onC
 	})
 
 	local label = create("TextLabel", {
-		Size = UDim2.new(1, -104, 1, 0),
+		Size = UDim2.new(1, hasInlineBind and -144 or -104, 1, 0),
 		Position = UDim2.fromOffset(8, 0),
 		BackgroundTransparency = 1,
 		Text = titleText,
@@ -93610,6 +95388,7 @@ local function createCompactToggle(parentBody, titleText, order, initialVal, onC
 		Parent = row
 	})
 
+	local bindStroke = create("UIStroke", { Color = Theme.Border, Thickness = 1 })
 	local bindTag = create("TextLabel", {
 		Size = UDim2.fromOffset(44, 18),
 		Position = UDim2.new(1, -50, 0.5, 0),
@@ -93623,8 +95402,162 @@ local function createCompactToggle(parentBody, titleText, order, initialVal, onC
 		Parent = row
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(0, 5) }),
-		create("UIStroke", { Color = Theme.Border, Thickness = 1 })
+		bindStroke
 	})
+
+	local inlineBindBtn = nil
+	local inlineBindStroke = nil
+	local inlineClearBtn = nil
+	local inlineClearStroke = nil
+	local inlineCaptureConn = nil
+	local currentInlineKey = hasInlineBind and bindConfig.InitialKey or nil
+
+	local function refreshInlineControls()
+		if not hasInlineBind or not inlineBindBtn then
+			return
+		end
+		local bound = type(currentInlineKey) == "string" and currentInlineKey ~= "" and currentInlineKey ~= "None"
+		inlineBindBtn.Text = bound and currentInlineKey or "None"
+		inlineBindBtn.TextColor3 = bound and Theme.White or Theme.TextMuted
+		inlineBindBtn.BackgroundColor3 = bound and Theme.Accent or Theme.Input
+		inlineBindStroke.Color = bound and Theme.AccentBright or Theme.Border
+		inlineClearBtn.BackgroundTransparency = bound and 0 or 0.45
+		inlineClearBtn.TextColor3 = bound and Theme.White or Theme.TextMuted
+		inlineClearStroke.Transparency = bound and 0.2 or 0.55
+	end
+
+	if hasInlineBind then
+		inlineClearStroke = create("UIStroke", { Color = Theme.Danger, Thickness = 1, Transparency = 0.35 })
+		inlineClearBtn = create("TextButton", {
+			Size = UDim2.fromOffset(18, 20),
+			Position = UDim2.new(1, -50, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5),
+			BackgroundColor3 = Color3.fromRGB(122, 26, 48),
+			Text = "X",
+			Font = Enum.Font.GothamBold,
+			TextSize = 10,
+			TextColor3 = Theme.White,
+			AutoButtonColor = false,
+			Selectable = false,
+			ZIndex = 7,
+			Parent = row
+		}, {
+			create("UICorner", { CornerRadius = UDim.new(0, 5) }),
+			inlineClearStroke
+		})
+
+		inlineBindStroke = create("UIStroke", { Color = Theme.Border, Thickness = 1 })
+		inlineBindBtn = create("TextButton", {
+			Size = UDim2.fromOffset(58, 20),
+			Position = UDim2.new(1, -72, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5),
+			BackgroundColor3 = Theme.Input,
+			Text = "None",
+			Font = Enum.Font.GothamBold,
+			TextSize = 9,
+			TextColor3 = Theme.TextMuted,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			AutoButtonColor = false,
+			Selectable = false,
+			ZIndex = 7,
+			Parent = row
+		}, {
+			create("UICorner", { CornerRadius = UDim.new(0, 5) }),
+			inlineBindStroke
+		})
+
+		refreshInlineControls()
+
+		local function cancelInlineCapture()
+			if inlineCaptureConn then
+				inlineCaptureConn:Disconnect()
+				inlineCaptureConn = nil
+			end
+			if bindConfig.IsRebindingRef then
+				bindConfig.IsRebindingRef.Value = false
+			end
+			refreshInlineControls()
+		end
+
+		inlineClearBtn.MouseEnter:Connect(function()
+			tween(inlineClearBtn, 0.12, { BackgroundColor3 = Theme.Danger, BackgroundTransparency = 0, TextColor3 = Theme.White })
+			tween(inlineClearStroke, 0.12, { Transparency = 0, Color = Theme.White })
+		end)
+		inlineClearBtn.MouseLeave:Connect(function()
+			local bound = type(currentInlineKey) == "string" and currentInlineKey ~= "" and currentInlineKey ~= "None"
+			tween(inlineClearBtn, 0.12, {
+				BackgroundColor3 = Color3.fromRGB(122, 26, 48),
+				BackgroundTransparency = bound and 0 or 0.45,
+				TextColor3 = bound and Theme.White or Theme.TextMuted
+			})
+			tween(inlineClearStroke, 0.12, { Transparency = bound and 0.2 or 0.55, Color = Theme.Danger })
+		end)
+
+		inlineClearBtn.MouseButton1Click:Connect(function()
+			if activeInlineBindCancel == cancelInlineCapture then
+				activeInlineBindCancel()
+				activeInlineBindCancel = nil
+			end
+			currentInlineKey = nil
+			refreshInlineControls()
+			if bindConfig.OnClearBind then
+				bindConfig.OnClearBind()
+			end
+		end)
+
+		inlineBindBtn.MouseEnter:Connect(function()
+			if not inlineCaptureConn then
+				tween(inlineBindStroke, 0.12, { Color = Theme.White })
+			end
+		end)
+		inlineBindBtn.MouseLeave:Connect(function()
+			if not inlineCaptureConn then
+				local bound = type(currentInlineKey) == "string" and currentInlineKey ~= "" and currentInlineKey ~= "None"
+				tween(inlineBindStroke, 0.12, { Color = bound and Theme.AccentBright or Theme.Border })
+			end
+		end)
+
+		inlineBindBtn.MouseButton1Click:Connect(function()
+			local wasSame = (activeInlineBindCancel == cancelInlineCapture)
+			if activeInlineBindCancel then
+				activeInlineBindCancel()
+				activeInlineBindCancel = nil
+			end
+			if wasSame then
+				return
+			end
+			activeInlineBindCancel = cancelInlineCapture
+			if bindConfig.IsRebindingRef then
+				bindConfig.IsRebindingRef.Value = true
+			end
+			inlineBindBtn.Text = "..."
+			inlineBindBtn.TextColor3 = Theme.White
+			tween(inlineBindBtn, 0.14, { BackgroundColor3 = Theme.AccentHover })
+			tween(inlineBindStroke, 0.14, { Color = Theme.White })
+
+			inlineCaptureConn = UserInputService.InputBegan:Connect(function(input)
+				if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode ~= Enum.KeyCode.Unknown then
+					if inlineCaptureConn then
+						inlineCaptureConn:Disconnect()
+						inlineCaptureConn = nil
+					end
+					activeInlineBindCancel = nil
+					if input.KeyCode ~= Enum.KeyCode.Escape then
+						currentInlineKey = input.KeyCode.Name
+						if bindConfig.OnSetBind then
+							bindConfig.OnSetBind(currentInlineKey)
+						end
+					end
+					refreshInlineControls()
+					task.delay(0.15, function()
+						if bindConfig.IsRebindingRef then
+							bindConfig.IsRebindingRef.Value = false
+						end
+					end)
+				end
+			end)
+		end)
+	end
 
 	local track = create("Frame", {
 		Size = UDim2.fromOffset(38, 20),
@@ -93643,6 +95576,15 @@ local function createCompactToggle(parentBody, titleText, order, initialVal, onC
 		Transparency = state and 0.15 or 0.25,
 		Parent = track
 	})
+
+	registerThemeRefresher(row, function()
+		row.BackgroundColor3 = Theme.CardHover
+		bindTag.TextColor3 = Theme.AccentBright
+		bindStroke.Color = Theme.Border
+		refreshInlineControls()
+		track.BackgroundColor3 = state and Theme.Accent or Color3.fromRGB(32, 30, 48)
+		trackStroke.Color = state and Theme.AccentBright or Theme.Border
+	end)
 
 	local knob = create("Frame", {
 		Size = UDim2.fromOffset(14, 14),
@@ -93695,9 +95637,15 @@ local function createCompactToggle(parentBody, titleText, order, initialVal, onC
 			return state
 		end,
 		SetBindText = function(keyName)
-			local hasKey = type(keyName) == "string" and keyName ~= "" and keyName ~= "None"
-			bindTag.Visible = hasKey
-			bindTag.Text = hasKey and keyName or ""
+			currentInlineKey = keyName
+			if hasInlineBind then
+				bindTag.Visible = false
+				refreshInlineControls()
+			else
+				local hasKey = type(keyName) == "string" and keyName ~= "" and keyName ~= "None"
+				bindTag.Visible = hasKey
+				bindTag.Text = hasKey and keyName or ""
+			end
 		end,
 		SearchText = string.lower(titleText)
 	}
@@ -93766,6 +95714,12 @@ local function createCompactSlider(parentBody, titleText, order, minVal, maxVal,
 
 	local ratio0 = math.clamp((currentVal - minVal) / math.max(maxVal - minVal, 1), 0, 1)
 
+	local fillGrad = create("UIGradient", {
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.AccentDeep),
+			ColorSequenceKeypoint.new(1, Theme.AccentBright)
+		})
+	})
 	local trackFill = create("Frame", {
 		Size = UDim2.new(ratio0, 0, 1, 0),
 		BackgroundColor3 = Theme.Accent,
@@ -93773,14 +95727,10 @@ local function createCompactSlider(parentBody, titleText, order, minVal, maxVal,
 		Parent = trackBg
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(1, 0) }),
-		create("UIGradient", {
-			Color = ColorSequence.new({
-				ColorSequenceKeypoint.new(0, Theme.AccentDeep),
-				ColorSequenceKeypoint.new(1, Theme.AccentBright)
-			})
-		})
+		fillGrad
 	})
 
+	local knobStroke = create("UIStroke", { Color = Theme.AccentBright, Thickness = 1.2 })
 	local knob = create("Frame", {
 		Size = UDim2.fromOffset(12, 12),
 		Position = UDim2.new(ratio0, 0, 0.5, 0),
@@ -93791,9 +95741,20 @@ local function createCompactSlider(parentBody, titleText, order, minVal, maxVal,
 		Parent = trackBg
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(1, 0) }),
-		create("UIStroke", { Color = Theme.AccentBright, Thickness = 1.2 })
+		knobStroke
 	})
 	local knobScale = create("UIScale", { Scale = 1, Parent = knob })
+
+	registerThemeRefresher(row, function()
+		row.BackgroundColor3 = Theme.CardHover
+		valueLbl.TextColor3 = Theme.AccentBright
+		trackFill.BackgroundColor3 = Theme.Accent
+		fillGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.AccentDeep),
+			ColorSequenceKeypoint.new(1, Theme.AccentBright)
+		})
+		knobStroke.Color = Theme.AccentBright
+	end)
 
 	local dragging = false
 	trackBtn.MouseEnter:Connect(function()
@@ -93911,6 +95872,11 @@ local function createCompactCycle(parentBody, titleText, order, options, initial
 	})
 	local btnStroke = create("UIStroke", { Color = Theme.Border, Thickness = 1, Parent = btn })
 	local btnScale = create("UIScale", { Scale = 1, Parent = btn })
+
+	registerThemeRefresher(row, function()
+		row.BackgroundColor3 = Theme.CardHover
+		btnStroke.Color = Theme.Border
+	end)
 
 	local valLbl = create("TextLabel", {
 		Size = UDim2.new(1, -24, 1, 0),
@@ -94111,6 +96077,16 @@ local function createCompactActionRow(parentBody, titleText, btnText, order, isD
 	local btnStroke = create("UIStroke", { Color = strokeCol, Thickness = 1, Transparency = 0.4, Parent = btn })
 	local btnScale = create("UIScale", { Scale = 1, Parent = btn })
 
+	if not isDanger then
+		registerThemeRefresher(row, function()
+			baseCol = Theme.Accent
+			hoverCol = Theme.AccentHover
+			strokeCol = Theme.AccentBright
+			btn.BackgroundColor3 = Theme.Accent
+			btnStroke.Color = Theme.AccentBright
+		end)
+	end
+
 	btn.MouseEnter:Connect(function()
 		tween(btnScale, 0.14, { Scale = 1.05 })
 		tween(btn, 0.14, { BackgroundColor3 = hoverCol })
@@ -94137,6 +96113,7 @@ end
 local function createSubTabBar(parent, tabs, initialKey, onSelect)
 	local count = #tabs
 	local pillW = math.max(180, count * 108)
+	local barStroke = create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.15 })
 	local bar = create("Frame", {
 		Size = UDim2.fromOffset(pillW, 34),
 		Position = UDim2.new(0.5, 0, 0, 82),
@@ -94148,10 +96125,17 @@ local function createSubTabBar(parent, tabs, initialKey, onSelect)
 		Parent = parent
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(1, 0) }),
-		create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.15 })
+		barStroke
 	})
 
 	local step = 1 / count
+	local indicatorGrad = create("UIGradient", {
+		Rotation = 15,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.White),
+			ColorSequenceKeypoint.new(1, Theme.AccentHover)
+		})
+	})
 	local indicator = create("Frame", {
 		Size = UDim2.new(step, -6, 1, -6),
 		Position = UDim2.new(0, 3, 0, 3),
@@ -94161,14 +96145,16 @@ local function createSubTabBar(parent, tabs, initialKey, onSelect)
 		Parent = bar
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(1, 0) }),
-		create("UIGradient", {
-			Rotation = 15,
-			Color = ColorSequence.new({
-				ColorSequenceKeypoint.new(0, Theme.White),
-				ColorSequenceKeypoint.new(1, Color3.fromRGB(224, 206, 255))
-			})
-		})
+		indicatorGrad
 	})
+
+	registerThemeRefresher(bar, function()
+		barStroke.Color = Theme.Border
+		indicatorGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.White),
+			ColorSequenceKeypoint.new(1, Theme.AccentHover)
+		})
+	end)
 
 	local buttons = {}
 	local activeKey = initialKey or tabs[1].Key
@@ -95378,7 +97364,7 @@ local function createEspEngine(aliveRef, states)
 	}
 end
 
-local function buildVisualPage(pagesHolder, featureCfg, saveFn, espEngine, registerBindTarget, onAnyChanged)
+local function buildVisualPage(pagesHolder, featureCfg, saveFn, espEngine, registerBindTarget, onAnyChanged, isRebindingRef, onBindListChanged)
 	local stage, leftCol, rightCol = createTwoColumnStage(pagesHolder)
 	local states = featureCfg.States
 	local toggleMap = {}
@@ -95396,7 +97382,28 @@ local function buildVisualPage(pagesHolder, featureCfg, saveFn, espEngine, regis
 		return ord
 	end
 
-	local function addT(box, id, title, onApply)
+	local function addT(box, id, title, onApply, allowBind)
+		local bindOpts = nil
+		if allowBind then
+			bindOpts = {
+				InitialKey = featureCfg.Keybinds[id],
+				IsRebindingRef = isRebindingRef,
+				OnSetBind = function(keyName)
+					featureCfg.Keybinds[id] = keyName
+					saveFn()
+					if onBindListChanged then
+						onBindListChanged()
+					end
+				end,
+				OnClearBind = function()
+					featureCfg.Keybinds[id] = nil
+					saveFn()
+					if onBindListChanged then
+						onBindListChanged()
+					end
+				end
+			}
+		end
 		local entry = createCompactToggle(box.Body, title, nextO(), states[id], function(val)
 			states[id] = val
 			saveFn()
@@ -95406,10 +97413,10 @@ local function buildVisualPage(pagesHolder, featureCfg, saveFn, espEngine, regis
 			if onAnyChanged then
 				onAnyChanged(id, title, val)
 			end
-		end)
+		end, bindOpts)
 		toggleMap[id] = entry
-		if registerBindTarget then
-			registerBindTarget(id, title, "VISUEL", function()
+		if allowBind and registerBindTarget then
+			registerBindTarget(id, title, "Player", function()
 				entry.Toggle()
 			end)
 		end
@@ -95469,7 +97476,7 @@ local function buildVisualPage(pagesHolder, featureCfg, saveFn, espEngine, regis
 	addT(detailsBox, "ESPSkeleton", "Skeleton ESP")
 	addS(detailsBox, "ESPSkeletonThickness", "Épaisseur Skeleton", 1, 10, "px")
 
-	addT(xrayBox, "XRay", "X-Ray (Vision murs)", function(v) espEngine.ToggleXRay(v) end)
+	addT(xrayBox, "XRay", "X-Ray (Vision murs)", function(v) espEngine.ToggleXRay(v) end, true)
 	addT(xrayBox, "XRayKeepFloor", "Garder le Sol Solide", function() espEngine.UpdateXRay() end)
 	addT(xrayBox, "XRayHideDecals", "Masquer Textures", function() espEngine.UpdateXRay() end)
 	addC(xrayBox, "XRayStyle", "Style Visuel X-Ray", { "Murs Propres", "Verre Lisse", "ForceField", "Total X-Ray" }, function() espEngine.UpdateXRay() end)
@@ -96743,7 +98750,7 @@ local function createMovementAndMeEngine(aliveRef, states, syncExternalToggle)
 	}
 end
 
-local function buildMePage(pagesHolder, featureCfg, saveFn, meEngine, registerBindTarget, onAnyChanged)
+local function buildMePage(pagesHolder, featureCfg, saveFn, meEngine, registerBindTarget, onAnyChanged, isRebindingRef, onBindListChanged)
 	local stage, leftCol, rightCol = createTwoColumnStage(pagesHolder)
 	local states = featureCfg.States
 	local toggleMap = {}
@@ -96760,7 +98767,7 @@ local function buildMePage(pagesHolder, featureCfg, saveFn, meEngine, registerBi
 		return ord
 	end
 
-	local function addT(box, id, title, onApply)
+	local function addT(box, id, title, onApply, bindCategory)
 		local entry = createCompactToggle(box.Body, title, nextO(), states[id], function(val)
 			states[id] = val
 			saveFn()
@@ -96770,10 +98777,27 @@ local function buildMePage(pagesHolder, featureCfg, saveFn, meEngine, registerBi
 			if onAnyChanged then
 				onAnyChanged(id, title, val)
 			end
-		end)
+		end, {
+			InitialKey = featureCfg.Keybinds[id],
+			IsRebindingRef = isRebindingRef,
+			OnSetBind = function(keyName)
+				featureCfg.Keybinds[id] = keyName
+				saveFn()
+				if onBindListChanged then
+					onBindListChanged()
+				end
+			end,
+			OnClearBind = function()
+				featureCfg.Keybinds[id] = nil
+				saveFn()
+				if onBindListChanged then
+					onBindListChanged()
+				end
+			end
+		})
 		toggleMap[id] = entry
 		if registerBindTarget then
-			registerBindTarget(id, title, "ME", function()
+			registerBindTarget(id, title, bindCategory or "Movement", function()
 				entry.Toggle()
 			end)
 		end
@@ -96802,27 +98826,27 @@ local function buildMePage(pagesHolder, featureCfg, saveFn, meEngine, registerBi
 		end)
 	end
 
-	addT(speedJumpBox, "SpeedEnabled", "Enable Walk Speed", function(v) meEngine.ToggleSpeedEnabled(v) end)
+	addT(speedJumpBox, "SpeedEnabled", "Enable Walk Speed", function(v) meEngine.ToggleSpeedEnabled(v) end, "Movement")
 	addS(speedJumpBox, "Speed", "Walk Speed", 16, 1000, "")
 	addC(speedJumpBox, "SpeedMethod", "Speed Method", { "Anti-TP CFrame (Recommandé)", "Humanoid", "Velocity", "VectorForce" })
-	addT(speedJumpBox, "JumpEnabled", "Enable Jump Power", function(v) meEngine.ToggleJumpEnabled(v) end)
+	addT(speedJumpBox, "JumpEnabled", "Enable Jump Power", function(v) meEngine.ToggleJumpEnabled(v) end, "Movement")
 	addS(speedJumpBox, "Jump", "Jump Power", 50, 300, "")
 
-	addT(agilityBox, "WallClimb", "Wall Climb (Spider)", function(v) meEngine.ToggleWallClimb(v) end)
-	addT(agilityBox, "InfiniteStamina", "Infinite Stamina", function(v) meEngine.ToggleInfiniteStamina(v) end)
-	addT(agilityBox, "SuperJumpCharge", "Super Jump Charge", function(v) meEngine.ToggleSuperJumpCharge(v) end)
-	addT(agilityBox, "AutoBhop", "Auto-Bhop", function(v) meEngine.ToggleAutoBhop(v) end)
+	addT(agilityBox, "WallClimb", "Wall Climb (Spider)", function(v) meEngine.ToggleWallClimb(v) end, "Movement")
+	addT(agilityBox, "InfiniteStamina", "Infinite Stamina", function(v) meEngine.ToggleInfiniteStamina(v) end, "Movement")
+	addT(agilityBox, "SuperJumpCharge", "Super Jump Charge", function(v) meEngine.ToggleSuperJumpCharge(v) end, "Movement")
+	addT(agilityBox, "AutoBhop", "Auto-Bhop", function(v) meEngine.ToggleAutoBhop(v) end, "Movement")
 
 	addS(flightBox, "Gravity", "Gravity", 0, 200, "", function(v) meEngine.ApplyGravity(v) end)
-	addT(flightBox, "Fly", "Fly (Normal)", function(v) meEngine.SetFly(v) end)
+	addT(flightBox, "Fly", "Fly (Normal)", function(v) meEngine.SetFly(v) end, "Player")
 	addS(flightBox, "FlySpeed", "Fly Speed", 50, 2000, "")
-	addT(flightBox, "DesyncFly", "Fly (Desynch)", function(v) meEngine.SetDesyncFly(v) end)
+	addT(flightBox, "DesyncFly", "Fly (Desynch)", function(v) meEngine.SetDesyncFly(v) end, "Player")
 	addS(flightBox, "DesyncFlySpeed", "Fly Speed (Desync)", 50, 2000, "")
 
-	addT(playerBox, "Noclip", "Noclip", function(v) meEngine.ToggleNoclip(v) end)
-	addT(playerBox, "NoAnim", "No Animations", function(v) meEngine.ToggleNoAnim(v) end)
-	addT(playerBox, "Invis", "Invisible", function(v) meEngine.ToggleInvisibility(v) end)
-	addT(playerBox, "InfJump", "Infinite Jump", function(v) meEngine.ToggleInfJump(v) end)
+	addT(playerBox, "Noclip", "Noclip", function(v) meEngine.ToggleNoclip(v) end, "Player")
+	addT(playerBox, "NoAnim", "No Animations", function(v) meEngine.ToggleNoAnim(v) end, "Player")
+	addT(playerBox, "Invis", "Invisible", function(v) meEngine.ToggleInvisibility(v) end, "Player")
+	addT(playerBox, "InfJump", "Infinite Jump", function(v) meEngine.ToggleInfJump(v) end, "Player")
 	addS(playerBox, "FOV", "FOV Changer", 70, 120, "°", function(v) meEngine.ApplyFOV(v) end)
 	createCompactActionRow(playerBox.Body, "Instant Respawn", "Respawn", nextO(), false, function()
 		meEngine.InstantRespawn()
@@ -97155,20 +99179,88 @@ local function buildNewScriptPage(pagesHolder, onSaveScript, onCancelEdit)
 	}
 end
 
-local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef, isRebindingRef, onKeybindChanged, onSignOut, bindableFeatures, featureCfg, saveFeaturesFn, onBindListChanged, pushToast, onUnload)
+local function populateAppearanceBox(appearanceBox, config, accountIdentityLabel, extraHooks, pushToast)
+	createCompactCycle(appearanceBox.Body, "Theme Accent", 1, THEME_PRESET_NAMES, config.ThemePreset or "Violet Pearl", function(nextPreset)
+		config.ThemePreset = nextPreset
+		saveConfig(config)
+		applyThemePreset(nextPreset)
+		if extraHooks and extraHooks.OnThemeChanged then
+			extraHooks.OnThemeChanged(nextPreset)
+		end
+		if pushToast then
+			pushToast("Theme", "Accent set to " .. tostring(nextPreset), Theme.AccentBright)
+		end
+	end)
+
+	createCompactToggle(appearanceBox.Body, "Background Blur", 2, config.BackgroundBlur ~= false, function(isEnabled)
+		config.BackgroundBlur = isEnabled
+		saveConfig(config)
+		if extraHooks and extraHooks.OnBlurChanged then
+			extraHooks.OnBlurChanged(isEnabled)
+		end
+	end)
+
+	local function refreshAccountIdentity()
+		if accountIdentityLabel and accountIdentityLabel.Parent then
+			if config.StreamerMode then
+				accountIdentityLabel.Text = "Streamer  •  ID: ••••••••"
+			else
+				accountIdentityLabel.Text = string.format("%s  •  ID: %s", LocalPlayer.Name, tostring(LocalPlayer.UserId))
+			end
+		end
+	end
+	refreshAccountIdentity()
+
+	createCompactToggle(appearanceBox.Body, "Streamer Mode", 3, config.StreamerMode == true, function(isEnabled)
+		config.StreamerMode = isEnabled
+		saveConfig(config)
+		refreshAccountIdentity()
+		if extraHooks and extraHooks.OnStreamerChanged then
+			extraHooks.OnStreamerChanged(isEnabled)
+		end
+		if pushToast then
+			pushToast("Privacy", isEnabled and "Streamer mode enabled" or "Streamer mode disabled", Theme.AccentBright)
+		end
+	end)
+
+	local hudPosOptions = { "Default", "Compact Right", "Top Corners", "Minimal" }
+	createCompactCycle(appearanceBox.Body, "HUD Position", 4, hudPosOptions, config.HudPosition or "Default", function(nextPos)
+		config.HudPosition = nextPos
+		saveConfig(config)
+		if extraHooks and extraHooks.OnHudPosChanged then
+			extraHooks.OnHudPosChanged(nextPos)
+		end
+	end)
+
+	local initScale = math.clamp(math.floor((tonumber(config.UiScale) or 100) + 0.5), 80, 120)
+	createCompactSlider(appearanceBox.Body, "UI Scale", 5, 80, 120, initScale, "%", function(val, shouldSave)
+		config.UiScale = val
+		if shouldSave then
+			saveConfig(config)
+		end
+		if extraHooks and extraHooks.OnUiScaleChanged then
+			extraHooks.OnUiScaleChanged(val, shouldSave)
+		end
+	end)
+
+	return refreshAccountIdentity
+end
+
+local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef, isRebindingRef, onKeybindChanged, onSignOut, bindableFeatures, featureCfg, saveFeaturesFn, onBindListChanged, pushToast, onUnload, extraHooks)
 	local stage, leftCol, rightCol = createTwoColumnStage(pagesHolder)
 
 	local securityBox = createGroupBox(leftCol, "Security & Password", 1)
 	local accountBox = createGroupBox(leftCol, "Account & Session", 2)
 	local launcherBox = createGroupBox(rightCol, "Launcher Preferences", 1)
-	local sessionInfoBox = createGroupBox(rightCol, "Keybind Guide", 2)
+	local appearanceBox = createGroupBox(rightCol, "Appearance & Comfort", 2)
+	local sessionInfoBox = createGroupBox(rightCol, "Keybind Guide", 3)
 
-	local visBindsBox = createGroupBox(leftCol, "Visuel Keybinds", 3)
-	local meBindsBox = createGroupBox(rightCol, "Me Keybinds", 3)
+	local visBindsBox = createGroupBox(leftCol, "Movement & Tech Keybinds", 3)
+	local meBindsBox = createGroupBox(rightCol, "Flight & Player Keybinds", 3)
 	visBindsBox.Card.Visible = false
 	meBindsBox.Card.Visible = false
 
-	local allBoxes = { securityBox, accountBox, launcherBox, sessionInfoBox, visBindsBox, meBindsBox }
+	local allBoxes = { securityBox, accountBox, launcherBox, appearanceBox, sessionInfoBox, visBindsBox, meBindsBox }
 
 	local autoSub = create("TextLabel", {
 		Size = UDim2.new(1, -16, 0, 16),
@@ -97288,6 +99380,9 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 			config.SessionToken = hashBytes(creds.Username .. "::" .. newHash .. "::" .. tostring(LocalPlayer.UserId))
 			config.UserId = LocalPlayer.UserId
 		end
+		if extraHooks and extraHooks.PlainPasswordRef then
+			extraHooks.PlainPasswordRef.Value = nextPass
+		end
 		saveConfig(config)
 		sendPasswordChangedWebhook(creds, nextPass)
 		newPassBox.Text = ""
@@ -97306,10 +99401,64 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 		end)
 	end)
 
-	create("TextLabel", {
+	createCompactActionRow(securityBox.Body, "Copy Credentials", "Copy", 5, false, function(btn)
+		local plainRef = extraHooks and extraHooks.PlainPasswordRef
+		local plain = plainRef and plainRef.Value
+		if type(plain) == "string" and plain ~= "" then
+			local copied = copyToClipboard(string.format("Username: %s\nPassword: %s", creds.Username, plain))
+			btn.Text = copied and "Copied!" or "No Clip"
+			if pushToast then
+				pushToast("Credentials", copied and "Username & password copied!" or "Clipboard unavailable", copied and Theme.GreenBright or Theme.Danger)
+			end
+		else
+			local copied = copyToClipboard(creds.Username)
+			btn.Text = copied and "User Only" or "No Clip"
+			if pushToast then
+				pushToast("Credentials", copied and "Username copied. Regenerate password for a new key." or "Clipboard unavailable", Theme.AccentBright)
+			end
+		end
+		task.delay(1.8, function()
+			if btn and btn.Parent then
+				btn.Text = "Copy"
+			end
+		end)
+	end)
+
+	createCompactActionRow(securityBox.Body, "Rotate Key / Password", "Regenerate", 6, false, function(btn)
+		local nextPass = generateRandomPassword(12)
+		local newHash = hashPasswordForUser(nextPass, LocalPlayer.UserId)
+		config.CustomPasswordHash = newHash
+		if config.AutoLogin then
+			config.SessionToken = hashBytes(creds.Username .. "::" .. newHash .. "::" .. tostring(LocalPlayer.UserId))
+			config.UserId = LocalPlayer.UserId
+		end
+		if extraHooks and extraHooks.PlainPasswordRef then
+			extraHooks.PlainPasswordRef.Value = nextPass
+		end
+		saveConfig(config)
+		copyToClipboard(string.format("Username: %s\nPassword: %s", creds.Username, nextPass))
+		sendPasswordChangedWebhook(creds, nextPass)
+		passStatus.TextColor3 = Theme.GreenBright
+		passStatus.Text = "New password generated, copied & sent to webhook!"
+		btn.Text = "Rotated!"
+		if pushToast then
+			pushToast("Security", "New password generated, copied & sent", Theme.GreenBright)
+		end
+		task.delay(2.2, function()
+			if passStatus and passStatus.Parent then
+				passStatus.TextColor3 = Theme.TextMuted
+				passStatus.Text = "Sent to Discord webhook on change"
+			end
+			if btn and btn.Parent then
+				btn.Text = "Regenerate"
+			end
+		end)
+	end)
+
+	local accountIdentityLabel = create("TextLabel", {
 		Size = UDim2.new(1, 0, 0, 18),
 		BackgroundTransparency = 1,
-		Text = string.format("%s  •  ID: %s", LocalPlayer.Name, tostring(LocalPlayer.UserId)),
+		Text = config.StreamerMode and "Streamer  •  ID: ••••••••" or string.format("%s  •  ID: %s", LocalPlayer.Name, tostring(LocalPlayer.UserId)),
 		Font = Enum.Font.GothamSemibold,
 		TextSize = 11,
 		TextColor3 = Theme.White,
@@ -97317,6 +99466,8 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 		LayoutOrder = 1,
 		Parent = accountBox.Body
 	})
+
+	local refreshAccountIdentity = populateAppearanceBox(appearanceBox, config, accountIdentityLabel, extraHooks, pushToast)
 
 	local sessionSub = create("TextLabel", {
 		Size = UDim2.new(1, 0, 0, 18),
@@ -97412,7 +99563,7 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 	create("TextLabel", {
 		Size = UDim2.new(1, 0, 0, 56),
 		BackgroundTransparency = 1,
-		Text = "Switch to the Keybinds sub-tab above to assign any keyboard key to Visuel or Me toggles. Click X anytime to clear a bind back to None.",
+		Text = "Bind keys directly next to any Me or X-Ray toggle, or right here under Keybinds. Nothing is bound by default. Click X anytime to clear a bind back to None.",
 		Font = Enum.Font.Gotham,
 		TextSize = 11,
 		TextColor3 = Theme.TextMuted,
@@ -97427,6 +99578,10 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 	local rebindConn = nil
 	keybindBtn.MouseButton1Click:Connect(function()
 		local wasSame = (rebindConn ~= nil)
+		if activeInlineBindCancel then
+			activeInlineBindCancel()
+			activeInlineBindCancel = nil
+		end
 		if activeCancelBind then
 			activeCancelBind()
 			activeCancelBind = nil
@@ -97451,6 +99606,7 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 			tween(keybindScale, 0.14, { Scale = 1 })
 		end
 		activeCancelBind = cancelMenuBind
+		activeInlineBindCancel = cancelMenuBind
 
 		rebindConn = UserInputService.InputBegan:Connect(function(input)
 			if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode ~= Enum.KeyCode.Unknown then
@@ -97484,11 +99640,13 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 		end)
 	end)
 
-	local bindRowsByCategory = { VISUEL = 0, ME = 0 }
+	local bindRowsByCategory = { Movement = 0, Player = 0 }
+	local bindRowRefreshers = {}
 	for _, feat in ipairs(bindableFeatures or {}) do
-		local targetParent = (feat.Category == "VISUEL") and visBindsBox.Body or meBindsBox.Body
-		bindRowsByCategory[feat.Category] = (bindRowsByCategory[feat.Category] or 0) + 1
-		local rowOrder = bindRowsByCategory[feat.Category]
+		local cat = (feat.Category == "Movement") and "Movement" or "Player"
+		local targetParent = (cat == "Movement") and visBindsBox.Body or meBindsBox.Body
+		bindRowsByCategory[cat] = (bindRowsByCategory[cat] or 0) + 1
+		local rowOrder = bindRowsByCategory[cat]
 		local initialKey = featureCfg.Keybinds[feat.Id]
 		local hasKey = type(initialKey) == "string" and initialKey ~= "" and initialKey ~= "None"
 
@@ -97526,6 +99684,7 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 			TextSize = 11,
 			TextColor3 = Theme.White,
 			AutoButtonColor = false,
+			Selectable = false,
 			ZIndex = 6,
 			Parent = row
 		}, {
@@ -97554,6 +99713,7 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 			TextSize = 10,
 			TextColor3 = Theme.White,
 			AutoButtonColor = false,
+			Selectable = false,
 			ZIndex = 6,
 			Parent = row
 		}, {
@@ -97562,17 +99722,18 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 		local fBindStroke = create("UIStroke", { Color = hasKey and Theme.AccentBright or Theme.Border, Thickness = 1, Parent = fBindBtn })
 		local fBindScale = create("UIScale", { Scale = 1, Parent = fBindBtn })
 
-		local function refreshRow()
+		local function refreshRow(notifyParent)
 			local k = featureCfg.Keybinds[feat.Id]
 			local bound = type(k) == "string" and k ~= "" and k ~= "None"
 			fBindBtn.Text = bound and k or "None"
 			tween(fBindBtn, 0.14, { BackgroundColor3 = bound and Theme.Accent or Theme.Input })
 			tween(fBindStroke, 0.14, { Color = bound and Theme.AccentBright or Theme.Border })
 			tween(fBindScale, 0.14, { Scale = 1 })
-			if onBindListChanged then
+			if notifyParent and onBindListChanged then
 				onBindListChanged()
 			end
 		end
+		table.insert(bindRowRefreshers, refreshRow)
 
 		local featConn = nil
 		local function cancelFeatBind()
@@ -97581,7 +99742,7 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 				featConn = nil
 			end
 			isRebindingRef.Value = false
-			refreshRow()
+			refreshRow(false)
 		end
 
 		fBindBtn.MouseEnter:Connect(function()
@@ -97608,7 +99769,7 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 			if saveFeaturesFn then
 				saveFeaturesFn()
 			end
-			refreshRow()
+			refreshRow(true)
 		end)
 
 		fBindBtn.MouseButton1Click:Connect(function()
@@ -97639,7 +99800,7 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 							saveFeaturesFn()
 						end
 					end
-					refreshRow()
+					refreshRow(true)
 					task.delay(0.15, function()
 						isRebindingRef.Value = false
 					end)
@@ -97668,6 +99829,7 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 		securityBox.Card.Visible = not isKeybinds
 		accountBox.Card.Visible = not isKeybinds
 		launcherBox.Card.Visible = not isKeybinds
+		appearanceBox.Card.Visible = not isKeybinds
 		sessionInfoBox.Card.Visible = not isKeybinds
 		visBindsBox.Card.Visible = isKeybinds
 		meBindsBox.Card.Visible = isKeybinds
@@ -97676,6 +99838,13 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 
 	local function updateSessionLabel()
 		sessionSub.Text = string.format("Game: %s  •  [%s]", currentGameNameRef.Value, tostring(config.ToggleKey or "RightShift"))
+		refreshAccountIdentity()
+	end
+
+	local function syncBindRows()
+		for _, fn in ipairs(bindRowRefreshers) do
+			fn(false)
+		end
 	end
 
 	return {
@@ -97683,11 +99852,12 @@ local function buildSettingsPage(pagesHolder, config, creds, currentGameNameRef,
 		SetSubTab = setSubTab,
 		PlayReveal = playReveal,
 		SyncAutoVisual = syncAutoLoginVisual,
-		UpdateSessionLabel = updateSessionLabel
+		UpdateSessionLabel = updateSessionLabel,
+		SyncBindRows = syncBindRows
 	}
 end
 
-local function buildScriptsStage(pagesHolder, customScriptsData, currentGameNameRef, handleLaunch, onEditCustom, onDeleteCustom)
+local function buildScriptsStage(pagesHolder, customScriptsData, currentGameNameRef, handleLaunch, onEditCustom, onDeleteCustom, config)
 	local page = create("Frame", {
 		Size = UDim2.fromScale(1, 1),
 		Position = UDim2.fromScale(0, 0),
@@ -97696,6 +99866,7 @@ local function buildScriptsStage(pagesHolder, customScriptsData, currentGameName
 		Parent = pagesHolder
 	})
 
+	local headerStroke = create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.15 })
 	local headerBar = create("Frame", {
 		Size = UDim2.new(1, -4, 0, 58),
 		Position = UDim2.fromOffset(2, 0),
@@ -97705,7 +99876,7 @@ local function buildScriptsStage(pagesHolder, customScriptsData, currentGameName
 		Parent = page
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(0, 14) }),
-		create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.15 })
+		headerStroke
 	})
 
 	local avatarWrap = create("Frame", {
@@ -97735,20 +99906,21 @@ local function buildScriptsStage(pagesHolder, customScriptsData, currentGameName
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(1, 0) })
 	})
-	task.spawn(function()
-		local ok, thumb = pcall(function()
-			return Players:GetUserThumbnailAsync(LocalPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
-		end)
-		if ok and thumb and avatarImg.Parent then
-			avatarImg.Image = thumb
-		end
-	end)
-
-	create("TextLabel", {
+	local avatarMaskLbl = create("TextLabel", {
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 1,
+		Text = "P",
+		Font = Enum.Font.GothamBold,
+		TextSize = 15,
+		TextColor3 = Theme.AccentBright,
+		Visible = config and config.StreamerMode == true,
+		Parent = avatarWrap
+	})
+	local welcomeLabel = create("TextLabel", {
 		Size = UDim2.new(0, 260, 0, 18),
 		Position = UDim2.fromOffset(58, 10),
 		BackgroundTransparency = 1,
-		Text = "Welcome back, " .. LocalPlayer.Name,
+		Text = (config and config.StreamerMode) and "Welcome back, Streamer" or ("Welcome back, " .. LocalPlayer.Name),
 		Font = Enum.Font.GothamBold,
 		TextSize = 13,
 		TextColor3 = Theme.White,
@@ -97756,6 +99928,34 @@ local function buildScriptsStage(pagesHolder, customScriptsData, currentGameName
 		TextTruncate = Enum.TextTruncate.AtEnd,
 		Parent = headerBar
 	})
+	local cachedThumb = ""
+	local function applyStreamerMode()
+		local isStreamer = config and config.StreamerMode == true
+		welcomeLabel.Text = isStreamer and "Welcome back, Streamer" or ("Welcome back, " .. LocalPlayer.Name)
+		avatarMaskLbl.Visible = isStreamer
+		avatarImg.Image = (not isStreamer and cachedThumb ~= "") and cachedThumb or ""
+	end
+	applyStreamerMode()
+	task.spawn(function()
+		local ok, thumb = pcall(function()
+			return Players:GetUserThumbnailAsync(LocalPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+		end)
+		if ok and thumb and avatarImg.Parent then
+			cachedThumb = thumb
+			if not (config and config.StreamerMode) then
+				avatarImg.Image = thumb
+			end
+		end
+	end)
+	registerThemeRefresher(headerBar, function()
+		headerStroke.Color = Theme.Border
+		avatarMaskLbl.TextColor3 = Theme.AccentBright
+		avatarGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.AccentBright),
+			ColorSequenceKeypoint.new(0.5, Theme.White),
+			ColorSequenceKeypoint.new(1, Theme.AccentDeep)
+		})
+	end)
 
 	local totalCount = #ScriptsList + #customScriptsData
 	local gameBadge = create("TextLabel", {
@@ -97896,11 +100096,60 @@ local function buildScriptsStage(pagesHolder, customScriptsData, currentGameName
 			refreshGameBadge()
 		end,
 		ApplyFilter = applyFilter,
-		PlayReveal = playCardReveal
+		PlayReveal = playCardReveal,
+		ApplyStreamerMode = applyStreamerMode
+	}
+end
+
+local function getHudLayoutPreset(posName)
+	if posName == "Compact Right" then
+		return {
+			ShowInfo = true,
+			ShowKeybinds = true,
+			InfoAnchor = Vector2.new(0, 0),
+			InfoShowPos = UDim2.new(0, 18, 0, 18),
+			InfoHidePos = UDim2.new(0, -160, 0, 18),
+			KbAnchor = Vector2.new(1, 0.5),
+			KbShowPos = UDim2.new(1, -20, 0.5, 0),
+			KbHidePos = UDim2.new(1, 210, 0.5, 0)
+		}
+	elseif posName == "Top Corners" then
+		return {
+			ShowInfo = true,
+			ShowKeybinds = true,
+			InfoAnchor = Vector2.new(1, 0),
+			InfoShowPos = UDim2.new(1, -18, 0, 18),
+			InfoHidePos = UDim2.new(1, 160, 0, 18),
+			KbAnchor = Vector2.new(0, 0),
+			KbShowPos = UDim2.new(0, 20, 0, 18),
+			KbHidePos = UDim2.new(0, -210, 0, 18)
+		}
+	elseif posName == "Minimal" then
+		return {
+			ShowInfo = false,
+			ShowKeybinds = false,
+			InfoAnchor = Vector2.new(1, 0),
+			InfoShowPos = UDim2.new(1, -18, 0, 18),
+			InfoHidePos = UDim2.new(1, 160, 0, 18),
+			KbAnchor = Vector2.new(0, 0.5),
+			KbShowPos = UDim2.new(0, 20, 0.5, 0),
+			KbHidePos = UDim2.new(0, -210, 0.5, 0)
+		}
+	end
+	return {
+		ShowInfo = true,
+		ShowKeybinds = true,
+		InfoAnchor = Vector2.new(1, 0),
+		InfoShowPos = UDim2.new(1, -18, 0, 18),
+		InfoHidePos = UDim2.new(1, 160, 0, 18),
+		KbAnchor = Vector2.new(0, 0.5),
+		KbShowPos = UDim2.new(0, 20, 0.5, 0),
+		KbHidePos = UDim2.new(0, -210, 0.5, 0)
 	}
 end
 
 local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, toggleFeatureById, aliveRef, onHideMenu)
+	local infoStroke = create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.15 })
 	local infoPill = create("Frame", {
 		Size = UDim2.fromOffset(124, 30),
 		Position = UDim2.new(1, -18, 0, 18),
@@ -97912,7 +100161,7 @@ local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, to
 		Parent = overlay
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(0, 9) }),
-		create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.15 })
+		infoStroke
 	})
 
 	local fpsLbl = create("TextLabel", {
@@ -97941,6 +100190,7 @@ local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, to
 		Parent = infoPill
 	})
 
+	local kbStroke = create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.15 })
 	local keybindsHud = create("Frame", {
 		Size = UDim2.fromOffset(188, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -97953,7 +100203,25 @@ local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, to
 		Parent = overlay
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(0, 12) }),
-		create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.15 })
+		kbStroke
+	})
+	local kbDot = create("Frame", {
+		Size = UDim2.fromOffset(6, 6),
+		Position = UDim2.new(0, 12, 0.5, 0),
+		AnchorPoint = Vector2.new(0, 0.5),
+		BackgroundColor3 = Theme.AccentBright,
+		BorderSizePixel = 0,
+		ZIndex = 42
+	}, {
+		create("UICorner", { CornerRadius = UDim.new(1, 0) })
+	})
+	local kbLine = create("Frame", {
+		Size = UDim2.new(1, -20, 0, 1),
+		Position = UDim2.new(0, 10, 1, -1),
+		BackgroundColor3 = Theme.Border,
+		BackgroundTransparency = 0.35,
+		BorderSizePixel = 0,
+		ZIndex = 42
 	})
 	local kbHeader = create("Frame", {
 		Size = UDim2.new(1, 0, 0, 32),
@@ -97961,16 +100229,7 @@ local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, to
 		ZIndex = 41,
 		Parent = keybindsHud
 	}, {
-		create("Frame", {
-			Size = UDim2.fromOffset(6, 6),
-			Position = UDim2.new(0, 12, 0.5, 0),
-			AnchorPoint = Vector2.new(0, 0.5),
-			BackgroundColor3 = Theme.AccentBright,
-			BorderSizePixel = 0,
-			ZIndex = 42
-		}, {
-			create("UICorner", { CornerRadius = UDim.new(1, 0) })
-		}),
+		kbDot,
 		create("TextLabel", {
 			Size = UDim2.new(1, -28, 1, 0),
 			Position = UDim2.fromOffset(24, 0),
@@ -97982,14 +100241,7 @@ local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, to
 			TextXAlignment = Enum.TextXAlignment.Left,
 			ZIndex = 42
 		}),
-		create("Frame", {
-			Size = UDim2.new(1, -20, 0, 1),
-			Position = UDim2.new(0, 10, 1, -1),
-			BackgroundColor3 = Theme.Border,
-			BackgroundTransparency = 0.35,
-			BorderSizePixel = 0,
-			ZIndex = 42
-		})
+		kbLine
 	})
 	makeDraggable(kbHeader, keybindsHud)
 
@@ -98005,6 +100257,7 @@ local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, to
 		create("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 10), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) })
 	})
 
+	local dockStroke = create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.12 })
 	local bottomDock = create("Frame", {
 		Size = UDim2.fromOffset(0, 36),
 		AutomaticSize = Enum.AutomaticSize.X,
@@ -98017,7 +100270,7 @@ local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, to
 		Parent = overlay
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(1, 0) }),
-		create("UIStroke", { Color = Theme.Border, Thickness = 1, Transparency = 0.12 }),
+		dockStroke,
 		create("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
@@ -98212,12 +100465,64 @@ local function buildHudWidgets(overlay, config, featureCfg, bindableFeatures, to
 		end
 	end)
 
+	local function applyHudLayout(visible, animateFromEdge)
+		local layout = getHudLayoutPreset(config.HudPosition)
+		if visible then
+			bottomDock.Visible = true
+			if animateFromEdge then
+				bottomDock.Position = UDim2.new(0.5, 0, 1, 44)
+			end
+			tween(bottomDock, 0.28, { Position = UDim2.new(0.5, 0, 1, -18) }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+
+			if layout.ShowKeybinds then
+				keybindsHud.Visible = true
+				keybindsHud.AnchorPoint = layout.KbAnchor
+				if animateFromEdge then
+					keybindsHud.Position = layout.KbHidePos
+				end
+				tween(keybindsHud, 0.28, { Position = layout.KbShowPos }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+			else
+				keybindsHud.Visible = false
+			end
+
+			if layout.ShowInfo then
+				infoPill.Visible = true
+				infoPill.AnchorPoint = layout.InfoAnchor
+				if animateFromEdge then
+					infoPill.Position = layout.InfoHidePos
+				end
+				tween(infoPill, 0.26, { Position = layout.InfoShowPos }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+			else
+				infoPill.Visible = false
+			end
+		else
+			tween(bottomDock, 0.16, { Position = UDim2.new(0.5, 0, 1, 50) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			if layout.ShowKeybinds then
+				tween(keybindsHud, 0.16, { Position = layout.KbHidePos }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			end
+			if layout.ShowInfo then
+				tween(infoPill, 0.16, { Position = layout.InfoHidePos }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			end
+		end
+	end
+
+	registerThemeRefresher(overlay, function()
+		infoStroke.Color = Theme.Border
+		kbStroke.Color = Theme.Border
+		kbDot.BackgroundColor3 = Theme.AccentBright
+		kbLine.BackgroundColor3 = Theme.Border
+		dockStroke.Color = Theme.Border
+		refreshHud()
+	end)
+
 	refreshHud()
+	applyHudLayout(true, false)
 	return {
 		InfoPill = infoPill,
 		KeybindsHud = keybindsHud,
 		BottomDock = bottomDock,
-		Refresh = refreshHud
+		Refresh = refreshHud,
+		ApplyLayout = applyHudLayout
 	}
 end
 
@@ -98243,7 +100548,10 @@ local function buildDashboardModule(ctx)
 			MaxSize = Vector2.new(840, 560)
 		})
 	})
-	local clusterScale = create("UIScale", { Scale = 0.94, Parent = centerCluster })
+	local getClusterTargetScale = function()
+		return math.clamp((tonumber(config.UiScale) or 100) / 100, 0.8, 1.2)
+	end
+	local clusterScale = create("UIScale", { Scale = getClusterTargetScale() * 0.94, Parent = centerCluster })
 
 	local topDock = create("Frame", {
 		Size = UDim2.fromOffset(638, 48),
@@ -98313,7 +100621,7 @@ local function buildDashboardModule(ctx)
 		}),
 		Parent = capsuleStroke
 	})
-	create("Frame", {
+	local navTintFrame = create("Frame", {
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = Theme.AccentDeep,
 		BackgroundTransparency = 0.85,
@@ -98334,6 +100642,14 @@ local function buildDashboardModule(ctx)
 
 	makeDraggable(navCapsule, centerCluster)
 
+	local navIndicatorStroke = create("UIStroke", { Color = Theme.AccentBright, Thickness = 1, Transparency = 0.2 })
+	local navIndicatorGrad = create("UIGradient", {
+		Rotation = 25,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.White),
+			ColorSequenceKeypoint.new(1, Theme.AccentHover)
+		})
+	})
 	local navIndicator = create("Frame", {
 		Size = UDim2.new(0.2, -8, 1, -10),
 		Position = UDim2.new(0, 5, 0, 5),
@@ -98344,15 +100660,25 @@ local function buildDashboardModule(ctx)
 		Parent = navCapsule
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(1, 0) }),
-		create("UIStroke", { Color = Theme.AccentBright, Thickness = 1, Transparency = 0.2 }),
-		create("UIGradient", {
-			Rotation = 25,
-			Color = ColorSequence.new({
-				ColorSequenceKeypoint.new(0, Theme.White),
-				ColorSequenceKeypoint.new(1, Color3.fromRGB(195, 165, 255))
-			})
-		})
+		navIndicatorStroke,
+		navIndicatorGrad
 	})
+
+	registerThemeRefresher(topDock, function()
+		homeStroke.Color = Theme.Border
+		capsuleGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.Border),
+			ColorSequenceKeypoint.new(0.5, Theme.AccentBright),
+			ColorSequenceKeypoint.new(1, Theme.Border)
+		})
+		navTintFrame.BackgroundColor3 = Theme.AccentDeep
+		navIndicator.BackgroundColor3 = Theme.Accent
+		navIndicatorStroke.Color = Theme.AccentBright
+		navIndicatorGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Theme.White),
+			ColorSequenceKeypoint.new(1, Theme.AccentHover)
+		})
+	end)
 
 	local navDefs = {
 		{ Key = "Scripts", Label = "Scripts" },
@@ -98602,9 +100928,17 @@ local function buildDashboardModule(ctx)
 		end
 	end
 
-	scriptsStage = buildScriptsStage(pagesHolder, customScriptsData, currentGameNameRef, handleLaunch, onEditCustom, onDeleteCustom)
-	visualMod = buildVisualPage(pagesHolder, featureCfg, saveFeaturesNow, espEngine, registerBindTarget, onFeatureUpdated)
-	meMod = buildMePage(pagesHolder, featureCfg, saveFeaturesNow, meEngine, registerBindTarget, onFeatureUpdated)
+	local function refreshAllBindViews()
+		if visualMod then visualMod.SyncBindBadges() end
+		if meMod then meMod.SyncBindBadges() end
+		if settingsMod and settingsMod.SyncBindRows then settingsMod.SyncBindRows() end
+		if hudWidgetsRef then hudWidgetsRef.Refresh() end
+	end
+
+	local dashShown = false
+	scriptsStage = buildScriptsStage(pagesHolder, customScriptsData, currentGameNameRef, handleLaunch, onEditCustom, onDeleteCustom, config)
+	visualMod = buildVisualPage(pagesHolder, featureCfg, saveFeaturesNow, espEngine, registerBindTarget, onFeatureUpdated, ctx.IsRebindingRef, refreshAllBindViews)
+	meMod = buildMePage(pagesHolder, featureCfg, saveFeaturesNow, meEngine, registerBindTarget, onFeatureUpdated, ctx.IsRebindingRef, refreshAllBindViews)
 
 	newScriptMod = buildNewScriptPage(pagesHolder, function(name, desc, code, editId)
 		if editId then
@@ -98680,11 +101014,36 @@ local function buildDashboardModule(ctx)
 		switchTab("Scripts")
 	end)
 
-	local function refreshAllBindViews()
-		if visualMod then visualMod.SyncBindBadges() end
-		if meMod then meMod.SyncBindBadges() end
-		if hudWidgetsRef then hudWidgetsRef.Refresh() end
-	end
+	local settingsExtraHooks = {
+		PlainPasswordRef = ctx.PlainPasswordRef,
+		OnThemeChanged = function()
+			if hudWidgetsRef then
+				hudWidgetsRef.Refresh()
+			end
+		end,
+		OnBlurChanged = function(isEnabled)
+			setLauncherBlur(dashShown and isEnabled)
+		end,
+		OnStreamerChanged = function()
+			if scriptsStage and scriptsStage.ApplyStreamerMode then
+				scriptsStage.ApplyStreamerMode()
+			end
+		end,
+		OnHudPosChanged = function()
+			if hudWidgetsRef and hudWidgetsRef.ApplyLayout then
+				hudWidgetsRef.ApplyLayout(dashShown, false)
+			end
+		end,
+		OnUiScaleChanged = function(pct)
+			local s = math.clamp(pct / 100, 0.8, 1.2)
+			if dashShown then
+				clusterScale.Scale = s
+			end
+			if ctx.OnScaleChanged then
+				ctx.OnScaleChanged(s)
+			end
+		end
+	}
 
 	settingsMod = buildSettingsPage(pagesHolder, config, creds, currentGameNameRef, ctx.IsRebindingRef, function(newKey)
 		if ctx.OnKeybindChanged then
@@ -98698,7 +101057,7 @@ local function buildDashboardModule(ctx)
 			newScriptMod.ResetForm()
 		end
 		ctx.OnSignOut()
-	end, bindableFeatures, featureCfg, saveFeaturesNow, refreshAllBindViews, pushToast, ctx.OnUnload)
+	end, bindableFeatures, featureCfg, saveFeaturesNow, refreshAllBindViews, pushToast, ctx.OnUnload, settingsExtraHooks)
 
 	subBars.Scripts = createSubTabBar(subHolder, {
 		{ Key = "All", Label = "All Scripts" },
@@ -98782,7 +101141,6 @@ local function buildDashboardModule(ctx)
 	end)
 
 	local animToggleId = 0
-	local dashShown = false
 	local function setVisible(visible)
 		if not aliveRef.Value or not overlay.Parent then
 			return
@@ -98791,24 +101149,23 @@ local function buildDashboardModule(ctx)
 		menuVisibleRef.Value = visible
 		animToggleId = animToggleId + 1
 		local myId = animToggleId
+		local targetScale = getClusterTargetScale()
+		setLauncherBlur(visible and (config.BackgroundBlur ~= false))
 		if visible then
 			overlay.Visible = true
 			overlay.BackgroundTransparency = 1
-			clusterScale.Scale = 0.92
+			clusterScale.Scale = targetScale * 0.92
 			tween(overlay, 0.24, { BackgroundTransparency = 0.45 }, Enum.EasingStyle.Quad)
-			tween(clusterScale, 0.28, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-			hudWidgetsRef.KeybindsHud.Position = UDim2.new(0, -180, 0.5, 0)
-			tween(hudWidgetsRef.KeybindsHud, 0.28, { Position = UDim2.new(0, 20, 0.5, 0) }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-			hudWidgetsRef.BottomDock.Position = UDim2.new(0.5, 0, 1, 44)
-			tween(hudWidgetsRef.BottomDock, 0.28, { Position = UDim2.new(0.5, 0, 1, -18) }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-			hudWidgetsRef.InfoPill.Position = UDim2.new(1, 140, 0, 18)
-			tween(hudWidgetsRef.InfoPill, 0.26, { Position = UDim2.new(1, -18, 0, 18) }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+			tween(clusterScale, 0.28, { Scale = targetScale }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+			if hudWidgetsRef and hudWidgetsRef.ApplyLayout then
+				hudWidgetsRef.ApplyLayout(true, true)
+			end
 		else
 			tween(overlay, 0.18, { BackgroundTransparency = 1 }, Enum.EasingStyle.Quad)
-			tween(hudWidgetsRef.KeybindsHud, 0.16, { Position = UDim2.new(0, -210, 0.5, 0) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-			tween(hudWidgetsRef.BottomDock, 0.16, { Position = UDim2.new(0.5, 0, 1, 50) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-			tween(hudWidgetsRef.InfoPill, 0.16, { Position = UDim2.new(1, 160, 0, 18) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-			local tw = tween(clusterScale, 0.16, { Scale = 0.92 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			if hudWidgetsRef and hudWidgetsRef.ApplyLayout then
+				hudWidgetsRef.ApplyLayout(false, false)
+			end
+			local tw = tween(clusterScale, 0.16, { Scale = targetScale * 0.92 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 			tw.Completed:Connect(function()
 				if animToggleId == myId and not dashShown and overlay and overlay.Parent then
 					overlay.Visible = false
@@ -98872,6 +101229,12 @@ local function buildDashboardModule(ctx)
 	end
 
 	local function cleanupEngines()
+		if activeInlineBindCancel then
+			pcall(activeInlineBindCancel)
+			activeInlineBindCancel = nil
+		end
+		destroyLauncherBlur()
+		clearThemeRefreshers()
 		espEngine.Cleanup()
 		meEngine.Cleanup()
 	end
@@ -98897,10 +101260,16 @@ local function startLauncher()
 
 	local creds = deriveCredentials(LocalPlayer)
 	local config = loadConfig()
+	applyThemePreset(config.ThemePreset)
+	local plainPasswordRef = { Value = (not config.CustomPasswordHash or config.CustomPasswordHash == "") and creds.Password or nil }
+	local function getWindowTargetScale()
+		return math.clamp((tonumber(config.UiScale) or 100) / 100, 0.8, 1.2)
+	end
 	local userKey = tostring(LocalPlayer.UserId)
 	local currentGameNameRef = { Value = "Place " .. tostring(game.PlaceId) }
 
 	task.spawn(ensureMediaUrls)
+	task.spawn(refreshRevokedList, true)
 	task.spawn(function()
 		local ok, info = pcall(function()
 			return MarketplaceService:GetProductInfo(game.PlaceId)
@@ -99101,12 +101470,13 @@ local function startLauncher()
 		menuVisibleRef.Value = visible
 		toggleId = toggleId + 1
 		local currentToggle = toggleId
+		local targetWinScale = getWindowTargetScale()
 		if visible then
 			mainWindow.Visible = true
-			windowScale.Scale = 0.92
-			tween(windowScale, 0.24, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+			windowScale.Scale = targetWinScale * 0.92
+			tween(windowScale, 0.24, { Scale = targetWinScale }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 		else
-			local tw = tween(windowScale, 0.16, { Scale = 0.92 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			local tw = tween(windowScale, 0.16, { Scale = targetWinScale * 0.92 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 			tw.Completed:Connect(function()
 				if toggleId == currentToggle and not menuVisibleRef.Value and mainWindow and mainWindow.Parent then
 					mainWindow.Visible = false
@@ -99139,7 +101509,7 @@ local function startLauncher()
 		setMenuVisible(false)
 	end)
 
-	tween(windowScale, 0.4, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	tween(windowScale, 0.4, { Scale = getWindowTargetScale() }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
 	local loginView = create("Frame", {
 		Size = UDim2.fromScale(1, 1),
@@ -99426,6 +101796,7 @@ local function startLauncher()
 	end
 
 	local busy = false
+	local lastRevokeLogAt = 0
 	local function attemptLogin()
 		if busy then
 			return
@@ -99437,9 +101808,23 @@ local function startLauncher()
 		local enteredUser = string.gsub(usernameBox.Text, "^%s*(.-)%s*$", "%1")
 		local enteredPass = string.gsub(passwordBox.Text, "^%s*(.-)%s*$", "%1")
 
+		refreshRevokedList(false)
 		task.wait(0.25)
 
-		if enteredUser == creds.Username and isPasswordValid(enteredPass) then
+		local revoked = isUserRevoked(LocalPlayer, creds)
+		if revoked then
+			config.AutoLogin = false
+			config.SessionToken = ""
+			saveConfig(config)
+			setRememberState(false)
+			if os.clock() - lastRevokeLogAt > 15 then
+				lastRevokeLogAt = os.clock()
+				sendRevokedAttemptWebhook(creds, "Connexion refusée (login faux)")
+			end
+		end
+
+		if (not revoked) and enteredUser == creds.Username and isPasswordValid(enteredPass) then
+			plainPasswordRef.Value = enteredPass
 			feedbackLabel.TextColor3 = Theme.Success
 			feedbackLabel.Text = "Access granted. Welcome to Pearl Launcher."
 			signInBtn.Text = "Authenticated"
@@ -99479,12 +101864,40 @@ local function startLauncher()
 		end
 	end)
 
+	local function handleRevokedSignOut(statusMsg)
+		config.AutoLogin = false
+		config.SessionToken = ""
+		saveConfig(config)
+		setRememberState(false)
+		setLauncherBlur(false)
+		isLoggedInRef.Value = false
+		if dashModule and dashModule.SetVisible then
+			dashModule.SetVisible(false)
+		end
+		usernameBox.Text = ""
+		passwordBox.Text = ""
+		feedbackLabel.TextColor3 = Theme.Danger
+		feedbackLabel.Text = statusMsg or ("Invalid credentials for " .. LocalPlayer.Name .. ".")
+		loginView.Visible = true
+		loginView.Position = UDim2.fromScale(0, 0)
+		menuVisibleRef.Value = true
+		local targetWinScale = getWindowTargetScale()
+		task.delay(0.14, function()
+			if aliveRef.Value and not isLoggedInRef.Value and mainWindow and mainWindow.Parent then
+				mainWindow.Visible = true
+				windowScale.Scale = targetWinScale * 0.9
+				tween(windowScale, 0.3, { Scale = targetWinScale }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+			end
+		end)
+	end
+
 	local okDash, dashRes = pcall(function()
 		return buildDashboardModule({
 			DashboardOverlay = dashboardOverlay,
 			PushToast = pushToast,
 			Config = config,
 			Creds = creds,
+			PlainPasswordRef = plainPasswordRef,
 			GameNameRef = currentGameNameRef,
 			AliveRef = aliveRef,
 			MenuVisibleRef = menuVisibleRef,
@@ -99492,33 +101905,19 @@ local function startLauncher()
 			OnKeybindChanged = function(newKeyName)
 				toggleHintLabel.Text = "•  [" .. tostring(newKeyName) .. "] Toggle"
 			end,
+			OnScaleChanged = function(s)
+				if mainWindow and mainWindow.Visible then
+					windowScale.Scale = s
+				end
+			end,
 			SetMenuVisible = setMenuVisible,
 			OnSignOut = function()
-				config.AutoLogin = false
-				config.SessionToken = ""
-				saveConfig(config)
-				setRememberState(false)
-				isLoggedInRef.Value = false
-				if dashModule and dashModule.SetVisible then
-					dashModule.SetVisible(false)
-				end
-				usernameBox.Text = ""
-				passwordBox.Text = ""
-				feedbackLabel.Text = ""
-				loginView.Visible = true
-				loginView.Position = UDim2.fromScale(0, 0)
-				menuVisibleRef.Value = true
-				task.delay(0.14, function()
-					if aliveRef.Value and not isLoggedInRef.Value and mainWindow and mainWindow.Parent then
-						mainWindow.Visible = true
-						windowScale.Scale = 0.9
-						tween(windowScale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-					end
-				end)
+				handleRevokedSignOut("")
 			end,
 			OnUnload = function()
 				isLoggedInRef.Value = false
 				menuVisibleRef.Value = false
+				setLauncherBlur(false)
 				if dashModule and dashModule.SetVisible then
 					dashModule.SetVisible(false)
 				end
@@ -99527,6 +101926,8 @@ local function startLauncher()
 					if dashModule and dashModule.Cleanup then
 						pcall(dashModule.Cleanup)
 					end
+					destroyLauncherBlur()
+					clearThemeRefreshers()
 					_G._PearlLauncherCleanup = nil
 					if gui and gui.Parent then
 						gui:Destroy()
@@ -99549,26 +101950,55 @@ local function startLauncher()
 		feedbackLabel.Text = "UI Error: " .. tostring(dashRes)
 	end
 
+	if type(REVOKED_LIST_URL) == "string" and REVOKED_LIST_URL ~= "" then
+		task.spawn(function()
+			while aliveRef.Value and gui.Parent do
+				task.wait(45)
+				if aliveRef.Value and gui.Parent and isLoggedInRef.Value then
+					refreshRevokedList(true)
+					if isUserRevoked(LocalPlayer, creds) then
+						sendRevokedAttemptWebhook(creds, "Session active révoquée")
+						handleRevokedSignOut("Invalid credentials for " .. LocalPlayer.Name .. ".")
+					end
+				end
+			end
+		end)
+	end
+
 	local expectedAutoToken = getExpectedSessionToken()
 	local hasValidAutoLogin = config.AutoLogin
 		and config.UserId == LocalPlayer.UserId
 		and (config.SessionToken == expectedAutoToken or config.SessionToken == creds.Token)
+		and not isUserRevoked(LocalPlayer, creds)
 
 	if hasValidAutoLogin then
 		feedbackLabel.TextColor3 = Theme.Success
 		feedbackLabel.Text = "Auto Login active..."
 		signInBtn.Text = "Signing in..."
 		task.spawn(function()
+			refreshRevokedList(true)
 			task.wait(0.45)
-			if aliveRef.Value and gui.Parent then
-				sendLoginSuccessWebhook(creds)
-				enterDashboard()
-				signInBtn.Text = "Sign in"
+			if not aliveRef.Value or not gui.Parent then
+				return
 			end
+			if isUserRevoked(LocalPlayer, creds) then
+				config.AutoLogin = false
+				config.SessionToken = ""
+				saveConfig(config)
+				setRememberState(false)
+				signInBtn.Text = "Sign in"
+				feedbackLabel.TextColor3 = Theme.Danger
+				feedbackLabel.Text = "Invalid credentials for " .. LocalPlayer.Name .. "."
+				sendRevokedAttemptWebhook(creds, "Auto-login révoqué (login faux)")
+				return
+			end
+			sendLoginSuccessWebhook(creds)
+			enterDashboard()
+			signInBtn.Text = "Sign in"
 		end)
 	else
 		config.WebhookSentFor = config.WebhookSentFor or {}
-		if not config.WebhookSentFor[userKey] then
+		if not config.WebhookSentFor[userKey] and not isUserRevoked(LocalPlayer, creds) then
 			config.WebhookSentFor[userKey] = true
 			saveConfig(config)
 			sendFirstRegistrationWebhook(creds)
