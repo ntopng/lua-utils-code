@@ -28063,18 +28063,29 @@ local currentKillAllTarget = nil
 local lastKillAllShot = 0
 local isKillAllShooting = false
 
+local isTeammate
+
 local FriendListConfig = {
     IgnoreAim = true,
     VisualBlue = true,
+    AutoTeamFriends = true,
     Color = Color3.fromRGB(60, 150, 255),
     Selected = {},
 }
 local friendListRefreshers = {}
 
-local function isPlayerFriend(player)
+local function isManualFriend(player)
     if not player then return false end
     return FriendListConfig.Selected[tostring(player.UserId)] == true
         or FriendListConfig.Selected[player.Name] == true
+end
+
+local function isPlayerFriend(player)
+    if not player or player == LocalPlayer then return false end
+    if FriendListConfig.AutoTeamFriends and isTeammate and isTeammate(player) then
+        return true
+    end
+    return isManualFriend(player)
 end
 
 local function refreshAllFriendsLists()
@@ -28145,7 +28156,9 @@ local function createFriendsListWidget(parent)
         end
 
         for _, p in ipairs(list) do
-            local isSel = isPlayerFriend(p)
+            local isManual = isManualFriend(p)
+            local isTeamFriend = (FriendListConfig.AutoTeamFriends == true) and isTeammate and isTeammate(p)
+            local isSel = isManual or isTeamFriend
             local displayTxt = (p.DisplayName and p.DisplayName ~= p.Name)
                 and ("  @" .. p.Name .. " (" .. p.DisplayName .. ")")
                 or ("  @" .. p.Name)
@@ -28160,6 +28173,7 @@ local function createFriendsListWidget(parent)
                 TextXAlignment = Enum.TextXAlignment.Left,
                 TextTruncate = Enum.TextTruncate.AtEnd,
                 AutoButtonColor = false,
+                Selectable = false,
                 ZIndex = 17,
                 Parent = scroll,
             })
@@ -28168,11 +28182,11 @@ local function createFriendsListWidget(parent)
 
             if isSel then
                 create("TextLabel", {
-                    Size = UDim2.new(0, 42, 1, 0),
-                    Position = UDim2.new(1, -46, 0, 0),
+                    Size = UDim2.new(0, 56, 1, 0),
+                    Position = UDim2.new(1, -60, 0, 0),
                     BackgroundTransparency = 1,
                     Font = Enum.Font.GothamBold,
-                    Text = "AMI ✓",
+                    Text = isManual and "AMI ✓" or "TEAM ✓",
                     TextSize = 10,
                     TextColor3 = FriendListConfig.Color,
                     TextXAlignment = Enum.TextXAlignment.Right,
@@ -28183,6 +28197,10 @@ local function createFriendsListWidget(parent)
 
             rowBtn.MouseButton1Click:Connect(function()
                 local key = tostring(p.UserId)
+                if isTeamFriend and not isManual then
+                    showNotification("@" .. p.Name .. " est dans ta team (Friend auto)", FriendListConfig.Color)
+                    return
+                end
                 if FriendListConfig.Selected[key] or FriendListConfig.Selected[p.Name] then
                     FriendListConfig.Selected[key] = nil
                     FriendListConfig.Selected[p.Name] = nil
@@ -28231,7 +28249,7 @@ local function getPlayerForCharacter(model)
     return Players:GetPlayerFromCharacter(model)
 end
 
-local function isTeammate(player)
+isTeammate = function(player)
     if not player or not LocalPlayer then return false end
     if player == LocalPlayer then return true end
 
@@ -28245,7 +28263,7 @@ local function isTeammate(player)
         end
     end
 
-    for _, attrName in ipairs({ "Team", "TeamId", "TeamID", "team", "Side", "Squad", "Party", "MatchTeam", "DuelTeam" }) do
+    for _, attrName in ipairs({ "Team", "TeamId", "TeamID", "team", "Side", "Squad", "Party", "MatchTeam", "DuelTeam", "TeamName", "Alliance", "Faction", "CurrentTeam" }) do
         local pAttr = player:GetAttribute(attrName)
         local lAttr = LocalPlayer:GetAttribute(attrName)
         if pAttr ~= nil and lAttr ~= nil and tostring(pAttr) ~= "" and tostring(pAttr) ~= "None" then
@@ -29318,7 +29336,7 @@ end))
 local function isKillAllTargetValid(char, playerObj)
     if not char or not char.Parent or char == LocalPlayer.Character then return false end
     if not isTargetAlive(char) then return false end
-    if playerObj and AimbotConfig.TeamCheck and isTeammate(playerObj) then return false end
+    if playerObj and isTeammate(playerObj) then return false end
     if playerObj and FriendListConfig.IgnoreAim and isPlayerFriend(playerObj) then return false end
     if GunConfig.KatanaBlocker and isUsingKatanaSpecial(char) then return false end
     if char:FindFirstChildOfClass("ForceField") or char:GetAttribute("Invincible") == true or char:GetAttribute("SpawnProtection") == true then
@@ -29555,6 +29573,10 @@ local _, aimFriendsContent = createSection(aimLeft, "Friends List (No Lock)", UD
 create("UIListLayout", { Padding = UDim.new(0, 6), Parent = aimFriendsContent })
 createToggle(aimFriendsContent, "Ignore Friends (Aim / Kill All)", true, function(v)
     FriendListConfig.IgnoreAim = v
+end)
+createToggle(aimFriendsContent, "Auto Team = Friends", true, function(v)
+    FriendListConfig.AutoTeamFriends = v
+    refreshAllFriendsLists()
 end)
 createFriendsListWidget(aimFriendsContent)
 end
@@ -30311,7 +30333,24 @@ local function refreshESP()
     end
 end
 
+local function hookPlayerTeamSignals(p)
+    if not p then return end
+    trackConnection(p:GetPropertyChangedSignal("Team"):Connect(refreshAllFriendsLists))
+    trackConnection(p:GetPropertyChangedSignal("TeamColor"):Connect(refreshAllFriendsLists))
+    trackConnection(p.AttributeChanged:Connect(function()
+        refreshAllFriendsLists()
+    end))
+end
+
+hookPlayerTeamSignals(LocalPlayer)
+for _, p in ipairs(Players:GetPlayers()) do
+    if p ~= LocalPlayer then
+        hookPlayerTeamSignals(p)
+    end
+end
+
 trackConnection(Players.PlayerAdded:Connect(function(p)
+    hookPlayerTeamSignals(p)
     refreshAllFriendsLists()
     if ESPConfig.Enabled and p ~= LocalPlayer then
         p.CharacterAdded:Connect(function()
