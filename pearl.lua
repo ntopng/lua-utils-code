@@ -199,7 +199,7 @@ local function showWhitelistMenu(reasonMode)
     })
     CardGradient.Parent = Card
 
-    -- Header (draggable)
+
     local Header = Instance.new("Frame")
     Header.Name = "Header"
     Header.Size = UDim2.new(1, 0, 0, 52)
@@ -277,7 +277,7 @@ local function showWhitelistMenu(reasonMode)
     })
     DividerGrad.Parent = Divider
 
-    -- Hero message block
+
     local Hero = Instance.new("Frame")
     Hero.Size = UDim2.new(1, -36, 0, 82)
     Hero.Position = UDim2.new(0, 18, 0, 70)
@@ -328,7 +328,7 @@ local function showWhitelistMenu(reasonMode)
     MsgDesc.TextWrapped = true
     MsgDesc.Parent = Hero
 
-    -- Player identity card
+
     local UserCard = Instance.new("Frame")
     UserCard.Size = UDim2.new(1, -36, 0, 74)
     UserCard.Position = UDim2.new(0, 18, 0, 160)
@@ -420,7 +420,7 @@ local function showWhitelistMenu(reasonMode)
     HelpTip.TextWrapped = true
     HelpTip.Parent = Card
 
-    -- Buttons
+
     local BtnRow = Instance.new("Frame")
     BtnRow.Size = UDim2.new(1, -36, 0, 42)
     BtnRow.Position = UDim2.new(0, 18, 1, -58)
@@ -513,7 +513,7 @@ local function showWhitelistMenu(reasonMode)
         end)
     end)
 
-    -- Smooth card dragging via Header
+
     local dragging, dragStart, startPos = false, nil, nil
     Header.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -1225,9 +1225,7 @@ local function getAimNPCList()
     return list
 end
 
---------------------------------------------------------------------------------
--- PEARL AIMLOCK & WEAPON/BULLET FOLLOW ENGINE v2
---------------------------------------------------------------------------------
+
 currentAimbotTarget = nil
 
 local function getAimReticleOrigin(cam)
@@ -1279,6 +1277,50 @@ local function isTeammate(player)
     return false
 end
 _G.isTeammate = isTeammate
+
+local function getPlayerRelation(player)
+    if not player or not V then return nil end
+    local key = tostring(player.UserId)
+    if type(V.FriendsList) == "table" and V.FriendsList[key] then
+        return "Friend"
+    end
+    if type(V.EnemiesList) == "table" and V.EnemiesList[key] then
+        return "Enemy"
+    end
+    return nil
+end
+_G.PearlGetPlayerRelation = getPlayerRelation
+
+local function setPlayerRelation(player, rel)
+    if not player or not V then return end
+    if type(V.FriendsList) ~= "table" then V.FriendsList = {} end
+    if type(V.EnemiesList) ~= "table" then V.EnemiesList = {} end
+    local key = tostring(player.UserId)
+    V.FriendsList[key] = nil
+    V.EnemiesList[key] = nil
+    if rel == "Friend" then
+        V.FriendsList[key] = true
+    elseif rel == "Enemy" then
+        V.EnemiesList[key] = true
+    end
+    if _G.PearlRefreshRelationVisuals then
+        pcall(_G.PearlRefreshRelationVisuals, player)
+    end
+end
+_G.PearlSetPlayerRelation = setPlayerRelation
+
+local function getPlayerESPColor(player)
+    if player and V and V.ESPShowFriendsEnemies ~= false then
+        local rel = getPlayerRelation(player)
+        if rel == "Friend" then
+            return Color3.fromRGB(70, 235, 130), "[AMI] "
+        elseif rel == "Enemy" then
+            return Color3.fromRGB(255, 55, 90), "[ENNEMI] "
+        end
+    end
+    return (V and V.ESPColor) or Color3.fromRGB(224, 48, 58), ""
+end
+_G.PearlGetPlayerESPColor = getPlayerESPColor
 
 local function isPartVisible(part, origin)
     if not part then return false end
@@ -1378,10 +1420,14 @@ local function getPredictedPosition(character, part, originPos)
     local pingSec = ballisticOn and getLivePingSec() or 0.09
     local travelTime = dist / 1600
     local dynamicLead = ((pingSec * 0.85) + travelTime + 0.045) * boost
+    if (V == nil or V.AimHighSpeedPred ~= false) and vel.Magnitude > 35 then
+        local speedMult = math.clamp(1 + (vel.Magnitude - 35) / 85, 1, 2.4)
+        dynamicLead = dynamicLead * speedMult
+    end
 
     local predPos = basePos + (vel * dynamicLead)
     if ballisticOn and dist > 60 then
-        -- Light gravity drop compensation for long-range ballistic weapons
+
         local dropOffset = math.min(6, 0.5 * 36 * (travelTime * travelTime))
         predPos = predPos + Vector3.new(0, dropOffset, 0)
     end
@@ -1404,6 +1450,7 @@ function getAimbotTarget(overrideFov)
     local function evaluateModel(model, isPlayerTarget, playerObj)
         if not model or model == LocalPlayer.Character or not isTargetAlive(model) then return end
         if isPlayerTarget and teamCheck and isTeammate(playerObj) then return end
+        if isPlayerTarget and V and (V.AimIgnoreFriends ~= false) and getPlayerRelation(playerObj) == "Friend" then return end
         if isPlayerTarget and IsWhitelisted and IsWhitelisted(playerObj) then return end
 
         local targetPart = getTargetPart(model, targetPartPref)
@@ -1423,6 +1470,9 @@ function getAimbotTarget(overrideFov)
         end
 
         local score = mouseDist
+        if isPlayerTarget and V and (V.AimPrioritizeEnemies ~= false) and getPlayerRelation(playerObj) == "Enemy" then
+            score = score - 10000
+        end
         if score < bestScore then
             bestScore = score
             bestTarget = {
@@ -1451,7 +1501,7 @@ end
 _G.getAimbotTarget = getAimbotTarget
 getAimlockTarget = getAimbotTarget
 
--- Align character, FPS viewmodel, weapon handle, and muzzle/barrel toward aimPos
+
 local function alignMuzzlesAndViewmodel(container, aimPos)
     if not container or not aimPos then return end
     for _, inst in ipairs(container:GetDescendants()) do
@@ -1466,7 +1516,7 @@ local function alignMuzzlesAndViewmodel(container, aimPos)
             local n = inst.Name:lower()
             if n == "muzzle" or n == "barrel" or n == "firepoint" or n == "muzzlepoint" or n == "shootpoint" or n == "shootpart" or n == "bulletspawn" then
                 pcall(function()
-                    -- Direct CFrame alignment when part is anchored / CFrame-driven (e.g. FPS viewmodel) or adjust parent weld C0
+
                     if inst.Anchored then
                         inst.CFrame = CFrame.lookAt(inst.Position, aimPos)
                     end
@@ -1488,7 +1538,7 @@ local function applyWeaponAndCharacterFollow(aimPos)
     local char = LocalPlayer and LocalPlayer.Character
     local cam = workspace.CurrentCamera
 
-    -- 1. Align FPS Viewmodels inside CurrentCamera (e.g. Aero / Rivals / custom FPS rigs)
+
     if cam then
         pcall(function()
             for _, ch in ipairs(cam:GetChildren()) do
@@ -1496,7 +1546,7 @@ local function applyWeaponAndCharacterFollow(aimPos)
                     local pp = ch.PrimaryPart or ch:FindFirstChild("HumanoidRootPart") or ch:FindFirstChild("Handle") or ch:FindFirstChild("AimPart")
                     if pp and pp.Anchored then
                         local pivot = ch:GetPivot()
-                        -- Keep camera-relative viewmodel position, steer forward look axis cleanly onto aimPos
+
                         local dist = (aimPos - pivot.Position).Magnitude
                         if dist > 0.5 then
                             local targetRot = CFrame.lookAt(pivot.Position, aimPos)
@@ -1515,7 +1565,7 @@ local function applyWeaponAndCharacterFollow(aimPos)
     local hum = char:FindFirstChildOfClass("Humanoid")
     if not hrp or not hum or hum.Health <= 0 then return end
 
-    -- 2. Turn Character Root horizontally toward Target
+
     pcall(function()
         local hrpPos = hrp.Position
         local flatTarget = Vector3.new(aimPos.X, hrpPos.Y, aimPos.Z)
@@ -1524,7 +1574,7 @@ local function applyWeaponAndCharacterFollow(aimPos)
         end
     end)
 
-    -- 3. Aim UpperTorso (Waist) + RightShoulder + Muzzle Attachments/Welds on equipped Tool or weapon Model
+
     pcall(function()
         local upperTorso = char:FindFirstChild("UpperTorso")
         local waist = upperTorso and upperTorso:FindFirstChild("Waist")
@@ -1551,7 +1601,7 @@ local function applyWeaponAndCharacterFollow(aimPos)
         end
     end)
 
-    -- 4. Orient any Tool/Weapon Model Muzzles, Barrels, Grips & ToolGrips inside Character
+
     pcall(function()
         alignMuzzlesAndViewmodel(char, aimPos)
         local tool = char:FindFirstChildOfClass("Tool")
@@ -1575,14 +1625,14 @@ local function applyWeaponAndCharacterFollow(aimPos)
     end)
 end
 
--- Real metamethod hook for Silent Aim / Bullet Redirect (active when executor supports hookmetamethod)
+
 _G.PearlSilentHookInstalled = _G.PearlSilentHookInstalled or false
 local function ensureSilentAimHook()
     if _G.PearlSilentHookInstalled then return end
     local realHook = rawget(getfenv(0), "hookmetamethod") or hookmetamethod
     local realGetNamecall = rawget(getfenv(0), "getnamecallmethod") or getnamecallmethod
     local realCheckCaller = rawget(getfenv(0), "checkcaller") or checkcaller
-    -- Skip fallback stub defined by applyGlobalSolaraBypass
+
     if type(realHook) ~= "function" or type(realGetNamecall) ~= "function" then return end
     if _G.PearlSolaraPolyfillApplied and not _G.PearlHasRealHookMetamethod then return end
 
@@ -1703,6 +1753,9 @@ local function updateAimbotCamera()
         if valid and currentAimbotTarget.IsPlayer and teamCheck and isTeammate(currentAimbotTarget.Player) then
             valid = false
         end
+        if valid and currentAimbotTarget.IsPlayer and V and (V.AimIgnoreFriends ~= false) and getPlayerRelation(currentAimbotTarget.Player) == "Friend" then
+            valid = false
+        end
         if valid and not sticky then
             local p = getTargetPart(currentAimbotTarget.Character, _G.Aimlock_TargetPart or Aimlock_TargetPart)
             if not p then
@@ -1752,7 +1805,7 @@ local function updateAimbotCamera()
 
             local smooth = (V and V.AimSmoothness) or _G.Aimlock_Smoothness or Aimlock_Smoothness or 1
 
-            -- 1. Camera Lock (Hybrid or Camera mode)
+
             if aimMode == "Hybrid" or aimMode == "Camera" then
                 local targetCFrame = CFrame.lookAt(cam.CFrame.Position, aimPos)
                 if smooth <= 1 then
@@ -1765,7 +1818,7 @@ local function updateAimbotCamera()
                 end
             end
 
-            -- 2. Mouse Cursor Pull (fixes 3rd-person unlocked-mouse guns using Mouse.Hit / ViewportPointToRay, even on Solara)
+
             local isMouseCenterLocked = (UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter)
             local isFiring = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
             local needMousePull = (aimMode == "Mouse")
@@ -1785,7 +1838,7 @@ local function updateAimbotCamera()
                 end
             end
 
-            -- 3. Physical Character + Weapon Arm Rotation toward Target
+
             applyWeaponAndCharacterFollow(aimPos)
         end
     else
@@ -1798,7 +1851,7 @@ end
 pcall(function() RunService:UnbindFromRenderStep("PearlAimlock") end)
 pcall(function() RunService:UnbindFromRenderStep("PearlAimlockPre") end)
 pcall(function() RunService:UnbindFromRenderStep("PearlAimlockUpdate") end)
--- Pre-weapon lock right after Roblox CameraModule so FPS viewmodels read the locked camera on the SAME frame
+
 RunService:BindToRenderStep("PearlAimlockPre", Enum.RenderPriority.Camera.Value + 1, updateAimbotCamera)
 RunService:BindToRenderStep("PearlAimlockUpdate", Enum.RenderPriority.Last.Value, updateAimbotCamera)
 _G.PearlAimlockUpdate = updateAimbotCamera
@@ -1806,7 +1859,7 @@ _G.PearlAimlockUpdate = updateAimbotCamera
 if _G.PearlAimlockConn then pcall(function() _G.PearlAimlockConn:Disconnect() end) _G.PearlAimlockConn = nil end
 if _G.PearlAimWeaponConn then pcall(function() _G.PearlAimWeaponConn:Disconnect() end) _G.PearlAimWeaponConn = nil end
 
--- Backup post-camera sync for games modifying camera inside RenderStepped
+
 _G.PearlAimlockConn = RunService.RenderStepped:Connect(function()
     local isEnabled = (_G.Aimlock_Enabled or Aimlock_Enabled or (V and V.Aimlock))
     local isHeld = (_G.Aimlock_IsHeld or Aimlock_IsHeld)
@@ -1935,7 +1988,8 @@ Keybinds = {
     ReplayMovement = Enum.KeyCode.Unknown,
     VehicleFreeze = Enum.KeyCode.Unknown,
     VehicleDelete = Enum.KeyCode.Unknown,
-    VehicleInvisible = Enum.KeyCode.Unknown
+    VehicleInvisible = Enum.KeyCode.Unknown,
+    Panic = Enum.KeyCode.Unknown
 }
 
 KeybindCallbacks = {}
@@ -1948,12 +2002,17 @@ V.CustomFOV = false
 
 DefaultConfig = {
     KeyboardLayout = "AZERTY",
-    CurrentTheme = "Violet Void",
+    CurrentTheme = "Noël",
+    MenuStyle = "Noël", MenuMascot = true,
     RecordMovement = "Y", ReplayMovement = "O", MovementReplayNoclip = true, MovementReplaySpeed = 100,
-    Speed = 16, SpeedEnabled = false, SpeedMethod = "Humanoid", Jump = 50, JumpEnabled = false, 
+    Speed = 16, SpeedEnabled = false, SpeedMethod = "Humanoid", Jump = 50, JumpEnabled = false,
     WallClimb = false, AutoBhop = false, SuperJumpCharge = false, InfiniteStamina = false,
     Fly = false, FlySpeed = 150, DesyncFly = false, DesyncFlySpeed = 150,
     AntiRagdoll = false, Noclip = false, NoAnim = false, Invis = false, InfJump = false, AntiVoid = false, Godmode = false,
+    AntiTeleport = false, AntiTPThreshold = 55, PanicAction = "Unload + Reset",
+    FriendsList = {}, EnemiesList = {}, AimIgnoreFriends = true, AimPrioritizeEnemies = true,
+    ESPShowFriendsEnemies = true, ESPHideFriends = false, DamageIndicator = false,
+    JoinLeaveCustomUI = true, JoinLeaveNotifDuration = 5,
     InstInteract = false, InfRange = false,
     Aimlock = false, AimlockHold = false, AimAutoLock = false, AimSmoothness = 1, AimFOV = 150,
     AimWallcheck = true, AimTeamCheck = true, AimShowFOV = true, AimPrediction = true, AimPredStrength = 10,
@@ -1962,7 +2021,9 @@ DefaultConfig = {
     AimMode = "Hybrid", AimTargetPart = "Head",
     ESP = false, ESPSelf = false, ESPTeamCheck = false, ESPBox = false, ESPFilled = false, ESPName = false, ESPDist = false,
     ESPSkeleton = false, ESPHealth = false, ESPPV = false, ESPWeapon = false, ESPDropped = false, ESPTracerOrigin ="Bottom",
-    BulletTracers = false, OffScreenArrows = false, GrappleHook = false, SitAir = false,
+    BulletTracers = false, OffScreenArrows = false, ESPLookDir = false, GrappleHook = false, GrappleKey = "E", SitAir = false,
+    DropkickEnabled = false, DropkickKey = "K", DropkickPower = 1200, DropkickStyle = "Pied Retourné",
+    DoubleJump = false, DoubleJumpMax = 2, ForceJumpAllGames = false,
     FreecamTPTargetMode = "Ground", FreecamTPOnDisable = false, FreecamCharVisible = false,
     VehicleSpeed = 1, VehicleFly = false, VehicleFlySpeed = 150, VehicleNoclip = false, VehicleBoost = false, VehicleBoostMode = "Camera", VehicleJumpPower = 80, VehicleAutoJump = true, VehicleExplodeEnabled = false,
     Ghost = false,
@@ -1973,6 +2034,13 @@ DefaultConfig = {
     Force1st = false, Force3rd = false, UnlockZoom = false,
     FOV = 70,
     AntiAFK = false, Notif = true, Watermark = true,
+    SwimBoost = false, SwimSpeed = 60, ThirdPersonForce = false,
+    AimHighSpeedPred = true,
+    ESPLootFinder = false, ESPLagBadge = false, ESPProjectiles = false, ESPSpawns = false,
+    RemoteSpy = false, StatSpoof = false, AntiKick = false,
+    ACRemoteBlock = false, StateSpoof = false, HitboxSpoof = false, DisableACSignals = false, AntiErrorAC = false,
+    ESPMaxDist = 2000, ESPChams = false, ESPChamsOpacity = 50,
+    MenuClickSound = true, MenuSoundVolume = 18,
     BubblesEnabled = true, DimmerEnabled = true, DimmerOpacity = 80,
     XRay = false, XRayTransparency = 65, XRayKeepFloor = true, XRayHideDecals = true, XRayStyle = "Murs Propres"
 }
@@ -2143,6 +2211,67 @@ function applyImgbbAsset(imgLabel, fileName, url)
     end)
 end
 
+local PearlThemeB64Assets = {
+    hallow_mascot = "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",
+    summer_mascot = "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",
+    hallow_particle = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABHklEQVR42u2YSw6DMAxEmah7uP8pywnSTZEixMdJnBTKe0tqMfbgpJaHAQAAAAAAAACgkBjj2xATje+KHnoW5F24pOmsMEmqjDFrNjXg6CtsJVVrQK5eMwOs7bdOKm3tnQJ3fy/VdDWg9NylSe0VefC8WrPaAI8LZ0koxwBP3WIDvG7bJRnLDS9J3rrZBngmsGI0xMwthLeMeHUs/DKzSmpE8Po7uQvr+sLTJ9jgOVQ4nf+cuOo7gA7wHi3vcvbpAIsB/9IFR3X07oDZOa5tB1i7QNLUu1usmmcxwTMJowlz7ddfa3ZZiKQj8pmgYZweSw3I0bYYE37Rdvpy9qzHcdTQcVGak5jn3u/y2+Je+wgAAAAAAAAAAAAAAIBH8wGwH5udS1zYQwAAAABJRU5ErkJggg==",
+    summer_particle = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABQElEQVR42u2bSQ7DIAxFMeIIyf0PGO5AFt1UlRoShIckz9tO/Me3DY6aEkEQhGO01jbP389v34AcYfc9XYADAACAGNXfqw7gAAAAIM7pz6MO4AAABLv8WKcBDgAAAOINPyzrQHECvxy8Vi0XIsYOaKcXJiKPSoEr4kfeHxrAqBgLCDmqeCsIWbPiz1p8+8QWvgtot6/v7xeR1b0LdAQvCgzqQddY1R3g/RTnytrOAil3Fj0jXcpTBI+6o/Ry6QlALjng6MN3gjGtBtzFHaNdQJTPAYtWC5x1Dihau6DhjlmiTa/DM47DmlfjbJCbElW82XV4VITFUCQbVmmJJt5jJlijzQS9hqI1pReOxc+2MY12x4MRAAAgBoBeflvmPw4AgBOAfza3tj8OAAAA/AD85rtH/uMAAAAg8bc5toAgXh0760qdwc4iVDIAAAAASUVORK5CYII=",
+}
+
+local function pearlDecodeBase64(data)
+    local okExt, extRes = pcall(function()
+        if crypt and crypt.base64decode then return crypt.base64decode(data) end
+        if syn and syn.crypt and syn.crypt.base64 and syn.crypt.base64.decode then return syn.crypt.base64.decode(data) end
+        if base64 and base64.decode then return base64.decode(data) end
+        return nil
+    end)
+    if okExt and extRes and #extRes > 0 then return extRes end
+    local b = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    data = string.gsub(data, "[^" .. b .. "=]", "")
+    return (data:gsub(".", function(x)
+        if x == "=" then return "" end
+        local r, f = "", (b:find(x) - 1)
+        for i = 6, 1, -1 do r = r .. (f % 2 ^ i - f % 2 ^ (i - 1) > 0 and "1" or "0") end
+        return r
+    end):gsub("%d%d%d?%d?%d?%d?%d?%d?", function(x)
+        if #x ~= 8 then return "" end
+        local c = 0
+        for i = 1, 8 do c = c + (x:sub(i, i) == "1" and 2 ^ (8 - i) or 0) end
+        return string.char(c)
+    end))
+end
+
+function applyBase64Asset(imgLabel, fileName, b64)
+    if not imgLabel or not b64 or b64 == "" then return end
+    if PearlXmas.Cache[fileName] then
+        imgLabel.Image = PearlXmas.Cache[fileName]
+        return
+    end
+    local resolved = nil
+    pcall(function()
+        if getcustomasset and isfile and isfile(fileName) then
+            resolved = getcustomasset(fileName)
+        end
+    end)
+    if not resolved or resolved == "" then
+        pcall(function()
+            if writefile and getcustomasset then
+                local raw = pearlDecodeBase64(b64)
+                if raw and #raw > 0 then
+                    writefile(fileName, raw)
+                    if isfile and isfile(fileName) then
+                        resolved = getcustomasset(fileName)
+                    end
+                end
+            end
+        end)
+    end
+    if resolved and resolved ~= "" then
+        PearlXmas.Cache[fileName] = resolved
+        imgLabel.Image = resolved
+    end
+end
+
 ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "PearlUpdateUI"
 ScreenGui.ResetOnSpawn = false
@@ -2204,16 +2333,16 @@ BubblesContainer.Active = false
 BubblesContainer.Parent = ScreenGui
 
 bubbles = {}
-numBubbles = 40
+numBubbles = 20
 
 do
     local depthSpecs = {
-        { z = 1, minSz = 9,  maxSz = 14, minSpd = 0.020, maxSpd = 0.036, minTr = 0.56, maxTr = 0.72, sway = 0.008 }, -- Loin
-        { z = 2, minSz = 16, maxSz = 24, minSpd = 0.042, maxSpd = 0.068, minTr = 0.28, maxTr = 0.45, sway = 0.015 }, -- Milieu
-        { z = 3, minSz = 26, maxSz = 36, minSpd = 0.072, maxSpd = 0.100, minTr = 0.10, maxTr = 0.24, sway = 0.022 }, -- Proche
+        { z = 1, minSz = 9,  maxSz = 14, minSpd = 0.020, maxSpd = 0.036, minTr = 0.56, maxTr = 0.72, sway = 0.008 },
+        { z = 2, minSz = 16, maxSz = 24, minSpd = 0.042, maxSpd = 0.068, minTr = 0.28, maxTr = 0.45, sway = 0.015 },
+        { z = 3, minSz = 26, maxSz = 36, minSpd = 0.072, maxSpd = 0.100, minTr = 0.10, maxTr = 0.24, sway = 0.022 },
     }
     for i = 1, numBubbles do
-        local tier = (i <= 16) and depthSpecs[1] or ((i <= 32) and depthSpecs[2] or depthSpecs[3])
+        local tier = (i <= 8) and depthSpecs[1] or ((i <= 16) and depthSpecs[2] or depthSpecs[3])
         local flake = Instance.new("ImageLabel")
         local size = math.random(tier.minSz, tier.maxSz)
         flake.Size = UDim2.new(0, size, 0, size)
@@ -2239,6 +2368,7 @@ do
 
         local flakeData = {
             frame = flake,
+            origImgTr = flake.ImageTransparency,
             x = math.random(),
             y = math.random(),
             speed = tier.minSpd + math.random() * (tier.maxSpd - tier.minSpd),
@@ -2255,14 +2385,15 @@ end
 menuSound = nil
 
 function playClick()
+    if V and V.MenuClickSound == false then return end
     pcall(function()
         if not menuSound or not menuSound.Parent then
             menuSound = Instance.new("Sound")
             menuSound.SoundId = "rbxassetid://6895079853"
-            menuSound.Volume = 0.18
             menuSound.PlaybackSpeed = 1.15
             menuSound.Parent = game:GetService("SoundService")
         end
+        menuSound.Volume = ((V and V.MenuSoundVolume) or 18) / 100
         menuSound:Play()
     end)
 end
@@ -2286,11 +2417,409 @@ local Colors = {
 	Info = Color3.fromRGB(224, 48, 58)
 }
 
+local PearlThemeBindings = {}
+local function bindTheme(inst, prop, colorKey, condFn)
+	if not inst then return end
+	table.insert(PearlThemeBindings, { inst = inst, prop = prop, key = colorKey, cond = condFn })
+end
+
+local PearlMenuThemes = {
+	["Noël"] = {
+		label = "Noël (Défaut)",
+		desc = "Rouge festif, flocons de neige et Père Noël animé",
+		fxMode = "Noël",
+		wmIcon = "🎄",
+		dimmer = Color3.fromRGB(10, 6, 8),
+		colors = {
+			Background = Color3.fromRGB(10, 10, 14),
+			Card = Color3.fromRGB(17, 17, 24),
+			CardSub = Color3.fromRGB(24, 24, 34),
+			Border = Color3.fromRGB(34, 35, 48),
+			BorderActive = Color3.fromRGB(224, 48, 58),
+			Accent = Color3.fromRGB(224, 48, 58),
+			AccentDark = Color3.fromRGB(62, 16, 22),
+			AccentLight = Color3.fromRGB(255, 82, 92),
+			Text = Color3.fromRGB(235, 235, 242),
+			TextDim = Color3.fromRGB(130, 134, 152),
+			TextMuted = Color3.fromRGB(86, 86, 98),
+			Info = Color3.fromRGB(224, 48, 58),
+		}
+	},
+	["Normal"] = {
+		label = "Normal (Violet Classique)",
+		desc = "Le menu violet original, épuré et sans effets saisonniers",
+		fxMode = "None",
+		wmIcon = "🔮",
+		dimmer = Color3.fromRGB(8, 8, 14),
+		colors = {
+			Background = Color3.fromRGB(10, 10, 14),
+			Card = Color3.fromRGB(17, 17, 24),
+			CardSub = Color3.fromRGB(24, 24, 36),
+			Border = Color3.fromRGB(34, 35, 50),
+			BorderActive = Color3.fromRGB(124, 92, 255),
+			Accent = Color3.fromRGB(124, 92, 255),
+			AccentDark = Color3.fromRGB(45, 34, 86),
+			AccentLight = Color3.fromRGB(156, 130, 255),
+			Text = Color3.fromRGB(235, 235, 244),
+			TextDim = Color3.fromRGB(134, 136, 158),
+			TextMuted = Color3.fromRGB(88, 90, 108),
+			Info = Color3.fromRGB(124, 92, 255),
+		}
+	},
+	["Halloween"] = {
+		label = "Halloween (Horreur & Effets)",
+		desc = "Menu noir, accent orange & chauves-souris / mascotte horreur",
+		fxMode = "Halloween",
+		wmIcon = "🎃",
+		dimmer = Color3.fromRGB(10, 8, 12),
+		colors = {
+			Background = Color3.fromRGB(10, 10, 14),
+			Card = Color3.fromRGB(17, 17, 24),
+			CardSub = Color3.fromRGB(24, 24, 34),
+			Border = Color3.fromRGB(34, 35, 48),
+			BorderActive = Color3.fromRGB(255, 115, 24),
+			Accent = Color3.fromRGB(255, 115, 24),
+			AccentDark = Color3.fromRGB(64, 26, 12),
+			AccentLight = Color3.fromRGB(255, 160, 65),
+			Text = Color3.fromRGB(235, 235, 242),
+			TextDim = Color3.fromRGB(130, 134, 152),
+			TextMuted = Color3.fromRGB(86, 86, 98),
+			Info = Color3.fromRGB(255, 115, 24),
+		}
+	},
+	["Summer"] = {
+		label = "Summer / Été (Soleil & Effets)",
+		desc = "Menu noir, accent or solaire, particules et mascotte été",
+		fxMode = "Summer",
+		wmIcon = "☀️",
+		dimmer = Color3.fromRGB(8, 10, 14),
+		colors = {
+			Background = Color3.fromRGB(10, 10, 14),
+			Card = Color3.fromRGB(17, 17, 24),
+			CardSub = Color3.fromRGB(24, 24, 34),
+			Border = Color3.fromRGB(34, 35, 48),
+			BorderActive = Color3.fromRGB(255, 178, 36),
+			Accent = Color3.fromRGB(255, 178, 36),
+			AccentDark = Color3.fromRGB(66, 45, 12),
+			AccentLight = Color3.fromRGB(255, 212, 95),
+			Text = Color3.fromRGB(235, 235, 242),
+			TextDim = Color3.fromRGB(130, 134, 152),
+			TextMuted = Color3.fromRGB(86, 86, 98),
+			Info = Color3.fromRGB(255, 178, 36),
+		}
+	},
+	["Rouge Crimson"] = {
+		label = "Rouge Crimson",
+		desc = "Rouge intense pur, sans neige ni effets de Noël",
+		fxMode = "None",
+		wmIcon = "♦️",
+		dimmer = Color3.fromRGB(10, 6, 8),
+		colors = {
+			Background = Color3.fromRGB(10, 10, 14),
+			Card = Color3.fromRGB(17, 17, 24),
+			CardSub = Color3.fromRGB(26, 22, 28),
+			Border = Color3.fromRGB(44, 30, 36),
+			BorderActive = Color3.fromRGB(224, 48, 58),
+			Accent = Color3.fromRGB(224, 48, 58),
+			AccentDark = Color3.fromRGB(62, 16, 22),
+			AccentLight = Color3.fromRGB(255, 82, 92),
+			Text = Color3.fromRGB(235, 235, 242),
+			TextDim = Color3.fromRGB(145, 130, 136),
+			TextMuted = Color3.fromRGB(96, 84, 90),
+			Info = Color3.fromRGB(224, 48, 58),
+		}
+	},
+	["Bleu Cyber"] = {
+		label = "Bleu Cyber",
+		desc = "Bleu électrique néon, interface sobre et nette",
+		fxMode = "None",
+		wmIcon = "💠",
+		dimmer = Color3.fromRGB(6, 10, 16),
+		colors = {
+			Background = Color3.fromRGB(9, 11, 16),
+			Card = Color3.fromRGB(15, 18, 26),
+			CardSub = Color3.fromRGB(22, 28, 40),
+			Border = Color3.fromRGB(30, 42, 62),
+			BorderActive = Color3.fromRGB(48, 145, 255),
+			Accent = Color3.fromRGB(48, 145, 255),
+			AccentDark = Color3.fromRGB(16, 44, 82),
+			AccentLight = Color3.fromRGB(95, 180, 255),
+			Text = Color3.fromRGB(235, 240, 248),
+			TextDim = Color3.fromRGB(132, 148, 174),
+			TextMuted = Color3.fromRGB(86, 98, 120),
+			Info = Color3.fromRGB(48, 145, 255),
+		}
+	},
+	["Émeraude"] = {
+		label = "Émeraude",
+		desc = "Vert émeraude lumineux, contraste sombre",
+		fxMode = "None",
+		wmIcon = "❇️",
+		dimmer = Color3.fromRGB(6, 12, 9),
+		colors = {
+			Background = Color3.fromRGB(9, 13, 11),
+			Card = Color3.fromRGB(15, 22, 18),
+			CardSub = Color3.fromRGB(22, 32, 27),
+			Border = Color3.fromRGB(30, 48, 38),
+			BorderActive = Color3.fromRGB(45, 210, 120),
+			Accent = Color3.fromRGB(45, 210, 120),
+			AccentDark = Color3.fromRGB(14, 60, 36),
+			AccentLight = Color3.fromRGB(95, 240, 160),
+			Text = Color3.fromRGB(234, 245, 238),
+			TextDim = Color3.fromRGB(132, 160, 144),
+			TextMuted = Color3.fromRGB(84, 108, 94),
+			Info = Color3.fromRGB(45, 210, 120),
+		}
+	},
+	["Rose Sakura"] = {
+		label = "Rose Sakura",
+		desc = "Rose néon japonais, doux et contrasté",
+		fxMode = "None",
+		wmIcon = "🌸",
+		dimmer = Color3.fromRGB(14, 6, 12),
+		colors = {
+			Background = Color3.fromRGB(13, 10, 14),
+			Card = Color3.fromRGB(21, 16, 23),
+			CardSub = Color3.fromRGB(30, 22, 34),
+			Border = Color3.fromRGB(48, 32, 52),
+			BorderActive = Color3.fromRGB(245, 85, 165),
+			Accent = Color3.fromRGB(245, 85, 165),
+			AccentDark = Color3.fromRGB(72, 22, 50),
+			AccentLight = Color3.fromRGB(255, 135, 195),
+			Text = Color3.fromRGB(246, 236, 242),
+			TextDim = Color3.fromRGB(165, 136, 155),
+			TextMuted = Color3.fromRGB(110, 86, 102),
+			Info = Color3.fromRGB(245, 85, 165),
+		}
+	},
+	["Or Royal"] = {
+		label = "Or Royal",
+		desc = "Noir profond & or brillant",
+		fxMode = "None",
+		wmIcon = "👑",
+		dimmer = Color3.fromRGB(12, 10, 6),
+		colors = {
+			Background = Color3.fromRGB(12, 11, 9),
+			Card = Color3.fromRGB(20, 18, 15),
+			CardSub = Color3.fromRGB(29, 26, 20),
+			Border = Color3.fromRGB(48, 42, 30),
+			BorderActive = Color3.fromRGB(245, 185, 55),
+			Accent = Color3.fromRGB(245, 185, 55),
+			AccentDark = Color3.fromRGB(68, 48, 14),
+			AccentLight = Color3.fromRGB(255, 215, 105),
+			Text = Color3.fromRGB(246, 242, 232),
+			TextDim = Color3.fromRGB(166, 154, 128),
+			TextMuted = Color3.fromRGB(110, 100, 82),
+			Info = Color3.fromRGB(245, 185, 55),
+		}
+	},
+}
+
+local PearlActiveFxMode = "Noël"
+local PearlActiveWmIcon = "🎄"
+local PearlHalloweenMascot = nil
+local PearlHalloweenBat1 = nil
+local PearlHalloweenBat2 = nil
+local PearlHalloweenAura = nil
+local PearlSummerMascot = nil
+local PearlSummerRays = nil
+local PearlSummerAura = nil
+local PearlMenuStyleRefreshers = {}
+
+local function refreshBubblesForTheme(fxMode)
+	if not bubbles then return end
+	for i, b in ipairs(bubbles) do
+		local frame = b.frame
+		if frame and frame.Parent then
+			local emojiLbl = frame:FindFirstChild("ThemeEmoji")
+			if emojiLbl then emojiLbl:Destroy() end
+			if fxMode == "Noël" then
+				frame.ImageTransparency = b.origImgTr or 0.25
+				applyImgbbAsset(frame, "pearl_xmas_flake.png", PearlXmas.FlakeUrl)
+				local randCol = math.random()
+				if randCol > 0.35 then
+					frame.ImageColor3 = Color3.fromRGB(255, 255, 255)
+				elseif randCol > 0.15 then
+					frame.ImageColor3 = Color3.fromRGB(210, 242, 255)
+				elseif randCol > 0.07 then
+					frame.ImageColor3 = Color3.fromRGB(255, 212, 220)
+				else
+					frame.ImageColor3 = Color3.fromRGB(212, 255, 224)
+				end
+			elseif fxMode == "Halloween" then
+				frame.ImageTransparency = b.origImgTr or 0.22
+				applyBase64Asset(frame, "pearl_hallow_particle_v1.png", PearlThemeB64Assets.hallow_particle)
+				if i % 3 == 0 then
+					frame.ImageColor3 = Color3.fromRGB(255, 115, 24)
+				elseif i % 3 == 1 then
+					frame.ImageColor3 = Color3.fromRGB(175, 85, 255)
+				else
+					frame.ImageColor3 = Color3.fromRGB(230, 48, 70)
+				end
+			elseif fxMode == "Summer" then
+				frame.ImageTransparency = b.origImgTr or 0.20
+				applyBase64Asset(frame, "pearl_summer_particle_v1.png", PearlThemeB64Assets.summer_particle)
+				if i % 3 == 0 then
+					frame.ImageColor3 = Color3.fromRGB(255, 210, 65)
+				elseif i % 3 == 1 then
+					frame.ImageColor3 = Color3.fromRGB(70, 220, 255)
+				else
+					frame.ImageColor3 = Color3.fromRGB(255, 145, 95)
+				end
+			end
+		end
+	end
+end
+
+local function updateSeasonalMascotsVisibility()
+	local showMascot = (V == nil or V.MenuMascot ~= false) and menuOpen
+	local vpOpen = false
+	pcall(function()
+		if Panel then
+			local vpw = Panel:FindFirstChild("VisualPreviewWindow")
+			if vpw and vpw.Visible then vpOpen = true end
+		end
+	end)
+	local allow = showMascot and (not vpOpen)
+	if PearlXmas and PearlXmas.Santa then
+		PearlXmas.Santa.Visible = allow and (PearlActiveFxMode == "Noël")
+	end
+	if PearlHalloweenMascot then
+		PearlHalloweenMascot.Visible = allow and (PearlActiveFxMode == "Halloween")
+	end
+	if PearlSummerMascot then
+		PearlSummerMascot.Visible = allow and (PearlActiveFxMode == "Summer")
+	end
+	if BubblesContainer then
+		BubblesContainer.Visible = menuOpen and (V == nil or V.BubblesEnabled ~= false) and (PearlActiveFxMode ~= "None")
+	end
+end
+
+local function applyMenuStyle(styleName, silent)
+	local preset = PearlMenuThemes[styleName] or PearlMenuThemes["Noël"]
+	local resolvedName = PearlMenuThemes[styleName] and styleName or "Noël"
+	if V then
+		V.MenuStyle = resolvedName
+		V.CurrentTheme = resolvedName
+		V.AccentColor = preset.colors.Accent
+	end
+	CurrentTheme = resolvedName
+	PearlActiveFxMode = preset.fxMode
+	PearlActiveWmIcon = preset.wmIcon
+
+	for k, v in pairs(preset.colors) do
+		Colors[k] = v
+	end
+	if theme then
+		theme.panel = Colors.Background
+		theme.panel2 = Colors.Card
+		theme.card = Colors.Card
+		theme.cardHover = Colors.CardSub
+		theme.border = Colors.Border
+		theme.accent = Colors.Accent
+		theme.accent2 = Colors.AccentLight
+		theme.text = Colors.Text
+		theme.sub = Colors.TextDim
+		theme.textDim = Colors.TextDim
+	end
+	if BackgroundDimmer and preset.dimmer then
+		BackgroundDimmer.BackgroundColor3 = preset.dimmer
+	end
+
+	for idx = #PearlThemeBindings, 1, -1 do
+		local entry = PearlThemeBindings[idx]
+		if not entry.inst or not entry.inst.Parent then
+			table.remove(PearlThemeBindings, idx)
+		else
+			if not entry.cond or entry.cond(entry.inst) then
+				local targetCol = Colors[entry.key]
+				if targetCol then
+					pcall(function() entry.inst[entry.prop] = targetCol end)
+				end
+			end
+		end
+	end
+
+	if categories and railButtons then
+		for _, cat in ipairs(categories) do
+			local data = railButtons[cat.key]
+			if data and data.btn then
+				local isActive = (cat.key == currentCategory)
+				local icon = data.btn:FindFirstChildOfClass("ImageLabel")
+				data.btn.BackgroundColor3 = isActive and Colors.AccentDark or Colors.Background
+				data.btn.BackgroundTransparency = isActive and 0 or 1
+				if icon then
+					icon.ImageColor3 = isActive and Colors.Accent or Colors.Text
+					icon.ImageTransparency = isActive and 0 or 0.15
+				end
+			end
+		end
+	end
+
+	if panels then
+		for _, p in pairs(panels) do
+			if p and p.Parent then
+				p.ScrollBarImageColor3 = Colors.Accent
+			end
+		end
+	end
+
+	refreshBubblesForTheme(PearlActiveFxMode)
+	updateSeasonalMascotsVisibility()
+
+	for _, fn in ipairs(PearlMenuStyleRefreshers) do
+		pcall(fn, resolvedName)
+	end
+
+	if not silent then
+		notify("Menu Style", "Thème activé : " .. preset.label, Colors.Accent)
+	end
+end
+_G.PearlApplyMenuStyle = applyMenuStyle
+ConfigRegistry["MenuStyle"] = function(val)
+	if type(val) == "string" and PearlMenuThemes[val] then
+		applyMenuStyle(val, true)
+	end
+end
+
+function setAccentColor(col)
+	if not col then return end
+	Colors.Accent = col
+	Colors.BorderActive = col
+	Colors.AccentLight = col:Lerp(Color3.fromRGB(255, 255, 255), 0.25)
+	Colors.AccentDark = col:Lerp(Color3.fromRGB(10, 10, 14), 0.72)
+	Colors.Info = col
+	if theme then
+		theme.accent = col
+		theme.accent2 = Colors.AccentLight
+	end
+	for idx = #PearlThemeBindings, 1, -1 do
+		local entry = PearlThemeBindings[idx]
+		if entry.inst and entry.inst.Parent then
+			if (not entry.cond or entry.cond(entry.inst)) and Colors[entry.key] then
+				pcall(function() entry.inst[entry.prop] = Colors[entry.key] end)
+			end
+		end
+	end
+	if categories and railButtons then
+		for _, cat in ipairs(categories) do
+			local data = railButtons[cat.key]
+			if data and data.btn then
+				local isActive = (cat.key == currentCategory)
+				local icon = data.btn:FindFirstChildOfClass("ImageLabel")
+				data.btn.BackgroundColor3 = isActive and Colors.AccentDark or Colors.Background
+				if icon then icon.ImageColor3 = isActive and Colors.Accent or Colors.Text end
+			end
+		end
+	end
+end
+
 local CategoryIcons = {
 	Information = "rbxassetid://7733964719",
 	Movement = "rbxassetid://7733955740",
 	Me = "rbxassetid://7743875962",
 	Protection = "rbxassetid://7734056608",
+	Bypass = "rbxassetid://7733965386",
 	ESP = "rbxassetid://7733774602",
 	Aim = "rbxassetid://7733765307",
 	Teleport = "rbxassetid://7733919198",
@@ -2299,9 +2828,9 @@ local CategoryIcons = {
 	Vehicle = "rbxassetid://7733708835",
 	Fun = "rbxassetid://7733955511",
 	Settings = "rbxassetid://7734053495",
+	Menu = "rbxassetid://7733992358",
 	Config = "rbxassetid://7743868936",
 	Code = "rbxassetid://7733749837",
-	Chat = "rbxassetid://7733771472",
 	Spy = "rbxassetid://7733774602"
 }
 
@@ -2337,6 +2866,8 @@ do
     WmStroke.Thickness = 1
     WmStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
     WmStroke.Parent = Watermark
+    bindTheme(Watermark, "BackgroundColor3", "Background")
+    bindTheme(WmStroke, "Color", "Border")
 
     local wmBar = Instance.new("Frame")
     wmBar.Name = "AccentBar"
@@ -2346,6 +2877,7 @@ do
     wmBar.BorderSizePixel = 0
     wmBar.ZIndex = 101
     wmBar.Parent = Watermark
+    bindTheme(wmBar, "BackgroundColor3", "Accent")
 
     local WmBarCorner = Instance.new("UICorner")
     WmBarCorner.CornerRadius = UDim.new(0, 2)
@@ -2373,7 +2905,7 @@ WmPadding.PaddingLeft = UDim.new(0, 6)
 WmPadding.PaddingRight = UDim.new(0, 12)
 WmPadding.Parent = Watermark
 
--- Petit menu d'affichage des joueurs connectes dans le serveur
+
 local WatermarkPlayerCard = Instance.new("Frame")
 WatermarkPlayerCard.Name = "WatermarkPlayerCard"
 WatermarkPlayerCard.Size = UDim2.new(0, 0, 0, 24)
@@ -2394,6 +2926,8 @@ do
     WmPlayerStroke.Thickness = 1
     WmPlayerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
     WmPlayerStroke.Parent = WatermarkPlayerCard
+    bindTheme(WatermarkPlayerCard, "BackgroundColor3", "Background")
+    bindTheme(WmPlayerStroke, "Color", "BorderActive")
 
     local WmPlayerBar = Instance.new("Frame")
     WmPlayerBar.Name = "AccentBar"
@@ -2403,6 +2937,7 @@ do
     WmPlayerBar.BorderSizePixel = 0
     WmPlayerBar.ZIndex = 101
     WmPlayerBar.Parent = WatermarkPlayerCard
+    bindTheme(WmPlayerBar, "BackgroundColor3", "AccentLight")
 
     local WmPlayerBarCorner = Instance.new("UICorner")
     WmPlayerBarCorner.CornerRadius = UDim.new(0, 2)
@@ -2417,6 +2952,7 @@ do
     PlayerIcon.ImageColor3 = Colors.AccentLight
     PlayerIcon.ZIndex = 101
     PlayerIcon.Parent = WatermarkPlayerCard
+    bindTheme(PlayerIcon, "ImageColor3", "AccentLight")
 end
 
 local PlayerCountText = Instance.new("TextLabel")
@@ -2498,11 +3034,12 @@ end)
 local lastFpsTime = tick()
 local fpsFrames = 0
 RunService.RenderStepped:Connect(function()
+	if not Watermark or not Watermark.Visible then return end
 	fpsFrames = fpsFrames + 1
 	local now = tick()
-	if now - lastFpsTime >= 0.25 then
+	if now - lastFpsTime >= 0.35 then
 		local curFps = math.floor(fpsFrames / (now - lastFpsTime))
-		WatermarkText.Text = "🎄 Pearl HUB | " .. (LocalPlayer and LocalPlayer.Name or "user") .. " | " .. curFps .. " FPS"
+		WatermarkText.Text = (PearlActiveWmIcon or "🎄") .. " Pearl HUB | " .. (LocalPlayer and LocalPlayer.Name or "user") .. " | " .. curFps .. " FPS"
 		if updateWatermarkPlayerCount then updateWatermarkPlayerCount() end
 		fpsFrames = 0
 		lastFpsTime = now
@@ -2544,7 +3081,7 @@ function notify(title, text, color)
 
 	local notifColor = color or (theme and theme.accent) or Color3.fromRGB(224, 48, 58)
 
-	-- Cap maximum active notifications on screen to 5
+
 	if #activeNotifCards >= 5 then
 		local oldest = table.remove(activeNotifCards, 1)
 		if oldest and oldest.dismiss then
@@ -2588,7 +3125,7 @@ function notify(title, text, color)
 	CardGrad.Rotation = 45
 	CardGrad.Parent = Card
 
-	-- Left Glowing Accent Pill
+
 	local LeftPill = Instance.new("Frame")
 	LeftPill.Name = "LeftPill"
 	LeftPill.Size = UDim2.new(0, 3.5, 0.65, 0)
@@ -2603,7 +3140,7 @@ function notify(title, text, color)
 	pillCorner.CornerRadius = UDim.new(1, 0)
 	pillCorner.Parent = LeftPill
 
-	-- Icon Container
+
 	local IconBox = Instance.new("Frame")
 	IconBox.Name = "IconBox"
 	IconBox.Size = UDim2.new(0, 34, 0, 34)
@@ -2623,7 +3160,7 @@ function notify(title, text, color)
 	ibStroke.Transparency = 1
 	ibStroke.Parent = IconBox
 
-	-- Category icon selector matching left navigation rail
+
 	local iconId = nil
 	if CategoryIcons and CategoryIcons[title] then
 		iconId = CategoryIcons[title]
@@ -2673,7 +3210,7 @@ function notify(title, text, color)
 	Icon.ZIndex = 503
 	Icon.Parent = IconBox
 
-	-- Title Label
+
 	local TitleLabel = Instance.new("TextLabel")
 	TitleLabel.Name = "TitleLabel"
 	TitleLabel.Size = UDim2.new(1, -95, 0, 18)
@@ -2689,7 +3226,7 @@ function notify(title, text, color)
 	TitleLabel.ZIndex = 502
 	TitleLabel.Parent = Card
 
-	-- Message Label
+
 	local MessageLabel = Instance.new("TextLabel")
 	MessageLabel.Name = "MessageLabel"
 	MessageLabel.Size = UDim2.new(1, -90, 0, cardHeight > 64 and 34 or 22)
@@ -2706,7 +3243,7 @@ function notify(title, text, color)
 	MessageLabel.ZIndex = 502
 	MessageLabel.Parent = Card
 
-	-- Close Button
+
 	local CloseBtn = Instance.new("TextButton")
 	CloseBtn.Name = "CloseBtn"
 	CloseBtn.Size = UDim2.new(0, 20, 0, 20)
@@ -2720,7 +3257,7 @@ function notify(title, text, color)
 	CloseBtn.ZIndex = 504
 	CloseBtn.Parent = Card
 
-	-- Progress Bar
+
 	local ProgressBarBg = Instance.new("Frame")
 	ProgressBarBg.Name = "ProgressBarBg"
 	ProgressBarBg.Size = UDim2.new(1, -24, 0, 2)
@@ -2757,7 +3294,7 @@ function notify(title, text, color)
 	local notifEntry = {card = Card, dismissed = false}
 	table.insert(activeNotifCards, notifEntry)
 
-	-- Audio Feedback
+
 	pcall(function()
 		local sound = Instance.new("Sound")
 		sound.SoundId = "rbxassetid://6895079853"
@@ -2767,7 +3304,7 @@ function notify(title, text, color)
 		game:GetService("Debris"):AddItem(sound, 1.5)
 	end)
 
-	-- Entrance Animation (Fluid Slide & Bouncy Pop)
+
 	local enterDuration = 0.38
 	CreateTween(Card, {Position = UDim2.new(0, 0, 0, 0), BackgroundTransparency = 0.04}, enterDuration, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 	CreateTween(CardScale, {Scale = 1}, enterDuration, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
@@ -2781,7 +3318,7 @@ function notify(title, text, color)
 	CreateTween(CloseBtn, {TextTransparency = 0.4}, 0.25)
 	CreateTween(ProgressBarBg, {BackgroundTransparency = 0.5}, 0.25)
 
-	-- Progress bar timer shrink
+
 	CreateTween(ProgressBar, {Size = UDim2.new(0, 0, 1, 0)}, 3.2, Enum.EasingStyle.Linear)
 
 	local isHovered = false
@@ -2789,7 +3326,7 @@ function notify(title, text, color)
 		if notifEntry.dismissed then return end
 		notifEntry.dismissed = true
 
-		-- Remove from active list
+
 		for idx, entry in ipairs(activeNotifCards) do
 			if entry == notifEntry then
 				table.remove(activeNotifCards, idx)
@@ -2815,7 +3352,7 @@ function notify(title, text, color)
 		CreateTween(ProgressBarBg, {BackgroundTransparency = 1}, 0.2)
 
 		exitTween.Completed:Connect(function()
-			-- Smooth vertical collapse so cards below glide up
+
 			local collapseTween = CreateTween(Card, {Size = UDim2.new(1, 0, 0, 0)}, 0.18, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
 			collapseTween.Completed:Connect(function()
 				Card:Destroy()
@@ -2824,7 +3361,7 @@ function notify(title, text, color)
 	end
 	notifEntry.dismiss = dismissNotif
 
-	-- Interactivity (Hover Effect)
+
 	Card.MouseEnter:Connect(function()
 		isHovered = true
 		CreateTween(UIStroke, {Transparency = 0.1, Color = Color3.fromRGB(175, 145, 255)}, 0.15)
@@ -2846,7 +3383,7 @@ function notify(title, text, color)
 	end)
 	CloseBtn.MouseButton1Click:Connect(dismissNotif)
 
-	-- Auto dismiss after 3.2s (pauses if mouse is hovering)
+
 	task.delay(3.2, function()
 		while isHovered and not notifEntry.dismissed do
 			task.wait(0.25)
@@ -2900,6 +3437,8 @@ do
     SidebarStroke.Color = Colors.Border
     SidebarStroke.Thickness = 1.2
     SidebarStroke.Parent = Sidebar
+    bindTheme(Sidebar, "BackgroundColor3", "Background")
+    bindTheme(SidebarStroke, "Color", "Border")
 end
 
 do
@@ -3003,6 +3542,8 @@ do
     TopBarStroke.Color = Colors.Border
     TopBarStroke.Thickness = 1.2
     TopBarStroke.Parent = TopBar
+    bindTheme(TopBar, "BackgroundColor3", "Background")
+    bindTheme(TopBarStroke, "Color", "Border")
 end
 
 PanelHeader = TopBar
@@ -3124,7 +3665,7 @@ task.spawn(function()
 	end
 end)
 
--- BARRE DE RECHERCHE D'OPTIONS (Placee directement a gauche de l'avatar)
+
 SearchContainer = Instance.new("Frame")
 SearchContainer.Name = "SearchContainer"
 SearchContainer.Size = UDim2.new(0, 210, 0, 32)
@@ -3247,7 +3788,7 @@ SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
 	end
 end)
 
--- UserTooltip positionne proprement sous l'avatar pour ne pas gener la recherche
+
 local UserTooltip = Instance.new("Frame")
 UserTooltip.Name = "UserTooltip"
 UserTooltip.Size = UDim2.new(0, 140, 0, 28)
@@ -3321,8 +3862,10 @@ do
     ContentAreaStroke.Color = Colors.Border
     ContentAreaStroke.Thickness = 1.2
     ContentAreaStroke.Parent = ContentArea
+    bindTheme(ContentArea, "BackgroundColor3", "Background")
+    bindTheme(ContentAreaStroke, "Color", "Border")
 
-    -- Pere Noel qui sort du cote droit du menu et salue joyeusement
+
     local SantaImg = Instance.new("ImageLabel")
     SantaImg.Name = "PearlXmasSanta"
     SantaImg.AnchorPoint = Vector2.new(0, 1)
@@ -3336,6 +3879,38 @@ do
     SantaImg.Parent = Panel
     applyImgbbAsset(SantaImg, "pearl_xmas_santa.png", PearlXmas.SantaUrl)
     PearlXmas.Santa = SantaImg
+
+
+    local HallowImg = Instance.new("ImageLabel")
+    HallowImg.Name = "PearlHalloweenMascot"
+    HallowImg.AnchorPoint = Vector2.new(0, 1)
+    HallowImg.Size = UDim2.new(0, 168, 0, 188)
+    HallowImg.Position = UDim2.new(1, -24, 1, -46)
+    HallowImg.BackgroundTransparency = 1
+    HallowImg.ScaleType = Enum.ScaleType.Fit
+    HallowImg.ImageTransparency = 0
+    HallowImg.ZIndex = 4
+    HallowImg.Active = false
+    HallowImg.Visible = false
+    HallowImg.Parent = Panel
+    applyBase64Asset(HallowImg, "pearl_hallow_mascot_v2.png", PearlThemeB64Assets.hallow_mascot)
+    PearlHalloweenMascot = HallowImg
+
+
+    local SummerImg = Instance.new("ImageLabel")
+    SummerImg.Name = "PearlSummerMascot"
+    SummerImg.AnchorPoint = Vector2.new(0, 1)
+    SummerImg.Size = UDim2.new(0, 152, 0, 188)
+    SummerImg.Position = UDim2.new(1, -24, 1, -46)
+    SummerImg.BackgroundTransparency = 1
+    SummerImg.ScaleType = Enum.ScaleType.Fit
+    SummerImg.ImageTransparency = 0
+    SummerImg.ZIndex = 4
+    SummerImg.Active = false
+    SummerImg.Visible = false
+    SummerImg.Parent = Panel
+    applyBase64Asset(SummerImg, "pearl_summer_mascot_v2.png", PearlThemeB64Assets.summer_mascot)
+    PearlSummerMascot = SummerImg
 end
 
 panels = {}
@@ -3518,7 +4093,7 @@ function createCard(parent, order, height)
 	local card = Instance.new("Frame")
 	card.Size = UDim2.new(1, 0, 0, height or 46)
 	card.BackgroundColor3 = Colors.Card
-	card.BackgroundTransparency = 0.24
+	card.BackgroundTransparency = 0.14
 	card.BorderSizePixel = 0
 	local assignedOrder = (order and order > 0) and order or getNextLayoutOrder(parent)
 	card.LayoutOrder = assignedOrder
@@ -3530,25 +4105,20 @@ function createCard(parent, order, height)
 	cardCorner.CornerRadius = UDim.new(0, 10)
 	cardCorner.Parent = card
 
-	local cardGrad = Instance.new("UIGradient")
-	cardGrad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 248, 248)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(210, 225, 215))
-	})
-	cardGrad.Rotation = 90
-	cardGrad.Parent = card
-
 	local cardStroke = Instance.new("UIStroke")
 	cardStroke.Color = Colors.Border
 	cardStroke.Thickness = 1
 	cardStroke.Parent = card
 
+	bindTheme(card, "BackgroundColor3", "Card")
+	bindTheme(cardStroke, "Color", "Border")
+
 	card.MouseEnter:Connect(function()
-		CreateTween(card, {BackgroundColor3 = Colors.CardSub, BackgroundTransparency = 0.10}, 0.15)
+		CreateTween(card, {BackgroundColor3 = Colors.CardSub, BackgroundTransparency = 0.06}, 0.15)
 		CreateTween(cardStroke, {Color = Colors.BorderActive}, 0.15)
 	end)
 	card.MouseLeave:Connect(function()
-		CreateTween(card, {BackgroundColor3 = Colors.Card, BackgroundTransparency = 0.24}, 0.15)
+		CreateTween(card, {BackgroundColor3 = Colors.Card, BackgroundTransparency = 0.14}, 0.15)
 		CreateTween(cardStroke, {Color = Colors.Border}, 0.15)
 	end)
 
@@ -3590,6 +4160,7 @@ function createSectionHeader(parent, title, order)
 	lbl.Font = Enum.Font.GothamBold
 	lbl.TextSize = 12
 	lbl.Parent = TitleContainer
+	bindTheme(lbl, "TextColor3", "Accent")
 
 	local HelpIcon = Instance.new("ImageLabel")
 	HelpIcon.Size = UDim2.new(0, 13, 0, 13)
@@ -3597,6 +4168,7 @@ function createSectionHeader(parent, title, order)
 	HelpIcon.Image = "rbxassetid://7733956210"
 	HelpIcon.ImageColor3 = Colors.Accent
 	HelpIcon.Parent = TitleContainer
+	bindTheme(HelpIcon, "ImageColor3", "Accent")
 
 	return header
 end
@@ -3697,14 +4269,15 @@ categories = {
 	{ key = "Movement", title = "Movement" },
 	{ key = "Me", title = "Me" },
 	{ key = "Protection", title = "Protection" },
+	{ key = "Bypass", title = "Bypass" },
 	{ key = "ESP", title = "ESP" },
 	{ key = "Aim", title = "Aim" },
 	{ key = "Teleport", title = "Teleport" },
 	{ key = "Joueur", title = "Joueur" },
-	{ key = "Chat", title = "Chat" },
 	{ key = "Server", title = "Server" },
 	{ key = "Vehicle", title = "Vehicle" },
 	{ key = "Fun", title = "Fun" },
+	{ key = "Menu", title = "Menu" },
 	{ key = "Settings", title = "Settings" },
 	{ key = "Config", title = "Config" },
 	{ key = "Code", title = "Code" },
@@ -4494,7 +5067,9 @@ local function initVisualPreview()
 	setVisualPreviewVisible = function(visible)
 		if VP.active == visible then return end
 		VP.active = visible
-		if PearlXmas and PearlXmas.Santa then
+		if updateSeasonalMascotsVisibility then
+			updateSeasonalMascotsVisibility()
+		elseif PearlXmas and PearlXmas.Santa then
 			PearlXmas.Santa.Visible = not visible
 		end
 		if visible then
@@ -4646,9 +5221,13 @@ local function initVisualPreview()
 		end
 	end
 
+	local lastVpTick = 0
 	RunService.RenderStepped:Connect(function()
 		if not VP.Window or not VP.Window.Parent then return end
-		if not VP.active or not VP.Window.Visible then return end
+		if not VP.active or not VP.Window.Visible or not Panel or not Panel.Visible then return end
+		local nowVp = tick()
+		if nowVp - lastVpTick < 0.033 then return end
+		lastVpTick = nowVp
 		if not VP.model or not VP.root or not VP.model.Parent then
 			setupPreviewCharacter()
 			if not VP.model or not VP.root then return end
@@ -4719,6 +5298,8 @@ local function initVisualPreview()
 			corner = (V and V.ESPCornerBox) == true,
 			filled = (V and V.ESPFilled) == true,
 			glow = (V and V.ESPGlow) == true,
+			chams = (V and V.ESPChams) == true,
+			lag = (V and V.ESPLagBadge) == true,
 			health = (V and V.ESPHealth) == true,
 			pv = (V and V.ESPPV == true) or (HealthPV_Enabled == true),
 			name = (V and V.ESPName) == true,
@@ -4736,7 +5317,7 @@ local function initVisualPreview()
 		VP.StatusLabel.Text = f.esp and "ESP ON" or "ESP OFF"
 		VP.StatusLabel.TextColor3 = f.esp and Color3.fromRGB(80, 225, 125) or Color3.fromRGB(110, 110, 130)
 
-		local hasBoxEl = f.box or f.corner or f.filled or f.health or f.pv or f.name or f.dist or f.weapon or f.bfLevel or f.bfFruit
+		local hasBoxEl = f.box or f.corner or f.filled or f.health or f.pv or f.name or f.lag or f.dist or f.weapon or f.bfLevel or f.bfFruit
 		VP.BoxFrame.Visible = hasBoxEl
 		if hasBoxEl then
 			VP.BoxFrame.Position = UDim2.fromScale(bMinU, bMinV)
@@ -4782,10 +5363,10 @@ local function initVisualPreview()
 				end
 			end
 
-			VP.NameLabel.Visible = f.name
-			if f.name then
-				VP.NameLabel.Text = tostring(LocalPlayer.Name)
-				VP.NameLabel.TextColor3 = curColor
+			VP.NameLabel.Visible = f.name or f.lag
+			if f.name or f.lag then
+				VP.NameLabel.Text = (f.lag and "[LAG/TP] " or "") .. (f.name and tostring(LocalPlayer.Name) or "Ping/Lag")
+				VP.NameLabel.TextColor3 = f.lag and Color3.fromRGB(255, 190, 50) or curColor
 				VP.NameLabel.Position = UDim2.new(0.5, 0, 0, -19)
 			end
 
@@ -4826,19 +5407,24 @@ local function initVisualPreview()
 			end
 		end
 
-		VP.GlowAura.Visible = f.glow
-		if f.glow then
+		local chamsOp = (V and V.ESPChamsOpacity or 50) / 100
+		local showHighlightFx = f.glow or f.chams
+		VP.GlowAura.Visible = showHighlightFx
+		if showHighlightFx then
 			VP.GlowAura.Position = UDim2.fromScale(bMinU - 0.06, bMinV - 0.05)
 			VP.GlowAura.Size = UDim2.fromScale(bW + 0.12, bH + 0.10)
 			VP.GlowAura.ImageColor3 = curColor
+			VP.GlowAura.ImageTransparency = f.chams and math.clamp(1 - chamsOp * 0.75, 0.25, 0.85) or 0.35
 		end
 
-		if VP.lastGlow ~= f.glow or VP.lastGlowCol ~= curColor then
-			VP.lastGlow = f.glow
+		if VP.lastGlow ~= showHighlightFx or VP.lastGlowCol ~= curColor or VP.lastChamsOp ~= chamsOp or VP.lastChams ~= f.chams then
+			VP.lastGlow = showHighlightFx
 			VP.lastGlowCol = curColor
+			VP.lastChamsOp = chamsOp
+			VP.lastChams = f.chams
 			for _, sp in ipairs(VP.glowParts) do
 				if sp and sp.Parent then
-					sp.Transparency = f.glow and 0 or 1
+					sp.Transparency = f.chams and math.clamp(1 - chamsOp, 0.08, 0.92) or (f.glow and 0 or 1)
 					sp.Color = curColor
 					local sm = sp:FindFirstChildOfClass("SpecialMesh")
 					if sm then
@@ -4942,9 +5528,6 @@ function switchCategory(key)
 			CreateTween(p, {Position = UDim2.new(0, 12, 0, 12)}, 0.25, Enum.EasingStyle.Quart)
 			if key == "Joueur" and _G.refreshPlayerList then
 				pcall(_G.refreshPlayerList)
-			end
-			if key == "Chat" and _G.onPearlChatOpened then
-				pcall(_G.onPearlChatOpened)
 			end
 		else
 			p.Visible = false
@@ -5093,6 +5676,7 @@ function createToggle(name, default, callback, parent, configKey)
 	end
 
 	local function updateBoxVisual(val)
+		pcall(function() btn:SetAttribute("PearlToggleState", val and true or false) end)
 		if val then
 			btn.Text = "✓"
 			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(42, 185, 92)}, 0.2)
@@ -5100,21 +5684,31 @@ function createToggle(name, default, callback, parent, configKey)
 			CreateTween(title, {TextColor3 = Colors.Text}, 0.2)
 		else
 			btn.Text = ""
-			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(28, 19, 22)}, 0.2)
+			CreateTween(btn, {BackgroundColor3 = Colors.CardSub}, 0.2)
 			CreateTween(bStroke, {Color = Colors.Border}, 0.2)
 			CreateTween(title, {TextColor3 = Colors.TextDim}, 0.2)
 		end
 	end
 
+	bindTheme(btn, "BackgroundColor3", "CardSub", function(el) return el:GetAttribute("PearlToggleState") ~= true end)
+	bindTheme(bStroke, "Color", "AccentLight", function() return btn:GetAttribute("PearlToggleState") == true end)
+	bindTheme(bStroke, "Color", "Border", function() return btn:GetAttribute("PearlToggleState") ~= true end)
+	bindTheme(title, "TextColor3", "Text", function() return btn:GetAttribute("PearlToggleState") == true end)
+	bindTheme(title, "TextColor3", "TextDim", function() return btn:GetAttribute("PearlToggleState") ~= true end)
+
 	updateBoxVisual(enabled)
 
-	local function setToggleState(value)
-		enabled = (value == true)
+	local function setToggleState(value, forceCallback)
+		local nextVal = (value == true)
+		local changed = (enabled ~= nextVal)
+		enabled = nextVal
 		if configKey then V[configKey] = enabled end
 		updateBoxVisual(enabled)
-		local ok, err = pcall(callback, enabled)
-		if _G.reportOptionResult then
-			_G.reportOptionResult(name, ok, err)
+		if changed or forceCallback then
+			local ok, err = pcall(callback, enabled)
+			if _G.reportOptionResult then
+				_G.reportOptionResult(name, ok, err)
+			end
 		end
 	end
 
@@ -5237,6 +5831,13 @@ function createSlider(name, min, max, default, callback, parent, configKey)
 	thumbGlow.Thickness = 2
 	thumbGlow.Parent = thumb
 
+	bindTheme(fill, "BackgroundColor3", "Accent")
+	bindTheme(thumb, "BackgroundColor3", "Accent")
+	bindTheme(thumbGlow, "Color", "AccentDark")
+	bindTheme(title, "TextColor3", "Text")
+	bindTheme(valLbl, "TextColor3", "Text")
+	bindTheme(valStroke, "Color", "Border")
+
 	local function updateFromX(x)
 		local trackPos = track.AbsolutePosition.X
 		local trackWidth = track.AbsoluteSize.X
@@ -5297,7 +5898,7 @@ function createButton(name, callback, parent, customBtnText, isDanger)
 	local btn = Instance.new("TextButton")
 	btn.Size = UDim2.new(0, 72, 0, 26)
 	btn.Position = UDim2.new(1, -84, 0.5, -13)
-	btn.BackgroundColor3 = isUnload and Color3.fromRGB(42, 18, 22) or Color3.fromRGB(24, 24, 28)
+	btn.BackgroundColor3 = isUnload and Color3.fromRGB(42, 18, 22) or Colors.CardSub
 	btn.BorderSizePixel = 0
 	btn.Text = btnLabel
 	btn.TextColor3 = isUnload and Color3.fromRGB(255, 75, 75) or Colors.Text
@@ -5320,12 +5921,19 @@ function createButton(name, callback, parent, customBtnText, isDanger)
 	bStroke.Thickness = 1
 	bStroke.Parent = btn
 
+	bindTheme(title, "TextColor3", "Text")
+	if not isUnload then
+		bindTheme(btn, "BackgroundColor3", "CardSub")
+		bindTheme(btn, "TextColor3", "Text")
+		bindTheme(bStroke, "Color", "Border")
+	end
+
 	btn.MouseEnter:Connect(function()
 		CreateTween(btnScale, {Scale = 1.04}, 0.15)
 		if isUnload then
 			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(215, 45, 55), TextColor3 = Color3.fromRGB(255, 255, 255)}, 0.15)
 		else
-			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(32, 32, 40)}, 0.15)
+			CreateTween(btn, {BackgroundColor3 = Colors.AccentDark}, 0.15)
 			CreateTween(bStroke, {Color = Colors.BorderActive}, 0.15)
 		end
 	end)
@@ -5334,7 +5942,7 @@ function createButton(name, callback, parent, customBtnText, isDanger)
 		if isUnload then
 			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(42, 18, 22), TextColor3 = Color3.fromRGB(255, 75, 75)}, 0.15)
 		else
-			CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(24, 24, 28)}, 0.15)
+			CreateTween(btn, {BackgroundColor3 = Colors.CardSub}, 0.15)
 			CreateTween(bStroke, {Color = Colors.Border}, 0.15)
 		end
 	end)
@@ -5344,7 +5952,7 @@ function createButton(name, callback, parent, customBtnText, isDanger)
 	end)
 	btn.MouseButton1Up:Connect(function()
 		CreateTween(btnScale, {Scale = 1.04}, 0.15, Enum.EasingStyle.Back)
-		CreateTween(btn, {BackgroundColor3 = Color3.fromRGB(32, 32, 40)}, 0.15)
+		CreateTween(btn, {BackgroundColor3 = Colors.CardSub}, 0.15)
 		pcall(function() GuiService.SelectedObject = nil end)
 		playClick()
 		if callback then
@@ -5373,6 +5981,7 @@ function createLabel(text, parent)
 	pcall(function() Label:SetAttribute("NebulaOrigOrder", assignedOrder) end)
 	Label.ZIndex = 8
 	Label.Parent = parent
+	bindTheme(Label, "TextColor3", "TextMuted")
 	return Label
 end
 
@@ -5406,8 +6015,11 @@ function toggleMenu(forceState)
 		if currentCategory == "ESP" then
 			setVisualPreviewVisible(true)
 		end
-		if BubblesContainer and V and V.BubblesEnabled then
-			BubblesContainer.Visible = true
+		if BubblesContainer then
+			BubblesContainer.Visible = (V == nil or V.BubblesEnabled ~= false) and (PearlActiveFxMode ~= "None")
+		end
+		if updateSeasonalMascotsVisibility then
+			updateSeasonalMascotsVisibility()
 		end
 		if BackgroundDimmer then
 			if V and (V.DimmerEnabled ~= false) then
@@ -5509,21 +6121,43 @@ dragConn = UserInputService.InputChanged:Connect(function(input)
 	end
 end)
 
+local bubbleDtAccum = 0
 bubbleRenderConn = RunService.RenderStepped:Connect(function(dt)
+	if not menuOpen or not Panel or not Panel.Visible then return end
+	bubbleDtAccum = bubbleDtAccum + dt
+	if bubbleDtAccum < 0.033 then return end
+	local stepDt = bubbleDtAccum
+	bubbleDtAccum = 0
 	local t = tick()
 	if BubblesContainer and BubblesContainer.Visible then
-		for _, b in ipairs(bubbles) do
-			b.y = b.y + b.speed * dt
-			if b.y > 1.06 then
-				b.y = -0.06
-				b.x = math.random()
+		for idxB, b in ipairs(bubbles) do
+			if PearlActiveFxMode == "Summer" then
+				b.y = b.y - b.speed * stepDt
+				if b.y < -0.06 then
+					b.y = 1.06
+					b.x = math.random()
+				end
+			else
+				b.y = b.y + b.speed * stepDt
+				if b.y > 1.06 then
+					b.y = -0.06
+					b.x = math.random()
+				end
 			end
 			local curX = b.x + math.sin(t * b.swaySpeed + b.offset) * b.swayAmp
 			b.frame.Position = UDim2.new(curX, 0, b.y, 0)
-			b.frame.Rotation = (b.frame.Rotation + (b.rotSpeed or 20) * dt) % 360
+			if PearlActiveFxMode == "Halloween" then
+				b.frame.Rotation = math.sin(t * 2.5 + b.offset) * 14
+				b.frame.ImageTransparency = 0.32 + 0.25 * (0.5 + 0.5 * math.sin(t * 3 + idxB))
+			elseif PearlActiveFxMode == "Summer" then
+				b.frame.Rotation = (b.frame.Rotation + (b.rotSpeed or 14) * 0.6 * stepDt) % 360
+				b.frame.ImageTransparency = 0.30 + 0.25 * (0.5 + 0.5 * math.sin(t * 2.2 + idxB))
+			else
+				b.frame.Rotation = (b.frame.Rotation + (b.rotSpeed or 20) * stepDt) % 360
+			end
 		end
 	end
-	if Panel and Panel.Visible and PearlXmas then
+	if PearlXmas then
 		if PearlXmas.Twinkles then
 			for _, tw in ipairs(PearlXmas.Twinkles) do
 				local wave = 0.5 + 0.5 * math.sin(t * tw.speed + tw.phase)
@@ -5533,6 +6167,13 @@ bubbleRenderConn = RunService.RenderStepped:Connect(function(dt)
 		end
 		if PearlXmas.Santa and PearlXmas.Santa.Visible then
 			PearlXmas.Santa.Rotation = math.sin(t * 2.4) * 3.5
+		end
+		if PearlHalloweenMascot and PearlHalloweenMascot.Visible then
+			PearlHalloweenMascot.Rotation = math.sin(t * 2.2) * 3.5
+		end
+		if PearlSummerMascot and PearlSummerMascot.Visible then
+			PearlSummerMascot.Rotation = math.sin(t * 2.0) * 3.0
+			PearlSummerMascot.Position = UDim2.new(1, -24, 1, -46 + math.sin(t * 2.2) * 4)
 		end
 	end
 end)
@@ -5606,6 +6247,14 @@ function performFullUnload()
             V.AutoBhop = false
             V.InfiniteStamina = false
             V.AntiVoid = false
+            V.AntiTeleport = false
+            V.DamageIndicator = false
+            V.DoubleJump = false
+            V.ForceJumpAllGames = false
+            if _G.toggleGrappleHook then pcall(function() _G.toggleGrappleHook(false) end) end
+            if _G.toggleDamageIndicator then pcall(function() _G.toggleDamageIndicator(false) end) end
+            if _G.PearlCleanupThirdPerson then pcall(_G.PearlCleanupThirdPerson) end
+            if V.AntiTPConn then pcall(function() V.AntiTPConn:Disconnect() end) V.AntiTPConn = nil end
             V.AntiRagdoll = false
 V.AirWalk = false
 V.KillAll = false
@@ -5702,7 +6351,15 @@ V.KillAll = false
         end
         if V then
             V.Radar2D = false
-            V.ArrowESP = false
+            V.ESPLookDir = false
+    V.ESPLootFinder = false
+    V.ESPLagBadge = false
+    V.ESPProjectiles = false
+    V.ESPSpawns = false
+    V.RemoteSpy = false
+    V.StatSpoof = false
+    V.AntiKick = false
+    V.ArrowESP = false
             V.DangerWarning = false
         end
         if ArrowGui then pcall(function() ArrowGui:Destroy() end) end
@@ -5843,6 +6500,9 @@ V.KillAll = false
                             child.Name == "PearlTacticalRadar" or
                             child.Name == "PearlDangerWarning" or
                             child.Name == "PearlArrowGui" or
+                            child.Name == "PearlSpectateBarGui" or
+                            child.Name == "PearlInvInspectorGui" or
+                            child.Name == "PearlWorldESPGui" or
                             child.Name == "PearlSpectatorListGui" or
                             child.Name:find("Spectator") or
                             child.Name:find("Radar") or
@@ -5853,7 +6513,9 @@ V.KillAll = false
                             child.Name == "PearlFreecamCrosshair" or
                             child.Name == "PearlPlayerInspector" or
                             child.Name == "PearlESP" or
-                            child.Name == "PearlTPMiniGui"
+                            child.Name == "PearlTPMiniGui" or
+                            child.Name == "PearlJoinLeaveGui" or
+                            child.Name == "PearlDmgScreenGui"
                         ) then
                             child:Destroy()
                         end
@@ -5865,7 +6527,6 @@ V.KillAll = false
 
     getgenv().BloxFruitsUILoaded = false
     _G.PearlLoaded = false
-    _G.PearlChatRunning = false
     _G.togglePearlMenu = nil
 end
 unloadMenu = performFullUnload
@@ -6632,12 +7293,13 @@ function createKeySystemUI()
                 if KeyGui then KeyGui:Destroy() KeyGui = nil end
                 menuOpen = true
                 Panel.Visible = true
-                if V and V.BubblesEnabled then
+                if V and V.BubblesEnabled and PearlActiveFxMode ~= "None" then
                     BubblesContainer.Visible = true
                     BubblesContainer.BackgroundTransparency = 1
                 else
                     BubblesContainer.Visible = false
                 end
+                if updateSeasonalMascotsVisibility then updateSeasonalMascotsVisibility() end
                 if V and V.DimmerEnabled then
                     local targetTrans = 1 - ((V.DimmerOpacity or 80) / 100)
                     BackgroundDimmer.Visible = true
@@ -6671,12 +7333,13 @@ task.delay(0.1, function()
         notify("Pearl Hub", "Cle validee (Sauvegardee) !", Color3.fromRGB(80, 200, 120))
         menuOpen = true
         Panel.Visible = true
-        if V and V.BubblesEnabled then
+        if V and V.BubblesEnabled and PearlActiveFxMode ~= "None" then
             BubblesContainer.Visible = true
             BubblesContainer.BackgroundTransparency = 1
         else
             BubblesContainer.Visible = false
         end
+        if updateSeasonalMascotsVisibility then updateSeasonalMascotsVisibility() end
         if V and V.DimmerEnabled then
             local targetTrans = 1 - ((V.DimmerOpacity or 80) / 100)
             BackgroundDimmer.Visible = true
@@ -6706,6 +7369,7 @@ ChatContent = nil
 InformationContent = ContentFrames["Information"]
 SpyContent = ContentFrames["Spy"]
 ProtectionContent = ContentFrames["Protection"]
+BypassContent = ContentFrames["Bypass"]
 MovementContent = ContentFrames["Movement"]
 MeContent = ContentFrames["Me"]
 ESPContent = ContentFrames["ESP"]
@@ -6714,11 +7378,11 @@ TeleportContent = ContentFrames["Teleport"]
 JoueurContent = ContentFrames["Joueur"]
 ServerContent = ContentFrames["Server"]
 FunContent = ContentFrames["Fun"]
+MenuContent = ContentFrames["Menu"]
 SettingsContent = ContentFrames["Settings"]
 ConfigContent = ContentFrames["Config"]
 VehicleContent = ContentFrames["Vehicle"]
 CodeContent = ContentFrames["Code"]
-ChatContent = ContentFrames["Chat"]
 
 initStep = "V defaults"
 V.KeyboardLayout = "AZERTY"
@@ -6892,7 +7556,6 @@ V.FPSConn = RunService.RenderStepped:Connect(function()
 end)
 addConnection(V.FPSConn)
 
--- [Pearl Hub Notifications active: Unified under master notify engine]
 
 initStep = "definitions fonctions"
 function toggleFlyAction(overrideState)
@@ -7542,33 +8205,191 @@ function disableNoAnim()
     notify("Me","No Animations OFF", Color3.fromRGB(255, 90, 90))
 end
 
+local spectateBarGui = nil
+local function destroySpectateBar()
+    if spectateBarGui then
+        pcall(function() spectateBarGui:Destroy() end)
+        spectateBarGui = nil
+    end
+end
+
+local function cycleSpectatePlayer(dir)
+    local list = {}
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer then
+            table.insert(list, p)
+        end
+    end
+    if #list == 0 then
+        notify("Spectate", "Aucun autre joueur dans le serveur", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    table.sort(list, function(a, b) return a.Name:lower() < b.Name:lower() end)
+    local idx = 1
+    for i, p in ipairs(list) do
+        if p == V.SelPlayer then
+            idx = i
+            break
+        end
+    end
+    local nextIdx = ((idx - 1 + dir) % #list) + 1
+    startSpectate(list[nextIdx])
+end
+
+local function createSpectateBar(targetPlayer)
+    destroySpectateBar()
+    local guiParent = getSafeGuiParent()
+    if not guiParent then return end
+
+    local sg = Instance.new("ScreenGui")
+    sg.Name = "PearlSpectateBarGui"
+    sg.ResetOnSpawn = false
+    sg.DisplayOrder = 150
+    sg.Parent = guiParent
+    spectateBarGui = sg
+
+    local bar = Instance.new("Frame")
+    bar.Size = UDim2.new(0, 320, 0, 44)
+    bar.Position = UDim2.new(0.5, -160, 0, 18)
+    bar.BackgroundColor3 = Color3.fromRGB(16, 16, 22)
+    bar.BackgroundTransparency = 0.08
+    bar.BorderSizePixel = 0
+    bar.Active = true
+    bar.Draggable = true
+    bar.Parent = sg
+    makeCorner(bar, 10)
+    makeStroke(bar, Colors and Colors.Accent or Color3.fromRGB(255, 50, 75), 1.5, 0.25)
+
+    local prevBtn = Instance.new("TextButton")
+    prevBtn.Size = UDim2.new(0, 34, 0, 30)
+    prevBtn.Position = UDim2.new(0, 8, 0.5, -15)
+    prevBtn.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
+    prevBtn.Text = "<"
+    prevBtn.TextColor3 = Color3.fromRGB(240, 240, 250)
+    prevBtn.Font = Enum.Font.GothamBold
+    prevBtn.TextSize = 15
+    prevBtn.Parent = bar
+    makeCorner(prevBtn, 7)
+    prevBtn.MouseButton1Click:Connect(function()
+        cycleSpectatePlayer(-1)
+    end)
+
+    local avatar = Instance.new("ImageLabel")
+    avatar.Size = UDim2.new(0, 28, 0, 28)
+    avatar.Position = UDim2.new(0, 48, 0.5, -14)
+    avatar.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+    avatar.BorderSizePixel = 0
+    avatar.Parent = bar
+    makeCorner(avatar, 14)
+    task.spawn(function()
+        pcall(function()
+            local thumb = Players:GetUserThumbnailAsync(targetPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+            if avatar and avatar.Parent then
+                avatar.Image = thumb
+            end
+        end)
+    end)
+
+    local nameLbl = Instance.new("TextLabel")
+    nameLbl.Size = UDim2.new(1, -156, 1, 0)
+    nameLbl.Position = UDim2.new(0, 82, 0, 0)
+    nameLbl.BackgroundTransparency = 1
+    nameLbl.Text = targetPlayer.DisplayName .. " (@" .. targetPlayer.Name .. ")"
+    nameLbl.TextColor3 = Color3.fromRGB(240, 240, 248)
+    nameLbl.Font = Enum.Font.GothamSemibold
+    nameLbl.TextSize = 12
+    nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+    nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
+    nameLbl.Parent = bar
+
+    local nextBtn = Instance.new("TextButton")
+    nextBtn.Size = UDim2.new(0, 34, 0, 30)
+    nextBtn.Position = UDim2.new(1, -76, 0.5, -15)
+    nextBtn.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
+    nextBtn.Text = ">"
+    nextBtn.TextColor3 = Color3.fromRGB(240, 240, 250)
+    nextBtn.Font = Enum.Font.GothamBold
+    nextBtn.TextSize = 15
+    nextBtn.Parent = bar
+    makeCorner(nextBtn, 7)
+    nextBtn.MouseButton1Click:Connect(function()
+        cycleSpectatePlayer(1)
+    end)
+
+    local stopBtn = Instance.new("TextButton")
+    stopBtn.Size = UDim2.new(0, 30, 0, 30)
+    stopBtn.Position = UDim2.new(1, -38, 0.5, -15)
+    stopBtn.BackgroundColor3 = Color3.fromRGB(190, 45, 65)
+    stopBtn.Text = "X"
+    stopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    stopBtn.Font = Enum.Font.GothamBold
+    stopBtn.TextSize = 13
+    stopBtn.Parent = bar
+    makeCorner(stopBtn, 7)
+    stopBtn.MouseButton1Click:Connect(function()
+        stopSpectate()
+    end)
+end
+
 function startSpectate(player)
+    if not player or not player.Parent then return end
     if V.Spectate then stopSpectate() end
     V.Spectate = true
     V.SelPlayer = player
-    
+    createSpectateBar(player)
+
+    pcall(function()
+        V.SpecSavedCamMode = LocalPlayer.CameraMode
+        V.SpecSavedMinZoom = LocalPlayer.CameraMinZoomDistance
+        V.SpecSavedMaxZoom = LocalPlayer.CameraMaxZoomDistance
+        LocalPlayer.CameraMode = Enum.CameraMode.Classic
+        if LocalPlayer.CameraMinZoomDistance < 4 then
+            LocalPlayer.CameraMinZoomDistance = 4
+        end
+        if LocalPlayer.CameraMaxZoomDistance < 80 then
+            LocalPlayer.CameraMaxZoomDistance = 80
+        end
+        local cam = workspace.CurrentCamera
+        if cam then
+            cam.CameraType = Enum.CameraType.Custom
+        end
+    end)
+
     if V.SpecConn then V.SpecConn:Disconnect() end
     V.SpecConn = RunService.RenderStepped:Connect(function()
         if not V.Spectate or not V.SelPlayer or not V.SelPlayer.Parent then
             stopSpectate()
             return
         end
-        if V.SelPlayer.Character then
-            local hum = V.SelPlayer.Character:FindFirstChildOfClass("Humanoid")
-            if hum and Camera.CameraSubject ~= hum then
-                Camera.CameraSubject = hum
+        local cam = workspace.CurrentCamera
+        if not cam then return end
+        if cam.CameraType ~= Enum.CameraType.Custom then
+            cam.CameraType = Enum.CameraType.Custom
+        end
+        if LocalPlayer.CameraMode ~= Enum.CameraMode.Classic then
+            LocalPlayer.CameraMode = Enum.CameraMode.Classic
+        end
+        local char = V.SelPlayer.Character
+        if char then
+            local subj = char:FindFirstChildOfClass("Humanoid") or char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Head")
+            if subj and cam.CameraSubject ~= subj then
+                cam.CameraSubject = subj
             end
         end
     end)
     addConnection(V.SpecConn)
-    notify("Spectate","Spectating".. player.Name, Color3.fromRGB(80, 200, 120))
+    notify("Spectate", "Spectating " .. player.Name, Color3.fromRGB(80, 200, 120))
 end
 
 function stopSpectate()
     V.Spectate = false
     V.SelPlayer = nil
+    destroySpectateBar()
     if V.SpecConn then V.SpecConn:Disconnect() V.SpecConn = nil end
     pcall(function()
+        if V.SpecSavedCamMode then LocalPlayer.CameraMode = V.SpecSavedCamMode V.SpecSavedCamMode = nil end
+        if V.SpecSavedMinZoom then LocalPlayer.CameraMinZoomDistance = V.SpecSavedMinZoom V.SpecSavedMinZoom = nil end
+        if V.SpecSavedMaxZoom then LocalPlayer.CameraMaxZoomDistance = V.SpecSavedMaxZoom V.SpecSavedMaxZoom = nil end
         local char = LocalPlayer.Character
         local hum = char and char:FindFirstChildOfClass("Humanoid")
         local cam = workspace.CurrentCamera or Camera
@@ -7579,7 +8400,7 @@ function stopSpectate()
             end
         end
     end)
-    notify("Spectate","Spectate OFF", Color3.fromRGB(255, 90, 90))
+    notify("Spectate", "Spectate OFF", Color3.fromRGB(255, 90, 90))
 end
 _G.stopSpectate = stopSpectate
 
@@ -7672,7 +8493,7 @@ function stopFling(silent)
     end
 end
 
--- Fling Slingshot Haute Puissance (importé de mm2.lua) + retour automatique à la position de départ
+
 function startFling(player)
     if V.Flinging or V.FlingConn then
         stopFling(true)
@@ -7762,7 +8583,7 @@ function startFling(player)
             end
 
             local tVel = tRoot2.AssemblyLinearVelocity or Vector3.zero
-            -- Cible éjectée -> on arrête et on re-TP immédiatement à la position d'origine
+
             if tVel.Magnitude > 115 and (tick() - startTime) > 0.35 then
                 stopFling()
                 return
@@ -7869,7 +8690,7 @@ movementConn = RunService.RenderStepped:Connect(function(dt)
 
                 if method == "Anti-TP CFrame (Recommandé)" or method == "Velocity" or method == "CFrame (Bypass)" or method == "CFrame" then
                     hrp.AssemblyLinearVelocity = Vector3.new(moveVec.X * currentSpeed, yVel, moveVec.Z * currentSpeed)
-                    
+
                     local baseWS = _OrigWalkSpeed or (getBaseWalkSpeed and getBaseWalkSpeed(humanoid)) or 16
                     if humanoid.WalkSpeed ~= baseWS and not V.VelocitySpoof then
                         humanoid.WalkSpeed = baseWS
@@ -8022,7 +8843,7 @@ function toggleAntiRagdoll(enabled)
                 addConnection(antiRagdollStateConn)
             end
 
-            -- Verification legere sans bloquer le moteur physique
+
             local timer = 0
             V.AntiRagdollConn = RunService.Heartbeat:Connect(function(dt)
                 if not V.AntiRagdoll then return end
@@ -8210,11 +9031,11 @@ end
 function toggleFPSBooster(enabled)
     V.FPSBoost = enabled
     if enabled then
-        -- 1. Sauvegarde du Lighting sans toucher a la distance de rendu (Render Distance preservee a 100%)
+
         _FPSBoostCache.Lighting.GlobalShadows = Lighting.GlobalShadows
         Lighting.GlobalShadows = false
 
-        -- 2. Sauvegarde et optimisation du Terrain (Eau & Herbe volumetrique)
+
         local terr = workspace:FindFirstChildOfClass("Terrain")
         if terr then
             _FPSBoostCache.Terrain = {
@@ -8233,7 +9054,7 @@ function toggleFPSBooster(enabled)
             end)
         end
 
-        -- 3. Application massive sur toute la map et le Lighting
+
         for _, obj in ipairs(workspace:GetDescendants()) do
             applyFPSBoost(obj)
         end
@@ -8241,7 +9062,7 @@ function toggleFPSBooster(enabled)
             applyFPSBoost(obj)
         end
 
-        -- 4. Ecouteurs d'ajouts dynamiques
+
         if V.FPSBoost1 then V.FPSBoost1:Disconnect() end
         if V.FPSBoost2 then V.FPSBoost2:Disconnect() end
         V.FPSBoost1 = workspace.DescendantAdded:Connect(function(obj)
@@ -8253,11 +9074,11 @@ function toggleFPSBooster(enabled)
 
         notify("Server", "FPS Booster Ultra ON (Distance intacte)", Color3.fromRGB(80, 200, 120))
     else
-        -- Deconnexion des ecouteurs
+
         if V.FPSBoost1 then V.FPSBoost1:Disconnect() V.FPSBoost1 = nil end
         if V.FPSBoost2 then V.FPSBoost2:Disconnect() V.FPSBoost2 = nil end
 
-        -- Restauration exacte de toutes les parties
+
         for obj, data in pairs(_FPSBoostCache.Parts) do
             if obj and obj.Parent then
                 pcall(function()
@@ -8268,7 +9089,7 @@ function toggleFPSBooster(enabled)
             end
         end
 
-        -- Restauration des Decals et Textures
+
         for obj, origTrans in pairs(_FPSBoostCache.Decals) do
             if obj and obj.Parent then
                 pcall(function()
@@ -8277,7 +9098,7 @@ function toggleFPSBooster(enabled)
             end
         end
 
-        -- Restauration des particules et effets
+
         for obj, origEnabled in pairs(_FPSBoostCache.Effects) do
             if obj and obj.Parent then
                 pcall(function()
@@ -8286,7 +9107,7 @@ function toggleFPSBooster(enabled)
             end
         end
 
-        -- Restauration du Terrain
+
         local terr = workspace:FindFirstChildOfClass("Terrain")
         if terr and _FPSBoostCache.Terrain.Decoration ~= nil then
             pcall(function()
@@ -8298,7 +9119,7 @@ function toggleFPSBooster(enabled)
             end)
         end
 
-        -- Restauration du Lighting
+
         if _FPSBoostCache.Lighting.GlobalShadows ~= nil then
             Lighting.GlobalShadows = _FPSBoostCache.Lighting.GlobalShadows
         else
@@ -8400,6 +9221,7 @@ function clearESP()
         if obj.skeletonFolder then obj.skeletonFolder:Destroy() end
         if obj.skeletonHead then obj.skeletonHead:Destroy() end
         if obj.tracerLine then obj.tracerLine:Destroy() end
+        if obj.lookDirLine then obj.lookDirLine:Destroy() end
     end
     V.ESPObjects = {}
 end
@@ -8555,9 +9377,27 @@ function createESPForCharacter(charInstance, customName)
         local resolvedHeadPos = (head and head.Position) or (resolvedPos + Vector3.new(0, 1.5, 0))
 
 
-
         local localHrp = localChar.HumanoidRootPart
         local dist = (localHrp.Position - resolvedPos).Magnitude
+        if V.ESPMaxDist and V.ESPMaxDist < 5000 and dist > V.ESPMaxDist then
+            box.Visible = false
+            for _, c in ipairs(corners) do c.Visible = false end
+            nameLabel.Visible = false
+            distLabel.Visible = false
+            highlight.Parent = nil
+            healthBg.Visible = false
+            if healthPvText then healthPvText.Visible = false end
+            weaponLabel.Visible = false
+            if skeletonFolder then
+                for _, child in ipairs(skeletonFolder:GetChildren()) do
+                    child.Visible = false
+                end
+            end
+            if skeletonHead then skeletonHead.Visible = false end
+            if tracerLine then tracerLine.Visible = false end
+            if lookDirLine then lookDirLine.Visible = false end
+            return
+        end
 
         local screenPos, onScreen = Camera:WorldToViewportPoint(resolvedPos)
         if not onScreen or screenPos.Z <= 0.5 then
@@ -8586,7 +9426,7 @@ function createESPForCharacter(charInstance, customName)
 
         local headPos = Camera:WorldToViewportPoint(resolvedHeadPos + Vector3.new(0, 0.5, 0))
         local legPos = Camera:WorldToViewportPoint(resolvedPos - Vector3.new(0, 3, 0))
-        
+
         local rawHeight
         if headPos.Z > 0.5 and legPos.Z > 0.5 then
             rawHeight = math.abs(headPos.Y - legPos.Y)
@@ -8683,7 +9523,7 @@ function createESPForCharacter(charInstance, customName)
             local barWidth = 4
             healthBg.Size = UDim2.new(0, barWidth, 0, height)
             healthBg.Position = UDim2.new(0, screenPos.X - width/2 - 7, 0, screenPos.Y - height/2)
-            
+
             local healthPct = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
             healthBar.Size = UDim2.new(1, 0, healthPct, 0)
             healthBar.Position = UDim2.new(0, 0, 1 - healthPct, 0)
@@ -8748,7 +9588,7 @@ function createESPForCharacter(charInstance, customName)
             local existingLines = skeletonFolder:GetChildren()
             local lineIdx = 0
             local vp = Camera.ViewportSize
-            
+
             for _, pair in ipairs(joints) do
                 local p1Part = char:FindFirstChild(pair[1])
                 local p2Part = char:FindFirstChild(pair[2])
@@ -8768,7 +9608,7 @@ function createESPForCharacter(charInstance, customName)
                             end
                             local distance = (Vector2.new(p2Pos.X, p2Pos.Y) - Vector2.new(p1Pos.X, p1Pos.Y)).Magnitude
                             local angle = math.atan2(p2Pos.Y - p1Pos.Y, p2Pos.X - p1Pos.X)
-                            line.BackgroundColor3 = V.ESPColor
+                            line.BackgroundColor3 = espColor
                             line.Size = UDim2.new(0, distance, 0, V.ESPSkeletonThickness or 1.5)
                             line.Position = UDim2.new(0, (p1Pos.X + p2Pos.X) / 2, 0, (p1Pos.Y + p2Pos.Y) / 2)
                             line.Rotation = math.deg(angle)
@@ -8777,7 +9617,7 @@ function createESPForCharacter(charInstance, customName)
                     end
                 end
             end
-            
+
             for i = lineIdx + 1, #existingLines do
                 existingLines[i].Visible = false
             end
@@ -8790,7 +9630,7 @@ function createESPForCharacter(charInstance, customName)
                     local diam = math.clamp(math.abs(botPos.Y - topPos.Y) * 1.15, 6, 60)
                     skeletonHead.Size = UDim2.new(0, diam, 0, diam)
                     skeletonHead.Position = UDim2.new(0, headPos.X, 0, headPos.Y)
-                    skeletonHeadStroke.Color = V.ESPColor
+                    skeletonHeadStroke.Color = espColor
                     skeletonHeadStroke.Thickness = V.ESPSkeletonThickness or 1.5
                     skeletonHead.Visible = true
                 else
@@ -8822,12 +9662,32 @@ function createESPForCharacter(charInstance, customName)
                 tracerLine.Size = UDim2.new(0, distance, 0, 1.5)
                 tracerLine.Position = UDim2.new(0, (originPos.X + targetPos.X) / 2, 0, (originPos.Y + targetPos.Y) / 2)
                 tracerLine.Rotation = math.deg(angle)
-                tracerLine.BackgroundColor3 = V.ESPColor
+                tracerLine.BackgroundColor3 = espColor
             else
                 tracerLine.Visible = false
             end
         else
             tracerLine.Visible = false
+        end
+
+        if V.ESPLookDir and head then
+            local p1, on1 = Camera:WorldToViewportPoint(head.Position)
+            local p2, on2 = Camera:WorldToViewportPoint(head.Position + head.CFrame.LookVector * 12)
+            if (on1 or on2) and p1.Z > 0 and p2.Z > 0 then
+                local v1 = Vector2.new(p1.X, p1.Y)
+                local v2 = Vector2.new(p2.X, p2.Y)
+                local distL = (v2 - v1).Magnitude
+                local angL = math.atan2(v2.Y - v1.Y, v2.X - v1.X)
+                lookDirLine.Visible = true
+                lookDirLine.Size = UDim2.new(0, distL, 0, 2)
+                lookDirLine.Position = UDim2.new(0, (v1.X + v2.X) / 2, 0, (v1.Y + v2.Y) / 2)
+                lookDirLine.Rotation = math.deg(angL)
+                lookDirLine.BackgroundColor3 = espColor
+            else
+                lookDirLine.Visible = false
+            end
+        else
+            lookDirLine.Visible = false
         end
     end)
     V.ESPObjects[charInstance].conn = conn
@@ -8938,10 +9798,20 @@ function createESPForPlayer(player)
     tracerLine.AnchorPoint = Vector2.new(0.5, 0.5)
     tracerLine.Parent = ESPGui
 
+    local lookDirLine = Instance.new("Frame")
+    lookDirLine.Visible = false
+    lookDirLine.BorderSizePixel = 0
+    lookDirLine.BackgroundColor3 = V.ESPColor
+    lookDirLine.AnchorPoint = Vector2.new(0.5, 0.5)
+    lookDirLine.ZIndex = 4
+    lookDirLine.Parent = ESPGui
+
     V.ESPObjects[player] = {
         box = box, boxStroke = boxStroke, nameLabel = nameLabel, distLabel = distLabel, highlight = highlight,
         healthBg = healthBg, healthBar = healthBar, healthPvText = healthPvText, weaponLabel = weaponLabel,
-        skeletonFolder = skeletonFolder, skeletonHead = skeletonHead, skeletonHeadStroke = skeletonHeadStroke, tracerLine = tracerLine
+        skeletonFolder = skeletonFolder, skeletonHead = skeletonHead, skeletonHeadStroke = skeletonHeadStroke, tracerLine = tracerLine,
+        lookDirLine = lookDirLine,
+        lastTrackPos = nil, lagUntil = 0
     }
 
     local conn = RunService.RenderStepped:Connect(function()
@@ -8954,7 +9824,7 @@ function createESPForPlayer(player)
                 isTeam = true
             end
         end
-        if not char or not V.ESP or isTeam then
+        if not char or not V.ESP or isTeam or (V.ESPHideFriends and getPlayerRelation(player) == "Friend") then
             box.Visible = false
             nameLabel.Visible = false
             distLabel.Visible = false
@@ -8969,6 +9839,7 @@ function createESPForPlayer(player)
             end
             if skeletonHead then skeletonHead.Visible = false end
             if tracerLine then tracerLine.Visible = false end
+            if lookDirLine then lookDirLine.Visible = false end
             return
         end
         local hrp = char:FindFirstChild("HumanoidRootPart")
@@ -8992,6 +9863,7 @@ function createESPForPlayer(player)
             end
             if skeletonHead then skeletonHead.Visible = false end
             if tracerLine then tracerLine.Visible = false end
+            if lookDirLine then lookDirLine.Visible = false end
             return
         end
 
@@ -9000,9 +9872,27 @@ function createESPForPlayer(player)
         local resolvedHeadPos = (head and head.Position) or (resolvedPos + Vector3.new(0, 1.5, 0))
 
 
-
         local localHrp = localChar.HumanoidRootPart
         local dist = (localHrp.Position - resolvedPos).Magnitude
+        if V.ESPMaxDist and V.ESPMaxDist < 5000 and dist > V.ESPMaxDist then
+            box.Visible = false
+            for _, c in ipairs(corners) do c.Visible = false end
+            nameLabel.Visible = false
+            distLabel.Visible = false
+            highlight.Parent = nil
+            healthBg.Visible = false
+            if healthPvText then healthPvText.Visible = false end
+            weaponLabel.Visible = false
+            if skeletonFolder then
+                for _, child in ipairs(skeletonFolder:GetChildren()) do
+                    child.Visible = false
+                end
+            end
+            if skeletonHead then skeletonHead.Visible = false end
+            if tracerLine then tracerLine.Visible = false end
+            if lookDirLine then lookDirLine.Visible = false end
+            return
+        end
 
         local screenPos, onScreen = Camera:WorldToViewportPoint(resolvedPos)
         if not onScreen or screenPos.Z <= 0.5 then
@@ -9031,7 +9921,7 @@ function createESPForPlayer(player)
 
         local headPos = Camera:WorldToViewportPoint(resolvedHeadPos + Vector3.new(0, 0.5, 0))
         local legPos = Camera:WorldToViewportPoint(resolvedPos - Vector3.new(0, 3, 0))
-        
+
         local rawHeight
         if headPos.Z > 0.5 and legPos.Z > 0.5 then
             rawHeight = math.abs(headPos.Y - legPos.Y)
@@ -9046,15 +9936,16 @@ function createESPForPlayer(player)
         local height = math.clamp(rawHeight, 14, maxHeight)
         local width = math.clamp(height / 2.2, 8, math.floor(vp.X * 0.55))
 
+        local espColor, relTag = getPlayerESPColor(player)
         local boxVisible = V.ESPBox or V.ESPFilled or V.ESPCornerBox
         if boxVisible then
             box.Visible = true
             box.Size = UDim2.new(0, width, 0, height)
             box.Position = UDim2.new(0, screenPos.X - width/2, 0, screenPos.Y - height/2)
-            boxStroke.Color = V.ESPColor
+            boxStroke.Color = espColor
             boxStroke.Thickness = V.ESPBox and 1.5 or 0
             if V.ESPFilled then
-                box.BackgroundColor3 = V.ESPColor
+                box.BackgroundColor3 = espColor
                 box.BackgroundTransparency = 0.75
             else
                 box.BackgroundTransparency = 1
@@ -9083,7 +9974,7 @@ function createESPForPlayer(player)
                 corners[8].Position = UDim2.new(1, -1.5, 1, -cLen)
 
                 for _, c in ipairs(corners) do
-                    c.BackgroundColor3 = V.ESPColor
+                    c.BackgroundColor3 = espColor
                     c.Visible = true
                 end
             else
@@ -9094,29 +9985,48 @@ function createESPForPlayer(player)
             for _, c in ipairs(corners) do c.Visible = false end
         end
 
-        if V.ESPGlow then
+        if V.ESPChams or V.ESPGlow then
             highlight.Parent = char
-            highlight.FillColor = V.ESPColor
-            highlight.OutlineColor = V.ESPColor
+            highlight.FillColor = espColor
+            highlight.OutlineColor = espColor
+            highlight.DepthMode = V.ESPChams and Enum.HighlightDepthMode.AlwaysOnTop or Enum.HighlightDepthMode.Occluded
+            highlight.FillTransparency = V.ESPChams and (1 - ((V.ESPChamsOpacity or 50) / 100)) or 0.5
+            highlight.OutlineTransparency = V.ESPChams and 0.1 or 0
             highlight.Enabled = true
         else
             highlight.Parent = nil
         end
 
-        if V.ESPName then
+        if V.ESPName or V.ESPLagBadge then
+            local pData = V.ESPObjects[player]
+            if pData then
+                if pData.lastTrackPos then
+                    local deltaStep = (resolvedPos - pData.lastTrackPos).Magnitude
+                    if deltaStep > 3.5 and deltaStep < 450 then
+                        pData.lagUntil = tick() + 2.5
+                    end
+                end
+                if hum and hum.MoveDirection.Magnitude > 0.2 and rootPart and (rootPart.AssemblyLinearVelocity or Vector3.zero).Magnitude < 0.4 then
+                    pData.lagUntil = math.max(pData.lagUntil or 0, tick() + 1.5)
+                end
+                pData.lastTrackPos = resolvedPos
+            end
+            local isLagging = V.ESPLagBadge and pData and tick() < (pData.lagUntil or 0)
+            local lagTag = V.ESPLagBadge and (isLagging and "[LAG/TP] " or "[OK] ") or ""
             nameLabel.Visible = true
-            nameLabel.Text = player.Name
-            nameLabel.TextColor3 = V.ESPColor
-            nameLabel.Size = UDim2.new(0, 200, 0, 20)
-            nameLabel.Position = UDim2.new(0, screenPos.X - 100, 0, screenPos.Y - height/2 - 18)
+            nameLabel.Text = lagTag .. (V.ESPName and (relTag .. player.Name) or player.DisplayName)
+            nameLabel.TextColor3 = isLagging and Color3.fromRGB(255, 190, 50) or espColor
+            nameLabel.Size = UDim2.new(0, 220, 0, 20)
+            nameLabel.Position = UDim2.new(0, screenPos.X - 110, 0, screenPos.Y - height/2 - 18)
         else
+            if V.ESPObjects[player] then V.ESPObjects[player].lastTrackPos = resolvedPos end
             nameLabel.Visible = false
         end
 
         if V.ESPDist then
             distLabel.Visible = true
             distLabel.Text = math.floor(dist) .."m"
-            distLabel.TextColor3 = V.ESPColor
+            distLabel.TextColor3 = espColor
             distLabel.Size = UDim2.new(0, 200, 0, 20)
             distLabel.Position = UDim2.new(0, screenPos.X - 100, 0, screenPos.Y + height/2 + 2)
         else
@@ -9128,7 +10038,7 @@ function createESPForPlayer(player)
             local barWidth = 4
             healthBg.Size = UDim2.new(0, barWidth, 0, height)
             healthBg.Position = UDim2.new(0, screenPos.X - width/2 - 7, 0, screenPos.Y - height/2)
-            
+
             local healthPct = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
             healthBar.Size = UDim2.new(1, 0, healthPct, 0)
             healthBar.Position = UDim2.new(0, 0, 1 - healthPct, 0)
@@ -9181,7 +10091,7 @@ function createESPForPlayer(player)
             local existingLines = skeletonFolder:GetChildren()
             local lineIdx = 0
             local vp = Camera.ViewportSize
-            
+
             for _, pair in ipairs(joints) do
                 local p1Part = char:FindFirstChild(pair[1])
                 local p2Part = char:FindFirstChild(pair[2])
@@ -9201,7 +10111,7 @@ function createESPForPlayer(player)
                             end
                             local distance = (Vector2.new(p2Pos.X, p2Pos.Y) - Vector2.new(p1Pos.X, p1Pos.Y)).Magnitude
                             local angle = math.atan2(p2Pos.Y - p1Pos.Y, p2Pos.X - p1Pos.X)
-                            line.BackgroundColor3 = V.ESPColor
+                            line.BackgroundColor3 = espColor
                             line.Size = UDim2.new(0, distance, 0, V.ESPSkeletonThickness or 1.5)
                             line.Position = UDim2.new(0, (p1Pos.X + p2Pos.X) / 2, 0, (p1Pos.Y + p2Pos.Y) / 2)
                             line.Rotation = math.deg(angle)
@@ -9210,7 +10120,7 @@ function createESPForPlayer(player)
                     end
                 end
             end
-            
+
             for i = lineIdx + 1, #existingLines do
                 existingLines[i].Visible = false
             end
@@ -9223,7 +10133,7 @@ function createESPForPlayer(player)
                     local diam = math.clamp(math.abs(botPos.Y - topPos.Y) * 1.15, 6, 60)
                     skeletonHead.Size = UDim2.new(0, diam, 0, diam)
                     skeletonHead.Position = UDim2.new(0, headPos.X, 0, headPos.Y)
-                    skeletonHeadStroke.Color = V.ESPColor
+                    skeletonHeadStroke.Color = espColor
                     skeletonHeadStroke.Thickness = V.ESPSkeletonThickness or 1.5
                     skeletonHead.Visible = true
                 else
@@ -9255,12 +10165,32 @@ function createESPForPlayer(player)
                 tracerLine.Size = UDim2.new(0, distance, 0, 1.5)
                 tracerLine.Position = UDim2.new(0, (originPos.X + targetPos.X) / 2, 0, (originPos.Y + targetPos.Y) / 2)
                 tracerLine.Rotation = math.deg(angle)
-                tracerLine.BackgroundColor3 = V.ESPColor
+                tracerLine.BackgroundColor3 = espColor
             else
                 tracerLine.Visible = false
             end
         else
             tracerLine.Visible = false
+        end
+
+        if V.ESPLookDir and head then
+            local p1, on1 = Camera:WorldToViewportPoint(head.Position)
+            local p2, on2 = Camera:WorldToViewportPoint(head.Position + head.CFrame.LookVector * 12)
+            if (on1 or on2) and p1.Z > 0 and p2.Z > 0 then
+                local v1 = Vector2.new(p1.X, p1.Y)
+                local v2 = Vector2.new(p2.X, p2.Y)
+                local distL = (v2 - v1).Magnitude
+                local angL = math.atan2(v2.Y - v1.Y, v2.X - v1.X)
+                lookDirLine.Visible = true
+                lookDirLine.Size = UDim2.new(0, distL, 0, 2)
+                lookDirLine.Position = UDim2.new(0, (v1.X + v2.X) / 2, 0, (v1.Y + v2.Y) / 2)
+                lookDirLine.Rotation = math.deg(angL)
+                lookDirLine.BackgroundColor3 = espColor
+            else
+                lookDirLine.Visible = false
+            end
+        else
+            lookDirLine.Visible = false
         end
     end)
     V.ESPObjects[player].conn = conn
@@ -9287,9 +10217,7 @@ function refreshESP()
     end
 end
 
--- ==============================================================
--- [VEHICLE ESP : 3D BOX, NAME, DISTANCE, DRIVER & COLORS]
--- ==============================================================
+
 V.VehicleESPObjects = V.VehicleESPObjects or {}
 
 local VEHICLE_EDGE_PAIRS = {
@@ -9587,7 +10515,7 @@ function toggleClickTP(enabled)
         handle.CanCollide = false
         handle.Transparency = 1
         handle.Parent = V.ClickTPTool
-        
+
         V.ClickTPTool.Activated:Connect(function()
             local mouse = LocalPlayer:GetMouse()
             local char = getCharacter()
@@ -9611,13 +10539,8 @@ function toggleClickTP(enabled)
     end
 end
 initStep = "cablage Information"
--- ==============================================================
--- [INFORMATIONS & STATUT DU SCRIPT]
--- ==============================================================
--- Change facilement le statut ici :
--- "FONCTIONNEL" = Point Vert (100% Operationnel)
--- "PROBLEMES"   = Point Jaune (Quelques problemes / instable)
--- "OFFLINE"     = Point Rouge (Ne marche pas / patche)
+
+
 local SCRIPT_STATUS = "FONCTIONNEL"
 
 do
@@ -9625,14 +10548,14 @@ do
     InformationContent.AutomaticCanvasSize = Enum.AutomaticSize.Y
     InformationContent.CanvasSize = UDim2.new(0, 0, 0, 0)
 
-    -- Fonction de copie multi-executors dediee au Discord
+
     local function safeSetClipboard(str)
         str = tostring(str)
-        local fn = setclipboard 
-            or toclipboard 
-            or set_clipboard 
+        local fn = setclipboard
+            or toclipboard
+            or set_clipboard
             or writeclipboard
-            or (syn and syn.write_clipboard) 
+            or (syn and syn.write_clipboard)
             or (Clipboard and Clipboard.set)
         if not fn and getgenv then
             local g = getgenv()
@@ -9645,7 +10568,7 @@ do
         if not fn and _G then
             fn = _G.setclipboard or _G.toclipboard
         end
-        
+
         local success = false
         if fn then
             local ok = pcall(function() fn(str) end)
@@ -9656,10 +10579,10 @@ do
 
     createLabel("STATUT DU SCRIPT", InformationContent)
 
-    -- Status Hero Card parfaitement centree
+
     local statusCard = createCard(InformationContent, 0, 64)
 
-    -- 1. Onde radar dynamique (Expansion & Fade)
+
     local ping = Instance.new("Frame")
     ping.AnchorPoint = Vector2.new(0.5, 0.5)
     ping.Size = UDim2.new(0, 10, 0, 10)
@@ -9671,7 +10594,7 @@ do
     ping.Parent = statusCard
     local pingCorner = Instance.new("UICorner") pingCorner.CornerRadius = UDim.new(1, 0) pingCorner.Parent = ping
 
-    -- 2. Halo doux en arriere-plan
+
     local halo = Instance.new("Frame")
     halo.AnchorPoint = Vector2.new(0.5, 0.5)
     halo.Size = UDim2.new(0, 18, 0, 18)
@@ -9683,7 +10606,7 @@ do
     halo.Parent = statusCard
     local haloCorner = Instance.new("UICorner") haloCorner.CornerRadius = UDim.new(1, 0) haloCorner.Parent = halo
 
-    -- 3. Point central net et respirant
+
     local dot = Instance.new("Frame")
     dot.AnchorPoint = Vector2.new(0.5, 0.5)
     dot.Size = UDim2.new(0, 10, 0, 10)
@@ -9709,7 +10632,7 @@ do
     })
     dotPulse:Play()
 
-    -- Container des textes pour un centrage vertical parfait
+
     local sTextContainer = Instance.new("Frame")
     sTextContainer.Size = UDim2.new(1, -165, 0, 36)
     sTextContainer.Position = UDim2.new(0, 48, 0.5, -18)
@@ -9742,7 +10665,7 @@ do
     sDescLbl.ZIndex = 9
     sDescLbl.Parent = sTextContainer
 
-    -- Status Badge Pill centre a droite
+
     local badge = Instance.new("Frame")
     badge.Size = UDim2.new(0, 72, 0, 24)
     badge.Position = UDim2.new(1, -84, 0.5, -12)
@@ -9776,20 +10699,20 @@ do
             end
         end
 
-        local statusColor = Color3.fromRGB(46, 204, 113) -- Vert (OK)
+        local statusColor = Color3.fromRGB(46, 204, 113)
         local statusTitle = "Statut : 100% Fonctionnel"
         local statusDesc = "Toutes les options sont a jour et fonctionnent parfaitement."
         local statusBadge = "ACTIF"
         local topBarStatusText = "100% Fonctionnel"
 
         if failedCount >= 1 and failedCount <= 2 then
-            statusColor = Color3.fromRGB(241, 196, 15) -- Jaune (Warning)
+            statusColor = Color3.fromRGB(241, 196, 15)
             statusTitle = "Statut : " .. tostring(failedCount) .. " probleme(s) detecte(s)"
             statusDesc = "Option(s) instable(s) : " .. table.concat(failedNames, ", ")
             statusBadge = "ATTENTION"
             topBarStatusText = "Instable (" .. tostring(failedCount) .. ")"
         elseif failedCount >= 3 then
-            statusColor = Color3.fromRGB(231, 76, 60) -- Rouge (Trop d'erreurs)
+            statusColor = Color3.fromRGB(231, 76, 60)
             statusTitle = "Statut : Problemes multiples (" .. tostring(failedCount) .. ")"
             statusDesc = "Trop d'options en erreur. Certaines fonctionnalites sont indisponibles."
             statusBadge = "CRITIQUE"
@@ -9826,7 +10749,7 @@ do
 
     createLabel("INFORMATIONS & MISES A JOUR", InformationContent)
 
-    -- French Month Formatter
+
     local moisFR = {
         ["01"] = "Janvier", ["02"] = "Fevrier", ["03"] = "Mars", ["04"] = "Avril",
         ["05"] = "Mai", ["06"] = "Juin", ["07"] = "Juillet", ["08"] = "Aout",
@@ -9844,7 +10767,7 @@ do
         local dayNum = tonumber(d) or 1
         local yearNum = tonumber(y) or 2026
 
-        -- Heure francaise (CET = UTC+1 en hiver)
+
         hourNum = hourNum + 1
         if hourNum >= 24 then
             hourNum = hourNum - 24
@@ -9856,7 +10779,7 @@ do
         return string.format("%d %s %d a %s:%s (Heure FR)", dayNum, moisNom, yearNum, hourStr, mm)
     end
 
-    -- Card 1: Last Update Date (GitHub commits fetch) - Purement visuel, NON CLIQUABLE
+
     local updateCard = createCard(InformationContent, 0, 52)
 
     local uTitle = Instance.new("TextLabel")
@@ -9883,7 +10806,7 @@ do
     uDateLbl.ZIndex = 9
     uDateLbl.Parent = updateCard
 
-    -- Tag / Badge "GitHub" en gris PUREMENT VISUEL (Non cliquable)
+
     local gitTag = Instance.new("Frame")
     gitTag.Size = UDim2.new(0, 74, 0, 24)
     gitTag.Position = UDim2.new(1, -86, 0.5, -12)
@@ -9911,7 +10834,7 @@ do
     gtLbl.ZIndex = 10
     gtLbl.Parent = gitTag
 
-    -- Fetch GitHub Commit Timestamp with French Conversion
+
     task.spawn(function()
         local success, res = pcall(function()
             local req = (syn and syn.request) or (http and http.request) or http_request or request
@@ -9933,7 +10856,7 @@ do
         end
     end)
 
-    -- Card 2: Creator (COLE)
+
     local creatorCard = createCard(InformationContent, 0, 48)
     local cTitle = Instance.new("TextLabel")
     cTitle.Size = UDim2.new(1, -120, 0, 16)
@@ -9981,7 +10904,7 @@ do
     cbLbl.ZIndex = 10
     cbLbl.Parent = cBadge
 
-    -- Card 3: Discord (.gg/6pTxDuk3RG)
+
     local discordCard = createCard(InformationContent, 0, 52)
     local dTitle = Instance.new("TextLabel")
     dTitle.Size = UDim2.new(1, -120, 0, 16)
@@ -10052,7 +10975,7 @@ do
         TweenService:Create(copyDiscBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(40, 48, 85), TextColor3 = (copyDiscBtn.Text == "Copie !" and Color3.fromRGB(46, 204, 113) or Color3.fromRGB(210, 225, 255))}):Play()
     end)
 
-    -- Card 4: Version & Build
+
     local verCard = createCard(InformationContent, 0, 48)
     local vTitle = Instance.new("TextLabel")
     vTitle.Size = UDim2.new(1, -120, 0, 16)
@@ -10100,12 +11023,12 @@ do
     vbLbl.ZIndex = 10
     vbLbl.Parent = vBadge
 
-    -- Card 5: Derniere Mise a Jour (Changelog Recents)
+
     createLabel("DERNIERE MISE A JOUR (CHANGELOG)", InformationContent)
 
     local changelogCard = createCard(InformationContent, 0, 310)
 
-    -- Titre bien espacé et aéré
+
     local clTitle = Instance.new("TextLabel")
     clTitle.Size = UDim2.new(1, -110, 0, 18)
     clTitle.Position = UDim2.new(0, 16, 0, 12)
@@ -10140,7 +11063,7 @@ do
     clbLbl.ZIndex = 10
     clbLbl.Parent = clBadge
 
-    -- Liste dynamique automatique des changements
+
     _G.NebulaChangelog = _G.NebulaChangelog or {
         { text = "- Fix Menu & ESP : Anti-Desync Resolver Freecam, FOV Clic-Droit & Marges Layout", color = Color3.fromRGB(46, 204, 113) },
         { text = "- Player Size & Weapon Size : Echelles locales, armes geantes et calage parfait au sol", color = Color3.fromRGB(46, 204, 113) },
@@ -10169,7 +11092,7 @@ do
         renderedChangelogRows = {}
 
         local changes = _G.NebulaChangelog or {}
-        local startY = 44 -- Espace genereux de 14px sous le titre pour respirer
+        local startY = 44
         local rowHeight = 23
         local totalCardHeight = startY + (#changes * rowHeight) + 14
         changelogCard.Size = UDim2.new(1, 0, 0, totalCardHeight)
@@ -10217,8 +11140,8 @@ end
 
 
 initStep = "cablage Movement"
--- Clavier configure en AZERTY par defaut
-V.KeyboardLayout = "AZERTY" 
+
+V.KeyboardLayout = "AZERTY"
 createLabel("SPEED & JUMP", MovementContent)
 _, _, ToggleSpeed = createToggle("Enable Walk Speed", false, function(enabled)
     V.SpeedEnabled = enabled
@@ -10333,6 +11256,150 @@ createToggle("Enable Jump Power", false, function(enabled)
     notify("Movement","Jump Power ".. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
 end, MovementContent,"JumpEnabled")
 createSlider("Jump Power", 50, 300, 50, function(val) V.Jump = val end, MovementContent,"Jump")
+
+do
+    local jumpsUsed = 0
+    local djJumpConn, djStateConn, djCharConn
+    local djRingGui = nil
+
+    local function spawnAirJumpRing(pos)
+        pcall(function()
+            local ring = Instance.new("Part")
+            ring.Anchored = true
+            ring.CanCollide = false
+            ring.CanQuery = false
+            ring.CanTouch = false
+            ring.CastShadow = false
+            ring.Material = Enum.Material.Neon
+            ring.Color = (Colors and Colors.Accent) or Color3.fromRGB(224, 48, 58)
+            ring.Shape = Enum.PartType.Cylinder
+            ring.Size = Vector3.new(0.15, 1.5, 1.5)
+            ring.CFrame = CFrame.new(pos - Vector3.new(0, 2.6, 0)) * CFrame.Angles(0, 0, math.rad(90))
+            ring.Transparency = 0.25
+            ring.Parent = workspace
+            TweenService:Create(ring, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                Size = Vector3.new(0.05, 6.2, 6.2),
+                Transparency = 1
+            }):Play()
+            Debris:AddItem(ring, 0.35)
+        end)
+    end
+
+    local function hookCharDoubleJump(char)
+        if djStateConn then djStateConn:Disconnect(); djStateConn = nil end
+        if not char then return end
+        local hum = char:WaitForChild("Humanoid", 3) or char:FindFirstChildOfClass("Humanoid")
+        if not hum then return end
+        jumpsUsed = 0
+        djStateConn = hum.StateChanged:Connect(function(_, newState)
+            if newState == Enum.HumanoidStateType.Landed
+                or newState == Enum.HumanoidStateType.Running
+                or newState == Enum.HumanoidStateType.RunningNoPhysics
+                or newState == Enum.HumanoidStateType.Climbing
+                or newState == Enum.HumanoidStateType.Seated then
+                jumpsUsed = 0
+            end
+        end)
+    end
+
+    createToggle("Double Saut (Air Jump)", false, function(enabled)
+        V.DoubleJump = enabled
+        if djJumpConn then djJumpConn:Disconnect(); djJumpConn = nil end
+        if djStateConn then djStateConn:Disconnect(); djStateConn = nil end
+        if djCharConn then djCharConn:Disconnect(); djCharConn = nil end
+
+        if enabled then
+            hookCharDoubleJump(LocalPlayer.Character)
+            djCharConn = LocalPlayer.CharacterAdded:Connect(hookCharDoubleJump)
+            djJumpConn = UserInputService.JumpRequest:Connect(function()
+                if not V.DoubleJump then return end
+                if UserInputService:GetFocusedTextBox() then return end
+                pcall(function()
+                    local char = LocalPlayer.Character
+                    local hum = char and char:FindFirstChildOfClass("Humanoid")
+                    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                    if not hum or not hrp or hum.Health <= 0 then return end
+                    local st = hum:GetState()
+                    local maxJumps = math.max(2, tonumber(V.DoubleJumpMax) or 2)
+                    if st == Enum.HumanoidStateType.Freefall or st == Enum.HumanoidStateType.Jumping then
+                        if jumpsUsed < (maxJumps - 1) then
+                            jumpsUsed = jumpsUsed + 1
+                            local jp = math.max(hum.JumpPower or 50, V.JumpEnabled and (V.Jump or 50) or 50)
+                            local vel = hrp.AssemblyLinearVelocity
+                            hrp.AssemblyLinearVelocity = Vector3.new(vel.X, jp * 1.05, vel.Z)
+                            hum:ChangeState(Enum.HumanoidStateType.Jumping)
+                            spawnAirJumpRing(hrp.Position)
+                        end
+                    end
+                end)
+            end)
+            addConnection(djJumpConn)
+            addConnection(djCharConn)
+        end
+        notify("Movement", "Double Saut " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, MovementContent, "DoubleJump")
+
+    createSlider("Nombre de Sauts Max", 2, 6, 2, function(val)
+        V.DoubleJumpMax = val
+    end, MovementContent, "DoubleJumpMax")
+end
+
+do
+    local forceJumpStepConn, forceJumpInputConn
+    local lastForceJumpTick = 0
+
+    createToggle("Forcer le Saut (Activer sur tous les jeux)", false, function(enabled)
+        V.ForceJumpAllGames = enabled
+        if forceJumpStepConn then forceJumpStepConn:Disconnect(); forceJumpStepConn = nil end
+        if forceJumpInputConn then forceJumpInputConn:Disconnect(); forceJumpInputConn = nil end
+
+        if enabled then
+            forceJumpStepConn = RunService.Stepped:Connect(function()
+                if not V.ForceJumpAllGames then return end
+                pcall(function()
+                    local char = LocalPlayer.Character
+                    local hum = char and char:FindFirstChildOfClass("Humanoid")
+                    if not hum or hum.Health <= 0 then return end
+                    hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+                    if hum.JumpPower <= 1 then
+                        hum.JumpPower = V.JumpEnabled and (V.Jump or 50) or 50
+                    end
+                    if hum.JumpHeight <= 0.5 then
+                        hum.JumpHeight = 7.2
+                    end
+                end)
+            end)
+            forceJumpInputConn = UserInputService.InputBegan:Connect(function(input)
+                if not V.ForceJumpAllGames then return end
+                if input.KeyCode ~= Enum.KeyCode.Space then return end
+                if UserInputService:GetFocusedTextBox() then return end
+                if (tick() - lastForceJumpTick) < 0.22 then return end
+                pcall(function()
+                    local char = LocalPlayer.Character
+                    local hum = char and char:FindFirstChildOfClass("Humanoid")
+                    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                    if not hum or not hrp or hum.Health <= 0 then return end
+                    hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+                    local st = hum:GetState()
+                    local onGround = (hum.FloorMaterial ~= Enum.Material.Air)
+                        or st == Enum.HumanoidStateType.Running
+                        or st == Enum.HumanoidStateType.RunningNoPhysics
+                        or st == Enum.HumanoidStateType.Landed
+                    if onGround then
+                        lastForceJumpTick = tick()
+                        local jp = math.max(hum.JumpPower or 50, V.JumpEnabled and (V.Jump or 50) or 50)
+                        local vel = hrp.AssemblyLinearVelocity
+                        hrp.AssemblyLinearVelocity = Vector3.new(vel.X, jp, vel.Z)
+                        hum:ChangeState(Enum.HumanoidStateType.Jumping)
+                    end
+                end)
+            end)
+            addConnection(forceJumpStepConn)
+            addConnection(forceJumpInputConn)
+        end
+        notify("Movement", "Forcer le Saut " .. (enabled and "ON (Tous jeux)" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, MovementContent, "ForceJumpAllGames")
+end
 
 createToggle("Wall Climb (Spider)", false, function(enabled)
     V.WallClimb = enabled
@@ -10636,13 +11703,13 @@ function toggleSuperJumpCharge(enabled)
                 local hum = c and c:FindFirstChildOfClass("Humanoid")
                 local hrp = c and c:FindFirstChild("HumanoidRootPart")
                 if not hum or not hrp then return end
-                
+
                 superJumpPressTime = tick()
                 createChargeEffect(c)
                 playChargeAnimation(hum)
-                
+
                 hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
-                
+
                 if superJumpChargeTask then task.cancel(superJumpChargeTask) end
                 superJumpChargeTask = task.spawn(function()
                     local origWalk = hum.WalkSpeed
@@ -10673,14 +11740,14 @@ function toggleSuperJumpCharge(enabled)
                 if chargeTime >= 0.15 and hrp and hum then
                     local chargeRatio = math.clamp(chargeTime / 2.5, 0.1, 1)
                     local launchVelocity = 160 + (chargeRatio * 420)
-                    
+
                     local bv = Instance.new("BodyVelocity")
                     bv.Name = "SuperJumpLaunch"
                     bv.MaxForce = Vector3.new(1e8, 1e8, 1e8)
                     bv.Velocity = Vector3.new(hrp.AssemblyLinearVelocity.X, launchVelocity, hrp.AssemblyLinearVelocity.Z)
                     bv.Parent = hrp
                     Debris:AddItem(bv, 0.45)
-                    
+
                     hum:ChangeState(Enum.HumanoidStateType.Jumping)
                     notify("Movement", string.format("🚀 SAUT CATAPULTE ! (%d%% Puissance)", math.floor(chargeRatio * 100)), Color3.fromRGB(80, 200, 120))
                 end
@@ -10723,7 +11790,6 @@ createToggle("Auto-Bhop (Bunny Hop)", false, function(enabled)
     end
     notify("Movement","Auto-Bhop".. (enabled and"ON"or"OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
 end, MovementContent,"AutoBhop")
-
 
 
 function cleanAndResetAllBodies()
@@ -10808,6 +11874,39 @@ _, SetDesyncToggle, ToggleDesync = createToggle("Fly (Desynch)", false, function
 end, MovementContent,"DesyncFly")
 createSlider("Fly Speed (Desync 50-2000)", 50, 2000, 300, function(val) V.DesyncFlySpeed = val end, MovementContent,"DesyncFlySpeed")
 
+do
+    local swimConn = nil
+    createToggle("Swim Boost / Vitesse dans l'eau", false, function(enabled)
+        V.SwimBoost = enabled
+        if swimConn then swimConn:Disconnect() swimConn = nil end
+        if enabled then
+            swimConn = RunService.Heartbeat:Connect(function()
+                if not V.SwimBoost then return end
+                local char = LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                if not hum or not hrp then return end
+                if hum:GetState() == Enum.HumanoidStateType.Swimming then
+                    local spd = V.SwimSpeed or 60
+                    local dir = hum.MoveDirection
+                    local curY = hrp.AssemblyLinearVelocity.Y
+                    local targetY = UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) and -spd * 0.5 or math.max(curY, 3.5)
+                    if dir.Magnitude > 0.05 then
+                        hrp.AssemblyLinearVelocity = Vector3.new(dir.X * spd, targetY, dir.Z * spd)
+                    else
+                        hrp.AssemblyLinearVelocity = Vector3.new(hrp.AssemblyLinearVelocity.X * 0.85, targetY, hrp.AssemblyLinearVelocity.Z * 0.85)
+                    end
+                end
+            end)
+            addConnection(swimConn)
+            notify("Movement", "Swim Boost ON", Color3.fromRGB(80, 200, 120))
+        else
+            notify("Movement", "Swim Boost OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end, MovementContent, "SwimBoost")
+    createSlider("Vitesse Nage (Swim Speed)", 16, 300, 60, function(val) V.SwimSpeed = val end, MovementContent, "SwimSpeed")
+end
+
 initStep = "cablage Me"
 createLabel("HITBOX", MeContent)
 createToggle("Hitbox Extender", false, function(enabled)
@@ -10819,7 +11918,7 @@ createToggle("Hitbox Extender", false, function(enabled)
 end, MeContent,"HitboxExtender")
 createSlider("Hitbox Size (Taille)", 1, 50, 25, function(val) V.HitboxSize = val end, MeContent,"HitboxSize")
 
--- [FAKE DEAD : EFFONDREMENT, SON & RELEVEMENT SUR ESPACE / AVANCER]
+
 do
     local fakeDeadActive = false
     local fakeDeadConn = nil
@@ -10834,7 +11933,7 @@ do
         fakeDeadActive = newState
 
         if newState then
-            -- Son authentique Roblox Death ("OOF")
+
             pcall(function()
                 local sound = Instance.new("Sound")
                 sound.Name = "FakeDeadOofSound"
@@ -10845,19 +11944,19 @@ do
                 game:GetService("Debris"):AddItem(sound, 3)
             end)
 
-            -- Effondrement propre au sol SANS s'enfoncer sous la map
+
             pcall(function()
                 hum.PlatformStand = true
                 hum:ChangeState(Enum.HumanoidStateType.FallingDown)
 
-                -- Raycast précis vers le sol pour caler le corps au-dessus du sol
+
                 local rayParams = RaycastParams.new()
                 rayParams.FilterDescendantsInstances = { char }
                 rayParams.FilterType = Enum.RaycastFilterType.Exclude
                 local groundRay = workspace:Raycast(hrp.Position, Vector3.new(0, -15, 0), rayParams)
                 local groundY = groundRay and groundRay.Position.Y or (hrp.Position.Y - 2.5)
 
-                -- Bascule le corps à l'horizontale posé net au sol
+
                 hrp.AssemblyLinearVelocity = Vector3.zero
                 hrp.AssemblyAngularVelocity = Vector3.zero
                 hrp.CFrame = CFrame.new(hrp.Position.X, groundY + 1.2, hrp.Position.Z) * CFrame.Angles(math.rad(-90), hrp.CFrame.Rotation.Y, 0)
@@ -10912,15 +12011,15 @@ function isRobloxAdminOrStaff(player)
             local rank = player:GetRankInGroup(game.CreatorId)
             if rank > 0 then
                 local role = string.lower(player:GetRoleInGroup(game.CreatorId) or "")
-                
-                -- Exclusion stricte des faux-positifs fréquents (voice chat, membres, VIP, donateurs)
-                local isNonStaff = role:find("verified") 
-                    or role:find("member") 
-                    or role:find("player") 
-                    or role:find("guest") 
-                    or role:find("vip") 
-                    or role:find("donat") 
-                    or role:find("fan") 
+
+
+                local isNonStaff = role:find("verified")
+                    or role:find("member")
+                    or role:find("player")
+                    or role:find("guest")
+                    or role:find("vip")
+                    or role:find("donat")
+                    or role:find("fan")
                     or role:find("voice")
                     or role:find("mic")
                     or role:find("user")
@@ -10985,6 +12084,96 @@ end
 _G.triggerStaffPanic = triggerStaffPanic
 
 createLabel("STAFF & ANTI-BAN", ProtectionContent)
+
+do
+    local PanicKeyCard = createCard(ProtectionContent, 0, 44)
+    local pLbl = Instance.new("TextLabel")
+    pLbl.Size = UDim2.new(0.55, 0, 1, 0)
+    pLbl.Position = UDim2.new(0, 14, 0, 0)
+    pLbl.BackgroundTransparency = 1
+    pLbl.Text = "Panic Key (Urgence)"
+    pLbl.TextColor3 = Colors.Text
+    pLbl.Font = Enum.Font.GothamMedium
+    pLbl.TextSize = 12
+    pLbl.TextXAlignment = Enum.TextXAlignment.Left
+    pLbl.ZIndex = 8
+    pLbl.Parent = PanicKeyCard
+
+    local pKeyBtn = Instance.new("TextButton")
+    pKeyBtn.Size = UDim2.new(0, 74, 0, 26)
+    pKeyBtn.Position = UDim2.new(1, -118, 0.5, -13)
+    pKeyBtn.BackgroundColor3 = Colors.CardSub
+    pKeyBtn.BorderSizePixel = 0
+    pKeyBtn.Text = (Keybinds.Panic and Keybinds.Panic ~= Enum.KeyCode.Unknown) and Keybinds.Panic.Name or "Aucun"
+    pKeyBtn.TextColor3 = Colors.Accent
+    pKeyBtn.Font = Enum.Font.GothamBold
+    pKeyBtn.TextSize = 11
+    pKeyBtn.ZIndex = 8
+    pKeyBtn.Parent = PanicKeyCard
+    makeCorner(pKeyBtn, 6)
+    local pStroke = makeStroke(pKeyBtn, Colors.Border, 1)
+
+    local pClearBtn = Instance.new("TextButton")
+    pClearBtn.Size = UDim2.new(0, 26, 0, 26)
+    pClearBtn.Position = UDim2.new(1, -38, 0.5, -13)
+    pClearBtn.BackgroundColor3 = Color3.fromRGB(40, 22, 26)
+    pClearBtn.BorderSizePixel = 0
+    pClearBtn.Text = "X"
+    pClearBtn.TextColor3 = Color3.fromRGB(255, 90, 95)
+    pClearBtn.Font = Enum.Font.GothamBold
+    pClearBtn.TextSize = 11
+    pClearBtn.ZIndex = 8
+    pClearBtn.Parent = PanicKeyCard
+    makeCorner(pClearBtn, 6)
+    makeStroke(pClearBtn, Color3.fromRGB(140, 45, 55), 1)
+
+    KeybindButtons["Panic"] = pKeyBtn
+    KeybindCallbacks["Panic"] = function()
+        if _G.pearlExecutePanic then _G.pearlExecutePanic() end
+    end
+    registerSearchCard(PanicKeyCard, "Panic Key Touche Urgence", ProtectionContent)
+
+    pKeyBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        KeybindSystem.Binding = true
+        KeybindSystem.BindingName = "Panic"
+        KeybindSystem.BindingBtn = pKeyBtn
+        pKeyBtn.Text = "Press..."
+        pKeyBtn.BackgroundColor3 = Colors.Accent
+        pKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        pStroke.Color = Colors.Accent
+    end)
+    pClearBtn.MouseButton1Click:Connect(function()
+        pcall(function() GuiService.SelectedObject = nil end)
+        if KeybindSystem.Binding and KeybindSystem.BindingName == "Panic" then
+            KeybindSystem.Binding = false
+            KeybindSystem.BindingName = nil
+            KeybindSystem.BindingBtn = nil
+        end
+        Keybinds.Panic = Enum.KeyCode.Unknown
+        pKeyBtn.Text = "Aucun"
+        pKeyBtn.BackgroundColor3 = Colors.CardSub
+        pKeyBtn.TextColor3 = Colors.Accent
+        pStroke.Color = Colors.Border
+        notify("Protection", "Panic Key retiree", Color3.fromRGB(255, 90, 90))
+    end)
+
+    local panicModes = { "Unload + Reset", "Serveur Hop", "Leave (Kick)", "Self Crash" }
+    local _, panicModeBtn = createValueButton(ProtectionContent, "Action Panic Key", V.PanicAction or "Unload + Reset", function()
+        local cur = V.PanicAction or "Unload + Reset"
+        local idx = table.find(panicModes, cur) or 1
+        idx = (idx % #panicModes) + 1
+        V.PanicAction = panicModes[idx]
+        notify("Protection", "Action Panic : " .. V.PanicAction, Color3.fromRGB(255, 165, 0))
+        return V.PanicAction
+    end)
+    ConfigRegistry["PanicAction"] = function(val)
+        if val then
+            V.PanicAction = val
+            if panicModeBtn then panicModeBtn.Text = tostring(val) end
+        end
+    end
+end
 
 createToggle("Admin / Staff Join Toast Notifs", false, function(enabled)
     V.AdminJoinNotif = enabled
@@ -11188,6 +12377,116 @@ createToggle("Anti-Void (Anti-Chute)", false, function(enabled)
     notify("Protection","Anti-Void ".. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
 end, ProtectionContent,"AntiVoid")
 
+do
+    local allowSelfTPUntil = 0
+    _G.PearlAllowSelfTP = function(sec)
+        local untilT = tick() + (tonumber(sec) or 1.2)
+        if untilT > allowSelfTPUntil then allowSelfTPUntil = untilT end
+    end
+
+    local lastSafeCF = nil
+    local lastWarnTick = 0
+    local antiTPCharConn = nil
+
+    local function resetSafeAnchor()
+        lastSafeCF = nil
+        allowSelfTPUntil = tick() + 2.0
+    end
+
+    local function stopAntiTP()
+        if V.AntiTPConn then V.AntiTPConn:Disconnect(); V.AntiTPConn = nil end
+        if antiTPCharConn then antiTPCharConn:Disconnect(); antiTPCharConn = nil end
+        lastSafeCF = nil
+    end
+
+    local function startAntiTP()
+        stopAntiTP()
+        resetSafeAnchor()
+        antiTPCharConn = LocalPlayer.CharacterAdded:Connect(function()
+            resetSafeAnchor()
+        end)
+        addConnection(antiTPCharConn)
+
+        V.AntiTPConn = RunService.Heartbeat:Connect(function()
+            if not V.AntiTeleport then return end
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                if not hrp or not hum or hum.Health <= 0 then
+                    lastSafeCF = nil
+                    return
+                end
+
+                local selfMoving = (tick() < allowSelfTPUntil)
+                    or V.Fly or V.DesyncFly or V.Freecam or V.CFrameSpeed or V.VehicleFly or V.Invis or V.Ghost
+                    or (hum.SeatPart ~= nil)
+
+                if selfMoving or not lastSafeCF then
+                    lastSafeCF = hrp.CFrame
+                    return
+                end
+
+                local threshold = math.max(20, tonumber(V.AntiTPThreshold) or 55)
+                local dist = (hrp.Position - lastSafeCF.Position).Magnitude
+                if dist > threshold then
+
+                    local culprit = nil
+                    local bestD = 36
+                    for _, other in ipairs(Players:GetPlayers()) do
+                        if other ~= LocalPlayer and other.Character then
+                            local oRoot = other.Character:FindFirstChild("HumanoidRootPart")
+                            if oRoot then
+                                local d = (hrp.Position - oRoot.Position).Magnitude
+                                if d < bestD then
+                                    bestD = d
+                                    culprit = other
+                                end
+                            end
+                        end
+                    end
+
+
+                    hrp.CFrame = lastSafeCF
+                    pcall(function()
+                        hrp.AssemblyLinearVelocity = Vector3.zero
+                        hrp.AssemblyAngularVelocity = Vector3.zero
+                    end)
+
+                    if (tick() - lastWarnTick) > 1.5 then
+                        lastWarnTick = tick()
+                        local msg = culprit
+                            and ("TP force bloque sur @" .. culprit.Name .. " (" .. math.floor(dist) .. " studs)")
+                            or ("Deplacement brusque bloque (" .. math.floor(dist) .. " studs)")
+                        notify("Anti-Teleport", msg, Color3.fromRGB(255, 175, 55))
+                    end
+                else
+                    lastSafeCF = hrp.CFrame
+                end
+            end)
+        end)
+        addConnection(V.AntiTPConn)
+    end
+
+    createToggle("Anti-Teleport (Bloque TP sur joueur)", false, function(enabled)
+        V.AntiTeleport = enabled
+        if enabled then
+            startAntiTP()
+        else
+            stopAntiTP()
+        end
+        notify("Protection", "Anti-Teleport " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, ProtectionContent, "AntiTeleport")
+
+    createSlider("Seuil Anti-TP (studs)", 25, 200, 55, function(val)
+        V.AntiTPThreshold = val
+    end, ProtectionContent, "AntiTPThreshold")
+end
+
+createButton("Self Crash (Fermer Roblox)", function()
+    if _G.pearlSelfCrash then _G.pearlSelfCrash() end
+end, ProtectionContent, "Crash", true)
+
 createLabel("STREAMER & ANONYMAT", ProtectionContent)
 do
     local streamerModeActive = false
@@ -11199,7 +12498,7 @@ do
 
     local fakeName = "Guest_1337"
     local fakeUserId = "1337"
-    local fakeAvatar = "rbxassetid://1085959147" -- Headshot classique Bacon Hair / Guest
+    local fakeAvatar = "rbxassetid://1085959147"
 
     local function safeReplace(text, target, repl)
         if not text or text == "" or not target or target == "" then return text end
@@ -11312,10 +12611,10 @@ do
         local rDisplay = LocalPlayer.DisplayName or ""
         local rUserId = tostring(LocalPlayer.UserId or "")
 
-        -- 1. Perso local
+
         hookCharacter(LocalPlayer.Character, rName, rDisplay, rUserId)
 
-        -- Listener pour le respawn
+
         local charAddedConn = LocalPlayer.CharacterAdded:Connect(function(newChar)
             if not streamerModeActive then return end
             task.wait(0.1)
@@ -11323,7 +12622,7 @@ do
         end)
         table.insert(streamerConns, charAddedConn)
 
-        -- 2. PlayerGui initial scan + event listener
+
         local pGui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
         if pGui then
             for _, desc in ipairs(pGui:GetDescendants()) do
@@ -11339,7 +12638,7 @@ do
             table.insert(streamerConns, pGuiConn)
         end
 
-        -- 3. Safe HUI scan (CoreGui scan removed to prevent Adonis detection)
+
         pcall(function()
             if gethui then
                 local hui = gethui()
@@ -11436,7 +12735,7 @@ _, SetInvisToggle, ToggleInvis = createToggle("Invisible", false, function(enabl
     toggleInvisibility(enabled)
 end, MeContent, "Invis")
 
--- Enregistrer le callback de la touche Invisible (Bind C) immediatement
+
 KeybindCallbacks["Invisible"] = function()
     if ToggleInvis then
         ToggleInvis()
@@ -11472,6 +12771,170 @@ createToggle("Instant Interact (Universal)", false, function(enabled) toggleInst
 createToggle("Infinite Interact Range", false, function(enabled) toggleInfiniteRange(enabled) end, MeContent,"InfRange")
 
 createLabel("CAMERA", MeContent)
+do
+    local tpConn = nil
+    local fpConn = nil
+    local savedCamMode, savedMinZoom, savedMaxZoom = nil, nil, nil
+    local hiddenCamParts = {}
+
+    local function restoreHiddenCamParts()
+        for inst, origMod in pairs(hiddenCamParts) do
+            if inst and inst.Parent then
+                pcall(function() inst.LocalTransparencyModifier = origMod end)
+            end
+        end
+        hiddenCamParts = {}
+    end
+
+    local setThirdPersonState, setFirstPersonState
+
+    _G.PearlCleanupThirdPerson = function()
+        V.ThirdPersonForce = false
+        V.Force1st = false
+        if tpConn then tpConn:Disconnect() tpConn = nil end
+        if fpConn then fpConn:Disconnect() fpConn = nil end
+        restoreHiddenCamParts()
+        pcall(function()
+            local wasFirst = (savedCamMode == Enum.CameraMode.LockFirstPerson) or (savedMinZoom and savedMinZoom <= 1)
+            if savedMinZoom then LocalPlayer.CameraMinZoomDistance = savedMinZoom else LocalPlayer.CameraMinZoomDistance = 0.5 end
+            if wasFirst then
+                LocalPlayer.CameraMaxZoomDistance = 0.5
+                LocalPlayer.CameraMode = Enum.CameraMode.LockFirstPerson
+                task.delay(0.06, function()
+                    pcall(function()
+                        if savedMaxZoom and savedMaxZoom > 0.5 then
+                            LocalPlayer.CameraMaxZoomDistance = savedMaxZoom
+                        end
+                    end)
+                end)
+            else
+                if savedCamMode then LocalPlayer.CameraMode = savedCamMode end
+                if savedMaxZoom then LocalPlayer.CameraMaxZoomDistance = savedMaxZoom end
+            end
+        end)
+    end
+
+    _, setThirdPersonState = createToggle("Third-Person Camera (3ème Personne Universelle)", false, function(enabled)
+        V.ThirdPersonForce = enabled
+        if tpConn then tpConn:Disconnect() tpConn = nil end
+        if enabled then
+            if V.Force1st and setFirstPersonState then
+                pcall(function() setFirstPersonState(false, false) end)
+            end
+            pcall(function()
+                savedCamMode = LocalPlayer.CameraMode
+                savedMinZoom = LocalPlayer.CameraMinZoomDistance
+                savedMaxZoom = LocalPlayer.CameraMaxZoomDistance
+                LocalPlayer.DevEnableMouseLock = true
+            end)
+            tpConn = RunService.RenderStepped:Connect(function()
+                if not V.ThirdPersonForce then return end
+                pcall(function()
+                    LocalPlayer.DevEnableMouseLock = true
+                    if LocalPlayer.CameraMode ~= Enum.CameraMode.Classic then
+                        LocalPlayer.CameraMode = Enum.CameraMode.Classic
+                    end
+                    if LocalPlayer.CameraMinZoomDistance < 8 then
+                        LocalPlayer.CameraMinZoomDistance = 8
+                    end
+                    if LocalPlayer.CameraMaxZoomDistance < 60 then
+                        LocalPlayer.CameraMaxZoomDistance = 60
+                    end
+                    local cam = workspace.CurrentCamera
+                    if cam then
+                        if cam.CameraType == Enum.CameraType.Scriptable then
+                            cam.CameraType = Enum.CameraType.Custom
+                        end
+                        if not V.Spectate then
+                            local char = LocalPlayer.Character
+                            local hum = char and char:FindFirstChildOfClass("Humanoid")
+                            if hum and cam.CameraSubject ~= hum then
+                                cam.CameraSubject = hum
+                            end
+                        end
+                        for _, obj in ipairs(cam:GetDescendants()) do
+                            if obj:IsA("BasePart") or obj:IsA("Decal") then
+                                if hiddenCamParts[obj] == nil then
+                                    hiddenCamParts[obj] = obj.LocalTransparencyModifier
+                                end
+                                obj.LocalTransparencyModifier = 1
+                            end
+                        end
+                    end
+                    local char = LocalPlayer.Character
+                    if char then
+                        for _, obj in ipairs(char:GetDescendants()) do
+                            if (obj:IsA("BasePart") or obj:IsA("Decal")) and obj.LocalTransparencyModifier > 0.01 then
+                                obj.LocalTransparencyModifier = 0
+                            end
+                        end
+                    end
+                end)
+            end)
+            addConnection(tpConn)
+            notify("Camera", "3ème Personne Universelle ON", Color3.fromRGB(80, 200, 120))
+        else
+            restoreHiddenCamParts()
+            pcall(function()
+                if V.Fly or V.DesyncFly or V.Spectate then
+                    if savedCamMode then LocalPlayer.CameraMode = savedCamMode end
+                    if savedMinZoom then LocalPlayer.CameraMinZoomDistance = savedMinZoom end
+                    if savedMaxZoom then LocalPlayer.CameraMaxZoomDistance = savedMaxZoom end
+                else
+                    LocalPlayer.CameraMinZoomDistance = 0.5
+                    LocalPlayer.CameraMaxZoomDistance = 0.5
+                    LocalPlayer.CameraMode = Enum.CameraMode.LockFirstPerson
+                    task.delay(0.06, function()
+                        pcall(function()
+                            if not V.ThirdPersonForce and not V.Fly and not V.DesyncFly then
+                                if V.Force1st or savedCamMode == Enum.CameraMode.LockFirstPerson then
+                                    LocalPlayer.CameraMode = Enum.CameraMode.LockFirstPerson
+                                elseif savedCamMode then
+                                    LocalPlayer.CameraMode = savedCamMode
+                                end
+                                if savedMinZoom then LocalPlayer.CameraMinZoomDistance = savedMinZoom end
+                                if savedMaxZoom and savedMaxZoom > 0.5 then
+                                    LocalPlayer.CameraMaxZoomDistance = savedMaxZoom
+                                end
+                            end
+                        end)
+                    end)
+                end
+            end)
+            notify("Camera", "3ème Personne OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end, MeContent, "ThirdPersonForce")
+
+    _, setFirstPersonState = createToggle("Force 1ère Personne", false, function(enabled)
+        V.Force1st = enabled
+        if fpConn then fpConn:Disconnect() fpConn = nil end
+        if enabled then
+            if V.ThirdPersonForce and setThirdPersonState then
+                pcall(function() setThirdPersonState(false, false) end)
+            end
+            restoreHiddenCamParts()
+            pcall(function()
+                LocalPlayer.CameraMinZoomDistance = 0.5
+                LocalPlayer.CameraMode = Enum.CameraMode.LockFirstPerson
+            end)
+            fpConn = RunService.RenderStepped:Connect(function()
+                if not V.Force1st then return end
+                pcall(function()
+                    if LocalPlayer.CameraMode ~= Enum.CameraMode.LockFirstPerson then
+                        LocalPlayer.CameraMode = Enum.CameraMode.LockFirstPerson
+                    end
+                end)
+            end)
+            addConnection(fpConn)
+            notify("Camera", "Force 1ère Personne ON", Color3.fromRGB(80, 200, 120))
+        else
+            pcall(function()
+                LocalPlayer.CameraMode = Enum.CameraMode.Classic
+            end)
+            notify("Camera", "Force 1ère Personne OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end, MeContent, "Force1st")
+end
 createSlider("FOV Changer", 70, 120, 70, function(val)
     V.FOV = val
     V.CustomFOV = (val ~= 70)
@@ -11517,7 +12980,7 @@ FreecamCrosshair.Enabled = false
     Dot.BackgroundColor3 = Color3.fromRGB(255, 30, 30)
     Dot.BorderSizePixel = 0
     Dot.Parent = FreecamCrosshair
-    
+
     local DCorner = Instance.new("UICorner")
     DCorner.CornerRadius = UDim.new(1, 0)
     DCorner.Parent = Dot
@@ -11563,6 +13026,7 @@ function teleportPlayerFromFreecam(mode, exitFreecam)
         end
 
         V.FreecamOriginalCharCF = nil
+        if _G.PearlAllowSelfTP then _G.PearlAllowSelfTP(1.5) end
         hrp.CFrame = targetCF + Vector3.new(0, 1.5, 0)
         hrp.Anchored = false
         pcall(function()
@@ -11617,10 +13081,11 @@ function teleportPlayerFromFreecam(mode, exitFreecam)
             if part:IsA("BasePart") then
                 if part.Name == "HumanoidRootPart" then
                     part.CanCollide = false
+                    part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 1
                 else
                     part.CanCollide = true
+                    part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
                 end
-                part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
                 part.LocalTransparencyModifier = 0
             elseif part:IsA("Decal") or part:IsA("Texture") then
                 part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
@@ -11796,7 +13261,7 @@ _, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(ena
 
         V.FreecamOriginalCharCF = hrp.CFrame
 
-        -- Sauvegarde des vitesses et puissances de saut reelles du joueur
+
         if hum.WalkSpeed and hum.WalkSpeed > 0 then
             V._FreecamPreWalkSpeed = hum.WalkSpeed
         end
@@ -11808,11 +13273,11 @@ _, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(ena
         end
         V._FreecamPreUseJumpPower = hum.UseJumpPower
 
-        -- Nettoyage de tout ancien SeGhost
+
         local oldGhost = workspace:FindFirstChild("SeGhost") or V.FreecamGhostPart
         if oldGhost then pcall(function() oldGhost:Destroy() end) V.FreecamGhostPart = nil end
 
-        -- Creation de la Ghost Part (carre bleu / cyan neon avec Highlight)
+
         local invisPart = Instance.new("Part")
         invisPart.Name = "SeGhost"
         invisPart.Size = Vector3.new(4, 5, 4)
@@ -11835,7 +13300,7 @@ _, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(ena
 
         V.FreecamGhostPart = invisPart
 
-        -- Immobiliser le vrai perso sur place de facon invisible sans l'envoyer dans le vide
+
         hrp.Anchored = true
         pcall(function()
             hrp.AssemblyLinearVelocity = Vector3.zero
@@ -11862,14 +13327,14 @@ _, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(ena
             end
         end
 
-        -- La camera suit la Ghost Part directement en 3eme personne
+
         Camera.CameraType = Enum.CameraType.Custom
         Camera.CameraSubject = invisPart
         UserInputService.MouseBehavior = Enum.MouseBehavior.Default
         UserInputService.MouseIconEnabled = true
         if FreecamCrosshair then FreecamCrosshair.Enabled = false end
 
-        -- Boucle de deplacement du SeGhost (ZQSD ou WASD + Espace/Ctrl)
+
         if V.FreecamConn then V.FreecamConn:Disconnect() end
         V.FreecamConn = RunService.RenderStepped:Connect(function(dt)
             if not V.Freecam or not V.FreecamGhostPart or not V.FreecamGhostPart.Parent then return end
@@ -11962,7 +13427,7 @@ _, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(ena
                     pcall(function() LocalPlayer:RequestStreamAroundAsync(destPos) end)
                     hrp.CFrame = destCF
                 else
-                    -- Fermeture normale (touche/bind ou toggle) : PAS DE TP, retour exact au perso !
+
                     if V.FreecamOriginalCharCF then
                         hrp.CFrame = V.FreecamOriginalCharCF
                     end
@@ -11979,7 +13444,7 @@ _, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(ena
                 Camera.CameraSubject = hum
                 Camera.CameraType = Enum.CameraType.Custom
 
-                -- Restauration exacte de la vitesse
+
                 if V.SpeedEnabled and V.Speed then
                     hum.WalkSpeed = V.Speed
                 else
@@ -11987,7 +13452,7 @@ _, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(ena
                     hum.WalkSpeed = restoredSpeed
                 end
 
-                -- Restauration exacte du saut (JumpPower & JumpHeight)
+
                 if V.JumpEnabled and V.Jump then
                     hum.UseJumpPower = true
                     hum.JumpPower = V.Jump
@@ -12019,15 +13484,16 @@ _, SetFreecamToggle, ToggleFreecam = createToggle("Freecam", false, function(ena
                 end)
             end
 
-            -- Restauration propre des collisions : HumanoidRootPart ne DOIT JAMAIS avoir CanCollide = true
+
             for _, part in pairs(char:GetDescendants()) do
                 if part:IsA("BasePart") then
                     if part.Name == "HumanoidRootPart" then
                         part.CanCollide = false
+                        part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 1
                     else
                         part.CanCollide = true
+                        part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
                     end
-                    part.Transparency = part:GetAttribute("_FreecamOrigTrans") or 0
                     part:SetAttribute("_FreecamOrigTrans", nil)
                     part.LocalTransparencyModifier = 0
                 elseif part:IsA("Decal") or part:IsA("Texture") then
@@ -12226,20 +13692,20 @@ createToggle('kill all <font color="rgb(175,110,255)">(weapons games)</font>', f
                 local myChar = LocalPlayer.Character
                 local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
                 local myHrp = myChar and (myChar:FindFirstChild("HumanoidRootPart") or myChar:FindFirstChild("Torso"))
-                
+
                 if not myChar or not myHum or not myHrp or myHum.Health <= 0 then
                     task.wait(0.25)
                     continue
                 end
-                
+
                 local foundEnemy = false
                 local playersList = Players:GetPlayers()
-                
+
                 for _, p in ipairs(playersList) do
                     if not V.KillAll then break end
                     if p == LocalPlayer then continue end
-                    
-                    -- Ignorer les alliés (même équipe)
+
+
                     local isAlly = false
                     if LocalPlayer.Team and p.Team and LocalPlayer.Team == p.Team then
                         isAlly = true
@@ -12247,18 +13713,18 @@ createToggle('kill all <font color="rgb(175,110,255)">(weapons games)</font>', f
                         isAlly = true
                     end
                     if isAlly then continue end
-                    
+
                     local targetChar = p.Character
                     if not targetChar then continue end
                     local targetHum = targetChar:FindFirstChildOfClass("Humanoid")
                     local targetHrp = targetChar:FindFirstChild("HumanoidRootPart") or targetChar:FindFirstChild("Torso") or targetChar:FindFirstChild("UpperTorso")
-                    
+
                     if not targetHum or not targetHrp or targetHum.Health <= 0 then continue end
                     if targetChar:FindFirstChildOfClass("ForceField") then continue end
-                    
+
                     foundEnemy = true
-                    
-                    -- Équiper une arme si pas déjà équipée
+
+
                     local tool = myChar:FindFirstChildOfClass("Tool")
                     if not tool then
                         local backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
@@ -12271,34 +13737,34 @@ createToggle('kill all <font color="rgb(175,110,255)">(weapons games)</font>', f
                             end
                         end
                     end
-                    
-                    -- Reste sur CET ennemi tant qu'il n'est pas mort
+
+
                     while V.KillAll and targetHum and targetHum.Health > 0 and targetChar.Parent and p.Parent do
                         if targetChar:FindFirstChildOfClass("ForceField") then break end
-                        
+
                         myChar = LocalPlayer.Character
                         myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
                         myHrp = myChar and (myChar:FindFirstChild("HumanoidRootPart") or myChar:FindFirstChild("Torso"))
                         if not myChar or not myHum or not myHrp or myHum.Health <= 0 then break end
-                        
-                        -- Collé directement sur la personne (1.1 studs dans le dos) et orienté vers lui
+
+
                         local lookVec = targetHrp.CFrame.LookVector
                         local behindPos = targetHrp.Position - (lookVec * 1.1) + Vector3.new(0, 0.1, 0)
-                        
+
                         pcall(function()
                             myHrp.AssemblyLinearVelocity = Vector3.zero
                             myHrp.AssemblyAngularVelocity = Vector3.zero
                             myHrp.CFrame = CFrame.lookAt(behindPos, targetHrp.Position)
-                            
-                            -- Caméra bien tournée vers la tête / torse de la cible
+
+
                             local cam = workspace.CurrentCamera or Camera
                             if cam then
                                 local targetAim = targetChar:FindFirstChild("Head") or targetHrp
                                 cam.CFrame = CFrame.lookAt(cam.CFrame.Position, targetAim.Position)
                             end
                         end)
-                        
-                        -- Attaque avec l'arme
+
+
                         if tool and tool.Parent == myChar then
                             pcall(function() tool:Activate() end)
                         else
@@ -12314,13 +13780,13 @@ createToggle('kill all <font color="rgb(175,110,255)">(weapons games)</font>', f
                                 pcall(function() tool:Activate() end)
                             end
                         end
-                        
+
                         task.wait(0.09)
                     end
-                    
+
                     task.wait(0.05)
                 end
-                
+
                 if not foundEnemy then
                     task.wait(0.25)
                 end
@@ -12403,9 +13869,6 @@ createButton("Outfit Random (Vêtements Aléatoires)", function()
 end, MeContent)
 
 
-
-
-
 createButton("Reset Health (Full Vie)", function()
     pcall(function()
         local char = LocalPlayer.Character
@@ -12429,7 +13892,7 @@ function respawnPlayer()
                 hum.BreakJointsOnDeath = true
                 hum.Health = 0
             end
-            
+
             local head = char:FindFirstChild("Head")
             local torso = char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart")
             if head and torso then
@@ -12442,7 +13905,7 @@ function respawnPlayer()
             else
                 char:BreakJoints()
             end
-            
+
             task.spawn(function()
                 task.wait(0.05)
                 pcall(function() LocalPlayer:LoadCharacter() end)
@@ -12463,7 +13926,7 @@ createButton("Instant Respawn", function()
                 hum.BreakJointsOnDeath = true
                 hum.Health = 0
             end
-            
+
             local head = char:FindFirstChild("Head")
             local torso = char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart")
             if head and torso then
@@ -12476,7 +13939,7 @@ createButton("Instant Respawn", function()
             else
                 char:BreakJoints()
             end
-            
+
             task.spawn(function()
                 task.wait(0.05)
                 pcall(function() LocalPlayer:LoadCharacter() end)
@@ -12487,9 +13950,7 @@ createButton("Instant Respawn", function()
     end)
 end, MeContent)
 
---------------------------------------------------------------------------------
--- MOVEMENT RECORDER & REPLAY (MACRO) - CATEGORIE ME
---------------------------------------------------------------------------------
+
 MeKeybindButtons = MeKeybindButtons or {}
 
 local isMovementRecording = false
@@ -13038,6 +14499,935 @@ createSlider("Vitesse du Rejeu (%)", 25, 300, 100, function(val)
     V.MovementReplaySpeed = val
 end, MeContent, "MovementReplaySpeed")
 
+initStep = "cablage Bypass"
+if BypassContent then
+    createSectionHeader(BypassContent, "Anti-Cheat Scanner & Bypass Pro")
+
+    local acBlockedRemotes = 0
+    local acBlockedKicks = 0
+    local acDetectedList = {}
+    local acStatusLbl = nil
+    local acScanScroll = nil
+
+    local function updateACStatusUI()
+        if acStatusLbl and acStatusLbl.Parent then
+            local count = #acDetectedList
+            acStatusLbl.Text = string.format("Détections AC: %d  |  Remotes Bloqués: %d  |  Kicks Bloqués: %d", count, acBlockedRemotes, acBlockedKicks)
+            acStatusLbl.TextColor3 = (count > 0) and Color3.fromRGB(255, 190, 65) or Color3.fromRGB(95, 225, 140)
+        end
+        if acScanScroll and acScanScroll.Parent then
+            for _, ch in ipairs(acScanScroll:GetChildren()) do
+                if ch:IsA("TextLabel") then ch:Destroy() end
+            end
+            if #acDetectedList == 0 then
+                local l = Instance.new("TextLabel")
+                l.Size = UDim2.new(1, -6, 0, 18)
+                l.BackgroundTransparency = 1
+                l.Text = "[OK] Aucun script, remote ou hook AC suspect détecté"
+                l.TextColor3 = Color3.fromRGB(95, 225, 140)
+                l.Font = Enum.Font.Code
+                l.TextSize = 10
+                l.TextXAlignment = Enum.TextXAlignment.Left
+                l.ZIndex = 10
+                l.Parent = acScanScroll
+            else
+                for _, item in ipairs(acDetectedList) do
+                    local l = Instance.new("TextLabel")
+                    l.Size = UDim2.new(1, -6, 0, 18)
+                    l.BackgroundTransparency = 1
+                    l.Text = item.text
+                    l.TextColor3 = item.color
+                    l.Font = Enum.Font.Code
+                    l.TextSize = 10
+                    l.TextXAlignment = Enum.TextXAlignment.Left
+                    l.TextTruncate = Enum.TextTruncate.AtEnd
+                    l.ZIndex = 10
+                    l.Parent = acScanScroll
+                end
+            end
+        end
+    end
+
+    local function scanGameAntiCheats()
+        acDetectedList = {}
+        local seen = {}
+        local function pushDetect(tag, label, pathInfo, col, inst)
+            local key = tag .. ":" .. label .. ":" .. tostring(pathInfo)
+            if seen[key] then return end
+            seen[key] = true
+            table.insert(acDetectedList, {
+                text = string.format("[%s] %s (%s)", tag, label, pathInfo),
+                color = col or Color3.fromRGB(255, 190, 65),
+                inst = inst
+            })
+        end
+
+        local strictScriptPatterns = { "anticheat", "anti_cheat", "antiexploit", "anti_exploit", "cheatdetect", "exploitdetect", "adonis", "kohl", "hdadmin", "walkspeedcheck", "flycheck", "noclipcheck", "hitboxcheck", "ac_client", "ac_server", "tampercheck" }
+        local strictRemotePatterns = { "anticheat", "anti_cheat", "antiexploit", "anti_exploit", "cheatreport", "exploitreport", "ac_report", "violation", "tamper", "adonis" }
+
+        local function hasVerifiedACCode(sc)
+            if not decompile or not sc or not (sc:IsA("LocalScript") or sc:IsA("ModuleScript")) then
+                return nil
+            end
+            local okD, code = pcall(decompile, sc)
+            if not okD or type(code) ~= "string" or #code == 0 then
+                return nil
+            end
+            local lc = string.lower(code)
+            local hits = 0
+            local checks = { ":kick(", "walkspeed", "jumppower", "platformstand", "floormaterial", "humanoidstatetype", "anticheat", "antiexploit", "exploit", "tamper" }
+            for _, chk in ipairs(checks) do
+                if string.find(lc, chk, 1, true) then
+                    hits = hits + 1
+                end
+            end
+            return hits >= 2
+        end
+
+        local function matchesStrict(name, patList)
+            local low = string.lower(tostring(name or ""))
+            for _, pat in ipairs(patList) do
+                if string.find(low, pat, 1, true) then return true end
+            end
+            return false
+        end
+
+        local starterP = game:GetService("StarterPlayer")
+        local roots = {
+            { inst = LocalPlayer:FindFirstChild("PlayerScripts"), name = "PlayerScripts" },
+            { inst = LocalPlayer:FindFirstChild("PlayerGui"), name = "PlayerGui" },
+            { inst = LocalPlayer.Character, name = "Character" },
+            { inst = starterP:FindFirstChild("StarterPlayerScripts"), name = "StarterPlayerScripts" },
+            { inst = starterP:FindFirstChild("StarterCharacterScripts"), name = "StarterCharacterScripts" },
+            { inst = game:GetService("ReplicatedFirst"), name = "ReplicatedFirst" },
+            { inst = game:GetService("ReplicatedStorage"), name = "ReplicatedStorage" },
+            { inst = workspace, name = "Workspace" },
+        }
+
+        for _, r in ipairs(roots) do
+            if r.inst then
+                pcall(function()
+                    for _, d in ipairs(r.inst:GetDescendants()) do
+                        if d:IsA("LocalScript") or d:IsA("ModuleScript") or d:IsA("Script") then
+                            if matchesStrict(d.Name, strictScriptPatterns) then
+                                local verified = hasVerifiedACCode(d)
+                                if verified ~= false then
+                                    local tag = (verified == true) and "SCRIPT 100%" or "SCRIPT"
+                                    pushDetect(tag, d.Name, d:GetFullName() .. (d:IsA("LocalScript") and (d.Disabled and " [Disabled]" or " [Actif]") or ""), Color3.fromRGB(255, 190, 65), d)
+                                end
+                            end
+                        elseif d:IsA("RemoteEvent") or d:IsA("RemoteFunction") or d:IsA("UnreliableRemoteEvent") then
+                            if matchesStrict(d.Name, strictRemotePatterns) then
+                                pushDetect("REMOTE 100%", d.Name, d:GetFullName(), Color3.fromRGB(255, 105, 105), d)
+                            end
+                        end
+                    end
+                end)
+            end
+        end
+
+        local strictFlagPatterns = { "anticheat", "cheatflag", "exploitflag", "ac_strike", "ac_warn", "violation" }
+        local function scanFlagsOn(inst, label)
+            if not inst then return end
+            pcall(function()
+                for k, v in pairs(inst:GetAttributes()) do
+                    if matchesStrict(k, strictFlagPatterns) then
+                        pushDetect("ATTR 100%", tostring(k) .. " = " .. tostring(v), label, Color3.fromRGB(255, 165, 90))
+                    end
+                end
+                for _, ch in ipairs(inst:GetDescendants()) do
+                    if ch:IsA("ValueBase") and matchesStrict(ch.Name, strictFlagPatterns) then
+                        pushDetect("VALUE 100%", ch.Name .. " = " .. tostring(ch.Value), ch:GetFullName(), Color3.fromRGB(255, 165, 90))
+                    end
+                end
+            end)
+        end
+        scanFlagsOn(LocalPlayer, "LocalPlayer")
+        scanFlagsOn(LocalPlayer.Character, "Character")
+
+        if getnilinstances then
+            pcall(function()
+                for _, ni in ipairs(getnilinstances()) do
+                    if (ni:IsA("LocalScript") or ni:IsA("ModuleScript")) and matchesStrict(ni.Name, strictScriptPatterns) then
+                        local verified = hasVerifiedACCode(ni)
+                        if verified ~= false then
+                            pushDetect("NIL-AC 100%", ni.Name, "nil (" .. ni.ClassName .. ")", Color3.fromRGB(255, 80, 130), ni)
+                        end
+                    end
+                end
+            end)
+        end
+
+        if getconnections then
+            local function countGameConns(sigObj)
+                if not sigObj then return 0, {} end
+                local c = 0
+                local scriptsFound = {}
+                pcall(function()
+                    for _, conn in ipairs(getconnections(sigObj)) do
+                        local ours = false
+                        pcall(function()
+                            if isexecutorclosure and conn.Function and isexecutorclosure(conn.Function) then
+                                ours = true
+                            end
+                        end)
+                        if not ours then
+                            c = c + 1
+                            pcall(function()
+                                local env = conn.Function and getfenv(conn.Function)
+                                local sc = env and env.script
+                                if sc then scriptsFound[sc.Name] = true end
+                            end)
+                        end
+                    end
+                end)
+                local names = {}
+                for k in pairs(scriptsFound) do table.insert(names, k) end
+                return c, names
+            end
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                local wsC, wsN = countGameConns(hum:GetPropertyChangedSignal("WalkSpeed"))
+                local jpC, jpN = countGameConns(hum:GetPropertyChangedSignal("JumpPower"))
+                local jhC, jhN = countGameConns(hum:GetPropertyChangedSignal("JumpHeight"))
+                local psC, psN = countGameConns(hum:GetPropertyChangedSignal("PlatformStand"))
+                if wsC > 0 then pushDetect("SIGNAL 100%", "WalkSpeed Watcher x" .. wsC, table.concat(wsN, ","), Color3.fromRGB(120, 210, 255)) end
+                if jpC > 0 then pushDetect("SIGNAL 100%", "JumpPower Watcher x" .. jpC, table.concat(jpN, ","), Color3.fromRGB(120, 210, 255)) end
+                if jhC > 0 then pushDetect("SIGNAL 100%", "JumpHeight Watcher x" .. jhC, table.concat(jhN, ","), Color3.fromRGB(120, 210, 255)) end
+                if psC > 0 then pushDetect("SIGNAL 100%", "PlatformStand Watcher x" .. psC, table.concat(psN, ","), Color3.fromRGB(120, 210, 255)) end
+            end
+            local errC, errN = countGameConns(game:GetService("ScriptContext").Error)
+            if errC > 0 then pushDetect("SIGNAL 100%", "ScriptContext.Error x" .. errC, table.concat(errN, ","), Color3.fromRGB(255, 130, 220)) end
+
+            local getConst = (debug and debug.getconstants) or getconstants
+            local loopSigs = {
+                { sig = RunService.Heartbeat, name = "Heartbeat" },
+                { sig = RunService.RenderStepped, name = "RenderStepped" },
+                { sig = RunService.Stepped, name = "Stepped" },
+                { sig = UserInputService.JumpRequest, name = "JumpRequest" },
+            }
+            for _, ls in ipairs(loopSigs) do
+                pcall(function()
+                    for _, conn in ipairs(getconnections(ls.sig)) do
+                        local ours = false
+                        pcall(function()
+                            if isexecutorclosure and conn.Function and isexecutorclosure(conn.Function) then ours = true end
+                        end)
+                        if not ours and conn.Function then
+                            local scName = "?"
+                            pcall(function()
+                                local env = getfenv(conn.Function)
+                                if env and env.script then scName = env.script.Name end
+                            end)
+                            local constHits = {}
+                            if getConst then
+                                pcall(function()
+                                    for _, cv in ipairs(getConst(conn.Function)) do
+                                        if type(cv) == "string" then
+                                            local lc = string.lower(cv)
+                                            if lc:find("anticheat") or lc:find("antiexploit") or lc:find("kick") or lc:find("hack") or lc:find("cheat") or lc:find("walkspeed") or lc:find("jumppower") then
+                                                table.insert(constHits, cv)
+                                            end
+                                        end
+                                    end
+                                end)
+                            end
+                            if #constHits >= 2 or matchesStrict(scName, strictScriptPatterns) then
+                                local infoStr = #constHits > 0 and ("Const: " .. table.concat(constHits, ", ")) or "Boucle AC vérifiée"
+                                pushDetect("LOOP 100%", ls.name .. " -> " .. scName, infoStr, Color3.fromRGB(255, 110, 180))
+                            end
+                        end
+                    end
+                end)
+            end
+        end
+
+        updateACStatusUI()
+    end
+
+    local acCard = createCard(BypassContent, 0, 224)
+    acStatusLbl = Instance.new("TextLabel")
+    acStatusLbl.Size = UDim2.new(1, -205, 0, 20)
+    acStatusLbl.Position = UDim2.new(0, 12, 0, 8)
+    acStatusLbl.BackgroundTransparency = 1
+    acStatusLbl.Text = "Détections AC: 0  |  Remotes Bloqués: 0  |  Kicks Bloqués: 0"
+    acStatusLbl.TextColor3 = Color3.fromRGB(95, 225, 140)
+    acStatusLbl.Font = Enum.Font.GothamBold
+    acStatusLbl.TextSize = 11
+    acStatusLbl.TextXAlignment = Enum.TextXAlignment.Left
+    acStatusLbl.ZIndex = 9
+    acStatusLbl.Parent = acCard
+
+    acScanScroll = Instance.new("ScrollingFrame")
+    acScanScroll.Size = UDim2.new(1, -24, 1, -44)
+    acScanScroll.Position = UDim2.new(0, 12, 0, 36)
+    acScanScroll.BackgroundColor3 = Colors.CardSub
+    acScanScroll.BorderSizePixel = 0
+    acScanScroll.ScrollBarThickness = 2
+    acScanScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    acScanScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+    acScanScroll.ZIndex = 9
+    acScanScroll.Parent = acCard
+    makeCorner(acScanScroll, 6)
+    local acLay = Instance.new("UIListLayout")
+    acLay.Padding = UDim.new(0, 2)
+    acLay.Parent = acScanScroll
+
+    local copyACBtn = Instance.new("TextButton")
+    copyACBtn.Size = UDim2.new(0, 92, 0, 24)
+    copyACBtn.Position = UDim2.new(1, -194, 0, 6)
+    copyACBtn.BackgroundColor3 = Colors.CardSub
+    copyACBtn.Text = "Copier Rapport"
+    copyACBtn.TextColor3 = Colors.Text
+    copyACBtn.Font = Enum.Font.GothamBold
+    copyACBtn.TextSize = 10
+    copyACBtn.ZIndex = 10
+    copyACBtn.Parent = acCard
+    makeCorner(copyACBtn, 6)
+    makeStroke(copyACBtn, Colors.Border, 1)
+    copyACBtn.MouseButton1Click:Connect(function()
+        playClick()
+        local linesOut = {
+            "=== PEARL AC SCANNER REPORT ===",
+            "PlaceId: " .. tostring(game.PlaceId) .. " | JobId: " .. tostring(game.JobId),
+            string.format("Detections: %d | Blocked Remotes: %d | Blocked Kicks: %d", #acDetectedList, acBlockedRemotes, acBlockedKicks),
+            ""
+        }
+        for _, it in ipairs(acDetectedList) do
+            table.insert(linesOut, it.text)
+            if it.inst and decompile and (it.inst:IsA("LocalScript") or it.inst:IsA("ModuleScript")) then
+                local okDec, srcCode = pcall(decompile, it.inst)
+                if okDec and type(srcCode) == "string" and #srcCode > 0 then
+                    table.insert(linesOut, "--- DECOMPILED: " .. it.inst:GetFullName() .. " ---")
+                    table.insert(linesOut, srcCode:sub(1, 3500))
+                    table.insert(linesOut, "--- END ---")
+                end
+            end
+        end
+        if setclipboard then
+            setclipboard(table.concat(linesOut, "\n"))
+            notify("Bypass", "Rapport AC complet copié !", Color3.fromRGB(80, 200, 120))
+        end
+    end)
+
+    local scanBtn = Instance.new("TextButton")
+    scanBtn.Size = UDim2.new(0, 86, 0, 24)
+    scanBtn.Position = UDim2.new(1, -98, 0, 6)
+    scanBtn.BackgroundColor3 = Colors.Accent
+    scanBtn.Text = "Scanner AC"
+    scanBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    scanBtn.Font = Enum.Font.GothamBold
+    scanBtn.TextSize = 10.5
+    scanBtn.ZIndex = 10
+    scanBtn.Parent = acCard
+    makeCorner(scanBtn, 6)
+    scanBtn.MouseButton1Click:Connect(function()
+        playClick()
+        scanGameAntiCheats()
+        notify("Bypass", "Scan AC terminé (" .. #acDetectedList .. " trouvé(s))", Color3.fromRGB(80, 200, 120))
+    end)
+    task.defer(scanGameAntiCheats)
+
+    local remoteLogs = {}
+    local remoteScroll = nil
+    local hookStatusLbl = nil
+    local hookFlags = { namecall = false, index = false, fireserver = false, invokeserver = false }
+
+    local function formatRemoteArg(v, depth)
+        depth = depth or 0
+        local t = typeof(v)
+        if t == "string" then
+            return string.format("%q", v:sub(1, 60))
+        elseif t == "number" or t == "boolean" or t == "nil" then
+            return tostring(v)
+        elseif t == "Vector3" then
+            return string.format("Vector3.new(%.2f, %.2f, %.2f)", v.X, v.Y, v.Z)
+        elseif t == "CFrame" then
+            return string.format("CFrame.new(%.2f, %.2f, %.2f)", v.X, v.Y, v.Z)
+        elseif t == "Instance" then
+            local okN, fn = pcall(function() return v:GetFullName() end)
+            return okN and ("game." .. fn) or tostring(v.Name)
+        elseif t == "table" and depth < 1 then
+            local parts = {}
+            local c = 0
+            for k, val in pairs(v) do
+                c = c + 1
+                if c > 4 then table.insert(parts, "...") break end
+                table.insert(parts, tostring(k) .. "=" .. formatRemoteArg(val, depth + 1))
+            end
+            return "{" .. table.concat(parts, ", ") .. "}"
+        end
+        return tostring(v)
+    end
+
+    local function getInstanceLuaPath(inst)
+        if not inst or typeof(inst) ~= "Instance" then return "Remote" end
+        local ok, full = pcall(function() return inst:GetFullName() end)
+        if not ok or not full then return tostring(inst.Name) end
+        return "game." .. full
+    end
+
+    local function refreshRemoteScroll()
+        if not remoteScroll or not remoteScroll.Parent then return end
+        for _, ch in ipairs(remoteScroll:GetChildren()) do
+            if ch:IsA("TextButton") or ch:IsA("TextLabel") then ch:Destroy() end
+        end
+        if #remoteLogs == 0 then
+            local emptyL = Instance.new("TextLabel")
+            emptyL.Size = UDim2.new(1, -6, 0, 20)
+            emptyL.BackgroundTransparency = 1
+            emptyL.Text = V.RemoteSpy and "En attente d'appels FireServer / InvokeServer..." or "Active Remote Spy pour capturer les appels"
+            emptyL.TextColor3 = Colors.TextDim
+            emptyL.Font = Enum.Font.Code
+            emptyL.TextSize = 10
+            emptyL.TextXAlignment = Enum.TextXAlignment.Left
+            emptyL.ZIndex = 10
+            emptyL.Parent = remoteScroll
+            return
+        end
+        for _, item in ipairs(remoteLogs) do
+            local btn = Instance.new("TextButton")
+            btn.Size = UDim2.new(1, -6, 0, 20)
+            btn.BackgroundColor3 = Colors.CardSub
+            btn.BackgroundTransparency = 0.35
+            btn.BorderSizePixel = 0
+            btn.Text = " " .. item.text
+            btn.TextColor3 = item.blocked and Color3.fromRGB(255, 95, 95) or Colors.Text
+            btn.Font = Enum.Font.Code
+            btn.TextSize = 10
+            btn.TextXAlignment = Enum.TextXAlignment.Left
+            btn.TextTruncate = Enum.TextTruncate.AtEnd
+            btn.ZIndex = 10
+            btn.Parent = remoteScroll
+            makeCorner(btn, 4)
+            btn.MouseButton1Click:Connect(function()
+                if setclipboard then
+                    setclipboard(item.luaCode or item.text)
+                    notify("Remote Spy", "Appel Luau copié !", Color3.fromRGB(80, 200, 120))
+                end
+            end)
+        end
+    end
+
+    local function addRemoteLog(lineText, luaCode, isBlocked)
+        table.insert(remoteLogs, 1, { text = lineText, luaCode = luaCode, blocked = isBlocked })
+        if #remoteLogs > 45 then table.remove(remoteLogs) end
+        refreshRemoteScroll()
+    end
+
+    local acRemoteKeywords = { "anticheat", "antiexploit", "exploit", "cheat", "violation", "detection", "banme", "tamper", "securitylog", "flagplayer", "kickplayer" }
+    local function isSuspiciousACRemote(remoteName, args)
+        local lowName = string.lower(tostring(remoteName or ""))
+        for _, kw in ipairs(acRemoteKeywords) do
+            if string.find(lowName, kw, 1, true) then return true end
+        end
+        for i = 1, math.min(#args, 3) do
+            if type(args[i]) == "string" then
+                local lowArg = string.lower(args[i])
+                for _, kw in ipairs(acRemoteKeywords) do
+                    if string.find(lowArg, kw, 1, true) then return true end
+                end
+            end
+        end
+        return false
+    end
+
+    local function handleRemoteCall(self, method, args)
+        local rName = (self and self.Name) or "Remote"
+        if V and V.ACRemoteBlock and isSuspiciousACRemote(rName, args) then
+            acBlockedRemotes = acBlockedRemotes + 1
+            task.defer(updateACStatusUI)
+            local argPreview = {}
+            for i = 1, math.min(#args, 4) do table.insert(argPreview, formatRemoteArg(args[i])) end
+            local code = string.format("%s:%s(%s)", getInstanceLuaPath(self), method, table.concat(argPreview, ", "))
+            local entry = string.format("[BLOQUÉ] %s:%s(%s)", rName, method, table.concat(argPreview, ", "))
+            task.defer(addRemoteLog, entry, code, true)
+            return true
+        end
+        if V and V.RemoteSpy then
+            local argPreview = {}
+            for i = 1, math.min(#args, 4) do table.insert(argPreview, formatRemoteArg(args[i])) end
+            local code = string.format("%s:%s(%s)", getInstanceLuaPath(self), method, table.concat(argPreview, ", "))
+            local entry = string.format("[%s] %s:%s(%s)", os.date("%H:%M:%S"), rName, method, table.concat(argPreview, ", "))
+            task.defer(addRemoteLog, entry, code, false)
+        end
+        return false
+    end
+
+    _G.PearlBypassCtx = {
+        handleRemoteCall = handleRemoteCall,
+        onKickBlocked = function()
+            acBlockedKicks = acBlockedKicks + 1
+            task.defer(updateACStatusUI)
+            task.spawn(function()
+                notify("Bypass", "Kick bloqué (__namecall) !", Color3.fromRGB(80, 200, 120))
+            end)
+        end,
+    }
+
+    if not _G.PearlBypassHooksV2 then
+        _G.PearlBypassHooksV2 = true
+        local wrapC = newcclosure or function(f) return f end
+        local isOurs = checkcaller or function() return false end
+        local getMethod = getnamecallmethod or function() return "" end
+
+        if hookmetamethod then
+            local okNC = pcall(function()
+                local oldNamecall
+                oldNamecall = hookmetamethod(game, "__namecall", wrapC(function(self, ...)
+                    local method = getMethod()
+                    if not isOurs() then
+                        local ctx = _G.PearlBypassCtx
+                        if V and V.AntiKick and method == "Kick" and self == LocalPlayer then
+                            if ctx and ctx.onKickBlocked then ctx.onKickBlocked() end
+                            return nil
+                        end
+                        if V and V.StateSpoof and method == "GetState" and typeof(self) == "Instance" and self:IsA("Humanoid") then
+                            if LocalPlayer.Character and self:IsDescendantOf(LocalPlayer.Character) and (V.Fly or V.DesyncFly or V.SitAir) then
+                                return Enum.HumanoidStateType.Running
+                            end
+                        end
+                        if (method == "FireServer" or method == "InvokeServer") and (V and (V.RemoteSpy or V.ACRemoteBlock)) then
+                            local args = {...}
+                            if ctx and ctx.handleRemoteCall and ctx.handleRemoteCall(self, method, args) then
+                                return nil
+                            end
+                        end
+                    end
+                    return oldNamecall(self, ...)
+                end))
+            end)
+            hookFlags.namecall = okNC
+
+            local okIdx = pcall(function()
+                local oldIndex
+                oldIndex = hookmetamethod(game, "__index", wrapC(function(self, key)
+                    if not isOurs() and typeof(self) == "Instance" then
+                        if V and V.StatSpoof then
+                            if self:IsA("Humanoid") and LocalPlayer.Character and self:IsDescendantOf(LocalPlayer.Character) then
+                                if key == "WalkSpeed" then return 16 end
+                                if key == "JumpPower" then return 50 end
+                                if key == "JumpHeight" then return 7.2 end
+                                if key == "PlatformStand" then return false end
+                            elseif self == workspace and key == "Gravity" then
+                                return 196.2
+                            elseif self:IsA("Camera") and key == "FieldOfView" then
+                                return 70
+                            end
+                        end
+                        if V and V.HitboxSpoof and self:IsA("BasePart") and key == "Size" then
+                            if LocalPlayer.Character and not self:IsDescendantOf(LocalPlayer.Character) then
+                                local mdl = self.Parent
+                                if mdl and mdl:IsA("Model") and mdl:FindFirstChildOfClass("Humanoid") then
+                                    if self.Name == "Head" then return Vector3.new(2, 1, 1) end
+                                    if self.Name == "HumanoidRootPart" then return Vector3.new(2, 2, 1) end
+                                end
+                            end
+                        end
+                    end
+                    return oldIndex(self, key)
+                end))
+            end)
+            hookFlags.index = okIdx
+        end
+
+        if hookfunction then
+            local okFS = pcall(function()
+                local tmpRE = Instance.new("RemoteEvent")
+                local oldFS
+                oldFS = hookfunction(tmpRE.FireServer, wrapC(function(self, ...)
+                    if not isOurs() and (V and (V.RemoteSpy or V.ACRemoteBlock)) then
+                        local args = {...}
+                        if handleRemoteCall(self, "FireServer", args) then
+                            return nil
+                        end
+                    end
+                    return oldFS(self, ...)
+                end))
+                tmpRE:Destroy()
+            end)
+            hookFlags.fireserver = okFS
+
+            local okIS = pcall(function()
+                local tmpRF = Instance.new("RemoteFunction")
+                local oldIS
+                oldIS = hookfunction(tmpRF.InvokeServer, wrapC(function(self, ...)
+                    if not isOurs() and (V and (V.RemoteSpy or V.ACRemoteBlock)) then
+                        local args = {...}
+                        if handleRemoteCall(self, "InvokeServer", args) then
+                            return nil
+                        end
+                    end
+                    return oldIS(self, ...)
+                end))
+                tmpRF:Destroy()
+            end)
+            hookFlags.invokeserver = okIS
+        end
+    end
+
+    local hookCard = createCard(BypassContent, 0, 34)
+    hookStatusLbl = Instance.new("TextLabel")
+    hookStatusLbl.Size = UDim2.new(1, -24, 1, 0)
+    hookStatusLbl.Position = UDim2.new(0, 12, 0, 0)
+    hookStatusLbl.BackgroundTransparency = 1
+    hookStatusLbl.Text = string.format(
+        "Hooks: __namecall [%s] | __index [%s] | FireServer [%s] | Signals [%s]",
+        hookFlags.namecall and "OK" or "NO",
+        hookFlags.index and "OK" or "NO",
+        hookFlags.fireserver and "OK" or "NO",
+        getconnections and "OK" or "NO"
+    )
+    hookStatusLbl.TextColor3 = Colors.TextDim
+    hookStatusLbl.Font = Enum.Font.Code
+    hookStatusLbl.TextSize = 10
+    hookStatusLbl.TextXAlignment = Enum.TextXAlignment.Left
+    hookStatusLbl.ZIndex = 9
+    hookStatusLbl.Parent = hookCard
+
+    local function disableGameConnections(signalObj)
+        if not getconnections or not signalObj then return 0 end
+        local disabled = 0
+        pcall(function()
+            for _, conn in ipairs(getconnections(signalObj)) do
+                local isOurs = false
+                pcall(function()
+                    if isexecutorclosure and conn.Function and isexecutorclosure(conn.Function) then
+                        isOurs = true
+                    end
+                end)
+                if not isOurs then
+                    pcall(function()
+                        conn:Disable()
+                        disabled = disabled + 1
+                    end)
+                end
+            end
+        end)
+        return disabled
+    end
+
+    local function applySignalDisabler()
+        if not V.DisableACSignals or not getconnections then return 0 end
+        local total = 0
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum then
+            total = total + disableGameConnections(hum:GetPropertyChangedSignal("WalkSpeed"))
+            total = total + disableGameConnections(hum:GetPropertyChangedSignal("JumpPower"))
+            total = total + disableGameConnections(hum:GetPropertyChangedSignal("JumpHeight"))
+            total = total + disableGameConnections(hum:GetPropertyChangedSignal("HipHeight"))
+            total = total + disableGameConnections(hum:GetPropertyChangedSignal("PlatformStand"))
+            total = total + disableGameConnections(hum.StateChanged)
+        end
+        if char then
+            total = total + disableGameConnections(char.DescendantAdded)
+            total = total + disableGameConnections(char.ChildAdded)
+        end
+        total = total + disableGameConnections(workspace:GetPropertyChangedSignal("Gravity"))
+        local cam = workspace.CurrentCamera
+        if cam then
+            total = total + disableGameConnections(cam:GetPropertyChangedSignal("FieldOfView"))
+        end
+        return total
+    end
+
+    local acCharConn = LocalPlayer.CharacterAdded:Connect(function()
+        task.wait(0.8)
+        if V and V.DisableACSignals then
+            applySignalDisabler()
+        end
+    end)
+    addConnection(acCharConn)
+
+    task.spawn(function()
+        while task.wait(1.8) do
+            if not getconnections then break end
+            if V and V.DisableACSignals then
+                applySignalDisabler()
+            end
+            if V and V.AntiErrorAC then
+                disableGameConnections(game:GetService("ScriptContext").Error)
+                disableGameConnections(game:GetService("LogService").MessageOut)
+            end
+        end
+    end)
+
+    createLabel("PROTECTIONS ANTI-DETECTION (HOOKS & NEUTRALISATION)", BypassContent)
+
+    local function killDetectedACScripts()
+        local killed = 0
+        local patterns = { "anti", "cheat", "exploit", "adonis", "kohl", "hdadmin", "security", "detect", "ban", "flag", "walkspeed", "flycheck", "noclip", "hitbox", "tamper", "ac_" }
+        local function isACName(n)
+            local low = string.lower(tostring(n or ""))
+            for _, p in ipairs(patterns) do
+                if string.find(low, p, 1, true) then return true end
+            end
+            return false
+        end
+        local roots = {
+            LocalPlayer:FindFirstChild("PlayerScripts"),
+            LocalPlayer:FindFirstChild("PlayerGui"),
+            LocalPlayer.Character,
+            game:GetService("StarterPlayer"):FindFirstChild("StarterPlayerScripts"),
+        }
+        for _, r in ipairs(roots) do
+            if r then
+                pcall(function()
+                    for _, d in ipairs(r:GetDescendants()) do
+                        if d:IsA("LocalScript") and isACName(d.Name) then
+                            if not d.Disabled then
+                                d.Disabled = true
+                                killed = killed + 1
+                            end
+                            if r == LocalPlayer:FindFirstChild("PlayerScripts") or r == LocalPlayer.Character then
+                                pcall(function() d:Destroy() end)
+                            end
+                        end
+                    end
+                end)
+            end
+        end
+        if getconnections then
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local loopSignals = {
+                RunService.Heartbeat,
+                RunService.RenderStepped,
+                RunService.Stepped,
+                UserInputService.InputBegan,
+                UserInputService.JumpRequest,
+            }
+            if hum then
+                table.insert(loopSignals, hum.Jumping)
+                table.insert(loopSignals, hum.FreeFalling)
+                table.insert(loopSignals, hum.StateChanged)
+            end
+            for _, sig in ipairs(loopSignals) do
+                pcall(function()
+                    for _, conn in ipairs(getconnections(sig)) do
+                        local isOurs = false
+                        pcall(function()
+                            if isexecutorclosure and conn.Function and isexecutorclosure(conn.Function) then
+                                isOurs = true
+                            end
+                        end)
+                        if not isOurs and conn.Function then
+                            local srcScript = nil
+                            pcall(function()
+                                local env = getfenv(conn.Function)
+                                srcScript = env and env.script
+                            end)
+                            if srcScript and isACName(srcScript.Name) then
+                                pcall(function()
+                                    conn:Disable()
+                                    killed = killed + 1
+                                end)
+                            end
+                        end
+                    end
+                end)
+            end
+        end
+        return killed
+    end
+
+    createButton("Neutraliser Scripts & Boucles AC Détectés", function()
+        local n = killDetectedACScripts()
+        notify("Bypass", "Scripts/Boucles AC neutralisés : " .. n, Color3.fromRGB(80, 200, 120))
+    end, BypassContent, "Neutraliser")
+
+    createToggle("Auto-Neutraliser Scripts AC (Continu)", false, function(enabled)
+        V.KillACScripts = enabled
+        if enabled then
+            local n = killDetectedACScripts()
+            notify("Bypass", "Auto-Kill AC ON (" .. n .. " neutralisés)", Color3.fromRGB(80, 200, 120))
+        else
+            notify("Bypass", "Auto-Kill AC OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end, BypassContent, "KillACScripts")
+
+    task.spawn(function()
+        while task.wait(1.5) do
+            if V and V.KillACScripts then
+                killDetectedACScripts()
+            end
+        end
+    end)
+
+    createToggle("Full Property Spoof (Speed / Jump / Gravity / FOV)", false, function(enabled)
+        V.StatSpoof = enabled
+        if not hookFlags.index and enabled then
+            notify("Bypass", "Hook __index indisponible sur cet exécuteur", Color3.fromRGB(255, 165, 0))
+        else
+            notify("Bypass", "Property Spoof " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+        end
+    end, BypassContent, "StatSpoof")
+
+    createToggle("Hitbox / Size Spoof (Protège Hitbox Extender)", false, function(enabled)
+        V.HitboxSpoof = enabled
+        notify("Bypass", "Hitbox Spoof " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, BypassContent, "HitboxSpoof")
+
+    createToggle("Humanoid State Spoof (Cache Fly / PlatformStand)", false, function(enabled)
+        V.StateSpoof = enabled
+        notify("Bypass", "State Spoof " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, BypassContent, "StateSpoof")
+
+    createToggle("Bloqueur Remotes Anti-Cheat (Auto-Drop)", false, function(enabled)
+        V.ACRemoteBlock = enabled
+        notify("Bypass", "AC Remote Blocker " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, BypassContent, "ACRemoteBlock")
+
+    createToggle("Désactiver Détecteurs AC (PropertyChanged / ChildAdded)", false, function(enabled)
+        V.DisableACSignals = enabled
+        if enabled then
+            if not getconnections then
+                notify("Bypass", "getconnections indisponible sur cet exécuteur", Color3.fromRGB(255, 165, 0))
+                return
+            end
+            local n = applySignalDisabler()
+            notify("Bypass", "Signaux AC neutralisés (" .. n .. " connexions)", Color3.fromRGB(80, 200, 120))
+        else
+            notify("Bypass", "Désactivation Signaux AC OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end, BypassContent, "DisableACSignals")
+
+    createToggle("Anti-Error & Anti-Log AC (ScriptContext.Error)", false, function(enabled)
+        V.AntiErrorAC = enabled
+        if enabled and getconnections then
+            local n = disableGameConnections(game:GetService("ScriptContext").Error) + disableGameConnections(game:GetService("LogService").MessageOut)
+            notify("Bypass", "Erreurs/Logs AC neutralisés (" .. n .. ")", Color3.fromRGB(80, 200, 120))
+        else
+            notify("Bypass", "Anti-Error AC " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+        end
+    end, BypassContent, "AntiErrorAC")
+
+    createToggle("Kick Blocker (Player:Kick hook)", false, function(enabled)
+        V.AntiKick = enabled
+        if enabled and hookfunction and not _G.PearlKickFnHooked then
+            _G.PearlKickFnHooked = true
+            local wrapC = newcclosure or function(f) return f end
+            pcall(function()
+                local oldKick
+                oldKick = hookfunction(LocalPlayer.Kick, wrapC(function(self, ...)
+                    if V and V.AntiKick and self == LocalPlayer then
+                        acBlockedKicks = acBlockedKicks + 1
+                        task.defer(updateACStatusUI)
+                        notify("Bypass", "Kick bloqué (Player:Kick) !", Color3.fromRGB(80, 200, 120))
+                        return nil
+                    end
+                    return oldKick(self, ...)
+                end))
+            end)
+        end
+        notify("Bypass", "Kick Blocker " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, BypassContent, "AntiKick")
+
+    createLabel("REMOTE SPY PRO (CLIC = COPIER APPEL LUAU)", BypassContent)
+    createToggle("Remote Logger / Spy Pro (FireServer / InvokeServer)", false, function(enabled)
+        V.RemoteSpy = enabled
+        refreshRemoteScroll()
+        notify("Bypass", "Remote Spy " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, BypassContent, "RemoteSpy")
+
+    local rCard = createCard(BypassContent, 0, 145)
+    remoteScroll = Instance.new("ScrollingFrame")
+    remoteScroll.Size = UDim2.new(1, -16, 1, -12)
+    remoteScroll.Position = UDim2.new(0, 8, 0, 6)
+    remoteScroll.BackgroundTransparency = 1
+    remoteScroll.BorderSizePixel = 0
+    remoteScroll.ScrollBarThickness = 2
+    remoteScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    remoteScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+    remoteScroll.ZIndex = 9
+    remoteScroll.Parent = rCard
+    local rLay = Instance.new("UIListLayout")
+    rLay.Padding = UDim.new(0, 3)
+    rLay.Parent = remoteScroll
+    refreshRemoteScroll()
+
+    createButton("Copier Dernier Remote (Luau)", function()
+        if #remoteLogs == 0 then
+            notify("Bypass", "Aucun remote capturé", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        if setclipboard then
+            setclipboard(remoteLogs[1].luaCode or remoteLogs[1].text)
+            notify("Bypass", "Appel Luau copié !", Color3.fromRGB(80, 200, 120))
+        end
+    end, BypassContent, "Copier")
+
+    createButton("Vider Logs Remote Spy", function()
+        remoteLogs = {}
+        refreshRemoteScroll()
+    end, BypassContent, "Vider")
+
+    createLabel("LOG CONSOLE ERREURS", BypassContent)
+    local errLogs = {}
+    local errCard = createCard(BypassContent, 0, 120)
+    local errScroll = Instance.new("ScrollingFrame")
+    errScroll.Size = UDim2.new(1, -16, 1, -12)
+    errScroll.Position = UDim2.new(0, 8, 0, 6)
+    errScroll.BackgroundTransparency = 1
+    errScroll.BorderSizePixel = 0
+    errScroll.ScrollBarThickness = 2
+    errScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    errScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+    errScroll.ZIndex = 9
+    errScroll.Parent = errCard
+    local eLay = Instance.new("UIListLayout")
+    eLay.Padding = UDim.new(0, 2)
+    eLay.Parent = errScroll
+
+    local LogService = game:GetService("LogService")
+    local errConn = LogService.MessageOut:Connect(function(msg, msgType)
+        if msgType == Enum.MessageType.MessageError or msgType == Enum.MessageType.MessageWarning then
+            local col = (msgType == Enum.MessageType.MessageError) and Color3.fromRGB(255, 95, 95) or Color3.fromRGB(255, 195, 80)
+            local line = string.format("[%s] %s", os.date("%H:%M:%S"), tostring(msg):sub(1, 140))
+            table.insert(errLogs, 1, { text = line, color = col })
+            if #errLogs > 30 then table.remove(errLogs) end
+            if errScroll and errScroll.Parent then
+                for _, ch in ipairs(errScroll:GetChildren()) do
+                    if ch:IsA("TextLabel") then ch:Destroy() end
+                end
+                for _, item in ipairs(errLogs) do
+                    local l = Instance.new("TextLabel")
+                    l.Size = UDim2.new(1, -6, 0, 18)
+                    l.BackgroundTransparency = 1
+                    l.Text = item.text
+                    l.TextColor3 = item.color
+                    l.Font = Enum.Font.Code
+                    l.TextSize = 10
+                    l.TextXAlignment = Enum.TextXAlignment.Left
+                    l.TextTruncate = Enum.TextTruncate.AtEnd
+                    l.ZIndex = 10
+                    l.Parent = errScroll
+                end
+            end
+        end
+    end)
+    addConnection(errConn)
+
+    createButton("Copier Logs Erreurs", function()
+        if #errLogs == 0 then return end
+        local all = {}
+        for _, it in ipairs(errLogs) do table.insert(all, it.text) end
+        if setclipboard then
+            setclipboard(table.concat(all, "\n"))
+            notify("Bypass", "Erreurs copiées !", Color3.fromRGB(80, 200, 120))
+        end
+    end, BypassContent, "Copier")
+
+    createButton("Vider Logs Erreurs", function()
+        errLogs = {}
+        for _, ch in ipairs(errScroll:GetChildren()) do
+            if ch:IsA("TextLabel") then ch:Destroy() end
+        end
+    end, BypassContent, "Vider")
+end
+
 initStep = "cablage ESP"
 
 origXRayTransparencies = origXRayTransparencies or {}
@@ -13241,12 +15631,30 @@ createToggle("Team Check (Masquer Alliés)", false, function(enabled)
     V.ESPTeamCheck = enabled
     refreshESP()
 end, ESPContent, "ESPTeamCheck")
+createToggle("Couleurs Amis / Ennemis (ESP)", true, function(enabled)
+    V.ESPShowFriendsEnemies = enabled
+    notify("ESP", "Couleurs Amis/Ennemis " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(70, 235, 130) or Color3.fromRGB(255, 90, 90))
+end, ESPContent, "ESPShowFriendsEnemies")
+createToggle("Masquer Amis sur ESP", false, function(enabled)
+    V.ESPHideFriends = enabled
+    notify("ESP", "Masquer Amis " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(70, 235, 130) or Color3.fromRGB(255, 90, 90))
+end, ESPContent, "ESPHideFriends")
+createToggle("Damage Indicator (Dégâts Infligés / Reçus)", false, function(enabled)
+    if _G.toggleDamageIndicator then
+        _G.toggleDamageIndicator(enabled)
+    else
+        V.DamageIndicator = enabled
+    end
+end, ESPContent, "DamageIndicator")
 createToggle("Box", false, function(enabled) V.ESPBox = enabled end, ESPContent,"ESPBox")
 createToggle("Corner Box", false, function(enabled) V.ESPCornerBox = enabled end, ESPContent, "ESPCornerBox")
 createToggle("Glow ESP", false, function(enabled) V.ESPGlow = enabled end, ESPContent,"ESPGlow")
+createToggle("Chams ESP (À travers les murs)", false, function(enabled) V.ESPChams = enabled end, ESPContent, "ESPChams")
+createSlider("Opacité Chams (%)", 0, 100, 50, function(val) V.ESPChamsOpacity = val end, ESPContent, "ESPChamsOpacity")
+createSlider("Distance Max ESP (studs)", 100, 5000, 2000, function(val) V.ESPMaxDist = val end, ESPContent, "ESPMaxDist")
 createToggle("Filled Box", false, function(enabled) V.ESPFilled = enabled end, ESPContent,"ESPFilled")
 createToggle("Name", false, function(enabled) V.ESPName = enabled end, ESPContent,"ESPName")
--- [SPECTATOR LIST : MINI-FENETRE FLOTTANTE QUI AFFICHE QUI ME SPECTATE]
+
 do
     local specGui = nil
     local specListFrame = nil
@@ -13363,7 +15771,7 @@ do
             if p ~= LocalPlayer then
                 local isSpectatingMe = false
 
-                -- 1. Attributs specifiques Roblox ou jeux (MM2, Arsenal, Axion, Da Hood, etc.)
+
                 pcall(function()
                     local spectatingAttr = p:GetAttribute("Spectating") or p:GetAttribute("SpectateTarget") or p:GetAttribute("Target") or p:GetAttribute("Watching")
                     if spectatingAttr and (tostring(spectatingAttr) == LocalPlayer.Name or tostring(spectatingAttr) == tostring(LocalPlayer.UserId)) then
@@ -13371,7 +15779,7 @@ do
                     end
                 end)
 
-                -- 2. ValueObjects (ObjectValue, StringValue) dans le Player ou PlayerGui
+
                 if not isSpectatingMe then
                     pcall(function()
                         local specVal = p:FindFirstChild("Spectating") or p:FindFirstChild("Spectate") or p:FindFirstChild("SpectateTarget") or p:FindFirstChild("CameraSubject")
@@ -13385,7 +15793,7 @@ do
                     end)
                 end
 
-                -- 3. Joueur mort ou sans corps dont la camera cible le joueur local
+
                 if not isSpectatingMe then
                     pcall(function()
                         local tChar = p.Character
@@ -13400,7 +15808,7 @@ do
                     end)
                 end
 
-                -- 4. Spectate mutuel enregistre dans V.Spectators
+
                 if not isSpectatingMe and V._ActiveSpectators and V._ActiveSpectators[p] then
                     isSpectatingMe = true
                 end
@@ -13413,7 +15821,7 @@ do
 
         specCountLbl.Text = tostring(#currentSpectators)
 
-        -- Nettoyage des anciennes lignes
+
         for _, item in pairs(specContainer:GetChildren()) do
             if item:IsA("Frame") or item:IsA("TextLabel") then
                 item:Destroy()
@@ -13480,6 +15888,7 @@ end
 
 createToggle("Distance", false, function(enabled) V.ESPDist = enabled end, ESPContent,"ESPDist")
 createToggle("Tracers ESP", false, function(enabled) V.ESPTracer = enabled end, ESPContent,"ESPTracer")
+createToggle("Look Direction ESP (Ligne de regard)", false, function(enabled) V.ESPLookDir = enabled end, ESPContent,"ESPLookDir")
 createToggle("Skeleton ESP", false, function(enabled) V.ESPSkeleton = enabled end, ESPContent,"ESPSkeleton")
 createSlider("Épaisseur Skeleton (Thickness)", 1, 10, 2, function(val)
     V.ESPSkeletonThickness = val
@@ -13572,7 +15981,7 @@ function toggleDroppedItemsESP(enabled)
                             billboard.AlwaysOnTop = true
                             billboard.Adornee = handle
                             billboard.Parent = droppedItemsFolder
-                            
+
                             local label = Instance.new("TextLabel")
                             label.Size = UDim2.new(1, 0, 1, 0)
                             label.BackgroundTransparency = 1
@@ -13612,7 +16021,7 @@ do
         blipContainer.Visible = false
         blipContainer.Parent = RadarFrame
 
-        -- Halo externe doux
+
         local glow = Instance.new("Frame")
         glow.Name = "Glow"
         glow.Size = UDim2.new(0, 12, 0, 12)
@@ -13625,7 +16034,7 @@ do
         glow.Parent = blipContainer
         makeCorner(glow, 6)
 
-        -- Point central (Core)
+
         local dot = Instance.new("Frame")
         dot.Name = "Dot"
         dot.Size = UDim2.new(0, 6, 0, 6)
@@ -13638,7 +16047,7 @@ do
         makeCorner(dot, 3)
         local dotStroke = makeStroke(dot, Color3.fromRGB(255, 255, 255), 1)
 
-        -- Aiguille de direction (orbitant autour du point par trigonométrie)
+
         local dirLine = Instance.new("Frame")
         dirLine.Name = "DirLine"
         dirLine.Size = UDim2.new(0, 2, 0, 5)
@@ -13650,7 +16059,7 @@ do
         dirLine.Parent = blipContainer
         makeCorner(dirLine, 1)
 
-        -- Indicateur d'élévation (▲ = Haut, ▼ = Bas)
+
         local elevLbl = Instance.new("TextLabel")
         elevLbl.Name = "ElevLbl"
         elevLbl.Size = UDim2.new(0, 12, 0, 8)
@@ -13686,7 +16095,7 @@ do
         local radarDiameter = V.RadarSize or 180
         local radius = radarDiameter / 2
 
-        -- Header Pill Tactique (Compteur ennemis & Portée)
+
         local HeaderPill = Instance.new("Frame")
         HeaderPill.Name = "RadarHeader"
         HeaderPill.Size = UDim2.new(0, radarDiameter, 0, 24)
@@ -13742,7 +16151,7 @@ do
         makeCorner(radarEnemyBadge, 4)
         makeStroke(radarEnemyBadge, Color3.fromRGB(52, 44, 76), 1)
 
-        -- Radar Circle Frame (Draggable & Super Clean)
+
         local Container = Instance.new("Frame")
         Container.Name = "RadarContainer"
         Container.Size = UDim2.new(0, radarDiameter, 0, radarDiameter)
@@ -13757,7 +16166,7 @@ do
         makeCorner(Container, radius)
         makeStroke(Container, Color3.fromRGB(224, 48, 58), 1.6)
 
-        -- Anneau de bordure interne subtil
+
         local innerRim = Instance.new("Frame")
         innerRim.Size = UDim2.new(1, -6, 1, -6)
         innerRim.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -13767,12 +16176,12 @@ do
         makeCorner(innerRim, radius - 3)
         makeStroke(innerRim, Color3.fromRGB(36, 32, 54), 1)
 
-        -- Synchronisation du déplacement du header avec le radar
+
         Container:GetPropertyChangedSignal("Position"):Connect(function()
             HeaderPill.Position = UDim2.new(Container.Position.X.Scale, Container.Position.X.Offset, Container.Position.Y.Scale, Container.Position.Y.Offset - 29)
         end)
 
-        -- Cercles concentriques de distance (33% et 66%)
+
         local ring1 = Instance.new("Frame")
         ring1.Size = UDim2.new(0.33, 0, 0.33, 0)
         ring1.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -13791,7 +16200,7 @@ do
         makeCorner(ring2, math.floor(radius * 0.66))
         makeStroke(ring2, Color3.fromRGB(44, 38, 64), 1)
 
-        -- Lignes de réticule ultra-fines
+
         local hLine = Instance.new("Frame")
         hLine.Size = UDim2.new(1, -12, 0, 1)
         hLine.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -13809,7 +16218,6 @@ do
         vLine.Parent = Container
 
 
-        -- Points cardinaux rotatifs (N, E, S, W) sur le pourtour
         radarCompassLabels = {}
         local cardinals = {
             { txt = "N", dir = Vector3.new(0, 0, -1), col = Color3.fromRGB(255, 80, 95) },
@@ -13832,7 +16240,7 @@ do
             table.insert(radarCompassLabels, { lbl = cLbl, dir = cInfo.dir })
         end
 
-        -- Icône centrale (Position joueur local)
+
         local centerHalo = Instance.new("Frame")
         centerHalo.Size = UDim2.new(0, 14, 0, 14)
         centerHalo.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -13899,7 +16307,7 @@ do
                 local enemyCount = 0
                 local camCFrame = cam.CFrame
 
-                -- Rotation des 4 points cardinaux (N, E, S, W) sur le bord du cercle
+
                 for _, cItem in ipairs(radarCompassLabels) do
                     local relDir = camCFrame:VectorToObjectSpace(cItem.dir)
                     local cAngle = math.atan2(relDir.X, -relDir.Z)
@@ -13914,7 +16322,7 @@ do
                         local eRoot = eChar:FindFirstChild("HumanoidRootPart")
                         local eHum = eChar:FindFirstChildOfClass("Humanoid")
                         if eRoot and eHum and eHum.Health > 0 then
-                            -- Position relative centrée sur le joueur local, orientée selon l'angle caméra
+
                             local worldDiff = eRoot.Position - myRoot.Position
                             local camRel = camCFrame:VectorToObjectSpace(worldDiff)
                             local hDist = math.sqrt(camRel.X * camRel.X + camRel.Z * camRel.Z)
@@ -13929,7 +16337,7 @@ do
                                 blipIndex = blipIndex + 1
                                 local item = getOrCreateBlip(blipIndex)
 
-                                -- Coordonnées polaires centrées exactement sur (0.5, 0.5)
+
                                 local angle = math.atan2(camRel.X, -camRel.Z)
                                 local clampedDist = math.clamp(hDist / maxRange, 0, 1)
                                 local rDist = clampedDist * halfRadius
@@ -13938,7 +16346,7 @@ do
 
                                 item.container.Position = UDim2.new(0.5, dx, 0.5, dy)
 
-                                -- Aiguille de direction orbitant parfaitement autour du point (trigonométrie pure)
+
                                 local eLookRel = camCFrame:VectorToObjectSpace(eRoot.CFrame.LookVector)
                                 local lookRad = math.atan2(eLookRel.X, -eLookRel.Z)
                                 local tipX = math.sin(lookRad) * 5
@@ -13946,7 +16354,7 @@ do
                                 item.dirLine.Position = UDim2.new(0.5, tipX, 0.5, tipY)
                                 item.dirLine.Rotation = math.deg(lookRad)
 
-                                -- Indicateur d'élévation relative (▲ Plus haut / ▼ Plus bas)
+
                                 if relY > 7 then
                                     item.elevLbl.Text = "▲"
                                     item.elevLbl.Position = UDim2.new(0.5, 0, 0.5, -10)
@@ -13961,7 +16369,7 @@ do
                                     item.elevLbl.Visible = false
                                 end
 
-                                -- Couleurs tactiques
+
                                 local isSel = (V.SelectedJoueurPlayer and V.SelectedJoueurPlayer == p)
                                 local isVis = isPlayerVisible and isPlayerVisible(p)
                                 local mainCol, strokeCol
@@ -14596,13 +17004,15 @@ function toggleArrowESP(enabled)
 
             for _, player in ipairs(Players:GetPlayers()) do
                 if player ~= LocalPlayer and player.Character then
+                    local hideFriend = V.ESPHideFriends and _G.PearlGetPlayerRelation and _G.PearlGetPlayerRelation(player) == "Friend"
                     local pHrp = player.Character:FindFirstChild("HumanoidRootPart")
                     local pHum = player.Character:FindFirstChildOfClass("Humanoid")
-                    if pHrp and pHum and pHum.Health > 0 then
+                    if not hideFriend and pHrp and pHum and pHum.Health > 0 then
                         local screenPos, onScreen = Camera:WorldToViewportPoint(pHrp.Position)
                         local isOffScreen = (not onScreen) or (screenPos.Z < 0) or (screenPos.X < 25 or screenPos.X > vp.X - 25 or screenPos.Y < 25 or screenPos.Y > vp.Y - 25)
 
                         if isOffScreen then
+                            local arrowColor = (_G.PearlGetPlayerESPColor and _G.PearlGetPlayerESPColor(player)) or curColor
                             local arrow = arrowESPList[player]
                             if not arrow then
                                 arrow = Instance.new("ImageLabel")
@@ -14612,14 +17022,14 @@ function toggleArrowESP(enabled)
                                 arrow.BackgroundTransparency = 1
                                 arrow.BorderSizePixel = 0
                                 arrow.Image = "rbxassetid://7734020942"
-                                arrow.ImageColor3 = curColor
+                                arrow.ImageColor3 = arrowColor
                                 arrow.ZIndex = 50
                                 arrow.Parent = ArrowGui
 
                                 arrowESPList[player] = arrow
                             end
 
-                            arrow.ImageColor3 = curColor
+                            arrow.ImageColor3 = arrowColor
 
                             local targetScreenPos
                             if screenPos.Z < 0 then
@@ -14663,10 +17073,7 @@ createSlider("Distance Arrow ESP (Centre)", 50, 500, 180, function(val)
     V.ArrowESPRadius = val
 end, ESPContent, "ArrowESPRadius")
 
---------------------------------------------------------------------------------
--- SOUND SONAR (EXPANDING FOOTSTEP RINGS / VISUAL AUDIO)--------------------------------------------------------------------------------
--- SOUND SONAR (EXPANDING FOOTSTEP RINGS / VISUAL AUDIO)
---------------------------------------------------------------------------------
+
 soundSonarConn = nil
 sonarCooldowns = {}
 
@@ -14758,6 +17165,125 @@ createToggle("Sound Sonar (Footstep Rings)", false, function(enabled)
     toggleSoundSonar(enabled)
 end, ESPContent, "SoundSonar")
 
+createToggle("Ping / Lag Badge sur les joueurs", false, function(enabled)
+    V.ESPLagBadge = enabled
+end, ESPContent, "ESPLagBadge")
+
+do
+    local worldEspGui = nil
+    local worldEspLoop = nil
+
+    local function ensureWorldESPGui()
+        if worldEspGui and worldEspGui.Parent then return worldEspGui end
+        local pg = getSafeGuiParent()
+        if not pg then return nil end
+        worldEspGui = Instance.new("Folder")
+        worldEspGui.Name = "PearlWorldESPGui"
+        worldEspGui.Parent = pg
+        return worldEspGui
+    end
+
+    local function clearWorldESP()
+        if worldEspGui then
+            pcall(function() worldEspGui:Destroy() end)
+            worldEspGui = nil
+        end
+    end
+
+    local function makeWorldBillboard(adornee, text, col, maxD)
+        local folder = ensureWorldESPGui()
+        if not folder or not adornee or not adornee.Parent then return end
+        local bb = Instance.new("BillboardGui")
+        bb.Adornee = adornee
+        bb.Size = UDim2.new(0, 170, 0, 28)
+        bb.StudsOffset = Vector3.new(0, 2.2, 0)
+        bb.AlwaysOnTop = true
+        bb.MaxDistance = maxD or 450
+        bb.Parent = folder
+        local lbl = Instance.new("TextLabel")
+        lbl.Size = UDim2.new(1, 0, 1, 0)
+        lbl.BackgroundTransparency = 1
+        lbl.Text = text
+        lbl.TextColor3 = col
+        lbl.Font = Enum.Font.GothamBold
+        lbl.TextSize = 11
+        lbl.TextStrokeTransparency = 0.2
+        lbl.Parent = bb
+    end
+
+    local function isCharPart(inst)
+        local m = inst:FindFirstAncestorOfClass("Model")
+        return m and m:FindFirstChildOfClass("Humanoid") ~= nil
+    end
+
+    local function startOrStopWorldESP()
+        local anyOn = V.ESPLootFinder or V.ESPProjectiles or V.ESPSpawns
+        if worldEspLoop then worldEspLoop = nil end
+        clearWorldESP()
+        if not anyOn then return end
+        local token = tick()
+        worldEspLoop = token
+        task.spawn(function()
+            while worldEspLoop == token do
+                clearWorldESP()
+                local char = LocalPlayer.Character
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                local myPos = hrp and hrp.Position
+                if myPos then
+                    local count = 0
+                    for _, desc in ipairs(workspace:GetDescendants()) do
+                        if count >= 45 then break end
+                        if V.ESPSpawns and desc:IsA("SpawnLocation") then
+                            local d = (desc.Position - myPos).Magnitude
+                            if d < 1200 then
+                                makeWorldBillboard(desc, string.format("[SPAWN] %dm", math.floor(d)), Color3.fromRGB(95, 215, 255), 1200)
+                                count = count + 1
+                            end
+                        elseif V.ESPLootFinder and (desc:IsA("ProximityPrompt") or desc:IsA("ClickDetector")) then
+                            local part = desc.Parent
+                            if part and part:IsA("Model") then part = part.PrimaryPart or part:FindFirstChildWhichIsA("BasePart") end
+                            if part and part:IsA("BasePart") and not isCharPart(part) then
+                                local d = (part.Position - myPos).Magnitude
+                                if d < 320 then
+                                    local tagName = (desc.Parent and desc.Parent.Name) or part.Name
+                                    makeWorldBillboard(part, string.format("[LOOT] %s (%dm)", tagName, math.floor(d)), Color3.fromRGB(255, 215, 75), 320)
+                                    count = count + 1
+                                end
+                            end
+                        elseif V.ESPProjectiles and desc:IsA("BasePart") and not desc.Anchored and not isCharPart(desc) then
+                            local vel = desc.AssemblyLinearVelocity or Vector3.zero
+                            if vel.Magnitude > 55 then
+                                local toMe = myPos - desc.Position
+                                if toMe.Magnitude < 260 and vel.Unit:Dot(toMe.Unit) > 0.45 then
+                                    makeWorldBillboard(desc, string.format("[DANGER] %dm", math.floor(toMe.Magnitude)), Color3.fromRGB(255, 65, 85), 260)
+                                    count = count + 1
+                                end
+                            end
+                        end
+                    end
+                end
+                task.wait(0.35)
+            end
+        end)
+    end
+
+    createLabel("WORLD & ALERTES ESP", ESPContent)
+    createToggle("Loot / Chest / Collectibles Finder", false, function(enabled)
+        V.ESPLootFinder = enabled
+        startOrStopWorldESP()
+    end, ESPContent, "ESPLootFinder")
+
+    createToggle("Projectile / Grenade Warning", false, function(enabled)
+        V.ESPProjectiles = enabled
+        startOrStopWorldESP()
+    end, ESPContent, "ESPProjectiles")
+
+    createToggle("SpawnLocation ESP", false, function(enabled)
+        V.ESPSpawns = enabled
+        startOrStopWorldESP()
+    end, ESPContent, "ESPSpawns")
+end
+
 
 tracerOriginsList = {"Bottom","Center","Mouse"}
 currentOriginIdx = 1
@@ -14768,7 +17294,7 @@ tracerOriginFrame, tracerBtnObj, tracerOriginValue = createValueButton(ESPConten
     return V.ESPTracerOrigin
 end)
 
--- SECTION VEHICLE ESP
+
 createLabel("VEHICLE ESP", ESPContent)
 
 createToggle("Enable Vehicle ESP", false, function(enabled)
@@ -14846,13 +17372,13 @@ do
         end)
     end
 
-    createVehPaletteColor(Color3.fromRGB(224, 48, 58)) -- Violet (Defaut)
-    createVehPaletteColor(Color3.fromRGB(255, 170, 0))   -- Orange / Ambre
-    createVehPaletteColor(Color3.fromRGB(255, 60, 60))   -- Rouge
-    createVehPaletteColor(Color3.fromRGB(60, 180, 255))  -- Bleu Ciel
-    createVehPaletteColor(Color3.fromRGB(46, 204, 113))  -- Vert Emeraude
-    createVehPaletteColor(Color3.fromRGB(255, 255, 255)) -- Blanc Pur
-    createVehPaletteColor(Color3.fromRGB(255, 80, 180))  -- Rose Fluo
+    createVehPaletteColor(Color3.fromRGB(224, 48, 58))
+    createVehPaletteColor(Color3.fromRGB(255, 170, 0))
+    createVehPaletteColor(Color3.fromRGB(255, 60, 60))
+    createVehPaletteColor(Color3.fromRGB(60, 180, 255))
+    createVehPaletteColor(Color3.fromRGB(46, 204, 113))
+    createVehPaletteColor(Color3.fromRGB(255, 255, 255))
+    createVehPaletteColor(Color3.fromRGB(255, 80, 180))
 end
 
 createLabel("COLOR PALETTE", ESPContent)
@@ -15093,6 +17619,16 @@ createToggle("Team Check (Ignorer Allis)", true, function(enabled)
     notify("Aim", "Aimlock Team Check " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
 end, AimContent, "AimTeamCheck")
 
+createToggle("Ignorer les Amis (Friend List)", true, function(enabled)
+    V.AimIgnoreFriends = enabled
+    notify("Aim", "Ignorer Amis " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(70, 235, 130) or Color3.fromRGB(255, 90, 90))
+end, AimContent, "AimIgnoreFriends")
+
+createToggle("Prioriser les Ennemis (Enemy List)", true, function(enabled)
+    V.AimPrioritizeEnemies = enabled
+    notify("Aim", "Priorite Ennemis " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(255, 65, 95) or Color3.fromRGB(255, 90, 90))
+end, AimContent, "AimPrioritizeEnemies")
+
 createToggle("Show FOV Circle (Afficher Cercle)", true, function(enabled)
     Aimlock_ShowFOV = enabled
     _G.Aimlock_ShowFOV = enabled
@@ -15103,6 +17639,10 @@ createToggle("Movement Prediction (Prédiction)", true, function(enabled)
     Aimlock_Prediction = enabled
     _G.Aimlock_Prediction = enabled
 end, AimContent, "AimPrediction")
+
+createToggle("Prédiction Adaptative Haute Vitesse (Véhicule / Dash)", true, function(enabled)
+    V.AimHighSpeedPred = enabled
+end, AimContent, "AimHighSpeedPred")
 
 createSlider("Prediction Strength (Force 0.5x - 2.5x)", 5, 25, 10, function(val)
     local factor = val / 10
@@ -15115,9 +17655,7 @@ createToggle("Target NPCs (Cibler les PNJ)", false, function(enabled)
     _G.Aimlock_TargetNPCs = enabled
 end, AimContent, "AimTargetNPCs")
 
--- ====================================================================
--- OPTIONS BALISTIQUE, BEZIER & TRIGGERBOT PREDICTIF
--- ====================================================================
+
 createLabel("AIMLOCK BALISTIQUE & LISSAGE BEZIER", AimContent)
 createToggle("Ballistic Prediction (Ping & Gravite)", true, function(enabled)
     V.AimlockBallistic = enabled
@@ -15182,7 +17720,7 @@ do
 
         local mousePos = UserInputService:GetMouseLocation()
 
-        -- 1. MODE "TRIGGERBOT DANS FOV (AUTO SHOOT)" : tire instantanément dès qu'un ennemi est dans la FOV
+
         if V.TriggerBotFOV then
             local target = currentAimbotTarget or (getAimbotTarget and getAimbotTarget())
             if target and target.Character and isTargetAlive(target.Character) then
@@ -15196,7 +17734,7 @@ do
             end
         end
 
-        -- 2. MODE "TRIGGERBOT RÉTICULE (RAYCAST RAPIDE)" : tire dès que le viseur croise un ennemi
+
         if V.TriggerBot then
             local ray = cam:ViewportPointToRay(mousePos.X, mousePos.Y)
             local params = RaycastParams.new()
@@ -15227,6 +17765,7 @@ do
                 if targetPlayer then
                     if targetPlayer == LocalPlayer then return end
                     if (V.TriggerBotTeamCheck ~= false) and isTeammate and isTeammate(targetPlayer) then return end
+                    if (V.AimIgnoreFriends ~= false) and getPlayerRelation(targetPlayer) == "Friend" then return end
                     if IsWhitelisted and IsWhitelisted(targetPlayer) then return end
                     local hum = hitModel:FindFirstChildOfClass("Humanoid")
                     if not hum or hum.Health <= 0 then return end
@@ -15300,7 +17839,7 @@ function spawnNeonTracer(startPos, endPos)
     pcall(function()
         local dist = (endPos - startPos).Magnitude
         if dist < 0.5 then return end
-        
+
         local part = Instance.new("Part")
         part.Name = "PearlNeonBulletTracer"
         part.Anchored = true
@@ -15565,7 +18104,7 @@ pcall(function()
             end
         end)
 
-        -- Smooth Dragging
+
         local isDragging = false
         local dragStart = nil
         local startPos = nil
@@ -15592,7 +18131,7 @@ pcall(function()
             end
         end)
 
-        -- Quick Save Current Position Button
+
         local MiniQuickAddBtn = Instance.new("TextButton")
         MiniQuickAddBtn.Size = UDim2.new(1, -16, 0, 32)
         MiniQuickAddBtn.Position = UDim2.new(0, 8, 0, 50)
@@ -15760,7 +18299,7 @@ pcall(function()
         toggleTPMiniWindow(enabled)
     end, TeleportContent, "TPMiniWindow")
 
-    -- Waypoint Creation & List in Main Teleport Tab
+
     local WaypointInputCard = createCard(TeleportContent, 0, 46)
 
     local WaypointNameBox = Instance.new("TextBox")
@@ -15918,6 +18457,7 @@ _G.teleportToPlayer = function(targetPlayer)
         local myRoot = myChar:FindFirstChild("HumanoidRootPart") or myChar.PrimaryPart
         local tRoot = tChar:FindFirstChild("HumanoidRootPart") or tChar.PrimaryPart
         if myRoot and tRoot then
+            if _G.PearlAllowSelfTP then _G.PearlAllowSelfTP(1.5) end
             myRoot.CFrame = tRoot.CFrame * CFrame.new(0, 2, 2)
             notify("Teleport", "Téléporté à " .. targetPlayer.DisplayName, Color3.fromRGB(80, 200, 120))
         end
@@ -16072,7 +18612,6 @@ _G.startAttachBloxFruit = function(targetPlayer)
     notify("Player", "Glisse (230) vers " .. targetPlayer.DisplayName .. "...", Color3.fromRGB(255, 82, 92))
 end
 local startAttachBloxFruit = _G.startAttachBloxFruit
-
 
 
 _G.sitInSeat = function(hum, hrp, seat)
@@ -16247,7 +18786,7 @@ _G.carjackPlayer = function(targetPlayer)
             return
         end
 
-        -- Rechercher le siège conducteur ou siège occupé par la cible (VehicleSeat ou Seat)
+
         local tSeat = tHum.SeatPart
         if not tSeat then
             for _, child in ipairs(tChar:GetDescendants()) do
@@ -16294,7 +18833,7 @@ _G.carjackPlayer = function(targetPlayer)
 
         notify("Carjack", "Éjection de " .. targetPlayer.DisplayName .. " et prise des commandes...", Color3.fromRGB(255, 82, 92))
 
-        -- 1. Détruire toutes les soudures (SeatWeld) reliant la cible au siège
+
         for _, child in ipairs(tSeat:GetChildren()) do
             if child:IsA("Weld") or child:IsA("WeldConstraint") or child:IsA("Snap") or child.Name == "SeatWeld" then
                 pcall(function() child:Destroy() end)
@@ -16308,7 +18847,7 @@ _G.carjackPlayer = function(targetPlayer)
             end
         end
 
-        -- 2. Éjecter de force la cible du siège (désactivation Sit + impulsion pour le faire tomber)
+
         pcall(function()
             tHum.Sit = false
             tHum.PlatformStand = true
@@ -16319,13 +18858,13 @@ _G.carjackPlayer = function(targetPlayer)
             pcall(function() tHum.PlatformStand = false end)
         end)
 
-        -- 3. Désasseoir le joueur local s'il était assis
+
         if myHum.Sit then
             myHum.Sit = false
             task.wait(0.04)
         end
 
-        -- 4. TP instantané et s'asseoir directement à la place du conducteur
+
         myHrp.CFrame = tSeat.CFrame * CFrame.new(0, 1.2, 0)
         task.wait(0.02)
         pcall(function() tSeat:Sit(myHum) end)
@@ -16339,7 +18878,7 @@ _G.carjackPlayer = function(targetPlayer)
             end
         end
 
-        -- 5. Prendre le contrôle physique et démarrer le véhicule / bateau
+
         pcall(function()
             if tSeat:IsA("VehicleSeat") then
                 tSeat.Throttle = 1
@@ -16363,9 +18902,8 @@ local carjackPlayer = _G.carjackPlayer
 
 
 do
--- ============================================================================
--- ONGLET JOUEUR : DESIGN MODERNE, CARD-BASED, SANS EMOJIS & COULEURS BLANC/GRIS
--- ============================================================================
+
+
 JoueurContent.ScrollBarThickness = 0
 JoueurContent.ScrollBarImageTransparency = 1
 JoueurContent.VerticalScrollBarInset = Enum.ScrollBarInset.None
@@ -16394,7 +18932,7 @@ rootPad.PaddingLeft = UDim.new(0, 12)
 rootPad.PaddingRight = UDim.new(0, 12)
 rootPad.Parent = PlayerTabRoot
 
--- Colonne Gauche (Player List) : 50% - 7px
+
 local LeftCol = Instance.new("Frame")
 LeftCol.Name = "LeftCol"
 LeftCol.Size = UDim2.new(0.5, -7, 1, 0)
@@ -16404,7 +18942,7 @@ LeftCol.BorderSizePixel = 0
 LeftCol.ClipsDescendants = true
 LeftCol.Parent = PlayerTabRoot
 
--- Header Player List avec compteur
+
 local LeftHeader = Instance.new("Frame")
 LeftHeader.Name = "LeftHeader"
 LeftHeader.Size = UDim2.new(1, -12, 0, 24)
@@ -16437,7 +18975,7 @@ PlayerCountBadge.Parent = LeftHeader
 makeCorner(PlayerCountBadge, 10)
 makeStroke(PlayerCountBadge, Color3.fromRGB(50, 50, 68), 1)
 
--- Boîte de recherche moderne sans emoji
+
 local FilterContainer = Instance.new("Frame")
 FilterContainer.Name = "FilterContainer"
 FilterContainer.Size = UDim2.new(1, -12, 0, 32)
@@ -16470,7 +19008,7 @@ FilterBox.FocusLost:Connect(function()
     filterStroke.Color = Color3.fromRGB(34, 34, 48)
 end)
 
--- Liste scrollable des joueurs parfaitement alignée
+
 local PlayerListScroll = Instance.new("ScrollingFrame")
 PlayerListScroll.Name = "PlayerListScroll"
 PlayerListScroll.Size = UDim2.new(1, 0, 1, -66)
@@ -16501,7 +19039,7 @@ PlayerListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(functio
     PlayerListScroll.CanvasSize = UDim2.new(0, 0, 0, PlayerListLayout.AbsoluteContentSize.Y + 16)
 end)
 
--- Ligne de séparation centrale
+
 local CenterDivider = Instance.new("Frame")
 CenterDivider.Name = "CenterDivider"
 CenterDivider.Size = UDim2.new(0, 1, 1, -12)
@@ -16510,7 +19048,7 @@ CenterDivider.BackgroundColor3 = Color3.fromRGB(32, 32, 46)
 CenterDivider.BorderSizePixel = 0
 CenterDivider.Parent = PlayerTabRoot
 
--- Colonne Droite (Actions Joueur) : 50% - 7px
+
 local RightCol = Instance.new("Frame")
 RightCol.Name = "RightCol"
 RightCol.Size = UDim2.new(0.5, -7, 1, 0)
@@ -16532,7 +19070,7 @@ RightTitle.TextSize = 14
 RightTitle.TextXAlignment = Enum.TextXAlignment.Left
 RightTitle.Parent = RightCol
 
--- Carte Profil de la Cible (Target Card) - Palette Blanc & Gris
+
 local TargetCard = Instance.new("Frame")
 TargetCard.Name = "TargetCard"
 TargetCard.Size = UDim2.new(1, -12, 0, 48)
@@ -16593,7 +19131,7 @@ TargetStatusPill.Parent = TargetCard
 makeCorner(TargetStatusPill, 9)
 local statusStroke = makeStroke(TargetStatusPill, Color3.fromRGB(60, 60, 78), 1)
 
--- Conteneur d'actions avec boutons calibrés
+
 local SettingsContainer = Instance.new("ScrollingFrame")
 SettingsContainer.Name = "SettingsContainer"
 SettingsContainer.Size = UDim2.new(1, 0, 1, -82)
@@ -16641,12 +19179,25 @@ local function updateTargetIndicator()
             TargetStatusPill.TextColor3 = Color3.fromRGB(245, 245, 255)
             statusStroke.Color = Color3.fromRGB(65, 65, 85)
         else
+            local rel = getPlayerRelation and getPlayerRelation(selectedPlayer)
             TargetHeaderLbl.Text = "CIBLE SÉLECTIONNÉE"
             TargetHeaderLbl.TextColor3 = Color3.fromRGB(185, 185, 200)
-            TargetStatusPill.Text = "En jeu"
-            TargetStatusPill.BackgroundColor3 = Color3.fromRGB(26, 26, 36)
-            TargetStatusPill.TextColor3 = Color3.fromRGB(210, 210, 225)
-            statusStroke.Color = Color3.fromRGB(50, 50, 68)
+            if rel == "Friend" then
+                TargetStatusPill.Text = "AMI"
+                TargetStatusPill.BackgroundColor3 = Color3.fromRGB(18, 56, 36)
+                TargetStatusPill.TextColor3 = Color3.fromRGB(90, 245, 150)
+                statusStroke.Color = Color3.fromRGB(70, 225, 125)
+            elseif rel == "Enemy" then
+                TargetStatusPill.Text = "ENNEMI"
+                TargetStatusPill.BackgroundColor3 = Color3.fromRGB(65, 18, 30)
+                TargetStatusPill.TextColor3 = Color3.fromRGB(255, 95, 120)
+                statusStroke.Color = Color3.fromRGB(255, 55, 90)
+            else
+                TargetStatusPill.Text = "En jeu"
+                TargetStatusPill.BackgroundColor3 = Color3.fromRGB(26, 26, 36)
+                TargetStatusPill.TextColor3 = Color3.fromRGB(210, 210, 225)
+                statusStroke.Color = Color3.fromRGB(50, 50, 68)
+            end
         end
     else
         TargetAvatar.Image = "rbxthumb://type=AvatarHeadShot&id=1&w=100&h=100"
@@ -16697,7 +19248,7 @@ local function createPlayerRow(p)
     local isSel = (p == selectedPlayer)
 
     local row = Instance.new("TextButton")
-    row.Size = UDim2.new(1, -12, 0, 40) -- Bonne taille calibrée
+    row.Size = UDim2.new(1, -12, 0, 40)
     row.BackgroundColor3 = isSel and Color3.fromRGB(44, 22, 72) or Color3.fromRGB(18, 18, 26)
     row.BorderSizePixel = 0
     row.Text = ""
@@ -16708,7 +19259,7 @@ local function createPlayerRow(p)
     makeCorner(row, 8)
     local rowStroke = makeStroke(row, isSel and Color3.fromRGB(255, 82, 92) or Color3.fromRGB(32, 32, 46), 1)
 
-    -- Avatar du joueur
+
     local avatar = Instance.new("ImageLabel")
     avatar.Name = "Avatar"
     avatar.Size = UDim2.new(0, 28, 0, 28)
@@ -16720,7 +19271,7 @@ local function createPlayerRow(p)
     makeCorner(avatar, 14)
     makeStroke(avatar, Color3.fromRGB(48, 48, 68), 1)
 
-    -- Nom d'affichage (Blanc)
+
     local dispLabel = Instance.new("TextLabel")
     dispLabel.Name = "DisplayName"
     dispLabel.Size = UDim2.new(1, -96, 0, 16)
@@ -16734,7 +19285,7 @@ local function createPlayerRow(p)
     dispLabel.TextTruncate = Enum.TextTruncate.AtEnd
     dispLabel.Parent = row
 
-    -- Username (@Name) (Gris)
+
     local userLabel = Instance.new("TextLabel")
     userLabel.Name = "Username"
     userLabel.Size = UDim2.new(1, -96, 0, 14)
@@ -16748,21 +19299,44 @@ local function createPlayerRow(p)
     userLabel.TextTruncate = Enum.TextTruncate.AtEnd
     userLabel.Parent = row
 
-    -- Badge "MOI" sobre (Blanc et Gris)
-    if isMe then
-        local meBadge = Instance.new("TextLabel")
-        meBadge.Name = "MeBadge"
-        meBadge.Size = UDim2.new(0, 36, 0, 18)
-        meBadge.Position = UDim2.new(1, -44, 0.5, -9)
-        meBadge.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
-        meBadge.Text = "MOI"
-        meBadge.TextColor3 = Color3.fromRGB(240, 240, 250)
-        meBadge.Font = Enum.Font.GothamBold
-        meBadge.TextSize = 9
-        meBadge.Parent = row
-        makeCorner(meBadge, 6)
-        makeStroke(meBadge, Color3.fromRGB(58, 58, 76), 1)
+
+    local relBadge = Instance.new("TextLabel")
+    relBadge.Name = "RelBadge"
+    relBadge.Size = UDim2.new(0, 48, 0, 18)
+    relBadge.Position = UDim2.new(1, -54, 0.5, -9)
+    relBadge.Font = Enum.Font.GothamBold
+    relBadge.TextSize = 8.5
+    relBadge.Parent = row
+    makeCorner(relBadge, 6)
+    local relStroke = makeStroke(relBadge, Color3.fromRGB(58, 58, 76), 1)
+
+    local function syncRowRelationBadge()
+        if isMe then
+            relBadge.Visible = true
+            relBadge.Text = "MOI"
+            relBadge.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
+            relBadge.TextColor3 = Color3.fromRGB(240, 240, 250)
+            relStroke.Color = Color3.fromRGB(58, 58, 76)
+        else
+            local rel = getPlayerRelation and getPlayerRelation(p)
+            if rel == "Friend" then
+                relBadge.Visible = true
+                relBadge.Text = "AMI"
+                relBadge.BackgroundColor3 = Color3.fromRGB(18, 56, 36)
+                relBadge.TextColor3 = Color3.fromRGB(90, 245, 150)
+                relStroke.Color = Color3.fromRGB(70, 225, 125)
+            elseif rel == "Enemy" then
+                relBadge.Visible = true
+                relBadge.Text = "ENNEMI"
+                relBadge.BackgroundColor3 = Color3.fromRGB(65, 18, 30)
+                relBadge.TextColor3 = Color3.fromRGB(255, 95, 120)
+                relStroke.Color = Color3.fromRGB(255, 55, 90)
+            else
+                relBadge.Visible = false
+            end
+        end
     end
+    syncRowRelationBadge()
 
     local searchKey = string.lower(p.Name .. " " .. p.DisplayName .. " " .. tostring(p.UserId))
 
@@ -16790,7 +19364,19 @@ local function createPlayerRow(p)
         refreshAllActions()
     end)
 
-    playerRowsByPlayer[p] = {btn = row, stroke = rowStroke, dispLbl = dispLabel, userLbl = userLabel, searchKey = searchKey}
+    playerRowsByPlayer[p] = {btn = row, stroke = rowStroke, dispLbl = dispLabel, userLbl = userLabel, searchKey = searchKey, syncBadge = syncRowRelationBadge}
+end
+
+_G.PearlRefreshRelationVisuals = function(targetP)
+    if targetP and playerRowsByPlayer[targetP] and playerRowsByPlayer[targetP].syncBadge then
+        pcall(playerRowsByPlayer[targetP].syncBadge)
+    else
+        for _, rowData in pairs(playerRowsByPlayer) do
+            if rowData.syncBadge then pcall(rowData.syncBadge) end
+        end
+    end
+    pcall(updateTargetIndicator)
+    pcall(refreshAllActions)
 end
 
 local function removePlayerRow(p)
@@ -16825,7 +19411,7 @@ local function applyFilter()
     end
 end
 
--- Remplissage initial
+
 for _, p in ipairs(Players:GetPlayers()) do
     createPlayerRow(p)
 end
@@ -16851,10 +19437,10 @@ Players.PlayerRemoving:Connect(function(p)
     removePlayerRow(p)
 end)
 
--- Creation des boutons d'action de bonne taille sans emojis
+
 local function createActionButton(btnTitle, callback, checkActive)
     local btn = Instance.new("TextButton")
-    btn.Size = UDim2.new(1, -12, 0, 35) -- Bonne taille proportionnee et elegante
+    btn.Size = UDim2.new(1, -12, 0, 35)
     btn.BackgroundColor3 = Color3.fromRGB(18, 18, 26)
     btn.BorderSizePixel = 0
     btn.Text = btnTitle
@@ -16934,7 +19520,38 @@ local function createActionButton(btnTitle, callback, checkActive)
     return btn
 end
 
--- 1. Teleport
+
+createActionButton('Marquer <font color="rgb(85,235,135)">Ami</font> (ESP/Aim)', function(btn)
+    if selectedPlayer == LocalPlayer then
+        notify("Friend List", "Impossible de vous marquer vous-même !", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    local cur = getPlayerRelation(selectedPlayer)
+    local nextRel = (cur == "Friend") and nil or "Friend"
+    setPlayerRelation(selectedPlayer, nextRel)
+    notify("Friend List", nextRel == "Friend" and (selectedPlayer.DisplayName .. " ajouté aux Amis") or (selectedPlayer.DisplayName .. " retiré des Amis"), nextRel == "Friend" and Color3.fromRGB(70, 235, 130) or Color3.fromRGB(255, 165, 0))
+end, function(btn)
+    local isFr = (selectedPlayer and selectedPlayer ~= LocalPlayer and getPlayerRelation(selectedPlayer) == "Friend")
+    btn.Text = isFr and 'Retirer <font color="rgb(85,235,135)">Ami</font>' or 'Marquer <font color="rgb(85,235,135)">Ami</font> (ESP/Aim)'
+    return isFr
+end)
+
+createActionButton('Marquer <font color="rgb(255,75,105)">Ennemi</font> (ESP/Aim)', function(btn)
+    if selectedPlayer == LocalPlayer then
+        notify("Enemy List", "Impossible de vous marquer vous-même !", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    local cur = getPlayerRelation(selectedPlayer)
+    local nextRel = (cur == "Enemy") and nil or "Enemy"
+    setPlayerRelation(selectedPlayer, nextRel)
+    notify("Enemy List", nextRel == "Enemy" and (selectedPlayer.DisplayName .. " ajouté aux Ennemis") or (selectedPlayer.DisplayName .. " retiré des Ennemis"), nextRel == "Enemy" and Color3.fromRGB(255, 55, 90) or Color3.fromRGB(255, 165, 0))
+end, function(btn)
+    local isEn = (selectedPlayer and selectedPlayer ~= LocalPlayer and getPlayerRelation(selectedPlayer) == "Enemy")
+    btn.Text = isEn and 'Retirer <font color="rgb(255,75,105)">Ennemi</font>' or 'Marquer <font color="rgb(255,75,105)">Ennemi</font> (ESP/Aim)'
+    return isEn
+end)
+
+
 createActionButton("Teleport", function(btn)
     if selectedPlayer == LocalPlayer then
         notify("Teleport", "Vous êtes déjà sur vous-même !", Color3.fromRGB(255, 165, 0))
@@ -16947,7 +19564,7 @@ createActionButton("Teleport", function(btn)
     end
 end)
 
--- 1b. TP Bypass AC (Interpolation Lineaire)
+
 createActionButton('TP (<font color="rgb(175,110,255)">Bypass AC</font>)', function(btn)
     if selectedPlayer == LocalPlayer then
         notify("Teleport", "Vous êtes déjà sur vous-même !", Color3.fromRGB(255, 165, 0))
@@ -16987,7 +19604,7 @@ createActionButton('TP (<font color="rgb(175,110,255)">Bypass AC</font>)', funct
     end)
 end)
 
--- 2. Spectate
+
 createActionButton("Spectate", function(btn)
     if selectedPlayer == LocalPlayer then
         stopSpectate()
@@ -17005,7 +19622,7 @@ end, function(btn)
     return active
 end)
 
--- 3. Attach
+
 createActionButton("Attach", function(btn)
     if selectedPlayer == LocalPlayer then
         notify("Attach", "Impossible de s'attacher à soi-même !", Color3.fromRGB(255, 165, 0))
@@ -17022,7 +19639,7 @@ end, function(btn)
     return active
 end)
 
--- 4. Attach Player (BloxFruit)
+
 createActionButton('attach player (<font color="rgb(175,110,255)">bloxfruit</font>)', function(btn)
     if selectedPlayer == LocalPlayer then
         notify("Attach", "Impossible de s'attacher à soi-même !", Color3.fromRGB(255, 165, 0))
@@ -17039,7 +19656,7 @@ end, function(btn)
     return active
 end)
 
--- 5. WarpCar
+
 createActionButton("WarpCar", function(btn)
     if selectedPlayer == LocalPlayer then
         notify("Player", "Vous êtes déjà dans votre session !", Color3.fromRGB(255, 165, 0))
@@ -17052,7 +19669,7 @@ createActionButton("WarpCar", function(btn)
     end
 end)
 
--- 6. Fling
+
 local flingActionBtnRef = nil
 _G.refreshFlingButtonVisual = function()
     if flingActionBtnRef and flingActionBtnRef.Parent then
@@ -17077,6 +19694,170 @@ end, function(btn)
     local active = (V.Flinging and V.FlingTarget == selectedPlayer)
     btn.Text = active and "Stop Fling" or "Fling"
     return active
+end)
+
+createActionButton("Inspecter Outils / Inventaire", function(btn)
+    if not selectedPlayer or not selectedPlayer.Parent then
+        notify("Inspecteur", "Aucun joueur sélectionné", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    local pg = getSafeGuiParent()
+    if not pg then return end
+    local old = pg:FindFirstChild("PearlInvInspectorGui")
+    if old then old:Destroy() end
+
+    local sg = Instance.new("ScreenGui")
+    sg.Name = "PearlInvInspectorGui"
+    sg.ResetOnSpawn = false
+    sg.DisplayOrder = 160
+    sg.Parent = pg
+
+    local win = Instance.new("Frame")
+    win.Size = UDim2.new(0, 290, 0, 260)
+    win.Position = UDim2.new(0.5, -145, 0.5, -130)
+    win.BackgroundColor3 = Colors.Background
+    win.BorderSizePixel = 0
+    win.Active = true
+    win.Draggable = true
+    win.Parent = sg
+    makeCorner(win, 10)
+    makeStroke(win, Colors.Accent, 1.4)
+
+    local hdr = Instance.new("TextLabel")
+    hdr.Size = UDim2.new(1, -60, 0, 32)
+    hdr.Position = UDim2.new(0, 12, 0, 4)
+    hdr.BackgroundTransparency = 1
+    hdr.Text = "Inventaire : " .. selectedPlayer.Name
+    hdr.TextColor3 = Colors.Text
+    hdr.Font = Enum.Font.GothamBold
+    hdr.TextSize = 12
+    hdr.TextXAlignment = Enum.TextXAlignment.Left
+    hdr.Parent = win
+
+    local closeB = Instance.new("TextButton")
+    closeB.Size = UDim2.new(0, 24, 0, 24)
+    closeB.Position = UDim2.new(1, -30, 0, 6)
+    closeB.BackgroundColor3 = Color3.fromRGB(190, 45, 65)
+    closeB.Text = "X"
+    closeB.TextColor3 = Color3.fromRGB(255, 255, 255)
+    closeB.Font = Enum.Font.GothamBold
+    closeB.TextSize = 11
+    closeB.Parent = win
+    makeCorner(closeB, 6)
+    closeB.MouseButton1Click:Connect(function() sg:Destroy() end)
+
+    local listF = Instance.new("ScrollingFrame")
+    listF.Size = UDim2.new(1, -16, 1, -76)
+    listF.Position = UDim2.new(0, 8, 0, 38)
+    listF.BackgroundColor3 = Colors.Card
+    listF.BorderSizePixel = 0
+    listF.ScrollBarThickness = 3
+    listF.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    listF.CanvasSize = UDim2.new(0, 0, 0, 0)
+    listF.Parent = win
+    makeCorner(listF, 8)
+    local lLay = Instance.new("UIListLayout")
+    lLay.Padding = UDim.new(0, 4)
+    lLay.Parent = listF
+
+    local targetP = selectedPlayer
+    local function fillTools()
+        for _, ch in ipairs(listF:GetChildren()) do
+            if ch:IsA("TextLabel") then ch:Destroy() end
+        end
+        if not targetP or not targetP.Parent then return end
+        local found = 0
+        local seenRow = {}
+        local function addToolRow(tName, tag, col)
+            local key = tag .. ":" .. tName
+            if seenRow[key] then return end
+            seenRow[key] = true
+            found = found + 1
+            local row = Instance.new("TextLabel")
+            row.Size = UDim2.new(1, -8, 0, 24)
+            row.BackgroundColor3 = Colors.CardSub
+            row.Text = "  " .. tag .. " " .. tName
+            row.TextColor3 = col
+            row.Font = Enum.Font.Code
+            row.TextSize = 11
+            row.TextXAlignment = Enum.TextXAlignment.Left
+            row.TextTruncate = Enum.TextTruncate.AtEnd
+            row.Parent = listF
+            makeCorner(row, 5)
+        end
+
+        if targetP.Character then
+            for _, t in ipairs(targetP.Character:GetChildren()) do
+                if t:IsA("Tool") then
+                    addToolRow(t.Name, "[Équipé]", Color3.fromRGB(95, 230, 140))
+                elseif t:IsA("Model") and t.Name ~= "HumanoidRootPart" then
+                    addToolRow(t.Name, "[Modèle]", Color3.fromRGB(130, 210, 255))
+                end
+            end
+            pcall(function()
+                for k, val in pairs(targetP.Character:GetAttributes()) do
+                    addToolRow(tostring(k) .. " = " .. tostring(val), "[Attr]", Color3.fromRGB(255, 210, 95))
+                end
+            end)
+        end
+
+        local bp = targetP:FindFirstChildOfClass("Backpack")
+        if bp then
+            for _, t in ipairs(bp:GetChildren()) do
+                if t:IsA("Tool") then
+                    addToolRow(t.Name, "[Sac]", Colors.Text)
+                else
+                    addToolRow(t.Name, "[Sac/" .. t.ClassName .. "]", Colors.TextDim)
+                end
+            end
+        end
+
+        local sgFolder = targetP:FindFirstChild("StarterGear")
+        if sgFolder then
+            for _, t in ipairs(sgFolder:GetChildren()) do
+                addToolRow(t.Name, "[StarterGear]", Color3.fromRGB(185, 165, 255))
+            end
+        end
+
+        local invFolders = { "Inventory", "Tools", "Weapons", "Items", "Equipped", "Loadout", "Bag", "Hotbar", "Data", "leaderstats" }
+        for _, fName in ipairs(invFolders) do
+            local folder = targetP:FindFirstChild(fName)
+            if folder then
+                for _, item in ipairs(folder:GetChildren()) do
+                    if item:IsA("ValueBase") then
+                        addToolRow(item.Name .. " = " .. tostring(item.Value), "[" .. fName .. "]", Color3.fromRGB(255, 210, 95))
+                    elseif item:IsA("Tool") or item:IsA("Folder") or item:IsA("Model") then
+                        addToolRow(item.Name, "[" .. fName .. "]", Color3.fromRGB(130, 210, 255))
+                    end
+                end
+            end
+        end
+
+        pcall(function()
+            for k, val in pairs(targetP:GetAttributes()) do
+                addToolRow(tostring(k) .. " = " .. tostring(val), "[PlayerAttr]", Color3.fromRGB(255, 210, 95))
+            end
+        end)
+
+        if targetP ~= LocalPlayer and (not bp or #bp:GetChildren() == 0) then
+            addToolRow("Backpack caché par Roblox (FE) si non équipé", "[Info]", Colors.TextDim)
+        elseif found == 0 then
+            addToolRow("Aucun outil / donnée répliquée", "[Info]", Colors.TextDim)
+        end
+    end
+    fillTools()
+
+    local refB = Instance.new("TextButton")
+    refB.Size = UDim2.new(1, -16, 0, 28)
+    refB.Position = UDim2.new(0, 8, 1, -34)
+    refB.BackgroundColor3 = Colors.Accent
+    refB.Text = "Actualiser"
+    refB.TextColor3 = Color3.fromRGB(255, 255, 255)
+    refB.Font = Enum.Font.GothamBold
+    refB.TextSize = 11
+    refB.Parent = win
+    makeCorner(refB, 6)
+    refB.MouseButton1Click:Connect(fillTools)
 end)
 
 _G.refreshPlayerList = function()
@@ -17394,14 +20175,170 @@ createButton("Remove Map Particles & Smokes (FPS Boost)", function()
     notify("Server", count .."particules et fumées supprimées !", Color3.fromRGB(80, 200, 120))
 end, ServerContent)
 
--- [isRobloxAdminOrStaff deja defini plus haut]
 
 createToggle("Player Join/Leave Toast Notifs", false, function(enabled)
     V.PlayerJoinLeaveNotifs = enabled
-    notify("Server","Notifs Join/Leave".. (enabled and"ON"or"OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    notify("Server","Notifs Join/Leave ".. (enabled and"ON"or"OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
 end, ServerContent,"PlayerJoinLeaveNotifs")
 
--- AdminJoinNotif deplace dans ProtectionContent
+createToggle("Join/Leave HUD Custom (Cartes Avatar)", true, function(enabled)
+    V.JoinLeaveCustomUI = enabled
+    notify("Server", "Join/Leave UI Custom " .. (enabled and "ON" or "OFF (Roblox natif)"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 165, 0))
+end, ServerContent, "JoinLeaveCustomUI")
+
+createSlider("Duree Notifs Join/Leave (s)", 2, 10, 5, function(val)
+    V.JoinLeaveNotifDuration = val
+end, ServerContent, "JoinLeaveNotifDuration")
+
+createButton("Tester Notif Join/Leave UI", function()
+    if _G.showPearlJoinLeaveNotif then
+        _G.showPearlJoinLeaveNotif(LocalPlayer, true)
+    end
+end, ServerContent, "Tester")
+
+
+createLabel("SERVER BROWSER & JOB ID", ServerContent)
+
+local jobIdCard = createCard(ServerContent, nil, 118)
+local jobIdLabel = Instance.new("TextLabel")
+jobIdLabel.Size = UDim2.new(1, -108, 0, 26)
+jobIdLabel.Position = UDim2.new(0, 12, 0, 8)
+jobIdLabel.BackgroundTransparency = 1
+jobIdLabel.Text = "JobId: " .. (tostring(game.JobId ~= "" and game.JobId or "Studio / Local"))
+jobIdLabel.TextColor3 = Colors.TextMuted
+jobIdLabel.Font = Enum.Font.Code
+jobIdLabel.TextSize = 11
+jobIdLabel.TextXAlignment = Enum.TextXAlignment.Left
+jobIdLabel.TextTruncate = Enum.TextTruncate.AtEnd
+jobIdLabel.Parent = jobIdCard
+
+local copyJobBtn = Instance.new("TextButton")
+copyJobBtn.Size = UDim2.new(0, 84, 0, 26)
+copyJobBtn.Position = UDim2.new(1, -96, 0, 8)
+copyJobBtn.BackgroundColor3 = Colors.CardSub
+copyJobBtn.Text = "Copier JobId"
+copyJobBtn.TextColor3 = Colors.Text
+copyJobBtn.Font = Enum.Font.GothamBold
+copyJobBtn.TextSize = 11
+copyJobBtn.Parent = jobIdCard
+makeCorner(copyJobBtn, 6)
+makeStroke(copyJobBtn, Colors.Border, 1, 0.3)
+copyJobBtn.MouseButton1Click:Connect(function()
+    local jid = tostring(game.JobId or "")
+    if jid == "" then
+        notify("Server", "Aucun JobId disponible", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    if setclipboard then
+        setclipboard(jid)
+        notify("Server", "JobId copie dans le presse-papier !", Color3.fromRGB(80, 200, 120))
+    else
+        notify("Server", "setclipboard indisponible", Color3.fromRGB(255, 90, 90))
+    end
+end)
+
+local jobInputBox = Instance.new("TextBox")
+jobInputBox.Size = UDim2.new(1, -120, 0, 30)
+jobInputBox.Position = UDim2.new(0, 12, 0, 42)
+jobInputBox.BackgroundColor3 = Colors.CardSub
+jobInputBox.PlaceholderText = "Coller un JobId cible..."
+jobInputBox.PlaceholderColor3 = Colors.TextDim
+jobInputBox.Text = ""
+jobInputBox.TextColor3 = Colors.Text
+jobInputBox.Font = Enum.Font.Code
+jobInputBox.TextSize = 11
+jobInputBox.ClearTextOnFocus = false
+jobInputBox.Parent = jobIdCard
+makeCorner(jobInputBox, 6)
+makeStroke(jobInputBox, Colors.Border, 1, 0.3)
+
+local joinJobBtn = Instance.new("TextButton")
+joinJobBtn.Size = UDim2.new(0, 96, 0, 30)
+joinJobBtn.Position = UDim2.new(1, -108, 0, 42)
+joinJobBtn.BackgroundColor3 = Colors.Accent
+joinJobBtn.Text = "Rejoindre JobId"
+joinJobBtn.TextColor3 = Colors.Text
+joinJobBtn.Font = Enum.Font.GothamBold
+joinJobBtn.TextSize = 11
+joinJobBtn.Parent = jobIdCard
+makeCorner(joinJobBtn, 6)
+joinJobBtn.MouseButton1Click:Connect(function()
+    local targetJob = tostring(jobInputBox.Text or ""):gsub("%s+", "")
+    if targetJob == "" then
+        notify("Server", "Entre un JobId valide", Color3.fromRGB(255, 165, 0))
+        return
+    end
+    notify("Server", "Connexion au JobId...", Color3.fromRGB(80, 200, 120))
+    pcall(function()
+        TeleportService:TeleportToPlaceInstance(game.PlaceId, targetJob, LocalPlayer)
+    end)
+end)
+
+local emptySrvBtn = Instance.new("TextButton")
+emptySrvBtn.Size = UDim2.new(0.5, -18, 0, 30)
+emptySrvBtn.Position = UDim2.new(0, 12, 0, 80)
+emptySrvBtn.BackgroundColor3 = Colors.CardSub
+emptySrvBtn.Text = "Serveur le plus vide"
+emptySrvBtn.TextColor3 = Colors.Text
+emptySrvBtn.Font = Enum.Font.GothamSemibold
+emptySrvBtn.TextSize = 11
+emptySrvBtn.Parent = jobIdCard
+makeCorner(emptySrvBtn, 6)
+makeStroke(emptySrvBtn, Colors.Border, 1, 0.3)
+
+local fullSrvBtn = Instance.new("TextButton")
+fullSrvBtn.Size = UDim2.new(0.5, -18, 0, 30)
+fullSrvBtn.Position = UDim2.new(0.5, 6, 0, 80)
+fullSrvBtn.BackgroundColor3 = Colors.CardSub
+fullSrvBtn.Text = "Serveur le plus plein"
+fullSrvBtn.TextColor3 = Colors.Text
+fullSrvBtn.Font = Enum.Font.GothamSemibold
+fullSrvBtn.TextSize = 11
+fullSrvBtn.Parent = jobIdCard
+makeCorner(fullSrvBtn, 6)
+makeStroke(fullSrvBtn, Colors.Border, 1, 0.3)
+
+local function hopServerByOrder(sortOrder)
+    notify("Server", sortOrder == "Asc" and "Recherche serveur le plus vide..." or "Recherche serveur le plus plein...", Color3.fromRGB(180, 180, 195))
+    task.spawn(function()
+        local url = "https://games.roblox.com/v1/games/" .. tostring(game.PlaceId) .. "/servers/Public?sortOrder=" .. sortOrder .. "&limit=100"
+        local ok, res = pcall(function() return game:HttpGet(url) end)
+        if not ok or not res then
+            notify("Server", "Erreur requete serveurs Roblox", Color3.fromRGB(255, 90, 90))
+            return
+        end
+        local okDec, decoded = pcall(function() return HttpService:JSONDecode(res) end)
+        if not okDec or not decoded or not decoded.data then
+            notify("Server", "Reponse serveurs invalide", Color3.fromRGB(255, 90, 90))
+            return
+        end
+        local best = nil
+        for _, v in ipairs(decoded.data) do
+            if v.id and v.id ~= game.JobId and type(v.playing) == "number" and type(v.maxPlayers) == "number" and v.playing > 0 and v.playing < v.maxPlayers then
+                if not best then
+                    best = v
+                elseif sortOrder == "Asc" and v.playing < best.playing then
+                    best = v
+                elseif sortOrder == "Desc" and v.playing > best.playing then
+                    best = v
+                end
+            end
+        end
+        if best then
+            notify("Server", string.format("TP serveur (%d/%d joueurs)...", best.playing, best.maxPlayers), Color3.fromRGB(80, 200, 120))
+            task.wait(0.25)
+            pcall(function()
+                TeleportService:TeleportToPlaceInstance(game.PlaceId, best.id, LocalPlayer)
+            end)
+        else
+            notify("Server", "Aucun serveur compatible trouve", Color3.fromRGB(255, 165, 0))
+        end
+    end)
+end
+
+emptySrvBtn.MouseButton1Click:Connect(function() hopServerByOrder("Asc") end)
+fullSrvBtn.MouseButton1Click:Connect(function() hopServerByOrder("Desc") end)
+
 createButton("Rejoin Server", function()
     notify("Server","Rejoining server...", Color3.fromRGB(180, 180, 195))
     task.spawn(function()
@@ -17478,17 +20415,17 @@ createButton("Solo Server (Least Populated)", function()
             local cursor =""
             local bestServer = nil
             local lowestPlayers = math.huge
-            
+
             for page = 1, 3 do
                 local url ="https://games.roblox.com/v1/games/"..game.PlaceId.."/servers/Public?sortOrder=Asc&limit=100"
                 if cursor ~=""then
                     url = url .."&cursor=".. cursor
                 end
-                
+
                 local success, response = pcall(function()
                     return HttpService:JSONDecode(game:HttpGet(url))
                 end)
-                
+
                 if success and response and response.data then
                     for _, v in ipairs(response.data) do
                         if v.id ~= game.JobId and v.playing < v.maxPlayers then
@@ -17501,11 +20438,11 @@ createButton("Solo Server (Least Populated)", function()
                             end
                         end
                     end
-                    
+
                     if lowestPlayers == 0 and bestServer then
                         break
                     end
-                    
+
                     if response.nextPageCursor then
                         cursor = response.nextPageCursor
                     else
@@ -17515,7 +20452,7 @@ createButton("Solo Server (Least Populated)", function()
                     break
                 end
             end
-            
+
             if bestServer then
                 notify("Server","Serveur trouvé avec".. lowestPlayers .."joueur(s). Téléportation...", Color3.fromRGB(80, 200, 120))
                 TeleportService:TeleportToPlaceInstance(game.PlaceId, bestServer.id, LocalPlayer)
@@ -17577,7 +20514,7 @@ do
         PearlDangerWarning = true,
     }
 
-    -- Priority order: code, storage, UI, modules & players BEFORE Workspace geometry
+
     local PRIORITY_SERVICES = {
         "ReplicatedStorage",
         "ReplicatedFirst",
@@ -17614,7 +20551,7 @@ do
         if maxLen and #str > maxLen then
             str = str:sub(1, maxLen) .. "\n-- [Truncated]"
         end
-        -- Strip disallowed control characters except tab/LF/CR
+
         str = str:gsub("[%z\1-\8\11\12\14-\31]", "")
         if utf8 and utf8.len then
             local ok, len = pcall(utf8.len, str)
@@ -17712,7 +20649,7 @@ do
         local req = getRequestFn()
         local localUrl = resolveLocalFileUrl(fileName)
 
-        -- 1. Try local Pearl Web Bridge (127.0.0.1:4767) if running -> instant browser open
+
         if req then
             local okHealth, resHealth = pcall(req, {
                 Url = DEX_BRIDGE_BASE .. "/health",
@@ -17731,7 +20668,7 @@ do
             end
         end
 
-        -- 2. Try native executor file/URL openers if exposed
+
         local g = (getgenv and getgenv()) or _G
         local fenv = getfenv and getfenv(0) or {}
         local shellFn = rawget(fenv, "ShellExecute") or (g and (g.ShellExecute or g.shell_execute)) or (syn and syn.shell_execute)
@@ -19805,7 +22742,7 @@ button,input{font-family:inherit;color:inherit;}
 
                     if #children > 0 and stats.nodes < DEX_MAX_NODES then
                         local childNodes = {}
-                        -- On massive map folders (>1800 children), prioritize scripts/folders/models/remotes first and cap plain sibling Parts
+
                         local largeContainer = (depth >= 2 and #children > 1800)
                         local plainPartCount = 0
                         if largeContainer then
@@ -19921,7 +22858,7 @@ button,input{font-family:inherit;color:inherit;}
                     end
                 end
 
-                -- Scan Workspace LAST so scripts, modules, remotes, and GUIs are always 100% preserved first
+
                 if not V.WebDexCancel and stats.nodes < DEX_MAX_NODES then
                     local okWs, ws = pcall(function() return game:GetService("Workspace") end)
                     if okWs and ws and not scannedServices[ws] then
@@ -20049,7 +22986,6 @@ createButton("Re-ouvrir Dernier Web Dex (Copier Chemin)", function()
         _G.reopenLastPearlWebDex()
     end
 end, ServerContent, "Re-ouvrir")
-
 
 
 createLabel("TIME & VISUALS", ServerContent)
@@ -20304,10 +23240,10 @@ function jumpCar(force)
             local startTime = os.clock()
             while primary and primary.Parent and stabilizer and stabilizer.Parent and (os.clock() - startTime) < 4 do
                 task.wait(0.03)
-                
+
                 local _, curY = primary.CFrame:ToOrientation()
                 stabilizer.CFrame = CFrame.Angles(0, curY, 0)
-                
+
                 for _, part in pairs(veh:GetDescendants()) do
                     if part:IsA("BasePart") then
                         part.AssemblyAngularVelocity = Vector3.new(0, part.AssemblyAngularVelocity.Y, 0)
@@ -20319,7 +23255,7 @@ function jumpCar(force)
                     rayParams.FilterDescendantsInstances = { veh, char }
                     rayParams.FilterType = Enum.RaycastFilterType.Exclude
                     local hit = workspace:Raycast(primary.Position, Vector3.new(0, -6, 0), rayParams)
-                    
+
                     if hit or (math.abs(primary.AssemblyLinearVelocity.Y) < 1.5 and (os.clock() - startTime) > 0.6) then
                         task.wait(0.2)
                         break
@@ -20570,14 +23506,14 @@ function toggleCarCarry()
 
         local targetVeh = nil
         local targetPos = V.Freecam and Camera.CFrame.Position or hrp.Position
-        
+
         local rayOrigin = Camera.CFrame.Position
         local rayDirection = Camera.CFrame.LookVector * (V.Freecam and 2500 or 200)
         local params = RaycastParams.new()
         params.FilterType = Enum.RaycastFilterType.Exclude
         params.FilterDescendantsInstances = {char}
         params.IgnoreWater = true
-        
+
         local result = workspace:Raycast(rayOrigin, rayDirection, params)
         if result and result.Instance then
             local model = result.Instance:FindFirstAncestorWhichIsA("Model")
@@ -20651,7 +23587,7 @@ function vehicleBoost()
         end
         local veh = seat.Parent:IsA("Model") and seat.Parent or seat
         local root = (veh:IsA("Model") and veh.PrimaryPart) or seat
-        
+
         local mode = V.VehicleBoostMode or "Camera"
         local boostDir
         if mode == "Vehicle Front" then
@@ -20707,9 +23643,7 @@ createButton("Freinage Instantané (Touche N)", function()
     instantBrake()
 end, VehicleContent)
 
--- ==============================================================
--- [NOUVELLES FONCTIONNALITES VEHICULE AVANCEES]
--- ==============================================================
+
 createLabel("TENUE DE ROUTE (ANTI-CRASH)", VehicleContent)
 
 createToggle("Anti-Flip Automatique (Auto-Stabilizer)", false, function(enabled)
@@ -20733,7 +23667,6 @@ end, VehicleContent, "VehicleWaterDrive")
 createLabel("CONTROLE & TACTIQUE VEHICULE", VehicleContent)
 
 
--- [FONCTIONS ROBUSTES SUPPRIMER & GHOST VEHICULE (DEFINIES EN AMONT)]
 local origVehTransparency = {}
 
 local function toggleVehicleInvisible(forcedState)
@@ -20812,7 +23745,7 @@ end
 _G.deleteCurrentVehicle = deleteCurrentVehicle
 KeybindCallbacks["VehicleDelete"] = function() deleteCurrentVehicle() end
 
--- Bouton Delete Vehicule avec bind
+
 do
     local delCard = createCard(VehicleContent, 0, 44)
     local delTitle = Instance.new("TextLabel")
@@ -20867,7 +23800,7 @@ do
     registerSearchCard(delCard, "Delete Supprimer Vehicule Detruire Car", VehicleContent)
 end
 
--- Bouton Vehicule Invisible (Ghost Car) avec bind
+
 do
     local invCard = createCard(VehicleContent, 0, 44)
     local invTitle = Instance.new("TextLabel")
@@ -20923,7 +23856,6 @@ do
     registerSearchCard(invCard, "Vehicule Invisible Ghost Car Transparent", VehicleContent)
 end
 
--- (Delete and Ghost functions already initialized)
 
 local function toggleVehicleFreeze(enable)
     pcall(function()
@@ -20972,7 +23904,7 @@ local function toggleVehicleFreeze(enable)
 end
 _G.toggleVehicleFreeze = toggleVehicleFreeze
 
--- Carte unifiée pour Ancrage / Freeze avec support Keybind custom (défaut non défini)
+
 local freezeCard = createCard(VehicleContent, 0, 48)
 
 local freezeTitle = Instance.new("TextLabel")
@@ -21171,7 +24103,6 @@ V.VehicleBoostEndConn = UserInputService.InputEnded:Connect(function(input)
 end)
 
 
-
 task.spawn(function()
     while task.wait(0.05) do
         pcall(function()
@@ -21225,7 +24156,7 @@ task.spawn(function()
                 if seat then
                     local root = seat.Parent:IsA("Model") and (seat.Parent.PrimaryPart or seat) or seat
                     local vehModel = seat.Parent:IsA("Model") and seat.Parent or nil
-                    
+
                     local bg = root:FindFirstChild("VehFlyGyro") or Instance.new("BodyGyro")
                     bg.Name ="VehFlyGyro"
                     bg.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
@@ -21233,12 +24164,12 @@ task.spawn(function()
                     bg.D = 500
                     bg.CFrame = Camera.CFrame
                     bg.Parent = root
-                    
+
                     local bv = root:FindFirstChild("VehFlyVel") or Instance.new("BodyVelocity")
                     bv.Name ="VehFlyVel"
                     bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)
                     bv.Parent = root
-                    
+
                     local rootVel = root.AssemblyLinearVelocity
                     if vehModel then
                         for _, part in pairs(vehModel:GetDescendants()) do
@@ -21248,10 +24179,10 @@ task.spawn(function()
                             end
                         end
                     end
-                    
+
                     local camCF = Camera.CFrame
                     local moveDir = Vector3.new()
-                    
+
                     if UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up) then
                         moveDir = moveDir + camCF.LookVector
                     end
@@ -21270,7 +24201,7 @@ task.spawn(function()
                     if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.RightControl) then
                         moveDir = moveDir - Vector3.new(0, 1, 0)
                     end
-                    
+
                     if moveDir.Magnitude > 0 then
                         bv.Velocity = moveDir.Unit * (V.VehicleFlySpeed or 150)
                     else
@@ -21292,7 +24223,7 @@ task.spawn(function()
                 end
             end)
         end
-        
+
         if V.VehicleNoclip then
             pcall(function()
                 local char = LocalPlayer.Character
@@ -21325,8 +24256,6 @@ task.spawn(function()
         end
 
 
-
-        -- [FEATURE: ANTI-FLIP AUTOMATIQUE PERMANENT (GYRO-STABILIZER)]
         if V.VehicleAutoAntiFlip then
             pcall(function()
                 local char = LocalPlayer.Character
@@ -21354,8 +24283,6 @@ task.spawn(function()
         end
 
 
-
-        -- [FEATURE: JESUS CAR (ROULER SUR L'EAU)]
         if V.VehicleWaterDrive then
             pcall(function()
                 local char = LocalPlayer.Character
@@ -21405,8 +24332,6 @@ task.spawn(function()
             pcall(function() vehicleWaterPlate:Destroy() end)
             vehicleWaterPlate = nil
         end
-
-
 
 
     end
@@ -21481,104 +24406,213 @@ end
 
 function toggleGrappleHook(enabled)
     V.GrappleHook = enabled
-    if enabled then
-        if V.GrappleTool then V.GrappleTool:Destroy() end
-        local tool = Instance.new("Tool")
-        tool.Name = "Grappin Spider-Man"
-        tool.RequiresHandle = true
-        
-        local handle = Instance.new("Part")
-        handle.Name = "Handle"
-        handle.Size = Vector3.new(0.6, 0.6, 1.5)
-        handle.CanCollide = false
-        handle.Transparency = 0.3
-        handle.Color = Color3.fromRGB(200, 30, 40)
-        handle.Material = Enum.Material.Neon
-        handle.Parent = tool
-
-        local isGrappling = false
-        tool.Activated:Connect(function()
-            local mouse = LocalPlayer:GetMouse()
-            local char = LocalPlayer.Character
-            local hrp = char and char:FindFirstChild("HumanoidRootPart")
-            local hum = char and char:FindFirstChildOfClass("Humanoid")
-            if not hrp or not hum then return end
-
-            local mouseLoc = UserInputService:GetMouseLocation()
-            local unitRay = Camera:ViewportPointToRay(mouseLoc.X, mouseLoc.Y)
-            local rayParams = RaycastParams.new()
-            rayParams.FilterType = Enum.RaycastFilterType.Exclude
-            rayParams.FilterDescendantsInstances = {char}
-            local hitRes = workspace:Raycast(unitRay.Origin, unitRay.Direction * 1500, rayParams)
-            
-            local targetPos = hitRes and hitRes.Position or (mouse.Hit and mouse.Hit.Position)
-            if not targetPos then return end
-            local startPos = hrp.Position
-            local dist = (targetPos - startPos).Magnitude
-            if dist < 4 or dist > 2000 then return end
-
-            local hitPart = (hitRes and hitRes.Instance) or workspace.Terrain
-            local endAtt = Instance.new("Attachment")
-            endAtt.WorldPosition = targetPos
-            endAtt.Parent = hitPart
-
-            local hand = char:FindFirstChild("RightHand") or char:FindFirstChild("Right Arm") or hrp
-            local startAtt = Instance.new("Attachment")
-            startAtt.Parent = hand
-            local beam = createGrappleBeam(startAtt, endAtt)
-
-            if hrp:FindFirstChild("GrappleBV") then hrp.GrappleBV:Destroy() end
-            
-            local bv = Instance.new("BodyVelocity")
-            bv.Name = "GrappleBV"
-            bv.MaxForce = Vector3.new(1e8, 1e8, 1e8)
-            local dir = (targetPos - startPos).Unit
-            local pullSpeed = math.clamp(dist * 2.5, 90, 280)
-            local ballisticDir = (dir + Vector3.new(0, 0.15, 0)).Unit
-            bv.Velocity = ballisticDir * pullSpeed
-            bv.Parent = hrp
-
-            task.spawn(function()
-                local startTime = tick()
-                while (hrp.Position - targetPos).Magnitude > 6 and (tick() - startTime) < 2.5 and tool.Parent == char do
-                    local curDir = (targetPos - hrp.Position).Unit
-                    local curDist = (targetPos - hrp.Position).Magnitude
-                    local speed = math.clamp(curDist * 2.8, 70, 260)
-                    bv.Velocity = (curDir + Vector3.new(0, 0.08, 0)).Unit * speed
-                    task.wait(0.02)
-                end
-                
-                if hrp:FindFirstChild("GrappleBV") then
-                    bv.Velocity = (Camera.CFrame.LookVector + Vector3.new(0, 0.5, 0)).Unit * 80
-                    task.wait(0.12)
-                    pcall(function() bv:Destroy() end)
-                end
-                pcall(function()
-                    beam:Destroy()
-                    startAtt:Destroy()
-                    endAtt:Destroy()
-                end)
-            end)
-        end)
-
-        tool.Parent = LocalPlayer.Backpack
-        V.GrappleTool = tool
-        notify("Fun", "Grappin Spider-Man ajouté dans l'inventaire !", Color3.fromRGB(80, 200, 120))
-    else
-        if V.GrappleTool then
+    if V._GrappleActiveCleanup then pcall(V._GrappleActiveCleanup) end
+    if V._GrappleInputConn then pcall(function() V._GrappleInputConn:Disconnect() end) V._GrappleInputConn = nil end
+    if V._GrappleEndConn then pcall(function() V._GrappleEndConn:Disconnect() end) V._GrappleEndConn = nil end
+    if V.GrappleTool then
+        pcall(function()
             if V.GrappleTool.Parent == LocalPlayer.Character or V.GrappleTool.Parent == LocalPlayer.Backpack then
                 V.GrappleTool:Destroy()
             end
-            V.GrappleTool = nil
-        end
-        notify("Fun", "Grappin Spider-Man retiré.", Color3.fromRGB(255, 90, 90))
+        end)
+        V.GrappleTool = nil
     end
+
+    if not enabled then
+        notify("Fun", "Grappin Spider-Man OFF", Color3.fromRGB(255, 90, 90))
+        return
+    end
+
+    local grappleActive = false
+    local grappleLoopConn = nil
+    local curBeam, curBeam2, curStartAtt, curEndAtt = nil, nil, nil, nil
+
+    local function stopCurrentGrapple(giveBoost)
+        if not grappleActive then return end
+        grappleActive = false
+        if grappleLoopConn then grappleLoopConn:Disconnect(); grappleLoopConn = nil end
+        pcall(function() if curBeam then curBeam:Destroy() end end)
+        pcall(function() if curBeam2 then curBeam2:Destroy() end end)
+        pcall(function() if curStartAtt then curStartAtt:Destroy() end end)
+        pcall(function() if curEndAtt then curEndAtt:Destroy() end end)
+        curBeam, curBeam2, curStartAtt, curEndAtt = nil, nil, nil, nil
+
+        if giveBoost then
+            pcall(function()
+                local char = LocalPlayer.Character
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                if hrp then
+                    local vel = hrp.AssemblyLinearVelocity
+                    local boostDir = (Camera.CFrame.LookVector + Vector3.new(0, 0.42, 0)).Unit
+                    hrp.AssemblyLinearVelocity = Vector3.new(vel.X, math.max(vel.Y, 0), vel.Z) * 0.55 + boostDir * 78
+                end
+                if hum then
+                    hum:ChangeState(Enum.HumanoidStateType.Freefall)
+                end
+            end)
+        end
+    end
+    V._GrappleActiveCleanup = function() stopCurrentGrapple(false) end
+
+    local function startSpiderGrapple()
+        if not V.GrappleHook or grappleActive then return end
+        local char = LocalPlayer.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if not hrp or not hum or hum.Health <= 0 then return end
+
+        local mouseLoc = UserInputService:GetMouseLocation()
+        local unitRay = Camera:ViewportPointToRay(mouseLoc.X, mouseLoc.Y)
+        local rayParams = RaycastParams.new()
+        rayParams.FilterType = Enum.RaycastFilterType.Exclude
+        rayParams.FilterDescendantsInstances = {char}
+        local hitRes = workspace:Raycast(unitRay.Origin, unitRay.Direction * 1200, rayParams)
+        if not hitRes or not hitRes.Position then return end
+
+        local targetPos = hitRes.Position
+        local dist = (targetPos - hrp.Position).Magnitude
+        if dist < 4 or dist > 1200 then return end
+
+        grappleActive = true
+        local hitPart = hitRes.Instance or workspace.Terrain
+        curEndAtt = Instance.new("Attachment")
+        curEndAtt.WorldPosition = targetPos
+        curEndAtt.Parent = hitPart
+
+        local hand = char:FindFirstChild("RightHand") or char:FindFirstChild("Right Arm") or hrp
+        curStartAtt = Instance.new("Attachment")
+        curStartAtt.Parent = hand
+
+        curBeam = createGrappleBeam(curStartAtt, curEndAtt)
+        curBeam.Color = ColorSequence.new(Color3.fromRGB(245, 245, 255))
+        curBeam.Width0 = 0.14
+        curBeam.Width1 = 0.08
+
+        curBeam2 = createGrappleBeam(curStartAtt, curEndAtt)
+        curBeam2.Color = ColorSequence.new(Color3.fromRGB(224, 48, 58))
+        curBeam2.Width0 = 0.07
+        curBeam2.Width1 = 0.05
+        curBeam2.CurveSize0 = 0.6
+        curBeam2.CurveSize1 = -0.6
+
+        local ropeLen = dist * 0.92
+        local startedAt = tick()
+        pcall(function() hum:ChangeState(Enum.HumanoidStateType.Freefall) end)
+
+        grappleLoopConn = RunService.Heartbeat:Connect(function(dt)
+            if not grappleActive or not V.GrappleHook then
+                stopCurrentGrapple(false)
+                return
+            end
+            local c = LocalPlayer.Character
+            local r = c and c:FindFirstChild("HumanoidRootPart")
+            local h = c and c:FindFirstChildOfClass("Humanoid")
+            if not r or not h or h.Health <= 0 then
+                stopCurrentGrapple(false)
+                return
+            end
+
+            local toAnchor = targetPos - r.Position
+            local curDist = toAnchor.Magnitude
+            if curDist < 5 or (tick() - startedAt) > 6 then
+                stopCurrentGrapple(true)
+                return
+            end
+
+            local dir = toAnchor.Unit
+
+            ropeLen = math.max(5, ropeLen - (52 * dt))
+            local vel = r.AssemblyLinearVelocity
+            local steer = Vector3.zero
+            if h.MoveDirection.Magnitude > 0.05 then
+                steer = h.MoveDirection.Unit * 65 * dt
+            end
+
+            local pullStrength = math.clamp(curDist * 2.2, 65, 165)
+            local desiredVel = (dir * pullStrength) + Vector3.new(0, 14, 0) + (Camera.CFrame.LookVector * 28)
+            local newVel = vel:Lerp(desiredVel, math.clamp(dt * 7.5, 0.05, 0.5)) + steer
+
+
+            if curDist > ropeLen then
+                local radial = newVel:Dot(dir)
+                if radial < 0 then
+                    newVel = newVel - dir * radial
+                end
+            end
+            r.AssemblyLinearVelocity = newVel
+        end)
+    end
+
+    local function matchesGrappleInput(input)
+        local gk = V.GrappleKey or "E"
+        if gk == "M3 (Molette)" then
+            return input.UserInputType == Enum.UserInputType.MouseButton3
+        elseif Enum.KeyCode[gk] then
+            return input.KeyCode == Enum.KeyCode[gk]
+        end
+        return input.KeyCode == Enum.KeyCode.E
+    end
+
+
+    V._GrappleInputConn = UserInputService.InputBegan:Connect(function(input, gpe)
+        if not V.GrappleHook then return end
+        if UserInputService:GetFocusedTextBox() then return end
+        if input.KeyCode == Enum.KeyCode.Space and grappleActive then
+            stopCurrentGrapple(true)
+            return
+        end
+        if gpe then return end
+        if matchesGrappleInput(input) then
+            startSpiderGrapple()
+        end
+    end)
+
+    V._GrappleEndConn = UserInputService.InputEnded:Connect(function(input)
+        if grappleActive and matchesGrappleInput(input) then
+            stopCurrentGrapple(true)
+        end
+    end)
+
+
+    pcall(function()
+        local bp = LocalPlayer:FindFirstChildOfClass("Backpack")
+        if bp then
+            local tool = Instance.new("Tool")
+            tool.Name = "Grappin Spider-Man"
+            tool.RequiresHandle = false
+            tool.Activated:Connect(startSpiderGrapple)
+            tool.Deactivated:Connect(function() stopCurrentGrapple(true) end)
+            tool.Parent = bp
+            V.GrappleTool = tool
+        end
+    end)
+
+    notify("Fun", "Grappin Spider-Man ON (Maintiens " .. tostring(V.GrappleKey or "E") .. " pour te balancer)", Color3.fromRGB(80, 200, 120))
 end
 _G.toggleGrappleHook = toggleGrappleHook
 
-createToggle("Grappin Universel (Spider-Man Rope)", false, function(enabled)
+createToggle("Grappin Spider-Man (Sans Inventaire)", false, function(enabled)
     toggleGrappleHook(enabled)
 end, FunContent, "GrappleHook")
+
+do
+    local grappleKeys = { "E", "Q", "F", "G", "M3 (Molette)" }
+    local _, gkBtn = createValueButton(FunContent, "Touche Grappin", V.GrappleKey or "E", function()
+        local cur = V.GrappleKey or "E"
+        local idx = table.find(grappleKeys, cur) or 1
+        idx = (idx % #grappleKeys) + 1
+        V.GrappleKey = grappleKeys[idx]
+        notify("Fun", "Touche Grappin : " .. V.GrappleKey, Color3.fromRGB(80, 200, 120))
+        return V.GrappleKey
+    end)
+    ConfigRegistry["GrappleKey"] = function(val)
+        if val then
+            V.GrappleKey = val
+            if gkBtn then gkBtn.Text = tostring(val) end
+        end
+    end
+end
 
 sitAirBP = nil
 sitAirBG = nil
@@ -21940,6 +24974,474 @@ do
     end, FunContent, "AirWalk")
 end
 
+do
+    createSectionHeader(FunContent, "Double Dropkick (2 Pieds)")
+
+    local dropkickBusy = false
+    local dkListening = false
+
+    local function findNearestKickTarget(myRoot, maxRange)
+        local bestP, bestRoot, bestDist = nil, nil, maxRange or 22
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character then
+                local tRoot = p.Character:FindFirstChild("HumanoidRootPart")
+                local tHum = p.Character:FindFirstChildOfClass("Humanoid")
+                if tRoot and tHum and tHum.Health > 0 then
+                    local d = (tRoot.Position - myRoot.Position).Magnitude
+                    if d < bestDist then
+                        bestDist = d
+                        bestP = p
+                        bestRoot = tRoot
+                    end
+                end
+            end
+        end
+        return bestP, bestRoot, bestDist
+    end
+
+    local function performDropkick()
+        if dropkickBusy or not V.DropkickEnabled then return end
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not char or not hum or not hrp or hum.Health <= 0 then return end
+
+        dropkickBusy = true
+        local targetP, targetRoot = findNearestKickTarget(hrp, 28)
+
+        -- Stopper temporairement les animations Roblox pour que la pose soit 100% visible
+        local animator = hum:FindFirstChildOfClass("Animator")
+        local hadAnimatorParent = animator and animator.Parent
+        if animator then
+            for _, tr in ipairs(animator:GetPlayingAnimationTracks()) do
+                pcall(function() tr:Stop(0) end)
+            end
+            pcall(function() animator.Parent = nil end)
+        end
+        local animateScript = char:FindFirstChild("Animate")
+        local wasAnimateEnabled = animateScript and animateScript:IsA("LocalScript") and (not animateScript.Disabled)
+        if wasAnimateEnabled then
+            pcall(function() animateScript.Disabled = true end)
+        end
+
+        local origAutoRotate = hum.AutoRotate
+        hum.AutoRotate = false
+
+        local kickDir = hrp.CFrame.LookVector
+        if targetRoot then
+            local flat = Vector3.new(targetRoot.Position.X - hrp.Position.X, 0, targetRoot.Position.Z - hrp.Position.Z)
+            if flat.Magnitude > 0.1 then
+                kickDir = flat.Unit
+            end
+        end
+        local startPos = hrp.Position
+
+        local isR15 = (hum.RigType == Enum.HumanoidRigType.R15)
+
+        local motors = {}
+        for _, m in ipairs(char:GetDescendants()) do
+            if m:IsA("Motor6D") then
+                motors[m.Name] = m
+            end
+        end
+
+        local curPose = {}
+        local poses
+        if isR15 then
+            poses = {
+                windup = {
+                    Waist = CFrame.Angles(math.rad(-12), math.rad(38), math.rad(10)),
+                    RightHip = CFrame.Angles(math.rad(78), 0, math.rad(16)),
+                    RightKnee = CFrame.Angles(math.rad(-100), 0, 0),
+                    RightAnkle = CFrame.Angles(math.rad(-25), 0, 0),
+                    LeftHip = CFrame.Angles(math.rad(-12), 0, 0),
+                    LeftShoulder = CFrame.Angles(math.rad(55), 0, math.rad(-32)),
+                    LeftElbow = CFrame.Angles(math.rad(90), 0, 0),
+                    RightShoulder = CFrame.Angles(math.rad(45), 0, math.rad(32)),
+                    RightElbow = CFrame.Angles(math.rad(90), 0, 0),
+                    Neck = CFrame.Angles(0, math.rad(-32), 0),
+                },
+                strike = {
+                    Waist = CFrame.Angles(math.rad(-16), math.rad(-24), math.rad(-24)),
+                    RightHip = CFrame.Angles(math.rad(100), math.rad(14), math.rad(24)),
+                    RightKnee = CFrame.Angles(math.rad(2), 0, 0),
+                    RightAnkle = CFrame.Angles(math.rad(18), 0, 0),
+                    LeftHip = CFrame.Angles(math.rad(-16), 0, math.rad(-12)),
+                    LeftShoulder = CFrame.Angles(math.rad(45), 0, math.rad(-52)),
+                    LeftElbow = CFrame.Angles(math.rad(65), 0, 0),
+                    RightShoulder = CFrame.Angles(math.rad(-28), 0, math.rad(55)),
+                    RightElbow = CFrame.Angles(math.rad(55), 0, 0),
+                    Neck = CFrame.Angles(math.rad(8), math.rad(20), 0),
+                }
+            }
+        else
+            poses = {
+                windup = {
+                    RootJoint = CFrame.Angles(0, 0, math.rad(-35)),
+                    ["Right Hip"] = CFrame.Angles(0, math.rad(-22), math.rad(72)),
+                    ["Left Hip"] = CFrame.Angles(0, 0, math.rad(12)),
+                    ["Left Shoulder"] = CFrame.Angles(0, 0, math.rad(-52)),
+                    ["Right Shoulder"] = CFrame.Angles(0, 0, math.rad(45)),
+                },
+                strike = {
+                    RootJoint = CFrame.Angles(math.rad(-16), math.rad(-20), math.rad(24)),
+                    ["Right Hip"] = CFrame.Angles(math.rad(-24), 0, math.rad(100)),
+                    ["Left Hip"] = CFrame.Angles(0, 0, math.rad(16)),
+                    ["Left Shoulder"] = CFrame.Angles(0, 0, math.rad(-44)),
+                    ["Right Shoulder"] = CFrame.Angles(0, 0, math.rad(-40)),
+                }
+            }
+        end
+
+        local function setTargetPose(fromPose, toPose, alpha)
+            for name, m in pairs(motors) do
+                if m and m.Parent then
+                    local aCF = (fromPose and fromPose[name]) or CFrame.new()
+                    local bCF = (toPose and toPose[name]) or CFrame.new()
+                    local cf = aCF:Lerp(bCF, alpha)
+                    curPose[name] = cf
+                    m.Transform = cf
+                end
+            end
+        end
+
+        local poseConn = RunService.Stepped:Connect(function()
+            for name, cf in pairs(curPose) do
+                local m = motors[name]
+                if m and m.Parent then
+                    m.Transform = cf
+                end
+            end
+        end)
+
+        pcall(function()
+            local s = Instance.new("Sound")
+            s.SoundId = "rbxassetid://169380525"
+            s.Volume = 0.85
+            s.PlaybackSpeed = 1.25
+            s.Parent = hrp
+            s:Play()
+            game:GetService("Debris"):AddItem(s, 2)
+        end)
+
+        -- Phase 1 (0.14s): Armement genou + pivot
+        local t0 = tick()
+        while tick() - t0 < 0.14 and hrp and hrp.Parent do
+            local a = math.clamp((tick() - t0) / 0.14, 0, 1)
+            setTargetPose(nil, poses.windup, a)
+            hrp.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + kickDir)
+            RunService.RenderStepped:Wait()
+        end
+
+        -- Phase 2 (0.26s): Coup de Pied Retourne 360° jambe tendue
+        local t1 = tick()
+        local strikeFrom = hrp.Position
+        local strikeDest = targetRoot and (targetRoot.Position - kickDir * 2.2) or (startPos + kickDir * 10)
+        strikeDest = Vector3.new(strikeDest.X, startPos.Y, strikeDest.Z)
+        while tick() - t1 < 0.26 and hrp and hrp.Parent do
+            local a = math.clamp((tick() - t1) / 0.26, 0, 1)
+            local ease = 1 - (1 - a) ^ 3
+            setTargetPose(poses.windup, poses.strike, math.min(a * 1.5, 1))
+            local hopY = math.sin(a * math.pi) * 2.4
+            local curPos = strikeFrom:Lerp(strikeDest, ease) + Vector3.new(0, hopY, 0)
+            hrp.CFrame = CFrame.lookAt(curPos, curPos + kickDir) * CFrame.Angles(0, math.rad(ease * 360), 0)
+            RunService.RenderStepped:Wait()
+        end
+
+        -- Phase 3: Impact physique massif sur la cible (sans tordre ton perso)
+        local holdPos = hrp and hrp.Parent and hrp.Position or startPos
+        if targetRoot and targetRoot.Parent and hrp and hrp.Parent then
+            local pwr = V.DropkickPower or 1200
+            local origPhys = {}
+            for _, bp in ipairs(char:GetDescendants()) do
+                if bp:IsA("BasePart") then
+                    origPhys[bp] = bp.CustomPhysicalProperties
+                    pcall(function()
+                        bp.CustomPhysicalProperties = PhysicalProperties.new(100, 0, 1, 100, 1)
+                    end)
+                end
+            end
+
+            pcall(function()
+                local hitS = Instance.new("Sound")
+                hitS.SoundId = "rbxassetid://131961136"
+                hitS.Volume = 1.0
+                hitS.Parent = hrp
+                hitS:Play()
+                game:GetService("Debris"):AddItem(hitS, 2)
+            end)
+
+            local tEnd = tick() + 0.26
+            while tick() < tEnd and targetRoot and targetRoot.Parent and hrp and hrp.Parent do
+                local predPos = targetRoot.Position + (targetRoot.AssemblyLinearVelocity or Vector3.zero) * 0.025
+                hrp.CFrame = CFrame.lookAt(predPos - kickDir * 0.4, predPos + kickDir)
+                hrp.AssemblyLinearVelocity = (kickDir * pwr) + Vector3.new(0, pwr * 0.65, 0)
+                hrp.AssemblyAngularVelocity = Vector3.new(pwr * 0.7, pwr * 0.9, pwr * 0.7)
+                RunService.Heartbeat:Wait()
+            end
+
+            for bp, op in pairs(origPhys) do
+                if bp and bp.Parent then pcall(function() bp.CustomPhysicalProperties = op end) end
+            end
+            if hrp and hrp.Parent then
+                hrp.AssemblyLinearVelocity = Vector3.zero
+                hrp.AssemblyAngularVelocity = Vector3.zero
+                hrp.CFrame = CFrame.lookAt(holdPos, holdPos + kickDir)
+            end
+            notify("Coup de Pied", targetP.DisplayName .. " expulsé !", Color3.fromRGB(255, 165, 0))
+        end
+
+        -- Phase 4 (0.14s): Retour fluide a la posture normale
+        local t2 = tick()
+        while tick() - t2 < 0.14 and hrp and hrp.Parent do
+            local a = math.clamp((tick() - t2) / 0.14, 0, 1)
+            setTargetPose(poses.strike, nil, a)
+            RunService.RenderStepped:Wait()
+        end
+
+        if poseConn then poseConn:Disconnect() end
+        for _, m in pairs(motors) do
+            if m and m.Parent then
+                pcall(function() m.Transform = CFrame.new() end)
+            end
+        end
+        if hrp and hrp.Parent then
+            hrp.AssemblyLinearVelocity = Vector3.zero
+            hrp.AssemblyAngularVelocity = Vector3.zero
+        end
+        if hum and hum.Parent then
+            hum.AutoRotate = origAutoRotate
+        end
+        if animator and hadAnimatorParent and hum and hum.Parent then
+            pcall(function() animator.Parent = hum end)
+        end
+        if wasAnimateEnabled and animateScript and animateScript.Parent then
+            pcall(function() animateScript.Disabled = false end)
+        end
+        dropkickBusy = false
+    end
+
+    createToggle("Coup de Pied Retourné (Éjection)", false, function(enabled)
+        V.DropkickEnabled = enabled
+        notify("Fun", "Coup de Pied Retourné " .. (enabled and "ON" or "OFF"), enabled and Color3.fromRGB(80, 200, 120) or Color3.fromRGB(255, 90, 90))
+    end, FunContent, "DropkickEnabled")
+
+    local dkCard = createCard(FunContent, 0, 44)
+    local dkLbl = Instance.new("TextLabel")
+    dkLbl.Size = UDim2.new(0.6, 0, 1, 0)
+    dkLbl.Position = UDim2.new(0, 14, 0, 0)
+    dkLbl.BackgroundTransparency = 1
+    dkLbl.Text = "Touche Dropkick"
+    dkLbl.TextColor3 = Colors.Text
+    dkLbl.Font = Enum.Font.GothamMedium
+    dkLbl.TextSize = 12
+    dkLbl.TextXAlignment = Enum.TextXAlignment.Left
+    dkLbl.ZIndex = 8
+    dkLbl.Parent = dkCard
+    bindTheme(dkLbl, "TextColor3", "Text")
+
+    local dkBtn = Instance.new("TextButton")
+    dkBtn.Size = UDim2.new(0, 82, 0, 26)
+    dkBtn.Position = UDim2.new(1, -94, 0.5, -13)
+    dkBtn.BackgroundColor3 = Colors.CardSub
+    dkBtn.BorderSizePixel = 0
+    dkBtn.Text = tostring(V.DropkickKey or "K")
+    dkBtn.TextColor3 = Colors.Accent
+    dkBtn.Font = Enum.Font.GothamBold
+    dkBtn.TextSize = 11
+    dkBtn.ZIndex = 9
+    dkBtn.Parent = dkCard
+    makeCorner(dkBtn, 6)
+    local dkStroke = makeStroke(dkBtn, Colors.Border, 1)
+    bindTheme(dkBtn, "BackgroundColor3", "CardSub")
+    bindTheme(dkBtn, "TextColor3", "Accent")
+    bindTheme(dkStroke, "Color", "Border")
+    registerSearchCard(dkCard, "Touche Dropkick Keybind", FunContent)
+
+    dkBtn.MouseButton1Click:Connect(function()
+        if dkListening then return end
+        playClick()
+        dkListening = true
+        dkBtn.Text = "..."
+    end)
+
+    ConfigRegistry["DropkickKey"] = function(val)
+        if type(val) == "string" and val ~= "" then
+            V.DropkickKey = val
+            dkBtn.Text = val
+        end
+    end
+
+    local dkInputConn = UserInputService.InputBegan:Connect(function(input, gp)
+        if dkListening then
+            if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode ~= Enum.KeyCode.Unknown then
+                dkListening = false
+                V.DropkickKey = input.KeyCode.Name
+                dkBtn.Text = input.KeyCode.Name
+                notify("Fun", "Touche Dropkick : " .. input.KeyCode.Name, Color3.fromRGB(80, 200, 120))
+            end
+            return
+        end
+        if gp or UserInputService:GetFocusedTextBox() then return end
+        if V and V.DropkickEnabled and input.UserInputType == Enum.UserInputType.Keyboard then
+            if input.KeyCode.Name == (V.DropkickKey or "K") then
+                task.spawn(performDropkick)
+            end
+        end
+    end)
+    addConnection(dkInputConn)
+
+    createSlider("Puissance Expulsion Dropkick", 300, 5000, 1200, function(val)
+        V.DropkickPower = val
+    end, FunContent, "DropkickPower")
+end
+
+initStep = "cablage Menu"
+if MenuContent then
+    createSectionHeader(MenuContent, "Styles & Thèmes du Menu")
+    createLabel("STYLES SAISONNIERS (AVEC ANIMATIONS & EFFETS)", MenuContent)
+
+    local orderedStyles = {
+        "Noël",
+        "Normal",
+        "Halloween",
+        "Summer",
+        "Rouge Crimson",
+        "Bleu Cyber",
+        "Émeraude",
+        "Rose Sakura",
+        "Or Royal",
+    }
+
+    local styleButtonsMap = {}
+    local function refreshStyleCards(activeStyle)
+        for sKey, info in pairs(styleButtonsMap) do
+            local isSel = (sKey == activeStyle)
+            if info.badge then
+                info.badge.Text = isSel and "ACTIF" or "Appliquer"
+                info.badge.BackgroundColor3 = isSel and Colors.Accent or Colors.CardSub
+                info.badge.TextColor3 = isSel and Color3.fromRGB(255, 255, 255) or Colors.Text
+            end
+            if info.stroke then
+                info.stroke.Color = isSel and Colors.Accent or Colors.Border
+            end
+        end
+    end
+    table.insert(PearlMenuStyleRefreshers, refreshStyleCards)
+
+    for idx, sKey in ipairs(orderedStyles) do
+        if idx == 5 then
+            createLabel("COULEURS ÉPURÉES (SANS EFFETS SAISONNIERS)", MenuContent)
+        end
+        local preset = PearlMenuThemes[sKey]
+        if preset then
+            local card = createCard(MenuContent, 0, 54)
+            local swatch = Instance.new("Frame")
+            swatch.Size = UDim2.new(0, 26, 0, 26)
+            swatch.Position = UDim2.new(0, 12, 0.5, -13)
+            swatch.BackgroundColor3 = preset.colors.Accent
+            swatch.BorderSizePixel = 0
+            swatch.ZIndex = 9
+            swatch.Parent = card
+            makeCorner(swatch, 8)
+            makeStroke(swatch, preset.colors.AccentLight, 1.2, 0.2)
+
+            local iconLbl = Instance.new("TextLabel")
+            iconLbl.Size = UDim2.new(1, 0, 1, 0)
+            iconLbl.BackgroundTransparency = 1
+            iconLbl.Text = preset.wmIcon
+            iconLbl.TextSize = 13
+            iconLbl.Font = Enum.Font.GothamBold
+            iconLbl.ZIndex = 10
+            iconLbl.Parent = swatch
+
+            local tLbl = Instance.new("TextLabel")
+            tLbl.Size = UDim2.new(1, -145, 0, 18)
+            tLbl.Position = UDim2.new(0, 48, 0, 9)
+            tLbl.BackgroundTransparency = 1
+            tLbl.Text = preset.label
+            tLbl.TextColor3 = Colors.Text
+            tLbl.Font = Enum.Font.GothamBold
+            tLbl.TextSize = 12
+            tLbl.TextXAlignment = Enum.TextXAlignment.Left
+            tLbl.ZIndex = 9
+            tLbl.Parent = card
+            bindTheme(tLbl, "TextColor3", "Text")
+
+            local dLbl = Instance.new("TextLabel")
+            dLbl.Size = UDim2.new(1, -145, 0, 14)
+            dLbl.Position = UDim2.new(0, 48, 0, 29)
+            dLbl.BackgroundTransparency = 1
+            dLbl.Text = preset.desc
+            dLbl.TextColor3 = Colors.TextDim
+            dLbl.Font = Enum.Font.Gotham
+            dLbl.TextSize = 10
+            dLbl.TextXAlignment = Enum.TextXAlignment.Left
+            dLbl.TextTruncate = Enum.TextTruncate.AtEnd
+            dLbl.ZIndex = 9
+            dLbl.Parent = card
+            bindTheme(dLbl, "TextColor3", "TextDim")
+
+            local applyBtn = Instance.new("TextButton")
+            applyBtn.Size = UDim2.new(0, 78, 0, 28)
+            applyBtn.Position = UDim2.new(1, -90, 0.5, -14)
+            applyBtn.BackgroundColor3 = Colors.CardSub
+            applyBtn.BorderSizePixel = 0
+            applyBtn.Text = "Appliquer"
+            applyBtn.TextColor3 = Colors.Text
+            applyBtn.Font = Enum.Font.GothamBold
+            applyBtn.TextSize = 11
+            applyBtn.AutoButtonColor = false
+            applyBtn.ZIndex = 10
+            applyBtn.Parent = card
+            makeCorner(applyBtn, 7)
+            local abStroke = makeStroke(applyBtn, Colors.Border, 1, 0)
+
+            styleButtonsMap[sKey] = { badge = applyBtn, stroke = abStroke }
+            applyBtn.MouseButton1Click:Connect(function()
+                playClick()
+                applyMenuStyle(sKey)
+            end)
+            registerSearchCard(card, preset.label .. " " .. sKey, MenuContent)
+        end
+    end
+
+    createSectionHeader(MenuContent, "Effets & Apparence")
+    createToggle("Effets / Particules de Thème (Neige, Halloween, Été)", true, function(enabled)
+        V.BubblesEnabled = enabled
+        updateSeasonalMascotsVisibility()
+    end, MenuContent, "BubblesEnabled")
+
+    createToggle("Mascotte / Décoration à droite du Menu", true, function(enabled)
+        V.MenuMascot = enabled
+        updateSeasonalMascotsVisibility()
+    end, MenuContent, "MenuMascot")
+
+    createToggle("Assombrir le Fond (Dimmer)", true, function(enabled)
+        V.DimmerEnabled = enabled
+        if BackgroundDimmer then
+            if enabled and menuOpen then
+                BackgroundDimmer.Visible = true
+                BackgroundDimmer.BackgroundTransparency = 1 - ((V.DimmerOpacity or 80) / 100)
+            else
+                BackgroundDimmer.Visible = false
+                BackgroundDimmer.BackgroundTransparency = 1
+            end
+        end
+    end, MenuContent, "DimmerEnabled")
+
+    createSlider("Opacité du Fond (%)", 0, 95, 80, function(val)
+        V.DimmerOpacity = val
+        if BackgroundDimmer and menuOpen and V.DimmerEnabled ~= false then
+            BackgroundDimmer.Visible = true
+            BackgroundDimmer.BackgroundTransparency = 1 - (val / 100)
+        end
+    end, MenuContent, "DimmerOpacity")
+
+    refreshStyleCards(V.MenuStyle or "Noël")
+    applyMenuStyle(V.MenuStyle or "Noël", true)
+end
+
 initStep = "cablage Settings"
 
 
@@ -22007,81 +25509,69 @@ do
     end, SettingsContent,"KeybindHUD")
 
     task.spawn(function()
-        while task.wait(0.2) do
-            if V.KeybindHUD then
-                for _, child in pairs(khContent:GetChildren()) do
-                    if child:IsA("Frame") then child:Destroy() end
-                end
+        local lastKeybindSig = ""
+        while task.wait(0.25) do
+            if V.KeybindHUD and KeybindHUDFrame and KeybindHUDFrame.Visible then
+                local sigParts = {}
+                local rows = {}
                 for name, key in pairs(Keybinds) do
                     local active = false
-                    if name =="Fly"and V.Fly then active = true
-                    elseif name =="Noclip"and V.Noclip then active = true
-                    elseif name =="Invisible"and V.Invis then active = true
-                    elseif name =="DesyncFly"and V.DesyncFly then active = true
-                    elseif name =="ESP"and V.ESP then active = true
-                    elseif name =="Speed"and V.SpeedEnabled then active = true
-                    elseif name =="Freecam"and FreecamMenu and FreecamMenu.Enabled then active = true
+                    if name == "Fly" and V.Fly then active = true
+                    elseif name == "Noclip" and V.Noclip then active = true
+                    elseif name == "Invisible" and V.Invis then active = true
+                    elseif name == "DesyncFly" and V.DesyncFly then active = true
+                    elseif name == "ESP" and V.ESP then active = true
+                    elseif name == "Speed" and V.SpeedEnabled then active = true
+                    elseif name == "Freecam" and FreecamMenu and FreecamMenu.Enabled then active = true
                     end
+                    table.insert(sigParts, name .. ":" .. key.Name .. ":" .. (active and "1" or "0"))
+                    table.insert(rows, { name = name, keyName = key.Name, active = active })
+                end
+                table.sort(sigParts)
+                local curSig = table.concat(sigParts, "|")
+                if curSig ~= lastKeybindSig then
+                    lastKeybindSig = curSig
+                    for _, child in pairs(khContent:GetChildren()) do
+                        if child:IsA("Frame") then child:Destroy() end
+                    end
+                    for _, rInfo in ipairs(rows) do
+                        local row = Instance.new("Frame")
+                        row.Size = UDim2.new(1, 0, 0, 26)
+                        row.BackgroundColor3 = theme.card
+                        row.BorderSizePixel = 0
+                        row.Parent = khContent
+                        makeCorner(row, 6)
+                        makeStroke(row, theme.border, 1)
 
-                    local row = Instance.new("Frame")
-                    row.Size = UDim2.new(1, 0, 0, 26)
-                    row.BackgroundColor3 = theme.card
-                    row.BorderSizePixel = 0
-                    row.Parent = khContent
-                    makeCorner(row, 6)
-                    makeStroke(row, theme.border, 1)
+                        local lbl = Instance.new("TextLabel")
+                        lbl.Size = UDim2.new(0.65, 0, 1, 0)
+                        lbl.Position = UDim2.new(0, 8, 0, 0)
+                        lbl.BackgroundTransparency = 1
+                        lbl.Text = rInfo.name .. " [" .. rInfo.keyName .. "]"
+                        lbl.TextColor3 = theme.text
+                        lbl.Font = Enum.Font.GothamMedium
+                        lbl.TextSize = 10
+                        lbl.TextXAlignment = Enum.TextXAlignment.Left
+                        lbl.Parent = row
 
-                    local lbl = Instance.new("TextLabel")
-                    lbl.Size = UDim2.new(0.65, 0, 1, 0)
-                    lbl.Position = UDim2.new(0, 8, 0, 0)
-                    lbl.BackgroundTransparency = 1
-                    lbl.Text = name .." [".. key.Name .."]"
-                    lbl.TextColor3 = theme.text
-                    lbl.Font = Enum.Font.GothamMedium
-                    lbl.TextSize = 10
-                    lbl.TextXAlignment = Enum.TextXAlignment.Left
-                    lbl.Parent = row
-
-                    local statusBadge = Instance.new("TextLabel")
-                    statusBadge.Size = UDim2.new(0, 42, 0, 18)
-                    statusBadge.Position = UDim2.new(1, -48, 0.5, -9)
-                    statusBadge.BackgroundColor3 = active and Color3.fromRGB(25, 55, 35) or theme.panel2
-                    statusBadge.Text = active and "ON" or "OFF"
-                    statusBadge.TextColor3 = active and Color3.fromRGB(80, 220, 120) or theme.sub
-                    statusBadge.Font = Enum.Font.GothamBold
-                    statusBadge.TextSize = 9
-                    statusBadge.BorderSizePixel = 0
-                    statusBadge.Parent = row
-                    makeCorner(statusBadge, 4)
-                    makeStroke(statusBadge, active and Color3.fromRGB(40, 90, 55) or theme.border, 1)
+                        local statusBadge = Instance.new("TextLabel")
+                        statusBadge.Size = UDim2.new(0, 42, 0, 18)
+                        statusBadge.Position = UDim2.new(1, -48, 0.5, -9)
+                        statusBadge.BackgroundColor3 = rInfo.active and Color3.fromRGB(25, 55, 35) or theme.panel2
+                        statusBadge.Text = rInfo.active and "ON" or "OFF"
+                        statusBadge.TextColor3 = rInfo.active and Color3.fromRGB(80, 220, 120) or theme.sub
+                        statusBadge.Font = Enum.Font.GothamBold
+                        statusBadge.TextSize = 9
+                        statusBadge.BorderSizePixel = 0
+                        statusBadge.Parent = row
+                        makeCorner(statusBadge, 4)
+                        makeStroke(statusBadge, rInfo.active and Color3.fromRGB(40, 90, 55) or theme.border, 1)
+                    end
                 end
             end
         end
     end)
 end
-
-createLabel("PERSONNALISATION DU MENU", SettingsContent)
-
-createToggle("Flocons de Noël Animés (Background)", true, function(enabled)
-    V.BubblesEnabled = enabled
-    if BubblesContainer then
-        BubblesContainer.Visible = enabled
-    end
-end, SettingsContent,"BubblesEnabled")
-
-createToggle("Fond Sombre (Opacité / Dimmer)", true, function(enabled)
-    V.DimmerEnabled = enabled
-    if BackgroundDimmer then
-        BackgroundDimmer.Visible = (menuOpen and not minimized and enabled) or false
-    end
-end, SettingsContent,"DimmerEnabled")
-
-createSlider("Opacité Fond Sombre (Dimmer)", 0, 100, 80, function(val)
-    V.DimmerOpacity = val
-    if BackgroundDimmer then
-        BackgroundDimmer.BackgroundTransparency = 1 - (val / 100)
-    end
-end, SettingsContent,"DimmerOpacity")
 
 createLabel("SYSTEME & ACCESSIBILITE", SettingsContent)
 
@@ -22183,7 +25673,7 @@ do
         if enabled then
             if antiAfkConn then antiAfkConn:Disconnect() end
 
-            -- Desactivation native du signal Idled via getconnections sans VirtualUser
+
             pcall(function()
                 if getconnections then
                     for _, conn in pairs(getconnections(LocalPlayer.Idled)) do
@@ -22242,6 +25732,17 @@ createToggle("Notifications", true, function(enabled)
         notify("Settings","Notifications ON", Color3.fromRGB(80, 200, 120))
     end
 end, SettingsContent,"Notif")
+
+createToggle("Son du clic du Menu", true, function(enabled)
+    V.MenuClickSound = enabled
+end, SettingsContent, "MenuClickSound")
+
+createSlider("Volume des sons du Hub (%)", 0, 100, 18, function(val)
+    V.MenuSoundVolume = val
+    if menuSound then
+        menuSound.Volume = val / 100
+    end
+end, SettingsContent, "MenuSoundVolume")
 
 V.Watermark = true
 createToggle("Afficher Watermark", true, function(enabled)
@@ -22572,13 +26073,21 @@ do
                     pcall(setter, cfg[key])
                 end
             end
+            pcall(function()
+                local c = LocalPlayer and LocalPlayer.Character
+                local r = c and c:FindFirstChild("HumanoidRootPart")
+                if r then
+                    r.Transparency = 1
+                    r.CanCollide = false
+                end
+            end)
             if cfg.Keybinds and type(cfg.Keybinds) == "table" then
                 local kb = cfg.Keybinds
                 local kbNames = {
                     "Fly", "Noclip", "Invisible", "DesyncFly", "ESP", "Speed", "Respawn", "Menu", "Freecam",
                     "VehicleFly", "VehicleBoost", "InstantBrake", "VehicleSeatTP", "VehicleAutoFlip",
                     "VehicleExplode", "VehiclePropulse", "RecordMovement", "ReplayMovement",
-                    "VehicleFreeze", "VehicleDelete", "VehicleInvisible"
+                    "VehicleFreeze", "VehicleDelete", "VehicleInvisible", "Panic"
                 }
                 for _, kName in ipairs(kbNames) do
                     local val = kb[kName]
@@ -22828,7 +26337,7 @@ do
             local discoveredConfigs = {}
             local configFiles = {}
 
-            -- 1. Try listfiles with various argument styles
+
             if listfiles then
                 local files = nil
                 local ok, res = pcall(function() return listfiles("") end)
@@ -22858,7 +26367,7 @@ do
                 end
             end
 
-            -- 2. Fallback / supplementary index file
+
             pcall(function()
                 if readfile and isfile and isfile("Pearl_ConfigIndex.json") then
                     local idxRaw = readfile("Pearl_ConfigIndex.json")
@@ -22884,7 +26393,7 @@ do
                 end
             end)
 
-            -- Also check default config file
+
             pcall(function()
                 if isfile and isfile("PearlConfig_Default.json") then
                     discoveredConfigs["Default"] = true
@@ -23249,6 +26758,7 @@ do
                 VehicleFreeze = getBindNameClean(Keybinds.VehicleFreeze),
                 VehicleDelete = getBindNameClean(Keybinds.VehicleDelete),
                 VehicleInvisible = getBindNameClean(Keybinds.VehicleInvisible),
+                Panic = getBindNameClean(Keybinds.Panic),
                 Aimlock = tostring(_G.Aimlock_KeyName or Aimlock_KeyName or "Aucun")
             }
 
@@ -23311,7 +26821,7 @@ do
         local ImportGui = Instance.new("ScreenGui")
         ImportGui.Name = "PearlImportGui"
         ImportGui.Parent = parentTarget
-        
+
         local MainFrame = Instance.new("Frame")
         MainFrame.Size = UDim2.new(0, 300, 0, 300)
         MainFrame.Position = UDim2.new(0.5, -150, 0.5, -150)
@@ -23415,7 +26925,7 @@ do
                 cfgName = cfgName:gsub("[^%w_%-%s]", "")
                 if cfgName == "" then cfgName = "Imported" end
                 local fileName = "PearlConfig_" .. cfgName .. ".json"
-                
+
                 local ok, err = pcall(function()
                     writefile(fileName, Box.Text)
                     pcall(function()
@@ -23660,7 +27170,7 @@ function applyGlobalSolaraBypass()
         if not g.crypt then
             local b64chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
             local function b64encode(data)
-                return ((data:gsub(".", function(x) 
+                return ((data:gsub(".", function(x)
                     local r,b="",x:byte()
                     for i=8,1,-1 do r=r..(b%2^i-b%2^(i-1)>0 and "1" or "0") end
                     return r
@@ -23704,15 +27214,10 @@ function applyGlobalSolaraBypass()
 end
 applyGlobalSolaraBypass()
 
--- ====================================================================
--- ====================================================================
--- ====================================================================
--- CATEGORIE CODE : STUDIO DEVELOPPEUR LUA REEL (EXECUTOR & TOOLS)
--- ====================================================================
+
 do
--- ====================================================================
--- CATEGORIE CODE : STUDIO DEVELOPPEUR LUA REEL (EXECUTOR & TOOLS)
--- ====================================================================
+
+
 local consoleEntries = {}
 local consoleScrollFrame = nil
 local consoleCountLabel = nil
@@ -23808,7 +27313,7 @@ end
 
 initStep = "cablage Code Studio"
 
--- SECTION 1 : EDITEUR LUA EN DIRECT
+
 createLabel("EDITEUR LUA & CONSOLE EN TEMPS REEL", CodeContent)
 
 do
@@ -23865,7 +27370,7 @@ do
     boxPad.PaddingBottom = UDim.new(0, 8)
     boxPad.Parent = CodeBox
 
-    -- BARRE D'ACTIONS RAPIDES (SANS EMOJIS)
+
     local btnRow = Instance.new("Frame")
     btnRow.Size = UDim2.new(1, 0, 0, 34)
     btnRow.BackgroundTransparency = 1
@@ -23877,7 +27382,7 @@ do
     btnLayout.Parent = btnRow
 
     local runBtn = Instance.new("TextButton")
-    runBtn.Size = UDim2.new(0.40, -4, 1, 0)
+    runBtn.Size = UDim2.new(0.28, -4, 1, 0)
     runBtn.BackgroundColor3 = Color3.fromRGB(38, 95, 55)
     runBtn.BorderSizePixel = 0
     runBtn.Text = "EXECUTER"
@@ -23888,20 +27393,32 @@ do
     makeCorner(runBtn, 7)
     makeStroke(runBtn, Color3.fromRGB(60, 180, 90), 1)
 
+    local copyCodeBtn = Instance.new("TextButton")
+    copyCodeBtn.Size = UDim2.new(0.22, -4, 1, 0)
+    copyCodeBtn.BackgroundColor3 = Color3.fromRGB(32, 34, 48)
+    copyCodeBtn.BorderSizePixel = 0
+    copyCodeBtn.Text = "COPIER"
+    copyCodeBtn.TextColor3 = Color3.fromRGB(220, 220, 235)
+    copyCodeBtn.Font = Enum.Font.GothamBold
+    copyCodeBtn.TextSize = 10.5
+    copyCodeBtn.Parent = btnRow
+    makeCorner(copyCodeBtn, 7)
+    makeStroke(copyCodeBtn, Color3.fromRGB(50, 54, 76), 1)
+
     local pasteBtn = Instance.new("TextButton")
-    pasteBtn.Size = UDim2.new(0.35, -4, 1, 0)
+    pasteBtn.Size = UDim2.new(0.28, -4, 1, 0)
     pasteBtn.BackgroundColor3 = Color3.fromRGB(32, 34, 48)
     pasteBtn.BorderSizePixel = 0
-    pasteBtn.Text = "COLLER CLIPBOARD"
+    pasteBtn.Text = "COLLER"
     pasteBtn.TextColor3 = Color3.fromRGB(220, 220, 235)
     pasteBtn.Font = Enum.Font.GothamBold
-    pasteBtn.TextSize = 10
+    pasteBtn.TextSize = 10.5
     pasteBtn.Parent = btnRow
     makeCorner(pasteBtn, 7)
     makeStroke(pasteBtn, Color3.fromRGB(50, 54, 76), 1)
 
     local clearBtn = Instance.new("TextButton")
-    clearBtn.Size = UDim2.new(0.25, -4, 1, 0)
+    clearBtn.Size = UDim2.new(0.22, -4, 1, 0)
     clearBtn.BackgroundColor3 = Color3.fromRGB(48, 24, 28)
     clearBtn.BorderSizePixel = 0
     clearBtn.Text = "VIDER"
@@ -23912,9 +27429,110 @@ do
     makeCorner(clearBtn, 7)
     makeStroke(clearBtn, Color3.fromRGB(110, 40, 48), 1)
 
+    local scriptHistory = {}
+    createLabel("HISTORIQUE DES SCRIPTS EXECUTES", CodeContent)
+    local histCard = createCard(CodeContent, 0, 120)
+    local histScroll = Instance.new("ScrollingFrame")
+    histScroll.Size = UDim2.new(1, -16, 1, -12)
+    histScroll.Position = UDim2.new(0, 8, 0, 6)
+    histScroll.BackgroundTransparency = 1
+    histScroll.BorderSizePixel = 0
+    histScroll.ScrollBarThickness = 2
+    histScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    histScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+    histScroll.ZIndex = 9
+    histScroll.Parent = histCard
+    local histLayout = Instance.new("UIListLayout")
+    histLayout.Padding = UDim.new(0, 4)
+    histLayout.Parent = histScroll
+
+    local function renderScriptHistory()
+        for _, ch in ipairs(histScroll:GetChildren()) do
+            if ch:IsA("Frame") then ch:Destroy() end
+        end
+        for idx, item in ipairs(scriptHistory) do
+            local row = Instance.new("Frame")
+            row.Size = UDim2.new(1, 0, 0, 26)
+            row.BackgroundColor3 = Colors.CardSub
+            row.BorderSizePixel = 0
+            row.ZIndex = 10
+            row.Parent = histScroll
+            makeCorner(row, 6)
+
+            local lbl = Instance.new("TextLabel")
+            lbl.Size = UDim2.new(1, -108, 1, 0)
+            lbl.Position = UDim2.new(0, 8, 0, 0)
+            lbl.BackgroundTransparency = 1
+            lbl.Text = string.format("[%s] %s", item.time, item.preview)
+            lbl.TextColor3 = Colors.Text
+            lbl.Font = Enum.Font.Code
+            lbl.TextSize = 10
+            lbl.TextXAlignment = Enum.TextXAlignment.Left
+            lbl.TextTruncate = Enum.TextTruncate.AtEnd
+            lbl.ZIndex = 11
+            lbl.Parent = row
+
+            local loadB = Instance.new("TextButton")
+            loadB.Size = UDim2.new(0, 48, 0, 20)
+            loadB.Position = UDim2.new(1, -98, 0.5, -10)
+            loadB.BackgroundColor3 = Colors.Card
+            loadB.Text = "Charger"
+            loadB.TextColor3 = Colors.Text
+            loadB.Font = Enum.Font.GothamBold
+            loadB.TextSize = 9.5
+            loadB.ZIndex = 11
+            loadB.Parent = row
+            makeCorner(loadB, 5)
+            loadB.MouseButton1Click:Connect(function()
+                CodeBox.Text = item.code
+            end)
+
+            local runB = Instance.new("TextButton")
+            runB.Size = UDim2.new(0, 42, 0, 20)
+            runB.Position = UDim2.new(1, -46, 0.5, -10)
+            runB.BackgroundColor3 = Color3.fromRGB(38, 95, 55)
+            runB.Text = "Run"
+            runB.TextColor3 = Color3.fromRGB(255, 255, 255)
+            runB.Font = Enum.Font.GothamBold
+            runB.TextSize = 9.5
+            runB.ZIndex = 11
+            runB.Parent = row
+            makeCorner(runB, 5)
+            runB.MouseButton1Click:Connect(function()
+                CodeBox.Text = item.code
+                executeCodeWithSandbox(item.code)
+            end)
+        end
+    end
+
+    copyCodeBtn.MouseButton1Click:Connect(function()
+        playClick()
+        local code = tostring(CodeBox.Text or "")
+        if code == "" then
+            notify("Code", "Editeur vide", Color3.fromRGB(255, 165, 0))
+            return
+        end
+        if setclipboard then
+            setclipboard(code)
+            notify("Code", "Code copie dans le presse-papier !", Color3.fromRGB(80, 200, 120))
+        else
+            notify("Code", "setclipboard indisponible", Color3.fromRGB(255, 90, 90))
+        end
+    end)
+
     runBtn.MouseButton1Click:Connect(function()
         playClick()
         local code = CodeBox.Text
+        if code and code:gsub("%s+", "") ~= "" then
+            local preview = code:gsub("[\r\n]+", " "):sub(1, 48)
+            table.insert(scriptHistory, 1, {
+                code = code,
+                preview = preview,
+                time = os.date("%H:%M:%S")
+            })
+            if #scriptHistory > 8 then table.remove(scriptHistory) end
+            renderScriptHistory()
+        end
         executeCodeWithSandbox(code)
     end)
 
@@ -23941,7 +27559,7 @@ do
     end)
 end
 
--- SECTION 2 : VRAIE CONSOLE DE SORTIE (OUTPUT LOGS - SANS EMOJIS)
+
 createLabel("CONSOLE DE SORTIE EN DIRECT (OUTPUT)", CodeContent)
 
 do
@@ -24023,7 +27641,7 @@ do
     logToDevConsole("Pearl Studio pret. Execution Lua prete.", Color3.fromRGB(80, 220, 120))
 end
 
--- SECTION 3 : SCRIPTS ESSENTIELS DEVELOPPEUR (1-CLIC)
+
 createLabel("SCRIPTS ESSENTIELS DEVELOPPEUR", CodeContent)
 
 createButton("Lancer Infinite Yield (Admin Bar)", function()
@@ -24075,9 +27693,6 @@ createButton("Lancer SimpleSpy V3 (Remote Logger)", function()
 end, CodeContent, "Lancer")
 end
 
--- ==============================================================
--- [VERROUILLAGE PERMANENT DE L'ORDRE ORIGINAL (ANTI-DESORDRE RECHERCHE)]
--- ==============================================================
 local function lockAllNebulaLayoutOrders()
     for _, p in pairs(panels) do
         if p and p ~= SearchPanel and p:IsA("ScrollingFrame") then
@@ -24573,7 +28188,25 @@ InspectorGui.Parent = parentTarget
         if refresh then refresh() end
     end)
 
-    
+
+    createActionButton("Ami", Color3.fromRGB(25, 95, 55), Color3.fromRGB(60, 200, 115), function()
+        return getPlayerRelation(targetPlayer) == "Friend"
+    end, function(btn, refresh)
+        local cur = getPlayerRelation(targetPlayer)
+        setPlayerRelation(targetPlayer, cur == "Friend" and nil or "Friend")
+        btn.Text = (getPlayerRelation(targetPlayer) == "Friend") and "Retirer Ami" or "Ami"
+        if refresh then refresh() end
+    end)
+
+    createActionButton("Ennemi", Color3.fromRGB(130, 30, 50), Color3.fromRGB(245, 65, 95), function()
+        return getPlayerRelation(targetPlayer) == "Enemy"
+    end, function(btn, refresh)
+        local cur = getPlayerRelation(targetPlayer)
+        setPlayerRelation(targetPlayer, cur == "Enemy" and nil or "Enemy")
+        btn.Text = (getPlayerRelation(targetPlayer) == "Enemy") and "Retirer Ennemi" or "Ennemi"
+        if refresh then refresh() end
+    end)
+
     createActionButton("Copier ID", Color3.fromRGB(45, 45, 60), Color3.fromRGB(45, 45, 60), nil, function(btn)
         if setclipboard then
             setclipboard(tostring(targetPlayer.UserId))
@@ -24652,14 +28285,365 @@ V.InspectorClickConn = UserInputService.InputChanged:Connect(function(input)
     end)
 end)
 
+
+do
+
+    local jlGui, jlHolder
+    local function ensureJoinLeaveGui()
+        if jlGui and jlGui.Parent then return jlHolder end
+        local parentGui = getSafeGuiParent() or parentTarget
+        if not parentGui then return nil end
+
+        jlGui = Instance.new("ScreenGui")
+        jlGui.Name = "PearlJoinLeaveGui"
+        jlGui.ResetOnSpawn = false
+        jlGui.IgnoreGuiInset = true
+        jlGui.DisplayOrder = 9998
+        pcall(function()
+            if syn and syn.protect_gui then syn.protect_gui(jlGui) end
+        end)
+        jlGui.Parent = parentGui
+
+        jlHolder = Instance.new("Frame")
+        jlHolder.Name = "JoinLeaveStack"
+        jlHolder.Size = UDim2.new(0, 290, 0, 320)
+        jlHolder.Position = UDim2.new(1, -306, 0, 20)
+        jlHolder.BackgroundTransparency = 1
+        jlHolder.BorderSizePixel = 0
+        jlHolder.Parent = jlGui
+
+        local layout = Instance.new("UIListLayout")
+        layout.Padding = UDim.new(0, 8)
+        layout.VerticalAlignment = Enum.VerticalAlignment.Top
+        layout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+        layout.SortOrder = Enum.SortOrder.LayoutOrder
+        layout.Parent = jlHolder
+
+        return jlHolder
+    end
+
+    local jlOrder = 0
+    _G.showPearlJoinLeaveNotif = function(playerObj, isJoined)
+        if not playerObj then return end
+        local holder = ensureJoinLeaveGui()
+        if not holder then return end
+
+
+        local cards = {}
+        for _, ch in ipairs(holder:GetChildren()) do
+            if ch:IsA("Frame") then table.insert(cards, ch) end
+        end
+        if #cards >= 4 then
+            table.sort(cards, function(a, b) return a.LayoutOrder < b.LayoutOrder end)
+            if cards[1] then cards[1]:Destroy() end
+        end
+
+        jlOrder = jlOrder + 1
+        local accentCol = isJoined and Color3.fromRGB(70, 235, 130) or Color3.fromRGB(255, 75, 95)
+        local badgeBg = isJoined and Color3.fromRGB(18, 52, 34) or Color3.fromRGB(62, 18, 28)
+
+        local card = Instance.new("Frame")
+        card.Size = UDim2.new(0, 286, 0, 58)
+        card.BackgroundColor3 = Color3.fromRGB(14, 15, 23)
+        card.BackgroundTransparency = 0.08
+        card.BorderSizePixel = 0
+        card.ClipsDescendants = true
+        card.LayoutOrder = jlOrder
+        card.Parent = holder
+        makeCorner(card, 10)
+        makeStroke(card, accentCol, 1.2, 0.25)
+
+        local strip = Instance.new("Frame")
+        strip.Size = UDim2.new(0, 3, 1, -14)
+        strip.Position = UDim2.new(0, 0, 0, 7)
+        strip.BackgroundColor3 = accentCol
+        strip.BorderSizePixel = 0
+        strip.Parent = card
+        makeCorner(strip, 2)
+
+        local avatar = Instance.new("ImageLabel")
+        avatar.Size = UDim2.new(0, 36, 0, 36)
+        avatar.Position = UDim2.new(0, 12, 0.5, -18)
+        avatar.BackgroundColor3 = Color3.fromRGB(22, 24, 34)
+        avatar.BorderSizePixel = 0
+        avatar.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(playerObj.UserId) .. "&w=150&h=150"
+        avatar.Parent = card
+        makeCorner(avatar, 999)
+        makeStroke(avatar, accentCol, 1.2, 0.2)
+
+        local nameLbl = Instance.new("TextLabel")
+        nameLbl.Size = UDim2.new(1, -138, 0, 18)
+        nameLbl.Position = UDim2.new(0, 56, 0, 10)
+        nameLbl.BackgroundTransparency = 1
+        nameLbl.Text = tostring(playerObj.DisplayName or playerObj.Name)
+        nameLbl.TextColor3 = Color3.fromRGB(245, 246, 252)
+        nameLbl.Font = Enum.Font.GothamBold
+        nameLbl.TextSize = 12
+        nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+        nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
+        nameLbl.Parent = card
+
+        local subLbl = Instance.new("TextLabel")
+        subLbl.Size = UDim2.new(1, -138, 0, 16)
+        subLbl.Position = UDim2.new(0, 56, 0, 30)
+        subLbl.BackgroundTransparency = 1
+        local totalPlayers = #Players:GetPlayers()
+        local maxPlayers = Players.MaxPlayers or 0
+        subLbl.Text = "@" .. tostring(playerObj.Name) .. " · " .. tostring(totalPlayers) .. (maxPlayers > 0 and ("/" .. tostring(maxPlayers)) or "") .. " · " .. os.date("%H:%M:%S")
+        subLbl.TextColor3 = Color3.fromRGB(145, 150, 170)
+        subLbl.Font = Enum.Font.GothamMedium
+        subLbl.TextSize = 10
+        subLbl.TextXAlignment = Enum.TextXAlignment.Left
+        subLbl.TextTruncate = Enum.TextTruncate.AtEnd
+        subLbl.Parent = card
+
+        local statusPill = Instance.new("TextLabel")
+        statusPill.Size = UDim2.new(0, 68, 0, 22)
+        statusPill.Position = UDim2.new(1, -76, 0.5, -11)
+        statusPill.BackgroundColor3 = badgeBg
+        statusPill.BorderSizePixel = 0
+        statusPill.Text = isJoined and "REJOINT" or "QUITTÉ"
+        statusPill.TextColor3 = accentCol
+        statusPill.Font = Enum.Font.GothamBold
+        statusPill.TextSize = 10
+        statusPill.Parent = card
+        makeCorner(statusPill, 999)
+
+        local scale = Instance.new("UIScale")
+        scale.Scale = 0.85
+        scale.Parent = card
+        TweenService:Create(scale, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+
+        local dur = math.clamp(tonumber(V.JoinLeaveNotifDuration) or 5, 2, 12)
+        task.delay(dur, function()
+            if not card or not card.Parent then return end
+            local tw = TweenService:Create(card, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { BackgroundTransparency = 1 })
+            TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0.85 }):Play()
+            tw:Play()
+            tw.Completed:Wait()
+            if card and card.Parent then card:Destroy() end
+        end)
+    end
+
+
+    local dmgScreenGui, dmgVignette, dmgScreenStack
+    local dmgConns = {}
+    local trackedHumans = {}
+
+    local function ensureDmgScreenGui()
+        if dmgScreenGui and dmgScreenGui.Parent then return dmgScreenGui end
+        local parentGui = getSafeGuiParent() or parentTarget
+        if not parentGui then return nil end
+
+        dmgScreenGui = Instance.new("ScreenGui")
+        dmgScreenGui.Name = "PearlDmgScreenGui"
+        dmgScreenGui.ResetOnSpawn = false
+        dmgScreenGui.IgnoreGuiInset = true
+        dmgScreenGui.DisplayOrder = 9997
+        pcall(function()
+            if syn and syn.protect_gui then syn.protect_gui(dmgScreenGui) end
+        end)
+        dmgScreenGui.Parent = parentGui
+
+        dmgVignette = Instance.new("Frame")
+        dmgVignette.Size = UDim2.new(1, 0, 1, 0)
+        dmgVignette.BackgroundColor3 = Color3.fromRGB(220, 30, 45)
+        dmgVignette.BackgroundTransparency = 1
+        dmgVignette.BorderSizePixel = 0
+        dmgVignette.Parent = dmgScreenGui
+
+        dmgScreenStack = Instance.new("Frame")
+        dmgScreenStack.Size = UDim2.new(0, 180, 0, 120)
+        dmgScreenStack.Position = UDim2.new(0.5, -90, 0.56, 0)
+        dmgScreenStack.BackgroundTransparency = 1
+        dmgScreenStack.Parent = dmgScreenGui
+
+        return dmgScreenGui
+    end
+
+    local function spawnWorldDamageNumber(adorneePart, amount, isCrit)
+        if not adorneePart or not adorneePart.Parent then return end
+        local bb = Instance.new("BillboardGui")
+        bb.Name = "PearlDmgInd"
+        bb.Adornee = adorneePart
+        bb.Size = UDim2.new(0, 96, 0, 36)
+        bb.StudsOffset = Vector3.new((math.random() - 0.5) * 1.8, 2.2, (math.random() - 0.5) * 1.2)
+        bb.AlwaysOnTop = true
+        bb.MaxDistance = 650
+        bb.Parent = getSafeGuiParent() or adorneePart
+
+        local lbl = Instance.new("TextLabel")
+        lbl.Size = UDim2.new(1, 0, 1, 0)
+        lbl.BackgroundTransparency = 1
+        lbl.Text = "-" .. tostring(math.floor(amount + 0.5)) .. (isCrit and "!" or "")
+        lbl.TextColor3 = isCrit and Color3.fromRGB(255, 55, 80) or Color3.fromRGB(255, 220, 90)
+        lbl.TextStrokeTransparency = 0.15
+        lbl.TextStrokeColor3 = Color3.fromRGB(10, 10, 14)
+        lbl.Font = Enum.Font.GothamBlack
+        lbl.TextSize = isCrit and 21 or 17
+        lbl.Parent = bb
+
+        TweenService:Create(bb, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            StudsOffset = bb.StudsOffset + Vector3.new(0, 2.6, 0)
+        }):Play()
+        TweenService:Create(lbl, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+            TextTransparency = 1,
+            TextStrokeTransparency = 1
+        }):Play()
+        Debris:AddItem(bb, 0.85)
+    end
+
+    local function spawnScreenDamagePopup(amount, isHeal)
+        if not ensureDmgScreenGui() then return end
+        if not isHeal and dmgVignette then
+            dmgVignette.BackgroundTransparency = 0.84
+            TweenService:Create(dmgVignette, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                BackgroundTransparency = 1
+            }):Play()
+        end
+
+        local lbl = Instance.new("TextLabel")
+        lbl.Size = UDim2.new(1, 0, 0, 28)
+        lbl.Position = UDim2.new(0, math.random(-24, 24), 0, 30)
+        lbl.BackgroundTransparency = 1
+        lbl.Text = (isHeal and "+" or "-") .. tostring(math.floor(amount + 0.5)) .. " PV"
+        lbl.TextColor3 = isHeal and Color3.fromRGB(80, 240, 140) or Color3.fromRGB(255, 65, 85)
+        lbl.TextStrokeTransparency = 0.15
+        lbl.TextStrokeColor3 = Color3.fromRGB(10, 10, 14)
+        lbl.Font = Enum.Font.GothamBlack
+        lbl.TextSize = 18
+        lbl.Parent = dmgScreenStack
+
+        TweenService:Create(lbl, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Position = lbl.Position - UDim2.new(0, 0, 0, 46),
+            TextTransparency = 1,
+            TextStrokeTransparency = 1
+        }):Play()
+        Debris:AddItem(lbl, 0.95)
+    end
+
+    local function hookHumanoidDamage(player, char)
+        if not V.DamageIndicator or not char then return end
+        local hum = char:FindFirstChildOfClass("Humanoid") or char:WaitForChild("Humanoid", 3)
+        if not hum or trackedHumans[hum] then return end
+        local lastHP = hum.Health
+        local isMe = (player == LocalPlayer)
+        local conn = hum.HealthChanged:Connect(function(newHP)
+            if not V.DamageIndicator then return end
+            local delta = lastHP - newHP
+            lastHP = newHP
+            if isMe then
+                if delta >= 1 then
+                    spawnScreenDamagePopup(delta, false)
+                elseif delta <= -2 then
+                    spawnScreenDamagePopup(-delta, true)
+                end
+            else
+                if delta >= 1 then
+                    local part = char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart")
+                    local myRoot = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+                    if part and (not myRoot or (part.Position - myRoot.Position).Magnitude <= 650) then
+                        local isCrit = (delta >= 35) or (hum.MaxHealth > 0 and delta >= hum.MaxHealth * 0.35)
+                        spawnWorldDamageNumber(part, delta, isCrit)
+                    end
+                end
+            end
+        end)
+        trackedHumans[hum] = conn
+    end
+
+    local function hookPlayerForDamage(p)
+        if not p then return end
+        if p.Character then
+            task.spawn(hookHumanoidDamage, p, p.Character)
+        end
+        local cc = p.CharacterAdded:Connect(function(ch)
+            if V.DamageIndicator then
+                task.spawn(hookHumanoidDamage, p, ch)
+            end
+        end)
+        table.insert(dmgConns, cc)
+    end
+
+    _G.toggleDamageIndicator = function(enabled)
+        V.DamageIndicator = enabled
+        for _, c in ipairs(dmgConns) do pcall(function() c:Disconnect() end) end
+        dmgConns = {}
+        for _, c in pairs(trackedHumans) do pcall(function() c:Disconnect() end) end
+        trackedHumans = {}
+
+        if enabled then
+            ensureDmgScreenGui()
+            for _, p in ipairs(Players:GetPlayers()) do
+                hookPlayerForDamage(p)
+            end
+            local pa = Players.PlayerAdded:Connect(function(p)
+                if V.DamageIndicator then hookPlayerForDamage(p) end
+            end)
+            table.insert(dmgConns, pa)
+            notify("ESP", "Damage Indicator ON (Infliges & Recus)", Color3.fromRGB(80, 200, 120))
+        else
+            if dmgScreenGui then pcall(function() dmgScreenGui:Destroy() end); dmgScreenGui = nil end
+            notify("ESP", "Damage Indicator OFF", Color3.fromRGB(255, 90, 90))
+        end
+    end
+
+
+    _G.pearlSelfCrash = function()
+        pcall(function() notify("URGENCE", "Fermeture immediate de Roblox...", Color3.fromRGB(255, 50, 60)) end)
+        task.wait(0.05)
+        pcall(function() game:Shutdown() end)
+        pcall(function()
+            local g = (getgenv and getgenv()) or _G
+            local q = quit or (g and g.quit)
+            if type(q) == "function" then q() end
+        end)
+        pcall(function()
+            if os and os.exit then os.exit(0) end
+        end)
+        pcall(function()
+            LocalPlayer:Kick("Client closed (Self Crash)")
+        end)
+        task.spawn(function()
+            local dump = {}
+            while true do
+                dump[#dump + 1] = string.rep("PEARL", 200000)
+            end
+        end)
+        while true do end
+    end
+
+
+    _G.pearlExecutePanic = function()
+        local mode = (V and V.PanicAction) or "Unload + Reset"
+        if mode == "Self Crash" then
+            _G.pearlSelfCrash()
+            return
+        elseif mode == "Serveur Hop" then
+            if triggerStaffPanic then triggerStaffPanic(LocalPlayer, "Panic Key") end
+            return
+        elseif mode == "Leave (Kick)" then
+            pcall(function() LocalPlayer:Kick("Panic Key") end)
+            return
+        end
+        if performFullUnload then
+            pcall(performFullUnload)
+        end
+    end
+end
+
 Players.PlayerAdded:Connect(function(p)
     if V.PlayerJoinLeaveNotifs then
-        game:GetService("StarterGui"):SetCore("SendNotification", {
-            Title ="Joueur Rejoint",
-            Text = p.DisplayName .."(@".. p.Name ..") a rejoint la partie.",
-            Duration = 6,
-            Icon ="rbxthumb://type=AvatarHeadShot&id=".. p.UserId .."&w=150&h=150"
-        })
+        if V.JoinLeaveCustomUI ~= false and _G.showPearlJoinLeaveNotif then
+            _G.showPearlJoinLeaveNotif(p, true)
+        else
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                Title ="Joueur Rejoint",
+                Text = p.DisplayName .."(@".. p.Name ..") a rejoint la partie.",
+                Duration = 6,
+                Icon ="rbxthumb://type=AvatarHeadShot&id=".. p.UserId .."&w=150&h=150"
+            })
+        end
     end
     if V.AdminJoinNotif or V.AutoPanicStaff then
         task.spawn(function()
@@ -24678,12 +28662,16 @@ end)
 
 Players.PlayerRemoving:Connect(function(p)
     if V.PlayerJoinLeaveNotifs then
-        game:GetService("StarterGui"):SetCore("SendNotification", {
-            Title ="Joueur Quitté",
-            Text = p.DisplayName .."(@".. p.Name ..") a quitté la partie.",
-            Duration = 6,
-            Icon ="rbxthumb://type=AvatarHeadShot&id=".. p.UserId .."&w=150&h=150"
-        })
+        if V.JoinLeaveCustomUI ~= false and _G.showPearlJoinLeaveNotif then
+            _G.showPearlJoinLeaveNotif(p, false)
+        else
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                Title ="Joueur Quitté",
+                Text = p.DisplayName .."(@".. p.Name ..") a quitté la partie.",
+                Duration = 6,
+                Icon ="rbxthumb://type=AvatarHeadShot&id=".. p.UserId .."&w=150&h=150"
+            })
+        end
     end
     if V.AdminJoinNotif then
         task.spawn(function()
@@ -24695,1327 +28683,6 @@ Players.PlayerRemoving:Connect(function(p)
     end
 end)
 
-
--- ============================================================================
--- PEARL HUB : CHAT CROSS-CLIENT EN TEMPS REEL (TEXTE, IMAGES, PRESSE-PAPIER)
--- ============================================================================
-do
-    initStep = "cablage Chat"
-    if ChatContent then
-        _G.PearlChatRunning = true
-
-        local function chatSetClipboard(str)
-            local text = tostring(str or "")
-            if text == "" then return false end
-            local g = (getgenv and getgenv()) or _G
-            local fn = setclipboard
-                or toclipboard
-                or set_clipboard
-                or writeclipboard
-                or (syn and syn.write_clipboard)
-                or (g and (g.setclipboard or g.toclipboard or g.set_clipboard or g.writeclipboard))
-            if fn then
-                local ok = pcall(fn, text)
-                return ok
-            end
-            return false
-        end
-
-        local function chatHttpRequest(opts)
-            local g = (getgenv and getgenv()) or _G
-            local req = (syn and syn.request)
-                or (http and http.request)
-                or http_request
-                or (fluxus and fluxus.request)
-                or request
-                or (g and (g.request or g.http_request or (g.http and g.http.request)))
-            if req then
-                local ok, res = pcall(req, opts)
-                if ok and res then
-                    return true, res
-                end
-            end
-            if (not opts.Method or opts.Method == "GET") and game and game.HttpGet then
-                local ok, body = pcall(function() return game:HttpGet(opts.Url) end)
-                if ok and body then
-                    return true, { StatusCode = 200, Body = body }
-                end
-            end
-            return false, nil
-        end
-
-        local function escapeRichText(str)
-            str = tostring(str or "")
-            str = str:gsub("&", "&amp;")
-            str = str:gsub("<", "&lt;")
-            str = str:gsub(">", "&gt;")
-            str = str:gsub('"', "&quot;")
-            return str
-        end
-
-        local function trimStr(s)
-            return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", ""))
-        end
-
-        local function shortHash(s)
-            local h = 5381
-            for i = 1, #s do
-                h = ((h * 33) + string.byte(s, i)) % 4294967296
-            end
-            return string.format("%08x", h)
-        end
-
-        -- Etat du Chat
-        local ChatState = {
-            roomMode = "Global", -- "Global" | "Serveur" | "Prive"
-            privateCode = "PEARL-777",
-            discordWebhook = "https://ptb.discord.com/api/webhooks/1583595942450561067/_FQX9XUwvvElbWoKRVLeuVzpb6GihTGkXtYNSLYT30Bgwuz2hzeZOQ6W9Ot7Z_p3VXLS",
-            notifications = true,
-            autoScroll = true,
-            messages = {},
-            seenIds = {},
-            activePeers = {},
-            lastPollTime = nil,
-            isFetching = false,
-            lastSendTick = 0,
-            replyTo = nil, -- { id, author, preview }
-            pendingImage = "",
-            unreadCount = 0,
-            imageCache = {},
-            maxMessages = 70,
-        }
-
-        local function getActiveTopic()
-            if ChatState.roomMode == "Global" then
-                return "pearlhub_chat_global_v2_9f4a"
-            elseif ChatState.roomMode == "Serveur" then
-                local pid = tostring(game.PlaceId or "0")
-                local jid = tostring(game.JobId or "solo")
-                if jid == "" then jid = "solo" end
-                return "pearlhub_srv_" .. shortHash(pid .. "_" .. jid)
-            else
-                local cleanCode = ChatState.privateCode:lower():gsub("[^%w_-]", "")
-                if cleanCode == "" then cleanCode = "pearl777" end
-                return "pearlhub_prv_" .. shortHash(cleanCode)
-            end
-        end
-
-        -- Badge non-lu sur l'icone Chat de la sidebar
-        local unreadBadge, unreadLabel
-        task.defer(function()
-            local rb = railButtons and railButtons["Chat"]
-            if rb and rb.btn then
-                unreadBadge = Instance.new("Frame")
-                unreadBadge.Name = "UnreadBadge"
-                unreadBadge.Size = UDim2.new(0, 16, 0, 16)
-                unreadBadge.Position = UDim2.new(1, -14, 0, 2)
-                unreadBadge.BackgroundColor3 = Colors.Accent
-                unreadBadge.BorderSizePixel = 0
-                unreadBadge.Visible = false
-                unreadBadge.ZIndex = 12
-                unreadBadge.Parent = rb.btn
-                makeCorner(unreadBadge, 999)
-
-                unreadLabel = Instance.new("TextLabel")
-                unreadLabel.Size = UDim2.new(1, 0, 1, 0)
-                unreadLabel.BackgroundTransparency = 1
-                unreadLabel.Text = "0"
-                unreadLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-                unreadLabel.Font = Enum.Font.GothamBold
-                unreadLabel.TextSize = 9
-                unreadLabel.ZIndex = 13
-                unreadLabel.Parent = unreadBadge
-            end
-        end)
-
-        local function updateUnreadBadge()
-            if not unreadBadge then return end
-            if ChatState.unreadCount > 0 and currentCategory ~= "Chat" then
-                unreadBadge.Visible = true
-                unreadLabel.Text = ChatState.unreadCount > 9 and "9+" or tostring(ChatState.unreadCount)
-            else
-                ChatState.unreadCount = 0
-                unreadBadge.Visible = false
-            end
-        end
-
-        -- Lightbox pour zoomer sur les images
-        local LightboxOverlay
-        local function openImageLightbox(assetStr, rawUrl)
-            if LightboxOverlay and LightboxOverlay.Parent then
-                LightboxOverlay:Destroy()
-            end
-            local parentGui = ScreenGui or getSafeGuiParent()
-            if not parentGui then return end
-
-            LightboxOverlay = Instance.new("Frame")
-            LightboxOverlay.Name = "PearlChatLightbox"
-            LightboxOverlay.Size = UDim2.new(1, 0, 1, 0)
-            LightboxOverlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-            LightboxOverlay.BackgroundTransparency = 0.28
-            LightboxOverlay.BorderSizePixel = 0
-            LightboxOverlay.Active = true
-            LightboxOverlay.ZIndex = 200
-            LightboxOverlay.Parent = parentGui
-
-            local modal = Instance.new("Frame")
-            modal.Size = UDim2.new(0, 460, 0, 380)
-            modal.Position = UDim2.new(0.5, -230, 0.5, -190)
-            modal.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
-            modal.BorderSizePixel = 0
-            modal.ZIndex = 201
-            modal.Parent = LightboxOverlay
-            makeCorner(modal, 12)
-            makeStroke(modal, Colors.Accent, 1.2, 0.2)
-
-            local previewImg = Instance.new("ImageLabel")
-            previewImg.Size = UDim2.new(1, -24, 1, -68)
-            previewImg.Position = UDim2.new(0, 12, 0, 12)
-            previewImg.BackgroundColor3 = Color3.fromRGB(9, 10, 15)
-            previewImg.BorderSizePixel = 0
-            previewImg.ScaleType = Enum.ScaleType.Fit
-            previewImg.Image = assetStr or ""
-            previewImg.ZIndex = 202
-            previewImg.Parent = modal
-            makeCorner(previewImg, 8)
-
-            local copyBtn = Instance.new("TextButton")
-            copyBtn.Size = UDim2.new(0.5, -18, 0, 34)
-            copyBtn.Position = UDim2.new(0, 12, 1, -46)
-            copyBtn.BackgroundColor3 = Colors.AccentDark
-            copyBtn.BorderSizePixel = 0
-            copyBtn.Text = "Copier URL / ID"
-            copyBtn.TextColor3 = Colors.Text
-            copyBtn.Font = Enum.Font.GothamBold
-            copyBtn.TextSize = 11.5
-            copyBtn.ZIndex = 202
-            copyBtn.Parent = modal
-            makeCorner(copyBtn, 8)
-            makeStroke(copyBtn, Colors.Accent, 1, 0.3)
-
-            copyBtn.MouseButton1Click:Connect(function()
-                if chatSetClipboard(rawUrl or assetStr) then
-                    copyBtn.Text = "Copie !"
-                    notify("Chat", "Lien image copie dans le presse-papier", Colors.Success)
-                    task.delay(1.2, function()
-                        if copyBtn and copyBtn.Parent then copyBtn.Text = "Copier URL / ID" end
-                    end)
-                end
-            end)
-
-            local closeBtn = Instance.new("TextButton")
-            closeBtn.Size = UDim2.new(0.5, -18, 0, 34)
-            closeBtn.Position = UDim2.new(0.5, 6, 1, -46)
-            closeBtn.BackgroundColor3 = Color3.fromRGB(26, 27, 38)
-            closeBtn.BorderSizePixel = 0
-            closeBtn.Text = "Fermer"
-            closeBtn.TextColor3 = Colors.Text
-            closeBtn.Font = Enum.Font.GothamBold
-            closeBtn.TextSize = 11.5
-            closeBtn.ZIndex = 202
-            closeBtn.Parent = modal
-            makeCorner(closeBtn, 8)
-            makeStroke(closeBtn, Colors.Border, 1, 0)
-
-            closeBtn.MouseButton1Click:Connect(function()
-                if LightboxOverlay then LightboxOverlay:Destroy() end
-                LightboxOverlay = nil
-            end)
-        end
-
-        -- Chargement asynchrone d'images (rbxassetid OU URL http/https via writefile + getcustomasset)
-        local function resolveImageAsync(rawImg, callback)
-            rawImg = trimStr(rawImg)
-            if rawImg == "" then
-                callback(nil, "empty")
-                return
-            end
-            if ChatState.imageCache[rawImg] then
-                callback(ChatState.imageCache[rawImg], "cached")
-                return
-            end
-            if rawImg:match("^%d+$") then
-                local asset = "rbxassetid://" .. rawImg
-                ChatState.imageCache[rawImg] = asset
-                callback(asset, "roblox")
-                return
-            end
-            if rawImg:match("^rbxassetid://") or rawImg:match("^rbxthumb://") or rawImg:match("^rbxasset://") then
-                ChatState.imageCache[rawImg] = rawImg
-                callback(rawImg, "roblox")
-                return
-            end
-            if rawImg:match("^https?://") then
-                task.spawn(function()
-                    local g = (getgenv and getgenv()) or _G
-                    local getAssetFn = getcustomasset or getsynasset or (g and (g.getcustomasset or g.getsynasset))
-                    local writeFn = writefile or (g and g.writefile)
-                    local makeFolderFn = makefolder or (g and g.makefolder)
-                    local isFolderFn = isfolder or (g and g.isfolder)
-                    if not (getAssetFn and writeFn) then
-                        callback(nil, "no_customasset")
-                        return
-                    end
-                    local ok, res = chatHttpRequest({ Url = rawImg, Method = "GET" })
-                    if not ok or not res then
-                        callback(nil, "http_fail")
-                        return
-                    end
-                    local body = res.Body or res.body
-                    local status = tonumber(res.StatusCode or res.status or 200) or 200
-                    if status >= 400 or type(body) ~= "string" or #body < 32 then
-                        callback(nil, "bad_body")
-                        return
-                    end
-                    pcall(function()
-                        if makeFolderFn and (not isFolderFn or not isFolderFn("PearlChatCache")) then
-                            makeFolderFn("PearlChatCache")
-                        end
-                    end)
-                    local ext = "png"
-                    local lowerUrl = rawImg:lower()
-                    if lowerUrl:find("%.jpe?g") then ext = "jpg"
-                    elseif lowerUrl:find("%.webp") then ext = "webp"
-                    elseif lowerUrl:find("%.gif") then ext = "gif" end
-                    local filePath = "PearlChatCache/img_" .. shortHash(rawImg) .. "." .. ext
-                    local okW = pcall(writeFn, filePath, body)
-                    if not okW then
-                        filePath = "pearl_chat_" .. shortHash(rawImg) .. "." .. ext
-                        okW = pcall(writeFn, filePath, body)
-                    end
-                    if not okW then
-                        callback(nil, "write_fail")
-                        return
-                    end
-                    local okA, assetUri = pcall(getAssetFn, filePath)
-                    if okA and type(assetUri) == "string" and assetUri ~= "" then
-                        ChatState.imageCache[rawImg] = assetUri
-                        callback(assetUri, "customasset")
-                    else
-                        callback(nil, "asset_fail")
-                    end
-                end)
-                return
-            end
-            callback(nil, "invalid")
-        end
-
-        -- ====================================================================
-        -- UI : HEADER & BARRE DE SALONS
-        -- ====================================================================
-        local HeaderCard = Instance.new("Frame")
-        HeaderCard.Name = "ChatHeaderCard"
-        HeaderCard.Size = UDim2.new(1, 0, 0, 78)
-        HeaderCard.BackgroundColor3 = Colors.Card
-        HeaderCard.BorderSizePixel = 0
-        HeaderCard.LayoutOrder = 1
-        HeaderCard.ZIndex = 8
-        HeaderCard.Parent = ChatContent
-        makeCorner(HeaderCard, 10)
-        makeStroke(HeaderCard, Colors.Border, 1)
-
-        local StatusDot = Instance.new("Frame")
-        StatusDot.Size = UDim2.new(0, 8, 0, 8)
-        StatusDot.Position = UDim2.new(0, 12, 0, 14)
-        StatusDot.BackgroundColor3 = Colors.Warning
-        StatusDot.BorderSizePixel = 0
-        StatusDot.ZIndex = 9
-        StatusDot.Parent = HeaderCard
-        makeCorner(StatusDot, 999)
-
-        local StatusLabel = Instance.new("TextLabel")
-        StatusLabel.Size = UDim2.new(0, 210, 0, 18)
-        StatusLabel.Position = UDim2.new(0, 26, 0, 9)
-        StatusLabel.BackgroundTransparency = 1
-        StatusLabel.Text = "CHAT PEARL · Connexion..."
-        StatusLabel.TextColor3 = Colors.Text
-        StatusLabel.Font = Enum.Font.GothamBold
-        StatusLabel.TextSize = 11.5
-        StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
-        StatusLabel.ZIndex = 9
-        StatusLabel.Parent = HeaderCard
-
-        local OnlineLabel = Instance.new("TextLabel")
-        OnlineLabel.Size = UDim2.new(0, 140, 0, 18)
-        OnlineLabel.Position = UDim2.new(1, -220, 0, 9)
-        OnlineLabel.BackgroundTransparency = 1
-        OnlineLabel.Text = "1 actif"
-        OnlineLabel.TextColor3 = Colors.Success
-        OnlineLabel.Font = Enum.Font.GothamMedium
-        OnlineLabel.TextSize = 10.5
-        OnlineLabel.TextXAlignment = Enum.TextXAlignment.Right
-        OnlineLabel.ZIndex = 9
-        OnlineLabel.Parent = HeaderCard
-
-        local function makeMiniHeaderBtn(text, xOffset, w, bg)
-            local b = Instance.new("TextButton")
-            b.Size = UDim2.new(0, w, 0, 22)
-            b.Position = UDim2.new(1, xOffset, 0, 7)
-            b.BackgroundColor3 = bg or Colors.CardSub
-            b.BorderSizePixel = 0
-            b.Text = text
-            b.TextColor3 = Colors.Text
-            b.Font = Enum.Font.GothamBold
-            b.TextSize = 10
-            b.AutoButtonColor = false
-            b.ZIndex = 9
-            b.Parent = HeaderCard
-            makeCorner(b, 6)
-            makeStroke(b, Colors.Border, 1)
-            return b
-        end
-
-        local NotifBtn = makeMiniHeaderBtn("Notifs: ON", -72, 64)
-
-        -- Ligne des salons (Global / Serveur / Prive)
-        local RoomRow = Instance.new("Frame")
-        RoomRow.Size = UDim2.new(1, -24, 0, 28)
-        RoomRow.Position = UDim2.new(0, 12, 0, 40)
-        RoomRow.BackgroundTransparency = 1
-        RoomRow.ZIndex = 9
-        RoomRow.Parent = HeaderCard
-
-        local RoomLayout = Instance.new("UIListLayout")
-        RoomLayout.FillDirection = Enum.FillDirection.Horizontal
-        RoomLayout.Padding = UDim.new(0, 6)
-        RoomLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-        RoomLayout.Parent = RoomRow
-
-        local roomBtns = {}
-        local PrivateBarFrame
-        local pollNowSignal = false
-
-        local function createRoomPill(modeKey, labelText, width)
-            local btn = Instance.new("TextButton")
-            btn.Size = UDim2.new(0, width, 0, 26)
-            btn.BackgroundColor3 = (ChatState.roomMode == modeKey) and Colors.AccentDark or Colors.CardSub
-            btn.BorderSizePixel = 0
-            btn.Text = labelText
-            btn.TextColor3 = (ChatState.roomMode == modeKey) and Colors.Text or Colors.TextDim
-            btn.Font = Enum.Font.GothamBold
-            btn.TextSize = 10.5
-            btn.AutoButtonColor = false
-            btn.ZIndex = 9
-            btn.Parent = RoomRow
-            makeCorner(btn, 7)
-            local st = makeStroke(btn, (ChatState.roomMode == modeKey) and Colors.Accent or Colors.Border, 1)
-            roomBtns[modeKey] = { btn = btn, stroke = st }
-            return btn
-        end
-
-        local GlobalPill = createRoomPill("Global", "Global", 66)
-        local ServerPill = createRoomPill("Serveur", "Serveur", 70)
-        local PrivatePill = createRoomPill("Prive", "Prive", 60)
-
-        local RefreshBtn = Instance.new("TextButton")
-        RefreshBtn.Size = UDim2.new(0, 74, 0, 26)
-        RefreshBtn.BackgroundColor3 = Colors.CardSub
-        RefreshBtn.BorderSizePixel = 0
-        RefreshBtn.Text = "Actualiser"
-        RefreshBtn.TextColor3 = Colors.Text
-        RefreshBtn.Font = Enum.Font.GothamBold
-        RefreshBtn.TextSize = 10
-        RefreshBtn.AutoButtonColor = false
-        RefreshBtn.ZIndex = 9
-        RefreshBtn.Parent = RoomRow
-        makeCorner(RefreshBtn, 7)
-        makeStroke(RefreshBtn, Colors.Border, 1)
-
-        local ClearChatBtn = Instance.new("TextButton")
-        ClearChatBtn.Size = UDim2.new(0, 56, 0, 26)
-        ClearChatBtn.BackgroundColor3 = Colors.CardSub
-        ClearChatBtn.BorderSizePixel = 0
-        ClearChatBtn.Text = "Vider"
-        ClearChatBtn.TextColor3 = Colors.TextDim
-        ClearChatBtn.Font = Enum.Font.GothamBold
-        ClearChatBtn.TextSize = 10
-        ClearChatBtn.AutoButtonColor = false
-        ClearChatBtn.ZIndex = 9
-        ClearChatBtn.Parent = RoomRow
-        makeCorner(ClearChatBtn, 7)
-        makeStroke(ClearChatBtn, Colors.Border, 1)
-
-        -- ====================================================================
-        -- TIROIR SALON PRIVE + CONFIG WEBHOOK (COLLAPSIBLE)
-        -- ====================================================================
-        PrivateBarFrame = Instance.new("Frame")
-        PrivateBarFrame.Name = "ChatPrivateBar"
-        PrivateBarFrame.Size = UDim2.new(1, 0, 0, 42)
-        PrivateBarFrame.BackgroundColor3 = Colors.Card
-        PrivateBarFrame.BorderSizePixel = 0
-        PrivateBarFrame.Visible = false
-        PrivateBarFrame.LayoutOrder = 2
-        PrivateBarFrame.ZIndex = 8
-        PrivateBarFrame.Parent = ChatContent
-        makeCorner(PrivateBarFrame, 8)
-        makeStroke(PrivateBarFrame, Colors.Border, 1)
-
-        local PrivateCodeBox = Instance.new("TextBox")
-        PrivateCodeBox.Size = UDim2.new(1, -156, 0, 28)
-        PrivateCodeBox.Position = UDim2.new(0, 8, 0.5, -14)
-        PrivateCodeBox.BackgroundColor3 = Color3.fromRGB(11, 12, 18)
-        PrivateCodeBox.BorderSizePixel = 0
-        PrivateCodeBox.Text = ChatState.privateCode
-        PrivateCodeBox.PlaceholderText = "Code du salon prive..."
-        PrivateCodeBox.PlaceholderColor3 = Colors.TextMuted
-        PrivateCodeBox.TextColor3 = Colors.Text
-        PrivateCodeBox.Font = Enum.Font.GothamMedium
-        PrivateCodeBox.TextSize = 11
-        PrivateCodeBox.ClearTextOnFocus = false
-        PrivateCodeBox.ZIndex = 9
-        PrivateCodeBox.Parent = PrivateBarFrame
-        makeCorner(PrivateCodeBox, 6)
-        makeStroke(PrivateCodeBox, Colors.Border, 1)
-
-        local JoinPrivateBtn = Instance.new("TextButton")
-        JoinPrivateBtn.Size = UDim2.new(0, 68, 0, 28)
-        JoinPrivateBtn.Position = UDim2.new(1, -142, 0.5, -14)
-        JoinPrivateBtn.BackgroundColor3 = Colors.AccentDark
-        JoinPrivateBtn.BorderSizePixel = 0
-        JoinPrivateBtn.Text = "Rejoindre"
-        JoinPrivateBtn.TextColor3 = Colors.Text
-        JoinPrivateBtn.Font = Enum.Font.GothamBold
-        JoinPrivateBtn.TextSize = 10.5
-        JoinPrivateBtn.ZIndex = 9
-        JoinPrivateBtn.Parent = PrivateBarFrame
-        makeCorner(JoinPrivateBtn, 6)
-        makeStroke(JoinPrivateBtn, Colors.Accent, 1)
-
-        local CopyRoomBtn = Instance.new("TextButton")
-        CopyRoomBtn.Size = UDim2.new(0, 62, 0, 28)
-        CopyRoomBtn.Position = UDim2.new(1, -68, 0.5, -14)
-        CopyRoomBtn.BackgroundColor3 = Colors.CardSub
-        CopyRoomBtn.BorderSizePixel = 0
-        CopyRoomBtn.Text = "Copier"
-        CopyRoomBtn.TextColor3 = Colors.Text
-        CopyRoomBtn.Font = Enum.Font.GothamBold
-        CopyRoomBtn.TextSize = 10.5
-        CopyRoomBtn.ZIndex = 9
-        CopyRoomBtn.Parent = PrivateBarFrame
-        makeCorner(CopyRoomBtn, 6)
-        makeStroke(CopyRoomBtn, Colors.Border, 1)
-
-        -- ====================================================================
-        -- ZONE DES MESSAGES (SCROLLING FEED)
-        -- ====================================================================
-        local FeedContainer = Instance.new("Frame")
-        FeedContainer.Name = "ChatFeedContainer"
-        FeedContainer.Size = UDim2.new(1, 0, 0, 286)
-        FeedContainer.BackgroundColor3 = Color3.fromRGB(13, 13, 19)
-        FeedContainer.BorderSizePixel = 0
-        FeedContainer.LayoutOrder = 4
-        FeedContainer.ZIndex = 8
-        FeedContainer.Parent = ChatContent
-        makeCorner(FeedContainer, 10)
-        makeStroke(FeedContainer, Colors.Border, 1)
-
-        local FeedScroll = Instance.new("ScrollingFrame")
-        FeedScroll.Name = "ChatFeedScroll"
-        FeedScroll.Size = UDim2.new(1, -8, 1, -8)
-        FeedScroll.Position = UDim2.new(0, 4, 0, 4)
-        FeedScroll.BackgroundTransparency = 1
-        FeedScroll.BorderSizePixel = 0
-        FeedScroll.ScrollBarThickness = 4
-        FeedScroll.ScrollBarImageColor3 = Colors.Accent
-        FeedScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
-        FeedScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-        FeedScroll.ZIndex = 9
-        FeedScroll.Parent = FeedContainer
-
-        local FeedLayout = Instance.new("UIListLayout")
-        FeedLayout.Padding = UDim.new(0, 7)
-        FeedLayout.SortOrder = Enum.SortOrder.LayoutOrder
-        FeedLayout.Parent = FeedScroll
-
-        local FeedPad = Instance.new("UIPadding")
-        FeedPad.PaddingTop = UDim.new(0, 6)
-        FeedPad.PaddingBottom = UDim.new(0, 8)
-        FeedPad.PaddingLeft = UDim.new(0, 4)
-        FeedPad.PaddingRight = UDim.new(0, 6)
-        FeedPad.Parent = FeedScroll
-
-        local EmptyStateLabel = Instance.new("TextLabel")
-        EmptyStateLabel.Size = UDim2.new(1, 0, 0, 60)
-        EmptyStateLabel.BackgroundTransparency = 1
-        EmptyStateLabel.Text = "Aucun message dans ce salon.\nEnvoie le premier message ou une image !"
-        EmptyStateLabel.TextColor3 = Colors.TextMuted
-        EmptyStateLabel.Font = Enum.Font.GothamMedium
-        EmptyStateLabel.TextSize = 11.5
-        EmptyStateLabel.ZIndex = 9
-        EmptyStateLabel.Parent = FeedScroll
-
-        local function scrollToBottom()
-            task.defer(function()
-                if not FeedScroll or not FeedScroll.Parent then return end
-                local maxY = math.max(0, FeedScroll.AbsoluteCanvasSize.Y - FeedScroll.AbsoluteWindowSize.Y)
-                FeedScroll.CanvasPosition = Vector2.new(0, maxY)
-            end)
-        end
-
-        -- ====================================================================
-        -- COMPOSER (REPONSE + IMAGE + EMOJI + INPUT)
-        -- ====================================================================
-        local ComposerCard = Instance.new("Frame")
-        ComposerCard.Name = "ChatComposerCard"
-        ComposerCard.Size = UDim2.new(1, 0, 0, 46)
-        ComposerCard.AutomaticSize = Enum.AutomaticSize.Y
-        ComposerCard.BackgroundColor3 = Colors.Card
-        ComposerCard.BorderSizePixel = 0
-        ComposerCard.LayoutOrder = 5
-        ComposerCard.ZIndex = 8
-        ComposerCard.Parent = ChatContent
-        makeCorner(ComposerCard, 10)
-        makeStroke(ComposerCard, Colors.Border, 1)
-
-        local ComposerLayout = Instance.new("UIListLayout")
-        ComposerLayout.Padding = UDim.new(0, 6)
-        ComposerLayout.SortOrder = Enum.SortOrder.LayoutOrder
-        ComposerLayout.Parent = ComposerCard
-
-        local ComposerPad = Instance.new("UIPadding")
-        ComposerPad.PaddingTop = UDim.new(0, 8)
-        ComposerPad.PaddingBottom = UDim.new(0, 8)
-        ComposerPad.PaddingLeft = UDim.new(0, 8)
-        ComposerPad.PaddingRight = UDim.new(0, 8)
-        ComposerPad.Parent = ComposerCard
-
-        -- Banniere de reponse
-        local ReplyBanner = Instance.new("Frame")
-        ReplyBanner.Size = UDim2.new(1, 0, 0, 24)
-        ReplyBanner.BackgroundColor3 = Colors.CardSub
-        ReplyBanner.BorderSizePixel = 0
-        ReplyBanner.Visible = false
-        ReplyBanner.LayoutOrder = 1
-        ReplyBanner.ZIndex = 9
-        ReplyBanner.Parent = ComposerCard
-        makeCorner(ReplyBanner, 6)
-
-        local ReplyBannerText = Instance.new("TextLabel")
-        ReplyBannerText.Size = UDim2.new(1, -30, 1, 0)
-        ReplyBannerText.Position = UDim2.new(0, 8, 0, 0)
-        ReplyBannerText.BackgroundTransparency = 1
-        ReplyBannerText.Text = ""
-        ReplyBannerText.TextColor3 = Colors.TextDim
-        ReplyBannerText.Font = Enum.Font.GothamMedium
-        ReplyBannerText.TextSize = 10.5
-        ReplyBannerText.TextXAlignment = Enum.TextXAlignment.Left
-        ReplyBannerText.TextTruncate = Enum.TextTruncate.AtEnd
-        ReplyBannerText.ZIndex = 10
-        ReplyBannerText.Parent = ReplyBanner
-
-        local CancelReplyBtn = Instance.new("TextButton")
-        CancelReplyBtn.Size = UDim2.new(0, 22, 0, 20)
-        CancelReplyBtn.Position = UDim2.new(1, -24, 0.5, -10)
-        CancelReplyBtn.BackgroundTransparency = 1
-        CancelReplyBtn.Text = "X"
-        CancelReplyBtn.TextColor3 = Colors.Error
-        CancelReplyBtn.Font = Enum.Font.GothamBold
-        CancelReplyBtn.TextSize = 11
-        CancelReplyBtn.ZIndex = 10
-        CancelReplyBtn.Parent = ReplyBanner
-
-        -- Barre d'ajout d'image
-        local ImageAttachRow = Instance.new("Frame")
-        ImageAttachRow.Size = UDim2.new(1, 0, 0, 32)
-        ImageAttachRow.BackgroundColor3 = Color3.fromRGB(11, 12, 18)
-        ImageAttachRow.BorderSizePixel = 0
-        ImageAttachRow.Visible = false
-        ImageAttachRow.LayoutOrder = 2
-        ImageAttachRow.ZIndex = 9
-        ImageAttachRow.Parent = ComposerCard
-        makeCorner(ImageAttachRow, 7)
-        makeStroke(ImageAttachRow, Colors.Border, 1)
-
-        local ImageUrlBox = Instance.new("TextBox")
-        ImageUrlBox.Size = UDim2.new(1, -72, 1, -6)
-        ImageUrlBox.Position = UDim2.new(0, 8, 0, 3)
-        ImageUrlBox.BackgroundTransparency = 1
-        ImageUrlBox.Text = ""
-        ImageUrlBox.PlaceholderText = "URL image (https://...) ou rbxassetid://123456"
-        ImageUrlBox.PlaceholderColor3 = Colors.TextMuted
-        ImageUrlBox.TextColor3 = Colors.Text
-        ImageUrlBox.Font = Enum.Font.Gotham
-        ImageUrlBox.TextSize = 11
-        ImageUrlBox.TextXAlignment = Enum.TextXAlignment.Left
-        ImageUrlBox.ClearTextOnFocus = false
-        ImageUrlBox.ZIndex = 10
-        ImageUrlBox.Parent = ImageAttachRow
-
-        local ClearImgBtn = Instance.new("TextButton")
-        ClearImgBtn.Size = UDim2.new(0, 56, 0, 22)
-        ClearImgBtn.Position = UDim2.new(1, -60, 0.5, -11)
-        ClearImgBtn.BackgroundColor3 = Colors.CardSub
-        ClearImgBtn.BorderSizePixel = 0
-        ClearImgBtn.Text = "Effacer"
-        ClearImgBtn.TextColor3 = Colors.TextDim
-        ClearImgBtn.Font = Enum.Font.GothamBold
-        ClearImgBtn.TextSize = 10
-        ClearImgBtn.ZIndex = 10
-        ClearImgBtn.Parent = ImageAttachRow
-        makeCorner(ClearImgBtn, 5)
-
-        -- Barre Emojis rapides
-        local EmojiBar = Instance.new("Frame")
-        EmojiBar.Size = UDim2.new(1, 0, 0, 28)
-        EmojiBar.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
-        EmojiBar.BorderSizePixel = 0
-        EmojiBar.Visible = false
-        EmojiBar.LayoutOrder = 3
-        EmojiBar.ZIndex = 9
-        EmojiBar.Parent = ComposerCard
-        makeCorner(EmojiBar, 7)
-
-        local EmojiLayout = Instance.new("UIListLayout")
-        EmojiLayout.FillDirection = Enum.FillDirection.Horizontal
-        EmojiLayout.Padding = UDim.new(0, 4)
-        EmojiLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-        EmojiLayout.Parent = EmojiBar
-
-        local EmojiPad = Instance.new("UIPadding")
-        EmojiPad.PaddingLeft = UDim.new(0, 6)
-        EmojiPad.Parent = EmojiBar
-
-        local quickEmojis = { "🔥", "💀", "😂", "❤️", "👀", "⚡", "💎", "👑", "🚀", "🤝", "✅", "😈" }
-
-        -- Ligne principale de saisie
-        local InputRow = Instance.new("Frame")
-        InputRow.Size = UDim2.new(1, 0, 0, 34)
-        InputRow.BackgroundTransparency = 1
-        InputRow.LayoutOrder = 4
-        InputRow.ZIndex = 9
-        InputRow.Parent = ComposerCard
-
-        local MsgBox = Instance.new("TextBox")
-        MsgBox.Size = UDim2.new(1, -184, 1, 0)
-        MsgBox.Position = UDim2.new(0, 0, 0, 0)
-        MsgBox.BackgroundColor3 = Color3.fromRGB(11, 12, 18)
-        MsgBox.BorderSizePixel = 0
-        MsgBox.Text = ""
-        MsgBox.PlaceholderText = "Ecrire un message dans le chat..."
-        MsgBox.PlaceholderColor3 = Colors.TextMuted
-        MsgBox.TextColor3 = Colors.Text
-        MsgBox.Font = Enum.Font.Gotham
-        MsgBox.TextSize = 11.5
-        MsgBox.TextXAlignment = Enum.TextXAlignment.Left
-        MsgBox.ClearTextOnFocus = false
-        MsgBox.ZIndex = 10
-        MsgBox.Parent = InputRow
-        makeCorner(MsgBox, 8)
-        makeStroke(MsgBox, Colors.Border, 1)
-
-        local MsgPad = Instance.new("UIPadding")
-        MsgPad.PaddingLeft = UDim.new(0, 10)
-        MsgPad.PaddingRight = UDim.new(0, 8)
-        MsgPad.Parent = MsgBox
-
-        local EmojiToggleBtn = Instance.new("TextButton")
-        EmojiToggleBtn.Size = UDim2.new(0, 34, 1, 0)
-        EmojiToggleBtn.Position = UDim2.new(1, -178, 0, 0)
-        EmojiToggleBtn.BackgroundColor3 = Colors.CardSub
-        EmojiToggleBtn.BorderSizePixel = 0
-        EmojiToggleBtn.Text = "😀"
-        EmojiToggleBtn.TextColor3 = Colors.Text
-        EmojiToggleBtn.Font = Enum.Font.GothamBold
-        EmojiToggleBtn.TextSize = 14
-        EmojiToggleBtn.ZIndex = 10
-        EmojiToggleBtn.Parent = InputRow
-        makeCorner(EmojiToggleBtn, 8)
-        makeStroke(EmojiToggleBtn, Colors.Border, 1)
-
-        local ImgToggleBtn = Instance.new("TextButton")
-        ImgToggleBtn.Size = UDim2.new(0, 56, 1, 0)
-        ImgToggleBtn.Position = UDim2.new(1, -138, 0, 0)
-        ImgToggleBtn.BackgroundColor3 = Colors.CardSub
-        ImgToggleBtn.BorderSizePixel = 0
-        ImgToggleBtn.Text = "+ Img"
-        ImgToggleBtn.TextColor3 = Colors.Text
-        ImgToggleBtn.Font = Enum.Font.GothamBold
-        ImgToggleBtn.TextSize = 10.5
-        ImgToggleBtn.ZIndex = 10
-        ImgToggleBtn.Parent = InputRow
-        makeCorner(ImgToggleBtn, 8)
-        makeStroke(ImgToggleBtn, Colors.Border, 1)
-
-        local SendBtn = Instance.new("TextButton")
-        SendBtn.Size = UDim2.new(0, 76, 1, 0)
-        SendBtn.Position = UDim2.new(1, -76, 0, 0)
-        SendBtn.BackgroundColor3 = Colors.Accent
-        SendBtn.BorderSizePixel = 0
-        SendBtn.Text = "Envoyer"
-        SendBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-        SendBtn.Font = Enum.Font.GothamBold
-        SendBtn.TextSize = 11.5
-        SendBtn.ZIndex = 10
-        SendBtn.Parent = InputRow
-        makeCorner(SendBtn, 8)
-
-        for _, em in ipairs(quickEmojis) do
-            local eb = Instance.new("TextButton")
-            eb.Size = UDim2.new(0, 24, 0, 22)
-            eb.BackgroundColor3 = Colors.CardSub
-            eb.BorderSizePixel = 0
-            eb.Text = em
-            eb.TextSize = 13
-            eb.ZIndex = 10
-            eb.Parent = EmojiBar
-            makeCorner(eb, 5)
-            eb.MouseButton1Click:Connect(function()
-                MsgBox.Text = MsgBox.Text .. em
-            end)
-        end
-
-        -- ====================================================================
-        -- RENDU DES BULLES DE MESSAGE
-        -- ====================================================================
-        local renderedCards = {}
-
-        local function clearRenderedFeed()
-            for _, card in ipairs(renderedCards) do
-                if card and card.Parent then
-                    card:Destroy()
-                end
-            end
-            renderedCards = {}
-            EmptyStateLabel.Visible = true
-        end
-
-        local function appendMessageCard(msgData)
-            if not msgData or not msgData.id then return end
-            EmptyStateLabel.Visible = false
-
-            local isSelf = (tostring(msgData.uid) == tostring(LocalPlayer.UserId))
-            local card = Instance.new("Frame")
-            card.Name = "Msg_" .. tostring(msgData.id)
-            card.Size = UDim2.new(1, 0, 0, 44)
-            card.AutomaticSize = Enum.AutomaticSize.Y
-            card.BackgroundColor3 = isSelf and Color3.fromRGB(24, 16, 22) or Color3.fromRGB(19, 20, 29)
-            card.BorderSizePixel = 0
-            card.LayoutOrder = tonumber(msgData.ts) or os.time()
-            card.ZIndex = 10
-            card.Parent = FeedScroll
-            makeCorner(card, 9)
-            makeStroke(card, isSelf and Color3.fromRGB(95, 28, 38) or Colors.Border, 1)
-
-            local cPad = Instance.new("UIPadding")
-            cPad.PaddingTop = UDim.new(0, 8)
-            cPad.PaddingBottom = UDim.new(0, 8)
-            cPad.PaddingLeft = UDim.new(0, 8)
-            cPad.PaddingRight = UDim.new(0, 8)
-            cPad.Parent = card
-
-            local cLayout = Instance.new("UIListLayout")
-            cLayout.Padding = UDim.new(0, 5)
-            cLayout.SortOrder = Enum.SortOrder.LayoutOrder
-            cLayout.Parent = card
-
-            -- Header du message (Avatar + Pseudo + Heure + Boutons Copier/Repondre)
-            local topRow = Instance.new("Frame")
-            topRow.Size = UDim2.new(1, 0, 0, 24)
-            topRow.BackgroundTransparency = 1
-            topRow.LayoutOrder = 1
-            topRow.ZIndex = 11
-            topRow.Parent = card
-
-            local avatar = Instance.new("ImageLabel")
-            avatar.Size = UDim2.new(0, 22, 0, 22)
-            avatar.Position = UDim2.new(0, 0, 0.5, -11)
-            avatar.BackgroundColor3 = Colors.CardSub
-            avatar.BorderSizePixel = 0
-            avatar.Image = (tonumber(msgData.uid) and tonumber(msgData.uid) > 0)
-                and ("rbxthumb://type=AvatarHeadShot&id=" .. tostring(msgData.uid) .. "&w=100&h=100")
-                or "rbxassetid://7743875962"
-            avatar.ZIndex = 12
-            avatar.Parent = topRow
-            makeCorner(avatar, 999)
-
-            local timeStr = os.date("%H:%M", tonumber(msgData.ts) or os.time())
-            local authorName = escapeRichText(msgData.author or "Anonyme")
-            local badgeColor = isSelf and "#FF6B7A" or "#8FA4FF"
-            local nameLbl = Instance.new("TextLabel")
-            nameLbl.Size = UDim2.new(1, -150, 1, 0)
-            nameLbl.Position = UDim2.new(0, 28, 0, 0)
-            nameLbl.BackgroundTransparency = 1
-            nameLbl.RichText = true
-            nameLbl.Text = string.format('<font color="%s"><b>%s</b></font>  <font color="#7B8098">%s</font>', badgeColor, authorName, timeStr)
-            nameLbl.TextColor3 = Colors.Text
-            nameLbl.Font = Enum.Font.GothamMedium
-            nameLbl.TextSize = 11
-            nameLbl.TextXAlignment = Enum.TextXAlignment.Left
-            nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
-            nameLbl.ZIndex = 12
-            nameLbl.Parent = topRow
-
-            -- Bouton Repondre
-            local replyBtn = Instance.new("TextButton")
-            replyBtn.Size = UDim2.new(0, 56, 0, 20)
-            replyBtn.Position = UDim2.new(1, -116, 0.5, -10)
-            replyBtn.BackgroundColor3 = Colors.CardSub
-            replyBtn.BorderSizePixel = 0
-            replyBtn.Text = "Repondre"
-            replyBtn.TextColor3 = Colors.TextDim
-            replyBtn.Font = Enum.Font.GothamBold
-            replyBtn.TextSize = 9.5
-            replyBtn.ZIndex = 12
-            replyBtn.Parent = topRow
-            makeCorner(replyBtn, 5)
-
-            replyBtn.MouseButton1Click:Connect(function()
-                local preview = trimStr(msgData.text or "")
-                if preview == "" and msgData.image and msgData.image ~= "" then
-                    preview = "[Image]"
-                end
-                ChatState.replyTo = {
-                    id = msgData.id,
-                    author = msgData.author or "Anonyme",
-                    preview = preview:sub(1, 55)
-                }
-                ReplyBannerText.Text = "Reponse a @" .. ChatState.replyTo.author .. " : " .. ChatState.replyTo.preview
-                ReplyBanner.Visible = true
-                MsgBox:CaptureFocus()
-            end)
-
-            -- Bouton Copier (Presse-papier)
-            local copyMsgBtn = Instance.new("TextButton")
-            copyMsgBtn.Size = UDim2.new(0, 54, 0, 20)
-            copyMsgBtn.Position = UDim2.new(1, -56, 0.5, -10)
-            copyMsgBtn.BackgroundColor3 = Colors.CardSub
-            copyMsgBtn.BorderSizePixel = 0
-            copyMsgBtn.Text = "Copier"
-            copyMsgBtn.TextColor3 = Colors.Text
-            copyMsgBtn.Font = Enum.Font.GothamBold
-            copyMsgBtn.TextSize = 9.5
-            copyMsgBtn.ZIndex = 12
-            copyMsgBtn.Parent = topRow
-            makeCorner(copyMsgBtn, 5)
-
-            copyMsgBtn.MouseButton1Click:Connect(function()
-                local parts = {}
-                if msgData.text and msgData.text ~= "" then
-                    table.insert(parts, msgData.text)
-                end
-                if msgData.image and msgData.image ~= "" then
-                    table.insert(parts, msgData.image)
-                end
-                local payload = table.concat(parts, "\n")
-                if chatSetClipboard(payload) then
-                    copyMsgBtn.Text = "Copie !"
-                    copyMsgBtn.TextColor3 = Colors.Success
-                    task.delay(1.2, function()
-                        if copyMsgBtn and copyMsgBtn.Parent then
-                            copyMsgBtn.Text = "Copier"
-                            copyMsgBtn.TextColor3 = Colors.Text
-                        end
-                    end)
-                else
-                    notify("Chat", "Presse-papier indisponible sur cet executeur", Colors.Warning)
-                end
-            end)
-
-            -- Citation si reponse
-            if msgData.replyAuthor and msgData.replyAuthor ~= "" then
-                local quoteBox = Instance.new("Frame")
-                quoteBox.Size = UDim2.new(1, 0, 0, 20)
-                quoteBox.BackgroundColor3 = Color3.fromRGB(14, 15, 22)
-                quoteBox.BorderSizePixel = 0
-                quoteBox.LayoutOrder = 2
-                quoteBox.ZIndex = 11
-                quoteBox.Parent = card
-                makeCorner(quoteBox, 5)
-
-                local qText = Instance.new("TextLabel")
-                qText.Size = UDim2.new(1, -12, 1, 0)
-                qText.Position = UDim2.new(0, 6, 0, 0)
-                qText.BackgroundTransparency = 1
-                qText.Text = "↪ @" .. tostring(msgData.replyAuthor) .. " : " .. tostring(msgData.replyPreview or "")
-                qText.TextColor3 = Colors.TextDim
-                qText.Font = Enum.Font.Gotham
-                qText.TextSize = 10
-                qText.TextXAlignment = Enum.TextXAlignment.Left
-                qText.TextTruncate = Enum.TextTruncate.AtEnd
-                qText.ZIndex = 12
-                qText.Parent = quoteBox
-            end
-
-            -- Texte du message
-            if msgData.text and trimStr(msgData.text) ~= "" then
-                local bodyLbl = Instance.new("TextLabel")
-                bodyLbl.Size = UDim2.new(1, 0, 0, 0)
-                bodyLbl.AutomaticSize = Enum.AutomaticSize.Y
-                bodyLbl.BackgroundTransparency = 1
-                bodyLbl.Text = tostring(msgData.text)
-                bodyLbl.TextColor3 = Colors.Text
-                bodyLbl.Font = Enum.Font.Gotham
-                bodyLbl.TextSize = 12
-                bodyLbl.TextWrapped = true
-                bodyLbl.TextXAlignment = Enum.TextXAlignment.Left
-                bodyLbl.LayoutOrder = 3
-                bodyLbl.ZIndex = 11
-                bodyLbl.Parent = card
-            end
-
-            -- Image attachee (si presente)
-            if msgData.image and trimStr(msgData.image) ~= "" then
-                local rawImg = trimStr(msgData.image)
-                local imgWrap = Instance.new("Frame")
-                imgWrap.Size = UDim2.new(1, 0, 0, 140)
-                imgWrap.BackgroundColor3 = Color3.fromRGB(11, 12, 18)
-                imgWrap.BorderSizePixel = 0
-                imgWrap.LayoutOrder = 4
-                imgWrap.ZIndex = 11
-                imgWrap.Parent = card
-                makeCorner(imgWrap, 8)
-                makeStroke(imgWrap, Colors.Border, 1)
-
-                local imgStatus = Instance.new("TextLabel")
-                imgStatus.Size = UDim2.new(1, -16, 1, 0)
-                imgStatus.Position = UDim2.new(0, 8, 0, 0)
-                imgStatus.BackgroundTransparency = 1
-                imgStatus.Text = "Chargement de l'image..."
-                imgStatus.TextColor3 = Colors.TextDim
-                imgStatus.Font = Enum.Font.GothamMedium
-                imgStatus.TextSize = 10.5
-                imgStatus.TextWrapped = true
-                imgStatus.ZIndex = 12
-                imgStatus.Parent = imgWrap
-
-                local imgLabel = Instance.new("ImageButton")
-                imgLabel.Size = UDim2.new(1, -8, 1, -8)
-                imgLabel.Position = UDim2.new(0, 4, 0, 4)
-                imgLabel.BackgroundTransparency = 1
-                imgLabel.ScaleType = Enum.ScaleType.Fit
-                imgLabel.AutoButtonColor = false
-                imgLabel.Visible = false
-                imgLabel.ZIndex = 12
-                imgLabel.Parent = imgWrap
-                makeCorner(imgLabel, 6)
-
-                local copyImgBtn = Instance.new("TextButton")
-                copyImgBtn.Size = UDim2.new(0, 74, 0, 20)
-                copyImgBtn.Position = UDim2.new(1, -80, 1, -26)
-                copyImgBtn.BackgroundColor3 = Color3.fromRGB(16, 17, 25)
-                copyImgBtn.BackgroundTransparency = 0.15
-                copyImgBtn.BorderSizePixel = 0
-                copyImgBtn.Text = "Copier Img"
-                copyImgBtn.TextColor3 = Colors.Text
-                copyImgBtn.Font = Enum.Font.GothamBold
-                copyImgBtn.TextSize = 9.5
-                copyImgBtn.ZIndex = 13
-                copyImgBtn.Parent = imgWrap
-                makeCorner(copyImgBtn, 5)
-                makeStroke(copyImgBtn, Colors.Border, 1)
-
-                copyImgBtn.MouseButton1Click:Connect(function()
-                    if chatSetClipboard(rawImg) then
-                        copyImgBtn.Text = "Copie !"
-                        copyImgBtn.TextColor3 = Colors.Success
-                        task.delay(1.2, function()
-                            if copyImgBtn and copyImgBtn.Parent then
-                                copyImgBtn.Text = "Copier Img"
-                                copyImgBtn.TextColor3 = Colors.Text
-                            end
-                        end)
-                    end
-                end)
-
-                resolveImageAsync(rawImg, function(resolvedAsset, reason)
-                    if not imgWrap or not imgWrap.Parent then return end
-                    if resolvedAsset then
-                        imgLabel.Image = resolvedAsset
-                        imgLabel.Visible = true
-                        imgStatus.Visible = false
-                        imgLabel.MouseButton1Click:Connect(function()
-                            openImageLightbox(resolvedAsset, rawImg)
-                        end)
-                    else
-                        imgStatus.Text = "Apercu indisponible (" .. tostring(reason) .. ")\nLien : " .. rawImg:sub(1, 55)
-                    end
-                end)
-            end
-
-            table.insert(renderedCards, card)
-            if #renderedCards > ChatState.maxMessages then
-                local oldest = table.remove(renderedCards, 1)
-                if oldest and oldest.Parent then
-                    oldest:Destroy()
-                end
-            end
-
-            if ChatState.autoScroll then
-                scrollToBottom()
-            end
-        end
-
-        local function ingestMessage(msgData, isHistoryLoad)
-            if type(msgData) ~= "table" or not msgData.id then return end
-            if ChatState.seenIds[msgData.id] then return end
-            ChatState.seenIds[msgData.id] = true
-
-            local uidKey = tostring(msgData.uid or msgData.author or "?")
-            ChatState.activePeers[uidKey] = tonumber(msgData.ts) or os.time()
-
-            table.insert(ChatState.messages, msgData)
-            if #ChatState.messages > ChatState.maxMessages then
-                table.remove(ChatState.messages, 1)
-            end
-
-            appendMessageCard(msgData)
-
-            if not isHistoryLoad and tostring(msgData.uid) ~= tostring(LocalPlayer.UserId) then
-                if currentCategory ~= "Chat" then
-                    ChatState.unreadCount = ChatState.unreadCount + 1
-                    updateUnreadBadge()
-                    if ChatState.notifications then
-                        local preview = trimStr(msgData.text or "")
-                        if preview == "" then preview = "[Image]" end
-                        notify("Chat · " .. tostring(msgData.author or "Joueur"), preview:sub(1, 60), Colors.Accent)
-                    end
-                end
-            end
-        end
-
-        -- ====================================================================
-        -- RESEAU ZERO-SERVEUR (NTFY.SH NDJSON + POLL INCREMENTAL + WEBHOOK)
-        -- ====================================================================
-        local function updateOnlineCount()
-            local now = os.time()
-            local count = 1 -- soi-meme
-            local selfId = tostring(LocalPlayer.UserId)
-            for k, ts in pairs(ChatState.activePeers) do
-                if k ~= selfId and (now - ts) <= 300 then
-                    count = count + 1
-                end
-            end
-            OnlineLabel.Text = tostring(count) .. (count > 1 and " actifs" or " actif")
-        end
-
-        local function pollMessages(isInitial)
-            if not _G.PearlChatRunning or ChatState.isFetching then return end
-            ChatState.isFetching = true
-
-            local topic = getActiveTopic()
-            local sinceParam = isInitial and "2h" or (ChatState.lastPollTime and tostring(ChatState.lastPollTime) or "30m")
-            local url = "https://ntfy.sh/" .. topic .. "/json?poll=1&since=" .. sinceParam
-
-            local ok, res = chatHttpRequest({
-                Url = url,
-                Method = "GET",
-                Headers = { ["Accept"] = "application/x-ndjson, application/json" }
-            })
-
-            if ok and res then
-                local status = tonumber(res.StatusCode or res.status or 200) or 200
-                if status >= 200 and status < 300 then
-                    StatusDot.BackgroundColor3 = Colors.Success
-                    StatusLabel.Text = "CHAT PEARL · " .. ChatState.roomMode .. " (En ligne)"
-                    local body = tostring(res.Body or res.body or "")
-                    if body ~= "" then
-                        for line in body:gmatch("[^\r\n]+") do
-                            local okDec, packet = pcall(function() return HttpService:JSONDecode(line) end)
-                            if okDec and type(packet) == "table" and packet.event == "message" and packet.message then
-                                local okMsg, msgObj = pcall(function() return HttpService:JSONDecode(packet.message) end)
-                                if okMsg and type(msgObj) == "table" and msgObj.pearlChat == 1 then
-                                    ingestMessage(msgObj, isInitial)
-                                end
-                                if packet.time then
-                                    ChatState.lastPollTime = math.max(ChatState.lastPollTime or 0, tonumber(packet.time) or 0)
-                                end
-                            end
-                        end
-                    end
-                    updateOnlineCount()
-                else
-                    StatusDot.BackgroundColor3 = Colors.Error
-                    StatusLabel.Text = "CHAT PEARL · Erreur HTTP " .. tostring(status)
-                end
-            else
-                StatusDot.BackgroundColor3 = Colors.Error
-                StatusLabel.Text = "CHAT PEARL · Hors-ligne"
-            end
-
-            ChatState.isFetching = false
-        end
-
-        local function sendMessage()
-            local text = trimStr(MsgBox.Text)
-            local img = trimStr(ImageUrlBox.Text)
-            if text == "" and img == "" then return end
-
-            local nowTick = tick()
-            if (nowTick - ChatState.lastSendTick) < 0.7 then
-                notify("Chat", "Doucement ! Attends une fraction de seconde.", Colors.Warning)
-                return
-            end
-            ChatState.lastSendTick = nowTick
-
-            local msgId = tostring(LocalPlayer.UserId) .. "_" .. tostring(os.time()) .. "_" .. tostring(math.random(1000, 9999))
-            local payload = {
-                pearlChat = 1,
-                id = msgId,
-                uid = tostring(LocalPlayer.UserId),
-                author = tostring(LocalPlayer.DisplayName or LocalPlayer.Name),
-                user = tostring(LocalPlayer.Name),
-                ts = os.time(),
-                text = text:sub(1, 900),
-                image = img:sub(1, 500),
-            }
-            if ChatState.replyTo then
-                payload.replyAuthor = ChatState.replyTo.author
-                payload.replyPreview = ChatState.replyTo.preview
-            end
-
-            -- Affichage instantane (optimistic UI)
-            ingestMessage(payload, false)
-            MsgBox.Text = ""
-            ImageUrlBox.Text = ""
-            ImageAttachRow.Visible = false
-            ChatState.replyTo = nil
-            ReplyBanner.Visible = false
-            scrollToBottom()
-
-            -- Envoi asynchrone
-            task.spawn(function()
-                local encoded = HttpService:JSONEncode(payload)
-                local topic = getActiveTopic()
-                local ok, res = chatHttpRequest({
-                    Url = "https://ntfy.sh/" .. topic,
-                    Method = "POST",
-                    Headers = { ["Content-Type"] = "text/plain; charset=utf-8" },
-                    Body = encoded
-                })
-                if not ok or (res and tonumber(res.StatusCode or 200) >= 400) then
-                    notify("Chat", "Echec d'envoi vers le relais reseau", Colors.Error)
-                end
-
-                -- Miroir Webhook Discord optionnel
-                local wh = trimStr(ChatState.discordWebhook)
-                if wh ~= "" and wh:match("^https?://") then
-                    local discordPayload = {
-                        username = tostring(LocalPlayer.DisplayName) .. " (@" .. tostring(LocalPlayer.Name) .. ") · Pearl Chat",
-                        avatar_url = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. tostring(LocalPlayer.UserId) .. "&width=150&height=150&format=png",
-                        content = (text ~= "" and text or "") .. (img ~= "" and ("\n" .. img) or "")
-                    }
-                    chatHttpRequest({
-                        Url = wh,
-                        Method = "POST",
-                        Headers = { ["Content-Type"] = "application/json" },
-                        Body = HttpService:JSONEncode(discordPayload)
-                    })
-                end
-            end)
-        end
-
-        -- ====================================================================
-        -- CONNEXION DES BOUTONS & EVENTS
-        -- ====================================================================
-        local function switchRoom(newMode)
-            if ChatState.roomMode == newMode and newMode ~= "Prive" then return end
-            ChatState.roomMode = newMode
-            for k, pair in pairs(roomBtns) do
-                local active = (k == newMode)
-                pair.btn.BackgroundColor3 = active and Colors.AccentDark or Colors.CardSub
-                pair.btn.TextColor3 = active and Colors.Text or Colors.TextDim
-                pair.stroke.Color = active and Colors.Accent or Colors.Border
-            end
-            PrivateBarFrame.Visible = (newMode == "Prive")
-            ChatState.messages = {}
-            ChatState.seenIds = {}
-            ChatState.lastPollTime = nil
-            clearRenderedFeed()
-            StatusDot.BackgroundColor3 = Colors.Warning
-            StatusLabel.Text = "CHAT PEARL · Changement de salon..."
-            task.spawn(function()
-                pollMessages(true)
-            end)
-        end
-
-        GlobalPill.MouseButton1Click:Connect(function() switchRoom("Global") end)
-        ServerPill.MouseButton1Click:Connect(function() switchRoom("Serveur") end)
-        PrivatePill.MouseButton1Click:Connect(function()
-            PrivateBarFrame.Visible = true
-            switchRoom("Prive")
-        end)
-
-        JoinPrivateBtn.MouseButton1Click:Connect(function()
-            local c = trimStr(PrivateCodeBox.Text)
-            if c ~= "" then
-                ChatState.privateCode = c
-                switchRoom("Prive")
-                notify("Chat", "Salon prive rejoint : " .. c, Colors.Success)
-            end
-        end)
-
-        CopyRoomBtn.MouseButton1Click:Connect(function()
-            if chatSetClipboard(PrivateCodeBox.Text) then
-                notify("Chat", "Code salon copie : " .. PrivateCodeBox.Text, Colors.Success)
-            end
-        end)
-
-        NotifBtn.MouseButton1Click:Connect(function()
-            ChatState.notifications = not ChatState.notifications
-            NotifBtn.Text = ChatState.notifications and "Notifs: ON" or "Notifs: OFF"
-            NotifBtn.TextColor3 = ChatState.notifications and Colors.Text or Colors.TextDim
-        end)
-
-        RefreshBtn.MouseButton1Click:Connect(function()
-            pollNowSignal = true
-            task.spawn(function() pollMessages(false) end)
-        end)
-
-        ClearChatBtn.MouseButton1Click:Connect(function()
-            clearRenderedFeed()
-        end)
-
-        CancelReplyBtn.MouseButton1Click:Connect(function()
-            ChatState.replyTo = nil
-            ReplyBanner.Visible = false
-        end)
-
-        ImgToggleBtn.MouseButton1Click:Connect(function()
-            ImageAttachRow.Visible = not ImageAttachRow.Visible
-        end)
-
-        ClearImgBtn.MouseButton1Click:Connect(function()
-            ImageUrlBox.Text = ""
-        end)
-
-        EmojiToggleBtn.MouseButton1Click:Connect(function()
-            EmojiBar.Visible = not EmojiBar.Visible
-        end)
-
-        SendBtn.MouseButton1Click:Connect(sendMessage)
-        MsgBox.FocusLost:Connect(function(enterPressed)
-            if enterPressed then
-                sendMessage()
-            end
-        end)
-
-        _G.onPearlChatOpened = function()
-            ChatState.unreadCount = 0
-            updateUnreadBadge()
-            scrollToBottom()
-            task.spawn(function() pollMessages(false) end)
-        end
-
-        -- Boucle de synchronisation adaptative (fluide et sans lag)
-        task.spawn(function()
-            task.wait(0.8)
-            pollMessages(true)
-            while _G.PearlChatRunning do
-                local waitInterval = (currentCategory == "Chat") and 1.8 or 4.5
-                local elapsed = 0
-                while elapsed < waitInterval and _G.PearlChatRunning and not pollNowSignal do
-                    task.wait(0.3)
-                    elapsed = elapsed + 0.3
-                end
-                pollNowSignal = false
-                if not _G.PearlChatRunning then break end
-                if currentCategory == "Chat" or ChatState.notifications then
-                    pollMessages(false)
-                end
-            end
-        end)
-    end
-end
 
 task.spawn(function()
     task.wait(1)
